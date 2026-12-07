@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ecosysteme 974//Agenda//FR
+X-WR-CALNAME:Écosystème 974
+X-WR-TIMEZONE:Indian/Reunion
+BEGIN:VTIMEZONE
+TZID:Indian/Reunion
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0400
+TZOFFSETTO:+0400
+TZNAME:+04
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2026-12-14ia-et-artisans-les-outils-utiles-en-2026-les-pieges-a-eviter-et-les-tendances-2027@ecosysteme974
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Indian/Reunion:20261214T151500
+DTEND;TZID=Indian/Reunion:20261214T171500
+SUMMARY:IA et artisans : les outils utiles en 2026\, les pièges à éviter et les tendances 2027
+LOCATION:En ligne
+DESCRIPTION:Chambre de Métiers et de l'Artisanat
+URL:https://www.artisanat974.re/agendas/categorie/numerique/ia/
+END:VEVENT
+END:VCALENDAR
