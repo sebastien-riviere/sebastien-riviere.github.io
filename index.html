@@ -115,16 +115,28 @@ a.mpr:hover{background:var(--tint-soft);}
 .art-meta{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--faint);}
 .art-meta b{color:var(--tint);font-weight:600;}
 
-/* ---------- LISTE-MENU (ressources) ---------- */
-.mi p{font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+
+/* ---------- COMPRENDRE ET CHOISIR : 2 panneaux de cartes ---------- */
+.res2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.rp{background:var(--card);border:1px solid var(--hair);border-radius:24px;box-shadow:var(--sh-sm);padding:18px;}
+.rp-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:4px 4px 14px;}
+.rp-h h3{font-size:19px;font-weight:750;letter-spacing:-.02em;color:var(--text);}
+.rp-h .more{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--accent-ink);white-space:nowrap;}
+.rp-h .more svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.rp-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.rc{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;background:var(--bg);transition:transform .15s,background .15s,box-shadow .15s;}
+.rc:hover{transform:translateY(-2px);background:var(--card);box-shadow:var(--sh-lift);}
+.rc-ic{width:40px;height:40px;border-radius:12px;background:var(--c);color:var(--tl-ink);display:flex;align-items:center;justify-content:center;margin-bottom:8px;}
+.rc-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.rc-t{font-size:15.5px;font-weight:700;letter-spacing:-.015em;color:var(--text);line-height:1.25;}
+.rc-d{font-size:13.5px;color:var(--muted);line-height:1.4;}
 
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:980px){
   .top{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 0 40px;}
   .intro{padding-bottom:0;}
   .une{grid-template-columns:minmax(0,1fr);}
-  .menu{grid-template-columns:minmax(0,1fr);}
-  .mi:nth-last-child(2){border-bottom:1px solid var(--hair);}
+  .res2{grid-template-columns:minmax(0,1fr);}
 }
 @media(max-width:700px){
   .art>a{grid-template-columns:minmax(0,1fr);}
@@ -135,9 +147,9 @@ a.mpr:hover{background:var(--tint-soft);}
   .maxw{padding:0 18px;}
   .mpw{padding:16px;border-radius:22px;}
   .shog{padding:22px;}
+  .rp{padding:14px;border-radius:20px;}
+  .rc{padding:12px;}
   .shead .more{margin-left:0;}
-  .menu{padding:2px 14px;}
-  .mi{gap:13px;padding:14px 0;}
   .shead{flex-wrap:wrap;gap:4px 16px;}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;}.art>a:hover .art-media img{transform:none;}}
@@ -173,6 +185,11 @@ a.mpr:hover{background:var(--tint-soft);}
     </aside>
   </section>
 
+  <section class="section" style="--tint:var(--accent-ink);--tint-soft:var(--t-ia-soft)" aria-labelledby="h-res">
+    <div class="shead"><div><p class="kicker">Ressources</p><h2 id="h-res">Comprendre et choisir l'IA</h2></div></div>
+    <div class="res2"><div class="rp"><div class="rp-h"><h3 id="h-comp">Comprendre l'IA</h3><a class="more" href="/comprendre/">Les 8 ressources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="rp-g"><a class="rc" href="/outils/glossaire-ia/"><span class="rc-ic" style="--c:var(--tl-ia)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 8 6l4 12"/><path d="M5.5 14h5"/><path d="M14 6h4a2.5 2.5 0 0 1 0 5h-4zm0 5h4.5a2.5 2.5 0 0 1 0 5H14z"/></svg></span><span class="rc-t">Glossaire de l'IA</span><span class="rc-d">Chaque terme en clair, avec une analogie.</span></a><a class="rc" href="/guide/prise-en-main-claude/"><span class="rc-ic" style="--c:var(--tl-ia)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="rc-t">Prendre en main Claude</span><span class="rc-d">Le pas-à-pas, avec des prompts à copier.</span></a><a class="rc" href="/outils/certifications-ia/"><span class="rc-ic" style="--c:var(--tl-prod)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span><span class="rc-t">Formations gratuites</span><span class="rc-d">Cours IA et data, gratuité vérifiée.</span></a><a class="rc" href="/outils/mediatheque-ia/"><span class="rc-ic" style="--c:var(--tl-art)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span><span class="rc-t">Médiathèque IA</span><span class="rc-d">Livres, films et séries sur l'IA.</span></a></div></div><div class="rp"><div class="rp-h"><h3 id="h-cho">Choisir une IA</h3><a class="more" href="/choisir/">Les 4 outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="rp-g"><a class="rc" href="/outils/quiz-ia/"><span class="rc-ic" style="--c:var(--tl-labo)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><span class="rc-t">Quelle IA pour vous ?</span><span class="rc-d">Un questionnaire court pour trouver la bonne.</span></a><a class="rc" href="/outils/annuaire-ia/"><span class="rc-ic" style="--c:var(--tl-ia)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span><span class="rc-t">Annuaire des outils IA</span><span class="rc-d">Classés par usage, expliqués simplement.</span></a><a class="rc" href="/outils/radar-ia/"><span class="rc-ic" style="--c:var(--tl-sea)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/></svg></span><span class="rc-t">Radar IA</span><span class="rc-d">Les modèles comparés : tarif, contexte, local.</span></a><a class="rc" href="/outils/diagnostic-ia-act/"><span class="rc-ic" style="--c:var(--tl-cp)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span class="rc-t">Diagnostic AI Act</span><span class="rc-d">Vos obligations et votre maîtrise réelle.</span></a></div></div></div>
+  </section>
+
   <section class="section" style="--tint:var(--t-prod);--tint-soft:var(--t-prod-soft)" aria-labelledby="h-out">
     <div class="shead"><div><p class="kicker">À la une</p><h2 id="h-out">Créations</h2></div><a class="more" href="/creations/">Toutes les créations <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="une">
@@ -204,23 +221,6 @@ a.mpr:hover{background:var(--tint-soft);}
     </a></div>
   </section>
 
-  <section class="section" style="--tint:var(--accent-ink);--tint-soft:var(--t-ia-soft)" aria-labelledby="h-res">
-    <div class="shead"><div><p class="kicker">Ressources</p><h2 id="h-res">Comprendre et choisir</h2></div><a class="more" href="/comprendre/">Toutes les ressources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="menu">
-      <a class="mi" href="/outils/diagnostic-ia-act/"><span class="mi-ic" style="--c:var(--tl-sea)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16 8 10.5 10.5 8 16 13.5 13.5"/></svg></span>
-        <div><h3>Diagnostic AI Act</h3><p>Situez votre exposition à l'AI Act et votre maîtrise — matrice, radar et export.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-      <a class="mi" href="/outils/annuaire-ia/"><span class="mi-ic" style="--c:var(--tl-art)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span>
-        <div><h3>Annuaire des outils IA</h3><p>Des outils classés par usage, expliqués simplement, avec repères chiffrés.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-      <a class="mi" href="/outils/glossaire-ia/"><span class="mi-ic" style="--c:var(--tl-labo)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-        <div><h3>Glossaire de l'IA</h3><p>Les mots de l'IA en clair : une analogie, pourquoi ça compte, le piège à éviter.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-      <a class="mi" href="/outils/certifications-ia/"><span class="mi-ic" style="--c:var(--tl-ia)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg></span>
-        <div><h3>Formations gratuites</h3><p>Formations classées par domaine, avec un statut de gratuité honnête.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-      <a class="mi" href="/outils/personnalites-ia/"><span class="mi-ic" style="--c:var(--tl-cp)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-        <div><h3>Personnalités de l'IA</h3><p>Chercheurs, dirigeants, régulateurs, vulgarisateurs — classés par rôle.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-      <a class="mi" href="/outils/mediatheque-ia/"><span class="mi-ic" style="--c:var(--tl-block)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9z"/><path d="m14 4.6 4-.9 3.4 15.6-4 .9z"/></svg></span>
-        <div><h3>Médiathèque IA</h3><p>Pour comprendre l'IA et son imaginaire — résumés, couvertures, repères.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-    </div>
-  </section>
 </main>
 </div>
 <script>
