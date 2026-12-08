@@ -160,8 +160,20 @@ html[data-theme=dark] .tg.part{color:var(--btn)}
 .side-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
 .side-box h3{font-size:16px;margin:0 0 10px}
 .reg{padding:12px 0;border-top:1px solid var(--line)}
-.reg:first-of-type{border-top:0;padding-top:0}
+.reg:first-child{border-top:0;padding-top:0}
 .reg h4{margin:0;font-size:15px}
+.reg-grp summary{list-style:none;cursor:pointer;border-radius:4px}
+.reg-grp summary::-webkit-details-marker{display:none}
+.reg-grp summary h4{display:flex;align-items:center;gap:8px}
+.reg-grp summary h4::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s;margin-left:auto}
+.reg-grp[open] summary h4::after{transform:rotate(225deg) translateY(-2px)}
+.reg-grp summary:hover h4{color:var(--red)}
+.reg-grp summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.reg-grp ul{list-style:none;margin:10px 0 0;padding:0}
+.reg-grp li{padding:8px 0 8px 12px;border-left:2px solid var(--line)}
+.reg-grp li a{font-weight:600;font-size:14px}
+.reg-grp li p{font-size:13px}
+@media (prefers-reduced-motion:reduce){.reg-grp summary h4::after{transition:none}}
 .reg p{margin:2px 0 0;font-size:14px;color:var(--ink2)}
 .reg .rep{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sea)}
 html[data-theme=dark] .reg .rep{color:var(--btn)}
@@ -1107,7 +1119,12 @@ function renderMonth(res) {
   $('#ev-month').innerHTML = `<div class="month"><div class="mh"><button type="button" data-mon="-1" aria-label="Mois précédent">‹</button><strong aria-live="polite">${MOL[m0.getMonth()]} ${m0.getFullYear()}</strong><button type="button" data-mon="1" aria-label="Mois suivant">›</button></div><div class="mg">${['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'].map(x => `<span class="dn">${x}</span>`).join('')}${cells}</div></div>`;
 }
 $('#ev-type').innerHTML = '<option value="">Tous les types</option>' + TYPES.map(t => `<option>${esc(t)}</option>`).join('');
-$('#ev-reg').innerHTML = REG.map(r => `<div class="reg"><span class="rep">${esc(/^hebdo/i.test(r.rythme) ? 'Chaque semaine' : /^mensuel/i.test(r.rythme) ? 'Chaque mois' : 'Régulier')}</span><h4><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titre)}</a></h4><p>${esc(r.orga)} · ${esc(r.lieu)}</p><p>${esc(r.rythme)}</p></div>`).join('');
+const repOf = r => /^hebdo/i.test(r.rythme) ? 'Chaque semaine' : /^mensuel/i.test(r.rythme) ? 'Chaque mois' : 'Régulier';
+const regOne = r => `<div class="reg"><span class="rep">${esc(repOf(r))}</span><h4><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titre)}</a></h4><p>${esc(r.orga)} · ${esc(r.lieu)}</p><p>${esc(r.rythme)}</p></div>`;
+const regGrp = (o, L) => { const reps = [...new Set(L.map(repOf))];
+  return `<details class="reg reg-grp"><summary><span class="rep">${esc(reps.length === 1 ? reps[0] : 'Régulier')}</span><h4>Réunions ${esc(o)}</h4><p>${L.length} groupes dans l’île · voir les jours et lieux</p></summary><ul>${L.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titre.replace(/^Réunion\s+/, ''))}</a><p>${esc(r.rythme.replace(/^hebdomadaire,\s*/i, ''))} · ${esc(r.lieu)}</p></li>`).join('')}</ul></details>`; };
+{ const byOrga = {}; REG.forEach(r => (byOrga[r.orga] = byOrga[r.orga] || []).push(r)); const seen = new Set();
+  $('#ev-reg').innerHTML = REG.map(r => { const L = byOrga[r.orga]; if (L.length < 3) return regOne(r); if (seen.has(r.orga)) return ''; seen.add(r.orga); return regGrp(r.orga, L); }).join(''); }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-et]'); if (t) { es.theme = t.dataset.et; renderAgenda(); }
   const v = e.target.closest('[data-view]'); if (v) { es.view = v.dataset.view; renderAgenda(); }
