@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../../styles/ia-kit.css?v=2026120801">
 <link rel="stylesheet" href="/assets/site.css?v=2026120801">
-<link rel="stylesheet" href="/assets/editorial.css?v=2026120804">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120805">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
 /* --- spécifique glossaire-ia (le reste vient de ia-kit.css) --- */
@@ -187,7 +187,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 </head>
 <body>
 
-<div id="sr-header" data-active="outils"></div>
+<div id="sr-header" data-active="comprendre"></div>
 
 <div class="ia-band">
   <header class="ia-head">
@@ -483,7 +483,8 @@ document.getElementById('viewSeg').addEventListener('click',e=>{
   render();
 });
 
-/* ── Déverrouillage par code (données servies par le worker Cloudflare, jamais publiques) ── */
+/* ── Données servies par le worker Cloudflare. Accès libre depuis le 08/12/2026 ;
+   le code n'est plus demandé (repli sur l'ancien écran si le worker l'exige encore). ── */
 const WORKER='https://veille-bot.sebastienriviere-contact.workers.dev';
 let LOADED=false;
 
@@ -502,8 +503,7 @@ function showGate(){ document.getElementById('gate').style.display='block'; docu
 function showContent(){
   document.getElementById('gate').style.display='none';
   document.getElementById('content').style.display='block';
-  document.getElementById('unlockedNote').innerHTML='Glossaire débloqué — <a id="lockBtn">verrouiller</a>';
-  document.getElementById('lockBtn').onclick=()=>{ localStorage.removeItem('glos_code'); showGate(); };
+  document.getElementById('unlockedNote').innerHTML='';
 }
 
 async function tryCode(code){
@@ -523,11 +523,17 @@ async function tryCode(code){
 document.getElementById('codeBtn').onclick=()=>tryCode(document.getElementById('codeInput').value);
 document.getElementById('codeInput').addEventListener('keydown',e=>{ if(e.key==='Enter') tryCode(e.target.value); });
 
-const urlCode=new URLSearchParams(location.search).get('code');
-const saved=urlCode||localStorage.getItem('glos_code');
-if(saved){ tryCode(saved); } else { showGate(); }
+async function loadOpen(){
+  try{
+    const r=await fetch(WORKER+'/glossaire');
+    if(r.ok){ showContent(); renderData(await r.json()); return; }
+  }catch(e){}
+  const saved=new URLSearchParams(location.search).get('code')||localStorage.getItem('glos_code');
+  if(saved){ tryCode(saved); } else { showGate(); }
+}
+loadOpen();
 </script>
-<script src="/assets/site.js?v=2026082001" defer></script>
+<script src="/assets/site.js?v=2026120805" defer></script>
 <script data-goatcounter="https://sebastienriviere.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

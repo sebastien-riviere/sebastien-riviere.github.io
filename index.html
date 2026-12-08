@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css?v=2026120801">
-<link rel="stylesheet" href="/assets/editorial.css?v=2026120804">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120805">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
 /* Page Accueil — refonte éditoriale (pilote). Chrome + jetons : /assets/site.css puis /assets/editorial.css. */
@@ -28,10 +28,6 @@ h1,h2,h3,p{margin:0;}
 main{flex:1;padding:6px 0 40px;}
 
 /* Tuiles : couleurs foncées en clair (texte blanc ≥ 4.5:1), pastel en sombre (texte foncé) */
-:root{--tl-ia:#0c7d60;--tl-art:#4453c4;--tl-labo:#7345a0;--tl-block:#9a4a0c;--tl-cp:#b23b3b;--tl-prod:#3f7a4e;--tl-sea:#1f5f86;--tl-ink:#fff;}
-@media(prefers-color-scheme:dark){:root{--tl-ia:#2fd6ab;--tl-art:#9aa5ef;--tl-labo:#c2a3e3;--tl-block:#f0a06a;--tl-cp:#e89a9a;--tl-prod:#8fc09a;--tl-sea:#7fbde3;--tl-ink:#0c141d;}}
-html[data-theme="light"]{--tl-ia:#0c7d60;--tl-art:#4453c4;--tl-labo:#7345a0;--tl-block:#9a4a0c;--tl-cp:#b23b3b;--tl-prod:#3f7a4e;--tl-sea:#1f5f86;--tl-ink:#fff;}
-html[data-theme="dark"]{--tl-ia:#2fd6ab;--tl-art:#9aa5ef;--tl-labo:#c2a3e3;--tl-block:#f0a06a;--tl-cp:#e89a9a;--tl-prod:#8fc09a;--tl-sea:#7fbde3;--tl-ink:#0c141d;}
 
 /* ---------- HERO ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding:52px 0 64px;}
@@ -64,11 +60,6 @@ html[data-theme="dark"]{--tl-ia:#2fd6ab;--tl-art:#9aa5ef;--tl-labo:#c2a3e3;--tl-
 
 /* ---------- EN-TÊTES DE SECTION ---------- */
 .section{padding:44px 0 8px;border-top:1px solid var(--hair);}
-.shead{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px;}
-.shead h2{font-size:clamp(26px,3vw,36px);line-height:1.08;letter-spacing:-.03em;font-weight:750;color:var(--text);}
-.shead .more{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;color:var(--tint);white-space:nowrap;padding:8px 0;}
-.shead .more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s;}
-.shead .more:hover svg{transform:translateX(3px);}
 
 /* ---------- À LA UNE (quiz) ---------- */
 .feat>a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:center;padding:28px 30px;border-radius:24px;
@@ -94,16 +85,7 @@ html[data-theme="dark"]{--tl-ia:#2fd6ab;--tl-art:#9aa5ef;--tl-labo:#c2a3e3;--tl-
 .art-meta b{color:var(--tint);font-weight:600;}
 
 /* ---------- LISTE-MENU (ressources) ---------- */
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;background:var(--card);border:1px solid var(--hair);border-radius:24px;padding:6px 22px;box-shadow:var(--sh);}
-.mi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--hair);transition:background .15s;}
-.mi:nth-last-child(-n+2){border-bottom:0;}
-.mi-ic{width:44px;height:44px;border-radius:13px;background:var(--c);color:var(--tl-ink);display:flex;align-items:center;justify-content:center;}
-.mi-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-.mi h3{font-size:16.5px;font-weight:650;letter-spacing:-.01em;color:var(--text);line-height:1.25;}
 .mi p{font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.mi .chev{width:18px;height:18px;fill:none;stroke:var(--faint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s,stroke .15s;}
-.mi:hover h3{color:var(--accent-ink);}
-.mi:hover .chev{transform:translateX(3px);stroke:var(--accent-ink);}
 
 /* ---------- CARTES OUTILS ---------- */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
@@ -205,40 +187,27 @@ html[data-theme="dark"]{--tl-ia:#2fd6ab;--tl-art:#9aa5ef;--tl-labo:#c2a3e3;--tl-
         <span class="hnote" aria-hidden="true">commence ici
           <svg viewBox="0 0 62 30"><path d="M4 13 C 20 5, 40 22, 58 15"/><path d="M49 9 l10 6 -8 9"/></svg>
         </span>
-        <a class="btn p" href="/outils/">Découvrir les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn g" href="/outils/mediatheque-ia/">Explorer la médiathèque IA</a>
+        <a class="btn p" href="/comprendre/">Comprendre l'IA <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn g" href="/outils/quiz-ia/">Quelle IA est faite pour vous ?</a>
       </div>
     </div>
 
     <nav class="quick" aria-label="Accès rapide">
-      <div class="quick-h"><p>Accès rapide</p><a href="/outils/">Tout le hub</a></div>
+      <div class="quick-h"><p>Accès rapide</p><a href="/outils/">Catalogue</a></div>
       <div class="tiles">
-        <a class="tile" style="--c:var(--tl-sea)" href="/outils/diagnostic-ia-act/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Diagnostic IA Act</a>
-        <a class="tile" style="--c:var(--tl-art)" href="/outils/annuaire-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Annuaire des outils</a>
+        <a class="tile" style="--c:var(--tl-sea)" href="/outils/diagnostic-ia-act/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Diagnostic AI Act</a>
+        <a class="tile" style="--c:var(--tl-art)" href="/outils/annuaire-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Annuaire IA</a>
         <a class="tile" style="--c:var(--tl-labo)" href="/outils/glossaire-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Glossaire</a>
-        <a class="tile" style="--c:var(--tl-cp)" href="/outils/observatoire-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Marchés publics IA</a>
-        <a class="tile" style="--c:var(--tl-block)" href="/outils/mediatheque-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9z"/><path d="m14 4.6 4-.9 3.4 15.6-4 .9z"/></svg>Livres &amp; films</a>
-        <a class="tile" style="--c:var(--tl-prod)" href="/outils/MonBureauPDF/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 18h4"/></svg>Outils PDF</a>
+        <a class="tile" style="--c:var(--tl-cp)" href="/outils/observatoire-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Observatoire IA</a>
+        <a class="tile" style="--c:var(--tl-block)" href="/outils/radar-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/></svg>Radar IA</a>
+        <a class="tile" style="--c:var(--tl-prod)" href="/creations/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>Créations</a>
       </div>
     </nav>
   </section>
 
-  <section class="section" style="--tint:var(--accent-ink);--tint-soft:var(--t-ia-soft)" aria-labelledby="h-une">
-    <div class="feat">
-      <a href="/outils/quiz-ia/">
-        <div class="feat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
-        <div>
-          <p class="kicker">Pour débuter · Diagnostic IA</p>
-          <h3 id="h-une">Quelle IA est faite pour vous ?</h3>
-          <p>Un questionnaire simple pour identifier l'assistant IA le plus adapté à votre profil, vos usages et votre niveau.</p>
-        </div>
-        <span class="feat-cta">Commencer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-    </div>
-  </section>
 
   <section class="section" style="--tint:var(--accent-ink);--tint-soft:var(--t-ia-soft)" aria-labelledby="h-art">
-    <div class="shead"><div><p class="kicker">À lire</p><h2 id="h-art">Derniers articles &amp; enquêtes</h2></div><a class="more" href="/articles/">Toute la rubrique <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="shead"><div><p class="kicker">À lire</p><h2 id="h-art">Enquêtes</h2></div><a class="more" href="/articles/">Toute la rubrique <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="art"><a href="/articles/quand-l-ia-chante-en-creole/">
       <div class="art-media"><img src="/articles/quand-l-ia-chante-en-creole/og-musique-ia.jpg" alt="Un tambour roulèr et un kayamb réunionnais mêlés à des notes et des données numériques" loading="lazy" width="1200" height="630"></div>
       <div class="art-body">
@@ -251,31 +220,32 @@ html[data-theme="dark"]{--tl-ia:#2fd6ab;--tl-art:#9aa5ef;--tl-labo:#c2a3e3;--tl-
   </section>
 
   <section class="section" style="--tint:var(--t-cp);--tint-soft:var(--t-cp-soft)" aria-labelledby="h-mp">
-    <div class="shead"><div><p class="kicker">Consultations en cours</p><h2 id="h-mp">Marchés publics IA</h2></div><a class="more" href="/outils/observatoire-ia/">L'observatoire <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="mpcal" id="mpCal"><div class="mpstate">Chargement des consultations…</div></div>
+    <div class="shead"><div><p class="kicker">Consultations en cours</p><h2 id="h-mp">Marchés publics IA</h2></div><a class="more" href="/marches-publics/">La rubrique <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <a class="obs-link" href="/marches-publics/#chiffres" aria-label="Chiffres clés des marchés publics IA : voir le tableau de bord"><div data-obs-dash="counter"></div></a>
+    <div class="mpcal" id="mpCal" style="margin-top:14px"><div class="mpstate">Chargement des consultations…</div></div>
     <p class="mpfoot" id="mpFoot"></p>
   </section>
 
   <section class="section" style="--tint:var(--accent-ink);--tint-soft:var(--t-ia-soft)" aria-labelledby="h-res">
-    <div class="shead"><div><p class="kicker">Comprendre &amp; apprendre</p><h2 id="h-res">Ressources IA essentielles</h2></div><a class="more" href="/outils/">Tout voir <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="shead"><div><p class="kicker">Ressources</p><h2 id="h-res">Comprendre et choisir</h2></div><a class="more" href="/comprendre/">Comprendre <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="menu">
       <a class="mi" href="/outils/diagnostic-ia-act/"><span class="mi-ic" style="--c:var(--tl-sea)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16 8 10.5 10.5 8 16 13.5 13.5"/></svg></span>
-        <div><h3>Diagnostic IA Act</h3><p>Situez votre exposition à l'AI Act et votre maîtrise — matrice, radar et export.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <div><h3>Diagnostic AI Act</h3><p>Situez votre exposition à l'AI Act et votre maîtrise — matrice, radar et export.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
       <a class="mi" href="/outils/annuaire-ia/"><span class="mi-ic" style="--c:var(--tl-art)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span>
         <div><h3>Annuaire des outils IA</h3><p>Des outils classés par usage, expliqués simplement, avec repères chiffrés.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
       <a class="mi" href="/outils/glossaire-ia/"><span class="mi-ic" style="--c:var(--tl-labo)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
         <div><h3>Glossaire de l'IA</h3><p>Les mots de l'IA en clair : une analogie, pourquoi ça compte, le piège à éviter.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
       <a class="mi" href="/outils/certifications-ia/"><span class="mi-ic" style="--c:var(--tl-ia)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg></span>
-        <div><h3>Certifications IA/Data gratuites</h3><p>Formations classées par domaine, avec un statut de gratuité honnête.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <div><h3>Formations gratuites</h3><p>Formations classées par domaine, avec un statut de gratuité honnête.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
       <a class="mi" href="/outils/personnalites-ia/"><span class="mi-ic" style="--c:var(--tl-cp)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-        <div><h3>Les personnalités de l'IA</h3><p>Chercheurs, dirigeants, régulateurs, vulgarisateurs — classés par rôle.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <div><h3>Personnalités de l'IA</h3><p>Chercheurs, dirigeants, régulateurs, vulgarisateurs — classés par rôle.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
       <a class="mi" href="/outils/mediatheque-ia/"><span class="mi-ic" style="--c:var(--tl-block)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9z"/><path d="m14 4.6 4-.9 3.4 15.6-4 .9z"/></svg></span>
-        <div><h3>Livres, films &amp; séries sur l'IA</h3><p>Pour comprendre l'IA et son imaginaire — résumés, couvertures, repères.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <div><h3>Médiathèque IA</h3><p>Pour comprendre l'IA et son imaginaire — résumés, couvertures, repères.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     </div>
   </section>
 
   <section class="section" style="--tint:var(--t-prod);--tint-soft:var(--t-prod-soft)" aria-labelledby="h-out">
-    <div class="shead"><div><p class="kicker">Dans le navigateur, sans compte</p><h2 id="h-out">Outils pratiques</h2></div><a class="more" href="/outils/#productivite">Voir tous les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="shead"><div><p class="kicker">Dans le navigateur, sans compte</p><h2 id="h-out">Créations</h2></div><a class="more" href="/creations/">Toutes les créations <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="grid">
       <div class="card"><a href="/outils/MD-Convert/">
         <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h2v4M14 13l1.5 4 1.5-4"/></svg></div>
@@ -324,7 +294,8 @@ html[data-theme="dark"]{--tl-ia:#2fd6ab;--tl-art:#9aa5ef;--tl-labo:#c2a3e3;--tl-
 
 <div id="sr-footer"></div>
 
-<script src="/assets/site.js?v=2026082001" defer></script>
+<script src="/assets/site.js?v=2026120805" defer></script>
+<script src="/assets/obs-dashboard.js?v=2026120805" defer></script>
 <script>
 /* Bandeau daté — heure de La Réunion */
 (function(){var e=document.getElementById('today');if(!e)return;try{var s=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Indian/Reunion'}).format(new Date());e.textContent=s.charAt(0).toUpperCase()+s.slice(1);}catch(x){}})();

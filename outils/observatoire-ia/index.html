@@ -12,7 +12,7 @@
 <link rel="alternate" type="application/rss+xml" title="Observatoire des marchés publics IA" href="./feed.xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css?v=2026120801">
-<link rel="stylesheet" href="/assets/editorial.css?v=2026120804">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120805">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
 /* Comic-lite bleu, accent famille = ROUGE commande publique */
@@ -223,20 +223,8 @@ footer a{color:var(--faint);}footer a:hover{color:var(--accent);}
 </head>
 <body>
 
-<!-- ── Gate pleine page ── -->
-<div id="page-gate">
-  <div class="gate-box">
-    <div class="g-ico">🔑</div>
-    <h2>Observatoire marchés publics IA</h2>
-    <p>Accès gratuit&nbsp;: pour obtenir le code, contactez-moi sur <a href="https://www.linkedin.com/in/s%C3%A9bastien-riviere-conseil" target="_blank" rel="noopener">LinkedIn</a>, puis saisissez-le pour consulter les avis et analyses.</p>
-    <input class="gate-input" id="gateInput" placeholder="CODE D'ACCÈS" maxlength="12" autocomplete="off" autofocus>
-    <button class="gate-btn" id="gateBtn">Accéder</button>
-    <div class="gate-err" id="gateErr"></div>
-    <div id="gate-loading" style="display:none">Vérification…</div>
-  </div>
-</div>
 
-<div id="sr-header" data-active="outils"></div>
+<div id="sr-header" data-active="marches"></div>
 <div class="header-band">
   <header>
     <div class="titlewrap">
@@ -297,36 +285,6 @@ footer a{color:var(--faint);}footer a:hover{color:var(--accent);}
 
 <script>
 // ── Gate pleine page ──
-(function initGate(){
-  const WORKER_GATE = 'https://veille-bot.sebastienriviere-contact.workers.dev';
-  const gateEl = document.getElementById('page-gate');
-  const gateInput = document.getElementById('gateInput');
-  const gateBtn = document.getElementById('gateBtn');
-  const gateErr = document.getElementById('gateErr');
-  const gateLoad = document.getElementById('gate-loading');
-
-  function showContent(){ gateEl.style.display='none'; }
-  function showGate(msg){ gateErr.textContent = msg||''; gateLoad.style.display='none'; gateBtn.disabled=false; }
-
-  async function validateGateCode(code){
-    code = code.trim().toUpperCase();
-    if(!code){ gateErr.textContent='Code requis.'; return; }
-    gateLoad.style.display='block'; gateBtn.disabled=true; gateErr.textContent='';
-    try{
-      const r = await fetch(WORKER_GATE+'/obs/feed?code='+encodeURIComponent(code));
-      if(r.ok){ localStorage.setItem('obs_code',code); showContent(); }
-      else{ showGate(r.status===403?'Code invalide ou expiré.':'Erreur de vérification.'); }
-    }catch(e){ showGate('Connexion impossible.'); }
-  }
-
-  gateBtn.addEventListener('click',()=>validateGateCode(gateInput.value));
-  gateInput.addEventListener('keydown',e=>{ if(e.key==='Enter') validateGateCode(gateInput.value); });
-
-  // Vérifier si un code est déjà stocké
-  const saved = localStorage.getItem('obs_code');
-  if(saved){ validateGateCode(saved); } // auto-validate, si expiré → affiche la gate
-  // Sinon la gate reste visible (display:block par défaut via CSS)
-})();
 
 const TH = { ia:['IA','b-ia'], data:['Données','b-data'], numerique:['Numérique','b-numerique'] };
 const ICO = {
@@ -517,7 +475,7 @@ fetch('./data.json?v='+Date.now()).then(r => r.json()).then(d => {
   if(saved) tryCode(saved);
 }).catch(() => { document.getElementById('stat').textContent = 'Données momentanément indisponibles.'; });
 </script>
-<script src="/assets/site.js?v=2026082001" defer></script>
+<script src="/assets/site.js?v=2026120805" defer></script>
 <script data-goatcounter="https://sebastienriviere.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

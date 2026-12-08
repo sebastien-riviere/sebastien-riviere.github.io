@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../../styles/ia-kit.css?v=2026120801">
 <link rel="stylesheet" href="/assets/site.css?v=2026120801">
-<link rel="stylesheet" href="/assets/editorial.css?v=2026120804">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120805">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
 :root{
@@ -131,14 +131,14 @@
 </head>
 <body>
 
-<div id="sr-header" data-active="outils"></div>
+<div id="sr-header" data-active="choisir"></div>
 
 <div class="ia-band">
   <header class="ia-head read">
-    <div class="ia-kicker"><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg> Outil · Conformité IA Act</div>
+    <div class="ia-kicker"><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg> Outil · Conformité AI Act</div>
     <h1 class="ia-title">Êtes-vous aux commandes de vos IA&nbsp;?</h1>
     <div class="ia-meta"><span>Fondé sur l'EU AI Act (2024/1689)</span><span>~7 min · 15 questions</span><span>Aucune donnée envoyée</span></div>
-    <p class="ia-lead">La plupart des diagnostics IA Act donnent une étiquette de risque, puis s'arrêtent. Celui-ci mesure aussi <strong>ce que vous maîtrisez vraiment</strong> — supervision humaine, transparence, données, sécurité. Parce qu'un système exposé mais tenu n'est pas un danger&nbsp;: un système exposé et livré à lui-même, si.</p>
+    <p class="ia-lead">La plupart des diagnostics AI Act donnent une étiquette de risque, puis s'arrêtent. Celui-ci mesure aussi <strong>ce que vous maîtrisez vraiment</strong> — supervision humaine, transparence, données, sécurité. Parce qu'un système exposé mais tenu n'est pas un danger&nbsp;: un système exposé et livré à lui-même, si.</p>
     <p class="disclaimer-lead">Outil en <strong>version de test</strong> — il ne s'agit pas d'un conseil juridique. Pour contrôler votre conformité, rapprochez-vous d'un avocat ou d'un juriste spécialisé.</p>
   </header>
 </div>
@@ -635,7 +635,7 @@
   }
   async function shareReport(){
     const txt=summaryText(lastResult);
-    if(navigator.share){try{await navigator.share({title:'Mon diagnostic IA Act',text:txt});return;}catch(e){}}
+    if(navigator.share){try{await navigator.share({title:'Mon diagnostic AI Act',text:txt});return;}catch(e){}}
     try{await navigator.clipboard.writeText(txt);toast('Résumé copié dans le presse-papier');}
     catch(e){toast('Copie impossible sur ce navigateur');}
   }
@@ -683,7 +683,7 @@
   function triggerDownload(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
 })();
 </script>
-<script src="/assets/site.js?v=2026082001" defer></script>
+<script src="/assets/site.js?v=2026120805" defer></script>
 <script data-goatcounter="https://sebastienriviere.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

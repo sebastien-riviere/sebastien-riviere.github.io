@@ -4,7 +4,7 @@
    Usage dans la page :
      <div id="sr-header" data-active="outils"></div> ... <div id="sr-footer"></div>
      <script src="/assets/site.js" defer></script>
-   data-active ∈ home | mediatheque | articles | outils  (facultatif)
+   data-active ∈ home | comprendre | choisir | creations | marches | articles  (facultatif)
    ============================================================ */
 (function(){
   "use strict";
@@ -18,14 +18,14 @@
     {id:"glossaire-2026-07", tint:"--t-ia",   lab:"Glossaire",   ttl:"Nouvelles définitions IA",                when:"cette sem.",href:"/outils/glossaire-ia/"},
     {id:"optout-2026-07",    tint:"--t-prod", lab:"Guide",       ttl:"Refuser l'entraînement des IA (opt-out)", when:"nouveau",   href:"/opt-out-ia/"}
   ];
+  /* Navigation par INTENTION du visiteur (refonte 08/12/2026) — un élément = une seule rubrique.
+     L'accueil se rejoint par le logo. `short` = libellé de la barre d'onglets mobile. */
   var NAV=[
-    {key:"home",        label:"Accueil",              href:"/"},
-    // Libellé PARAPLUIE : la rubrique couvre les deux médiathèques (IA et
-    // Blockchain), reliées par le sélecteur en tête de page. Ne pas remettre
-    // « IA » ici — le lien mène à l'une des deux, pas à la seule IA.
-    {key:"mediatheque", label:"Médiathèque",          href:"/outils/mediatheque-ia/"},
-    {key:"articles",    label:"Articles &amp; enquêtes",href:"/articles/"},
-    {key:"outils",      label:"Outils",               href:"/outils/"}
+    {key:"comprendre", label:"Comprendre",      href:"/comprendre/"},
+    {key:"choisir",    label:"Choisir",         href:"/choisir/"},
+    {key:"creations",  label:"Créations",       href:"/creations/"},
+    {key:"marches",    label:"Marchés publics", short:"Marchés", href:"/marches-publics/"},
+    {key:"articles",   label:"Enquêtes",        href:"/articles/"}
   ];
   var MAIL="rsebastien@protonmail.com";
   var LINKEDIN="https://www.linkedin.com/in/s%C3%A9bastien-riviere-conseil";
@@ -34,7 +34,8 @@
 
   function headerHTML(active){
     var nav=NAV.map(function(n){
-      return '<a href="'+n.href+'"'+(n.key===active?' class="active"':'')+'>'+n.label+'</a>';
+      var lab=n.short?'<span class="l-full">'+n.label+'</span><span class="l-short">'+n.short+'</span>':n.label;
+      return '<a href="'+n.href+'"'+(n.key===active?' class="active" aria-current="page"':'')+(n.short?' aria-label="'+n.label+'"':'')+'>'+lab+'</a>';
     }).join('');
     var notifs=NOTIFS.map(function(o){
       return '<a class="sr-notif" data-id="'+o.id+'" style="--tint:var('+o.tint+')" href="'+o.href+'">'
@@ -78,6 +79,7 @@
     +'<span class="fn">© Sébastien Rivière · 2026</span>'
     +'<span class="fl">'
     +'<a href="/a-propos/">À propos</a>'
+    +'<a href="/outils/">Catalogue complet</a>'
     +'<a href="/mentions-legales/">Mentions légales</a>'
     +'<a href="/mentions-legales/#donnees">Confidentialité</a>'
     +'</span>'

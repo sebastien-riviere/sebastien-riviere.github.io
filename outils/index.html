@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css?v=2026120801">
-<link rel="stylesheet" href="/assets/editorial.css?v=2026120804">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120805">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
 /* Page Outils : le catnav est la barre collante (le nav principal défile) */
@@ -74,7 +74,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
 </head>
 <body>
 
-<div id="sr-header" data-active="outils"></div>
+<div id="sr-header" data-active=""></div>
 
 <nav class="catnav" aria-label="Familles d'outils">
   <div class="catnav-inner">
@@ -83,7 +83,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
     <a href="#productivite" data-target="productivite"><span class="dot" style="--d:var(--t-prod)"></span>Productivité <span class="ct">3</span></a>
     <a href="#commande-publique" data-target="commande-publique"><span class="dot" style="--d:var(--t-cp)"></span>Commande publique <span class="ct">5</span></a>
     <a href="#blockchain-finance" data-target="blockchain-finance"><span class="dot" style="--d:var(--t-block)"></span>Blockchain &amp; finance <span class="ct">2</span></a>
-    <a href="#labo" data-target="labo"><span class="dot" style="--d:var(--t-labo)"></span>Labo <span class="ct">1</span></a>
+    <a href="#creations" data-target="creations"><span class="dot" style="--d:var(--t-labo)"></span>Créations <span class="ct">1</span></a>
   </div>
 </nav>
 
@@ -105,7 +105,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
       <div class="card">
         <a href="/outils/diagnostic-ia-act/">
           <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <div class="card-label">Outil · Conformité IA Act</div>
+          <div class="card-label">Outil · Conformité AI Act</div>
           <h3 class="card-title">Êtes-vous aux commandes de vos IA ?</h3>
           <div class="card-desc">Un diagnostic gratuit qui croise ce que la loi (EU AI Act) vous impose et ce que vous maîtrisez vraiment — supervision humaine, transparence, données. Matrice, radar, export. Sans compte.</div>
           <div class="card-arrow">Faire le diagnostic →</div>
@@ -325,20 +325,20 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
     </div>
   </section>
 
-  <!-- LABO -->
-  <section class="section" id="labo" style="--tint:var(--t-labo);--tint-soft:var(--t-labo-soft)">
+  <!-- CREATIONS -->
+  <section class="section" id="creations" style="--tint:var(--t-labo);--tint-soft:var(--t-labo-soft)">
     <h2 class="section-title">
       <span class="s-ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
-      Labo <span class="count">1</span><span class="rule"></span>
+      Créations <span class="count">1</span><span class="rule"></span>
     </h2>
     <div class="grid">
       <div class="card">
-        <a href="https://peiscope.vercel.app/" target="_blank" rel="noopener">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2z"/><path d="M9 3v16M15 5v16"/></svg></div>
-          <div class="card-label">Intelligence territoriale · La Réunion</div>
-          <h3 class="card-title">PéiScope</h3>
-          <div class="card-desc">Cartographie sourcée de l'écosystème public réunionnais : collectivités, élus, organismes, mandats, budgets, parlementaires. Carte, graphe, observatoire et classements.</div>
-          <div class="card-arrow">Ouvrir l'expérimentation →</div>
+        <a href="https://shog.re" target="_blank" rel="noopener">
+          <div class="card-icon" style="background:#fff;overflow:hidden;padding:0"><img src="/assets/img/shog-logo.png" alt="" width="44" height="44" style="width:100%;height:100%;object-fit:cover"></div>
+          <div class="card-label">Vie publique · La Réunion · Bêta</div>
+          <h3 class="card-title">SHOG</h3>
+          <div class="card-desc">L'observatoire de la vie publique réunionnaise : marchés publics, aides et décisions des 31 collectivités, chaque jour reliés à leur source officielle. Gratuit, sans compte.</div>
+          <div class="card-arrow">Ouvrir shog.re →</div>
         </a>
       </div>
     </div>
@@ -365,7 +365,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
   document.querySelectorAll('section.section').forEach(function(s){io.observe(s);});
 })();
 </script>
-<script src="/assets/site.js?v=2026082001" defer></script>
+<script src="/assets/site.js?v=2026120805" defer></script>
 <script data-goatcounter="https://sebastienriviere.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
