@@ -743,9 +743,9 @@
    "elig": "Grand public",
    "lang": "EN",
    "niv": "débutant",
-   "u": "https://courses.nvidia.com/courses/course-v1:DLI+S-FX-07+V1/",
+   "u": "https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-FX-07+V1",
    "note": "Vérifié 01/09/2026 (recoupement WebSearch + résolution du lien lnkd.in de l'email). Cours gratuit, sans code, 2h, SANS certificat (contrairement à ce que suggère parfois le marketing DLI) — cf. forums.developer.nvidia.com/t/regarding-a-self-paced-course-generative-ai-explained/300149.",
-   "verif": "2026-09-01"
+   "verif": "2026-12-08"
   },
   {
    "n": "AI Infrastructure and Operations Fundamentals",

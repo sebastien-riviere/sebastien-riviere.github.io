@@ -596,9 +596,9 @@
   {
    "n": "Léon Bottou",
    "role": "recherche",
-   "org": "Meta",
+   "org": "Flatiron Institute (ex-Meta FAIR)",
    "pays": "FR",
-   "bio": "Chercheur français chez Meta, pionnier de la descente de gradient stochastique au cœur de l'entraînement des réseaux de neurones.",
+   "bio": "Chercheur français, pionnier de la descente de gradient stochastique au cœur de l'entraînement des réseaux de neurones ; après onze ans chez Meta (FAIR), chercheur invité au Flatiron Institute depuis 2026.",
    "u": "https://fr.wikipedia.org/wiki/L%C3%A9on_Bottou",
    "x": "",
    "notoriete": 2,
@@ -832,9 +832,9 @@
   {
    "n": "Nick Bostrom",
    "role": "regulation",
-   "org": "University of Oxford",
+   "org": "Macrostrategy Research Initiative (ex-Oxford)",
    "pays": "SE",
-   "bio": "Philosophe d'Oxford, auteur de Superintelligence, figure centrale du débat sur les risques existentiels de l'IA.",
+   "bio": "Philosophe, auteur de Superintelligence, figure centrale du débat sur les risques existentiels de l'IA ; après la fermeture du Future of Humanity Institute d'Oxford (2024), il dirige la Macrostrategy Research Initiative.",
    "u": "https://en.wikipedia.org/wiki/Nick_Bostrom",
    "x": "",
    "notoriete": 3,
@@ -994,9 +994,9 @@
   {
    "n": "Rishi Bommasani",
    "role": "recherche",
-   "org": "Stanford HAI",
+   "org": "Stanford HAI / STABL",
    "pays": "US",
-   "bio": "Society Lead au Stanford Center for Research on Foundation Models ; a coordonné le rapport 'Opportunities and Risks of Foundation Models'. Vice-président du GT1 (Transparence) du Code of Practice GPAI.",
+   "bio": "Society Lead au Stanford Center for Research on Foundation Models ; a coordonné le rapport 'Opportunities and Risks of Foundation Models'. Vice-président du GT1 (Transparence) du Code of Practice GPAI. Cofondateur en 2026 de STABL, organisation à but non lucratif sur les effets de l'IA sur la société.",
    "u": "https://digital-strategy.ec.europa.eu/en/news/meet-chairs-leading-development-first-general-purpose-ai-code-practice",
    "x": "",
    "notoriete": 2
