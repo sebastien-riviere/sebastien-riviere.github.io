@@ -2,9 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<link rel="canonical" href="https://sebastien-riviere.github.io/outils/annuaire-ia/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Annuaire des outils IA — Sébastien Rivière</title>
-<meta name="description" content="Une sélection d'outils d'intelligence artificielle, classés par usage et expliqués simplement. Avec insights chiffrés sourcés. Sans jargon.">
+<meta name="description" content="Des outils d&#x27;intelligence artificielle classés par usage et expliqués simplement, avec repères chiffrés sourcés. Sans jargon.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sébastien Rivière">
+<meta property="og:title" content="Annuaire des outils IA">
+<meta property="og:description" content="Des outils d&#x27;intelligence artificielle classés par usage et expliqués simplement, avec repères chiffrés sourcés. Sans jargon.">
+<meta property="og:url" content="https://sebastien-riviere.github.io/outils/annuaire-ia/">
+<meta property="og:image" content="https://sebastien-riviere.github.io/og.png">
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
@@ -43,7 +50,7 @@ main{flex:1;padding:6px 24px 64px;max-width:var(--wrap-app);width:100%;margin:0 
 /* insights (marché en chiffres) — repliable */
 .insights-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 16px;cursor:pointer;user-select:none;padding:11px 16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--card);transition:border-color .15s,background .15s;}
 .insights-head:hover{border-color:var(--ia);background:var(--ia-soft);}
-.insights-head h2{font-family:var(--ui);font-weight:900;font-size:16px;color:var(--ink);}
+.insights-head h2{font-family:var(--ui);font-weight:800;font-size:16px;color:var(--ink);}
 .insights-head .upd{font-family:var(--ui);font-size:12px;font-weight:700;color:var(--faint);}
 .insights-head .ins-toggle-lbl{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--ui);font-size:12px;font-weight:800;color:var(--ia-ink);}
 .insights-head .ins-chev{font-size:15px;transition:transform .2s;}
@@ -77,7 +84,7 @@ main{flex:1;padding:6px 24px 64px;max-width:var(--wrap-app);width:100%;margin:0 
 /* layout : rail de facettes + résultats */
 .split{display:grid;grid-template-columns:224px 1fr;gap:18px;align-items:start;}
 .rail{position:sticky;top:8px;background:var(--bg-2);border:1px solid var(--border-soft);border-radius:13px;padding:6px 4px;min-width:0;}
-.rail-hd{display:flex;align-items:center;gap:7px;font-family:var(--ui);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:var(--faint);padding:9px 12px 5px;}
+.rail-hd{display:flex;align-items:center;gap:7px;font-family:var(--ui);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--faint);padding:9px 12px 5px;}
 .rail-hd svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .rail-clear{margin-left:auto;font-family:var(--ui);font-size:11px;font-weight:800;color:var(--ia-ink);background:none;border:none;cursor:pointer;padding:2px;display:none;}
 .rail-clear.show{display:inline;}
@@ -110,14 +117,14 @@ main{flex:1;padding:6px 24px 64px;max-width:var(--wrap-app);width:100%;margin:0 
 .tc-top{display:flex;align-items:center;gap:11px;}
 .tlogo{flex:none;width:48px;height:48px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--border-soft);box-shadow:0 2px 6px rgba(20,33,46,.08);}
 .tlogo img{width:32px;height:32px;object-fit:contain;display:block;}
-.tlogo-fb{display:none;width:48px;height:48px;align-items:center;justify-content:center;font-family:var(--ui);font-weight:900;font-size:18px;color:#fff;}
+.tlogo-fb{display:none;width:48px;height:48px;align-items:center;justify-content:center;font-family:var(--ui);font-weight:800;font-size:18px;color:#fff;}
 .tc-id{min-width:0;flex:1;}
-.tc-name{font-family:var(--ui);font-weight:900;font-size:14.5px;letter-spacing:-.01em;color:var(--ink);line-height:1.2;display:flex;align-items:center;gap:6px;}
+.tc-name{font-family:var(--ui);font-weight:800;font-size:14.5px;letter-spacing:-.01em;color:var(--ink);line-height:1.2;display:flex;align-items:center;gap:6px;}
 .tc-name a{color:inherit;text-decoration:none;}
 .tc-name a:hover{text-decoration:underline;text-underline-offset:2px;}
 .tc-name .flag{height:12px;width:auto;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.10);}
-.tc-cat{font-family:var(--ui);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;margin-top:2px;}
-.pbadge{font-family:var(--ui);font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.3px;padding:3px 8px;border-radius:6px;flex:none;}
+.tc-cat{font-family:var(--ui);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin-top:2px;}
+.pbadge{font-family:var(--ui);font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;padding:3px 8px;border-radius:6px;flex:none;}
 .p-gratuit{background:var(--ok-soft);color:var(--ok);}
 .p-freemium{background:var(--pf-soft);color:var(--pf);}
 .p-payant{background:var(--warn-soft);color:var(--warn);}
@@ -131,7 +138,7 @@ main{flex:1;padding:6px 24px 64px;max-width:var(--wrap-app);width:100%;margin:0 
 .mini.stars svg{width:11px;height:11px;fill:#e0a92a;stroke:#e0a92a;}
 .tc-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px dashed var(--border-soft);}
 .tc-dom{font-family:var(--ui);font-size:11px;color:var(--faint);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
-.tc-link{font-family:var(--ui);font-size:12px;font-weight:900;color:var(--ia-ink);text-decoration:none;display:inline-flex;align-items:center;gap:4px;flex:none;}
+.tc-link{font-family:var(--ui);font-size:12px;font-weight:800;color:var(--ia-ink);text-decoration:none;display:inline-flex;align-items:center;gap:4px;flex:none;}
 .tcard:hover .tc-link{text-decoration:underline;}
 
 .no-result{font-family:var(--ui);color:var(--faint);text-align:center;padding:40px 0;display:none;grid-column:1/-1;}
@@ -159,7 +166,7 @@ main{flex:1;padding:6px 24px 64px;max-width:var(--wrap-app);width:100%;margin:0 
 <div class="ia-band">
   <header class="ia-head">
     <div class="ia-hcopy">
-      <div class="ia-kicker"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Annuaire · Outils IA</div>
+      <div class="ia-kicker"><a href="/choisir/">Choisir</a> · Annuaire</div>
       <h1 class="ia-title">Annuaire des outils IA</h1>
       <p class="ia-lead">Sélection d'outils d'IA <strong>classés par usage</strong>, décrits en une phrase. Pour chacun : modèle tarifaire, origine et <strong>repères chiffrés sourcés</strong> quand ils existent. Liste indicative, non exhaustive, mise à jour régulièrement.</p>
       <div class="ia-stats" id="heroStats"></div>
