@@ -5,11 +5,11 @@
 <link rel="canonical" href="https://sebastien-riviere.github.io/outils/quiz-ia/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quelle IA est faite pour vous ? — Sébastien Rivière</title>
-<meta name="description" content="Un questionnaire court pour trouver l&#x27;assistant IA adapté à vos usages : ChatGPT, Claude, Gemini, Mistral. Rien n&#x27;est envoyé.">
+<meta name="description" content="Un questionnaire court pour trouver l&#x27;assistant IA adapté à vos usages : ChatGPT, Claude, Gemini, Mistral, Copilot. Rien n&#x27;est envoyé.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sébastien Rivière">
 <meta property="og:title" content="Quelle IA est faite pour vous ?">
-<meta property="og:description" content="Un questionnaire court pour trouver l&#x27;assistant IA adapté à vos usages : ChatGPT, Claude, Gemini, Mistral. Rien n&#x27;est envoyé.">
+<meta property="og:description" content="Un questionnaire court pour trouver l&#x27;assistant IA adapté à vos usages : ChatGPT, Claude, Gemini, Mistral, Copilot. Rien n&#x27;est envoyé.">
 <meta property="og:url" content="https://sebastien-riviere.github.io/outils/quiz-ia/">
 <meta property="og:image" content="https://sebastien-riviere.github.io/og.png">
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
@@ -111,7 +111,7 @@ main{flex:1;padding:26px 24px 60px;max-width:var(--wrap-read);width:100%;margin:
     <div class="ia-kicker"><a href="/choisir/">Choisir</a> · Questionnaire</div>
     <h1 class="ia-title">Quelle IA est faite pour vous ?</h1>
     <div class="ia-meta">
-      <span>À jour décembre 2026</span><span>20 questions · ~5 min</span><span>Aucune donnée envoyée</span>
+      <span>À jour décembre 2026</span><span>21 questions · ~5 min</span><span>Aucune donnée envoyée</span>
     </div>
     <p class="ia-lead">Répondez spontanément, une question à la fois. En chemin, vous découvrez ce qu'une IA sait faire aujourd'hui — puis l'outil vous indique l'assistant qui vous correspond le mieux, et pourquoi.</p>
     <p class="disclaimer-lead">Outil d'introduction pour s'orienter — pas un benchmark rigoureux. Il reflète des usages courants et comporte des biais assumés ; le paysage évolue vite. Testez toujours par vous-même avant de choisir.</p>
@@ -155,14 +155,16 @@ const TOOLS = {
   gemini:{name:"Google AI Pro (Gemini)", base:"Gemini", price:"Google · ~22 €/mois",
     why:"Le choix naturel si votre quotidien est dans <b>Google</b> : intégré nativement à <b>Gmail, Docs et Drive</b>, il <b>génère images et vidéos</b> (Nano Banana, Veo) et lit des <b>documents très longs</b>. Il apprend aussi vos méthodes (« Skills »). À savoir : ses fonctions d'agent dans Chrome ne sont pas encore proposées en France."},
   mistral:{name:"Mistral Pro (Vibe)", base:"Mistral Vibe", price:"Français · ~18 €/mois",
-    why:"L'option <b>française et européenne</b> : une société soumise au <b>droit européen</b>, la <b>moins chère</b> des quatre, très à l'aise en français. Elle <b>génère des images</b>, apprend vos méthodes (« Skills ») et se branche à vos outils (connecteurs MCP). Pensez à couper l'entraînement sur vos données dans les réglages."}
+    why:"L'option <b>française et européenne</b> : une société soumise au <b>droit européen</b>, l’<b>abonnement IA le moins cher</b>, très à l'aise en français. Elle <b>génère des images</b>, apprend vos méthodes (« Skills ») et se branche à vos outils (connecteurs MCP). Pensez à couper l'entraînement sur vos données dans les réglages."},
+  copilot:{name:"Microsoft 365 Personnel (Copilot)", base:"Copilot", price:"Microsoft · ~10 €/mois, Office inclus",
+    why:"Le choix logique si vous vivez dans <b>Word, Excel, PowerPoint et Outlook</b> : Copilot travaille <b>directement dans vos documents et vos mails</b>, et l'abonnement inclut aussi les <b>applications Office</b> et <b>1 To de stockage</b>. Il crée des images et propose un mode vocal. Les limites d'usage de l'IA y sont plus basses : pour un usage intensif, l'offre <b>Microsoft 365 Premium</b> (~22 €/mois) les relève."}
 };
 
 const QUESTIONS = [
  {s:"Ce que vous produisez"},
  {q:"Pour vos visuels (publications, supports)…",
-  tip:"ChatGPT, Gemini et Mistral créent des images ; Claude compose plutôt des mises en page (slides, affiches) et pilote Canva.",
-  a:[["Je veux que l'IA crée les images elle-même",{chatgpt:2,gemini:2,mistral:1},"vous voulez que l'IA génère les images elle-même"],
+  tip:"ChatGPT, Gemini, Mistral et Copilot créent des images ; Claude compose plutôt des mises en page (slides, affiches) et pilote Canva.",
+  a:[["Je veux que l'IA crée les images elle-même",{chatgpt:2,gemini:2,mistral:1,copilot:1},"vous voulez que l'IA génère les images elle-même"],
      ["Je fais des mises en page (slides, affiches) ou j'utilise Canva",{claude:2,chatgpt:1},"vous créez des mises en page et des visuels dans Canva"],
      ["Surtout du texte, peu d'images",{}]]},
  {q:"Créer de courtes vidéos avec l'IA vous intéresse ?",
@@ -177,10 +179,13 @@ const QUESTIONS = [
 
  {s:"Votre univers & vos connexions"},
  {q:"Votre quotidien numérique se passe surtout dans…",
-  tip:"Gemini est intégré DANS Google ; ChatGPT et Claude s'installent dans Word, Excel, PowerPoint et Outlook.",
+  tip:"Gemini est intégré DANS Google, Copilot DANS Microsoft 365 ; ChatGPT et Claude s'installent aussi dans Word, Excel et Outlook.",
   a:[["L'univers Google (Gmail, Docs, Sheets)",{gemini:4},"votre quotidien est dans l'univers Google"],
-     ["L'univers Microsoft (Outlook, Word, Excel)",{chatgpt:2,claude:2},"votre quotidien est dans l'univers Microsoft"],
+     ["L'univers Microsoft (Outlook, Word, Excel)",{copilot:4,chatgpt:1,claude:1},"votre quotidien est dans l'univers Microsoft"],
      ["Un peu de tout / autre",{}]]},
+ {q:"Vous avez déjà (ou comptez prendre) un abonnement Microsoft 365 pour Word, Excel, Outlook ?",
+  tip:"Microsoft 365 Personnel inclut Copilot : vous auriez l'IA sans abonnement supplémentaire.",
+  a:[["Oui",{copilot:3},"vous avez déjà Microsoft 365 (Copilot inclus)"],["Non",{}]]},
  {q:"Vous collaborez à plusieurs dans des documents partagés (Google Docs/Sheets) ?",
   tip:"Le travail collaboratif en temps réel est un point fort de l'écosystème Google.",
   a:[["Oui, souvent",{gemini:3},"la collaboration dans des documents partagés"],["Non",{}]]},
@@ -188,8 +193,8 @@ const QUESTIONS = [
   tip:"Sur Android, Gemini est l'assistant intégré au téléphone.",
   a:[["Android (écosystème Google)",{gemini:2},"vous êtes sur Android"],["iPhone",{}],["Autre / peu importe",{}]]},
  {q:"Aimeriez-vous que l'IA accède à votre messagerie / agenda / Drive ?",
-  tip:"Les quatre s'y connectent désormais ; Gemini le fait nativement avec Google.",
-  a:[["Oui, ce serait pratique",{gemini:2,claude:1,chatgpt:1},"l'accès à vos mail / agenda / Drive"],["Non, je préfère copier-coller",{}]]},
+  tip:"Toutes s'y connectent désormais ; Gemini le fait nativement avec Google, Copilot avec Outlook et OneDrive.",
+  a:[["Oui, ce serait pratique",{gemini:2,claude:1,chatgpt:1,copilot:1},"l'accès à vos mail / agenda / Drive"],["Non, je préfère copier-coller",{}]]},
  {q:"Brancher l'IA à des outils variés (Notion, Canva, gestionnaire de tâches…) vous intéresse ?",
   tip:"Le standard « MCP » permet de brancher une IA à beaucoup d'outils ; Claude et Mistral l'ouvrent le plus largement.",
   a:[["Oui, plein d'outils différents",{claude:2,mistral:1,chatgpt:1},"brancher l'IA à de nombreux outils"],["Un ou deux, peut-être",{}],["Non",{}]]},
@@ -214,21 +219,21 @@ const QUESTIONS = [
   a:[["Rapide, qui sort tout de suite",{chatgpt:2},"vous préférez un résultat rapide"],["Fouillé et nuancé, quitte à cadrer un peu",{claude:2},"vous préférez un résultat fouillé et nuancé"]]},
  {q:"Converser à l'oral (préparer une conférence en marchant) ?",
   tip:"Le mode vocal vous laisse parler à l'IA et l'écouter répondre. ChatGPT et Gemini sont les plus aboutis.",
-  a:[["Oui, utile",{chatgpt:2,gemini:2,claude:1},"le mode vocal (parler / écouter)"],["Non",{}]]},
+  a:[["Oui, utile",{chatgpt:2,gemini:2,claude:1,copilot:1},"le mode vocal (parler / écouter)"],["Non",{}]]},
  {q:"Vous travaillez en plusieurs langues ?",
   tip:"Les grandes IA gèrent toutes bien le multilingue (info, sans incidence sur le choix).",
   a:[["Oui, régulièrement",{}],["Non, français surtout",{}]]},
 
  {s:"Vos contraintes"},
  {q:"Que votre fournisseur relève du droit européen (RGPD) est…",
-  tip:"Mistral est une société française ; les trois autres sont américaines.",
+  tip:"Mistral est une société française ; les autres sont américaines.",
   a:[["Très important",{mistral:4},"un fournisseur soumis au droit européen (RGPD)"],["Plutôt, sans être décisif",{mistral:1},"votre sensibilité au RGPD"],["Pas un critère",{}]]},
  {q:"Privilégier une solution française / européenne vous parle ?",
   tip:"Souveraineté des données = un vrai critère pour certaines professions.",
   a:[["Oui",{mistral:3},"votre préférence pour une solution française / européenne"],["Indifférent",{}]]},
  {q:"Côté budget…",
-  tip:"Les prix vont d'environ 18 à 23 €/mois (TTC, décembre 2026).",
-  a:[["Le moins cher possible",{mistral:3},"un budget serré"],["~20 € par mois si l'outil est top, ça me va",{}]]},
+  tip:"De ~10 €/mois (Microsoft 365 avec Copilot, IA aux limites plus basses) à ~23 €/mois (TTC, décembre 2026).",
+  a:[["Le moins cher possible",{mistral:3,copilot:2},"un budget serré"],["~20 € par mois si l'outil est top, ça me va",{}]]},
  {q:"Vous manipulez des données sensibles (santé de clients, situations RPS) ?",
   tip:"Données sensibles = vigilance RGPD maximale, quel que soit l'outil : anonymisez et coupez l'entraînement.",
   a:[["Oui, régulièrement",{mistral:2},"vous manipulez des données sensibles"],["Rarement",{}]]}
@@ -295,8 +300,8 @@ document.addEventListener('keydown',e=>{
 });
 
 function computeResult(){
-  const scores={chatgpt:0,claude:0,gemini:0,mistral:0};
-  const reasonsByTool={chatgpt:[],claude:[],gemini:[],mistral:[]};
+  const scores={chatgpt:0,claude:0,gemini:0,mistral:0,copilot:0};
+  const reasonsByTool={chatgpt:[],claude:[],gemini:[],mistral:[],copilot:[]};
   let q1Choice=answers[0];
   QS.forEach((item,i)=>{
     const sel=answers[i]; if(sel===null)return;
@@ -345,7 +350,8 @@ function computeResult(){
     <ul><li><b>ChatGPT</b> : Projets + GPTs + mémoire + images + voix</li>
     <li><b>Claude</b> : Projets + Skills + connecteurs (Google, Microsoft, Canva, Notion…) + Cowork</li>
     <li><b>Gemini</b> : Gems / Skills + intégration native Google</li>
-    <li><b>Mistral</b> : Skills + bibliothèques de documents + droit européen</li></ul></div>`;
+    <li><b>Mistral</b> : Skills + bibliothèques de documents + droit européen</li>
+    <li><b>Copilot</b> : directement dans Word, Excel, PowerPoint et Outlook</li></ul></div>`;
   if(!light){
     html+=`<div class="note">${ICON_INFO}<span><b>Astuce</b> : la plupart des offres proposent un <b>essai gratuit</b> de quelques jours — profitez-en pour vous faire votre propre avis avant de payer.</span></div>`;
   }
