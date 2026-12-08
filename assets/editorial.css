@@ -77,8 +77,8 @@ button,input,select,textarea{font-family:inherit;}
 .sr-bell{background:var(--pill-hover);color:var(--pill-ink);}
 .sr-badge{border-color:var(--pill);}
 /* Le bouton mail devient l'appel à l'action de l'en-tête (pilule « Me contacter → ») */
-.sr-ibtn.ml{width:auto;padding:0 16px 0 14px;gap:8px;border-radius:999px;background:var(--accent);color:#06231b;font-weight:700;font-size:14.5px;}
-.sr-ibtn.ml::after{content:"Me contacter";}
+.sr-ibtn.ml{background:var(--accent);color:#06231b;}
+
 .sr-ibtn.ml:hover{background:var(--accent);filter:brightness(1.07);}
 html[data-theme="dark"] .sr-ibtn.ml{color:#06231b;}
 .sr-ibtn.li{background:#0a66c2;}
@@ -311,3 +311,8 @@ a.obs-link:hover .obs-kpi{border-color:var(--accent);}
 .header-band header .kicker{margin:0 0 10px;}
 .header-band header .lead{font-size:clamp(16px,1.5vw,18px);line-height:1.55;max-width:680px;}
 @media(max-width:600px){ .header-band header h1{font-size:clamp(28px,8vw,36px);} }
+
+/* En-tête : le logo seul mène à l'accueil (nom retiré de la barre, gardé pour les lecteurs d'écran) */
+.sr-brandtxt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.sr-brand .sr-logo{transition:transform .15s;}
+.sr-brand:hover .sr-logo{transform:scale(1.06);}

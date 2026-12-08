@@ -45,8 +45,8 @@
     }).join('');
     return ''
     +'<div class="sr-navband"><div class="sr-maxw sr-navrow">'
-    +'<a class="sr-brand" href="/">'
-    +'<span class="sr-logo"><img src="/logo.png" alt="Logo Sébastien Rivière" width="32" height="32"></span>'
+    +'<a class="sr-brand" href="/" aria-label="Accueil — Sébastien Rivière" title="Accueil">'
+    +'<span class="sr-logo"><img src="/logo.png" alt="" width="32" height="32"></span>'
     +'<span class="sr-brandtxt"><span class="sr-nm">Sébastien Rivière</span><span class="sr-tg">apprendre · comprendre · transmettre</span></span>'
     +'</a>'
     +'<nav class="sr-mainnav" aria-label="Navigation principale">'+nav+'</nav>'

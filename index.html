@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sébastien Rivière — IA, outils numériques &amp; ressources pratiques</title>
+<title>Sébastien Rivière — IA, numérique et marchés publics</title>
 <link rel="canonical" href="https://sebastien-riviere.github.io/">
-<meta name="description" content="Un hub d'outils, de guides, de glossaires, d'enquêtes et de ressources pour comprendre l'IA, choisir les bons usages et structurer ses pratiques numériques.">
+<meta name="description" content="Guides pour comprendre l'IA, outils gratuits qui tournent dans le navigateur et suivi des marchés publics IA. Depuis La Réunion.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sébastien Rivière">
-<meta property="og:title" content="Sébastien Rivière — IA, outils numériques &amp; ressources pratiques">
+<meta property="og:title" content="Sébastien Rivière — IA, numérique et marchés publics">
 <meta property="og:description" content="Comprendre l'IA, choisir les bons outils, structurer ses usages, publier des analyses.">
 <meta property="og:url" content="https://sebastien-riviere.github.io/">
 <meta property="og:image" content="https://sebastien-riviere.github.io/og.png">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css?v=2026120801">
-<link rel="stylesheet" href="/assets/editorial.css?v=2026120902">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120903">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
 /* Page Accueil — refonte éditoriale (pilote). Chrome + jetons : /assets/site.css puis /assets/editorial.css. */
@@ -30,48 +30,78 @@ main{flex:1;padding:6px 0 40px;}
 
 /* Tuiles : couleurs foncées en clair (texte blanc ≥ 4.5:1), pastel en sombre (texte foncé) */
 
-/* ---------- HERO ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding:52px 0 64px;}
-.hero h1{font-size:clamp(38px,5.2vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:800;color:var(--text);text-wrap:balance;}
-.hero h1 .hl{color:var(--accent-ink);}
-.hero .lead{font-size:clamp(17px,1.7vw,19.5px);color:var(--muted);line-height:1.55;max-width:600px;margin-top:22px;}
-.hero .lead b{color:var(--text);font-weight:600;}
-.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px;}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:600;font-size:15.5px;border-radius:999px;padding:0 22px;transition:transform .15s,box-shadow .15s,background .15s,filter .15s;}
+/* ---------- HAUT DE PAGE : intro courte + widget marchés ---------- */
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:center;padding:40px 0 48px;}
+.intro{padding-bottom:24px;}
+.intro h1{font-size:clamp(32px,3.6vw,46px);line-height:1.05;letter-spacing:-.035em;font-weight:800;color:var(--text);text-wrap:balance;}
+.intro .lead{font-size:clamp(16.5px,1.5vw,18.5px);color:var(--muted);line-height:1.55;max-width:560px;margin-top:16px;}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px;}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:600;font-size:15.5px;border-radius:999px;padding:0 22px;transition:transform .15s,box-shadow .15s,background .15s;}
 .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s;}
 .btn:hover svg{transform:translateX(3px);}
 .btn.p{background:var(--text);color:var(--bg);}
 .btn.p:hover{box-shadow:var(--sh-lift);transform:translateY(-1px);}
 .btn.g{color:var(--text);box-shadow:inset 0 0 0 1px var(--hair);}
 .btn.g:hover{background:var(--card);}
-.hnote{font-family:'Caveat',cursive;font-weight:700;font-size:23px;color:var(--accent-ink);display:flex;align-items:center;gap:6px;width:100%;margin-bottom:-4px;}
-.hnote svg{width:46px;height:24px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transform:rotate(18deg) translateY(6px);}
 
-/* Accès rapide : grille de tuiles façon écran d'appli */
-.quick{background:var(--card);border:1px solid var(--hair);border-radius:28px;padding:22px;box-shadow:var(--sh);}
-.quick-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;}
-.quick-h p{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
-.quick-h a{font-size:13.5px;font-weight:600;color:var(--accent-ink);}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
-.tile{display:flex;flex-direction:column;justify-content:space-between;gap:12px;aspect-ratio:1/1;padding:13px;border-radius:18px;background:var(--c);color:var(--tl-ink);
-  font-weight:650;font-size:14px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere;transition:transform .15s,box-shadow .15s;}
-.tile svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-.tile:hover{transform:translateY(-2px);box-shadow:var(--sh-lift);}
-.tile:active{transform:scale(.97);}
+/* Widget marchés publics */
+.mpw{background:var(--card);border:1px solid var(--hair);border-radius:26px;box-shadow:var(--sh);padding:20px;}
+.mpw-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;}
+.mpw-h h2{font-size:19px;font-weight:750;letter-spacing:-.02em;color:var(--text);}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--muted);}
+.live i{width:8px;height:8px;border-radius:50%;background:#1f8a5b;box-shadow:0 0 0 3px color-mix(in srgb,#1f8a5b 22%,transparent);}
+.mpw a.obs-link{display:block;border-radius:16px;}
+.mpw .obs-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.mpw .obs-kpi{background:var(--bg);border:0;box-shadow:none;border-radius:16px;padding:12px 14px;transition:background .15s;}
+.mpw .obs-kpi b{font-size:28px;}
+.mpw .obs-kpi span{font-size:13px;margin-top:6px;}
+.mpw .obs-kpi small{font-size:12px;}
+.mpw a.obs-link:hover .obs-kpi{background:var(--tint-soft);}
+.mpw-sub{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px;}
+.mpcal{display:flex;flex-direction:column;}
+.mpr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 6px;border-radius:12px;transition:background .15s;}
+.mpr+.mpr{border-top:1px solid var(--hair);}
+a.mpr:hover{background:var(--tint-soft);}
+.mpd{text-align:center;line-height:1.02;}
+.mpd .m{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);}
+.mpd .d{display:block;font-size:20px;font-weight:750;letter-spacing:-.03em;color:var(--text);}
+.mpr.urgent .mpd .d{color:var(--tint);}
+.mpb{min-width:0;}
+.mpb .org{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mpb h3{font-size:14px;font-weight:600;line-height:1.3;color:var(--text);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mpj{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--bg);border-radius:999px;padding:3px 9px;white-space:nowrap;}
+.mpr.urgent .mpj{color:var(--tint);background:var(--tint-soft);}
+.mpstate{padding:14px 6px;color:var(--muted);font-size:14px;line-height:1.5;}
+.mpstate b{color:var(--text);font-weight:600;}
+.mpw-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair);}
+.mpw-go{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600;font-size:14.5px;}
+.mpw-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s;}
+.mpw-go:hover svg{transform:translateX(3px);}
+.mpw-2{font-size:14px;font-weight:600;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;}
+
+/* ---------- À LA UNE : SHOG + outils ---------- */
+.une{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;}
+.shog{display:flex;flex-direction:column;padding:28px;border-radius:24px;background:radial-gradient(120% 140% at 100% 0%,var(--tint-soft),transparent 62%),var(--card);border:1px solid var(--hair);box-shadow:var(--sh);transition:transform .15s,box-shadow .15s;}
+.shog:hover{transform:translateY(-2px);box-shadow:var(--sh-lift);}
+.shog-top{display:flex;align-items:center;justify-content:space-between;}
+.shog-top img{width:64px;height:64px;border-radius:16px;}
+.shog .badge{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tint);background:var(--tint-soft);border-radius:999px;padding:4px 10px;}
+.shog h3{font-size:clamp(28px,3vw,36px);font-weight:800;letter-spacing:-.03em;color:var(--text);margin-top:18px;}
+.shog-sub{font-size:16px;font-weight:600;color:var(--text);margin-top:4px;}
+.shog p:not(.shog-sub){font-size:15.5px;color:var(--muted);line-height:1.55;margin-top:10px;max-width:520px;}
+.shog-go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:auto;padding:0 20px;min-height:46px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600;font-size:15px;}
+.shog p+.shog-go{margin-top:22px;}
+.shog-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.side{display:flex;flex-direction:column;gap:12px;}
+.mini{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;flex:1;padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--hair);box-shadow:var(--sh-sm);transition:transform .15s,box-shadow .15s;}
+.mini:hover{transform:translateY(-2px);box-shadow:var(--sh-lift);}
+.mini-ic{width:48px;height:48px;border-radius:14px;background:var(--tl-prod);color:var(--tl-ink);display:flex;align-items:center;justify-content:center;}
+.mini-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.mini h3{font-size:16.5px;font-weight:700;letter-spacing:-.02em;color:var(--text);}
+.mini p{font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px;}
 
 /* ---------- EN-TÊTES DE SECTION ---------- */
 .section{padding:44px 0 8px;border-top:1px solid var(--hair);}
-
-/* ---------- À LA UNE (quiz) ---------- */
-.feat>a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:center;padding:28px 30px;border-radius:24px;
-  background:radial-gradient(120% 160% at 100% 0%,var(--tint-soft),transparent 60%),var(--card);border:1px solid var(--hair);box-shadow:var(--sh);transition:transform .15s,box-shadow .15s;}
-.feat>a:hover{transform:translateY(-2px);box-shadow:var(--sh-lift);}
-.feat-ic{width:72px;height:72px;border-radius:20px;background:var(--tl-ia);color:var(--tl-ink);display:flex;align-items:center;justify-content:center;}
-.feat-ic svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-.feat h3{font-size:clamp(22px,2.4vw,28px);line-height:1.1;letter-spacing:-.025em;font-weight:750;color:var(--text);}
-.feat p{font-size:16px;color:var(--muted);line-height:1.5;max-width:560px;margin-top:8px;}
-.feat-cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--tl-ia);color:var(--tl-ink);font-weight:600;font-size:15px;white-space:nowrap;}
-.feat-cta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 
 /* ---------- ARTICLE À LA UNE ---------- */
 .art>a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--hair);box-shadow:var(--sh);transition:transform .15s,box-shadow .15s;}
@@ -88,84 +118,27 @@ main{flex:1;padding:6px 0 40px;}
 /* ---------- LISTE-MENU (ressources) ---------- */
 .mi p{font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 
-/* ---------- CARTES OUTILS ---------- */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
-.card>a{display:flex;flex-direction:column;height:100%;padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--hair);box-shadow:var(--sh-sm);transition:transform .15s,box-shadow .15s;}
-.card>a:hover{transform:translateY(-3px);box-shadow:var(--sh-lift);}
-.card .ic{width:48px;height:48px;border-radius:14px;background:var(--tl-prod);color:var(--tl-ink);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
-.card .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-.card h3{font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--text);}
-.card p{font-size:15px;color:var(--muted);line-height:1.5;margin-top:8px;}
-.card .go{margin-top:auto;padding-top:16px;font-weight:600;font-size:14.5px;color:var(--tint);}
-
-/* ===== WIDGET CALENDRIER — MARCHÉS PUBLICS IA (logique inchangée, habillage éditorial) ===== */
-.mpcal{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--hair);border-radius:24px;box-shadow:var(--sh);overflow:hidden;}
-.mpev{display:grid;grid-template-columns:48px 40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;transition:background .15s;}
-.mpev+.mpev{border-top:1px solid var(--hair);}
-.mpev:hover{background:color-mix(in srgb,var(--tint-soft) 45%,transparent);}
-.mpev.urgent .mpd .d{color:var(--tint);}
-.mpd{text-align:center;line-height:1.02;}
-.mpd .m{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);}
-.mpd .d{display:block;font-size:24px;font-weight:750;letter-spacing:-.03em;color:var(--text);}
-.mpmono{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;letter-spacing:.03em;}
-.mpb{min-width:0;}
-.mpb .org{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-/* 1 seule ligne : le titre complet reste dans l'attribut title + sur la page de l'avis. */
-.mpb h3{font-size:15.5px;font-weight:600;line-height:1.3;color:var(--text);margin:2px 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.mpm{display:flex;flex-wrap:wrap;gap:6px;}
-.mpchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--muted);background:var(--bg);border-radius:999px;padding:3px 10px;}
-.mpchip svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.mpchip.j{color:var(--tint);background:var(--tint-soft);font-weight:700;}
-.mpa{display:flex;align-items:center;gap:6px;}
-.mpbtn{display:inline-flex;align-items:center;min-height:40px;font-weight:600;font-size:13.5px;background:var(--text);color:var(--bg);border-radius:999px;padding:0 16px;white-space:nowrap;}
-.mpbtn:hover{filter:brightness(1.15);}
-.mpico{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--hair);background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;}
-.mpico:hover{background:var(--tint-soft);color:var(--tint);}
-.mpico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.mpa .sr-share.icon{width:40px;height:40px;}
-.mpstate{padding:26px;text-align:center;color:var(--muted);font-size:15px;line-height:1.5;}
-.mpstate b{color:var(--text);font-weight:600;}
-.mpfoot{margin-top:12px;font-size:12.5px;color:var(--faint);}
-@media(max-width:700px){
-  .mpev{grid-template-columns:42px minmax(0,1fr) auto;gap:12px;padding:13px 14px;}
-  .mpmono{display:none;}
-}
-@media(max-width:560px){
-  .mpev{grid-template-columns:42px minmax(0,1fr);row-gap:8px;}
-  .mpa{grid-column:2/-1;justify-content:flex-end;}
-}
-
 /* ---------- RESPONSIVE ---------- */
-@media(max-width:1080px){
-  .hero{grid-template-columns:minmax(0,1fr);gap:36px;padding:36px 0 48px;}
-  .quick{max-width:720px;}
-  .tiles{grid-template-columns:repeat(6,minmax(0,1fr));}
-}
-@media(max-width:960px){
-  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));}
-  .quick{max-width:520px;}
+@media(max-width:980px){
+  .top{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 0 40px;}
+  .intro{padding-bottom:0;}
+  .une{grid-template-columns:minmax(0,1fr);}
   .menu{grid-template-columns:minmax(0,1fr);}
   .mi:nth-last-child(2){border-bottom:1px solid var(--hair);}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media(max-width:700px){
-  .feat>a{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px;}
   .art>a{grid-template-columns:minmax(0,1fr);}
   .art-media{min-height:200px;}
   .art-body{padding:22px 22px 24px;}
 }
 @media(max-width:600px){
   .maxw{padding:0 18px;}
-  .hero{padding:26px 0 40px;}
-  .quick{padding:16px;border-radius:24px;}
-  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-  .tile{font-size:12.5px;padding:10px;border-radius:16px;}
+  .mpw{padding:16px;border-radius:22px;}
+  .shog{padding:22px;}
   .shead .more{margin-left:0;}
   .menu{padding:2px 14px;}
   .mi{gap:13px;padding:14px 0;}
-  .grid{grid-template-columns:minmax(0,1fr);}
   .shead{flex-wrap:wrap;gap:4px 16px;}
-  .dateline span:last-child{display:none;}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;}.art>a:hover .art-media img{transform:none;}}
 </style>
@@ -176,39 +149,50 @@ main{flex:1;padding:6px 0 40px;}
 
 <div class="maxw">
 <main>
-
-  <div class="dateline"><span id="today">&nbsp;</span><span>Ressources gratuites · <b>sans compte</b> · vos données restent chez vous</span></div>
-
-  <section class="hero" aria-labelledby="h-hero">
-    <div>
-      <p class="kicker">IA · outils · enquêtes — depuis La Réunion</p>
-      <h1 id="h-hero">IA, outils numériques <span class="hl">&amp; ressources pratiques.</span></h1>
-      <p class="lead">Comprendre l'IA <b>sans jargon</b>, choisir les bons outils, structurer ses usages — avec des ressources <b>gratuites</b>, la plupart tournant <b>dans votre navigateur</b> (sans compte, sans envoi de vos données).</p>
+  <section class="top" aria-labelledby="h-hero">
+    <div class="intro">
+      <h1 id="h-hero">IA, numérique et marchés publics</h1>
+      <p class="lead">Des guides pour comprendre l'IA, des outils gratuits qui tournent dans votre navigateur, et le suivi des marchés publics. Depuis La&nbsp;Réunion.</p>
       <div class="cta">
-        <span class="hnote" aria-hidden="true">commence ici
-          <svg viewBox="0 0 62 30"><path d="M4 13 C 20 5, 40 22, 58 15"/><path d="M49 9 l10 6 -8 9"/></svg>
-        </span>
         <a class="btn p" href="/comprendre/">Comprendre l'IA <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn g" href="/outils/quiz-ia/">Quelle IA est faite pour vous ?</a>
       </div>
     </div>
-
-    <nav class="quick" aria-label="Accès rapide">
-      <div class="quick-h"><p>Accès rapide</p><a href="/outils/">Catalogue</a></div>
-      <div class="tiles">
-        <a class="tile" style="--c:var(--tl-sea)" href="/outils/diagnostic-ia-act/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Diagnostic AI Act</a>
-        <a class="tile" style="--c:var(--tl-art)" href="/outils/annuaire-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Annuaire IA</a>
-        <a class="tile" style="--c:var(--tl-labo)" href="/outils/glossaire-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Glossaire</a>
-        <a class="tile" style="--c:var(--tl-cp)" href="/outils/observatoire-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Observatoire IA</a>
-        <a class="tile" style="--c:var(--tl-block)" href="/outils/radar-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/></svg>Radar IA</a>
-        <a class="tile" style="--c:var(--tl-prod)" href="/creations/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>Créations</a>
+    <aside class="mpw" style="--tint:var(--t-cp);--tint-soft:var(--t-cp-soft)" aria-labelledby="h-mp">
+      <div class="mpw-h">
+        <h2 id="h-mp">Marchés publics IA</h2>
+        <span class="live" id="mpLive"><i></i>Mis à jour chaque jour</span>
       </div>
-    </nav>
+      <a class="obs-link" href="/marches-publics/#chiffres" aria-label="Chiffres clés des marchés publics IA : ouvrir le tableau de bord"><div data-obs-dash="counter"></div></a>
+      <p class="mpw-sub">Prochaines échéances</p>
+      <div class="mpcal" id="mpCal"><div class="mpstate">Chargement des consultations…</div></div>
+      <div class="mpw-f">
+        <a class="mpw-go" id="mpGo" href="/outils/observatoire-ia/">Toutes les consultations <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="mpw-2" href="/marches-publics/#chiffres">Chiffres et tendances</a>
+      </div>
+    </aside>
   </section>
 
+  <section class="section" style="--tint:var(--t-prod);--tint-soft:var(--t-prod-soft)" aria-labelledby="h-out">
+    <div class="shead"><div><p class="kicker">À la une</p><h2 id="h-out">Créations</h2></div><a class="more" href="/creations/">Toutes les créations <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="une">
+      <a class="shog" href="https://shog.re" target="_blank" rel="noopener">
+        <span class="shog-top"><img src="/assets/img/shog-logo.png" alt="" width="64" height="64" loading="lazy"><span class="badge">Bêta</span></span>
+        <h3>SHOG</h3>
+        <p class="shog-sub">L'observatoire de la vie publique réunionnaise</p>
+        <p>Marchés publics, aides et décisions des 31 collectivités de La&nbsp;Réunion, mis à jour chaque jour et reliés à leur source officielle. Gratuit, sans compte.</p>
+        <span class="shog-go">Ouvrir shog.re <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span>
+      </a>
+      <div class="side">
+        <a class="mini" href="/outils/MD-Convert/"><span class="mini-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h2v4M14 13l1.5 4 1.5-4"/></svg></span><span><h3>MD Convert</h3><p>Vos fichiers convertis en Markdown, en local.</p></span></a>
+        <a class="mini" href="/outils/MonBureauPDF/"><span class="mini-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="16" rx="2"/><path d="M8 8h5M8 12h5"/><path d="M8 21h10a2 2 0 0 0 2-2V8"/></svg></span><span><h3>MonBureauPDF</h3><p>Fusionner, réorganiser, compresser vos PDF.</p></span></a>
+        <a class="mini" href="/outils/MonBureauRECORD/"><span class="mini-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg></span><span><h3>MonBureauCAPTURE</h3><p>Enregistrer une réunion, obtenir un compte rendu.</p></span></a>
+      </div>
+    </div>
+  </section>
 
   <section class="section" style="--tint:var(--accent-ink);--tint-soft:var(--t-ia-soft)" aria-labelledby="h-art">
-    <div class="shead"><div><p class="kicker">À lire</p><h2 id="h-art">Enquêtes</h2></div><a class="more" href="/articles/">Toute la rubrique <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="shead"><div><p class="kicker">À lire</p><h2 id="h-art">Enquêtes</h2></div><a class="more" href="/articles/">Toutes les enquêtes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="art"><a href="/articles/quand-l-ia-chante-en-creole/">
       <div class="art-media"><img src="/articles/quand-l-ia-chante-en-creole/og-musique-ia.jpg" alt="Un tambour roulèr et un kayamb réunionnais mêlés à des notes et des données numériques" loading="lazy" width="1200" height="630"></div>
       <div class="art-body">
@@ -220,15 +204,8 @@ main{flex:1;padding:6px 0 40px;}
     </a></div>
   </section>
 
-  <section class="section" style="--tint:var(--t-cp);--tint-soft:var(--t-cp-soft)" aria-labelledby="h-mp">
-    <div class="shead"><div><p class="kicker">Consultations en cours</p><h2 id="h-mp">Marchés publics IA</h2></div><a class="more" href="/marches-publics/">La rubrique <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <a class="obs-link" href="/marches-publics/#chiffres" aria-label="Chiffres clés des marchés publics IA : voir le tableau de bord"><div data-obs-dash="counter"></div></a>
-    <div class="mpcal" id="mpCal" style="margin-top:14px"><div class="mpstate">Chargement des consultations…</div></div>
-    <p class="mpfoot" id="mpFoot"></p>
-  </section>
-
   <section class="section" style="--tint:var(--accent-ink);--tint-soft:var(--t-ia-soft)" aria-labelledby="h-res">
-    <div class="shead"><div><p class="kicker">Ressources</p><h2 id="h-res">Comprendre et choisir</h2></div><a class="more" href="/comprendre/">Comprendre <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="shead"><div><p class="kicker">Ressources</p><h2 id="h-res">Comprendre et choisir</h2></div><a class="more" href="/comprendre/">Toutes les ressources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="menu">
       <a class="mi" href="/outils/diagnostic-ia-act/"><span class="mi-ic" style="--c:var(--tl-sea)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16 8 10.5 10.5 8 16 13.5 13.5"/></svg></span>
         <div><h3>Diagnostic AI Act</h3><p>Situez votre exposition à l'AI Act et votre maîtrise — matrice, radar et export.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -244,31 +221,6 @@ main{flex:1;padding:6px 0 40px;}
         <div><h3>Médiathèque IA</h3><p>Pour comprendre l'IA et son imaginaire — résumés, couvertures, repères.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     </div>
   </section>
-
-  <section class="section" style="--tint:var(--t-prod);--tint-soft:var(--t-prod-soft)" aria-labelledby="h-out">
-    <div class="shead"><div><p class="kicker">Dans le navigateur, sans compte</p><h2 id="h-out">Créations</h2></div><a class="more" href="/creations/">Toutes les créations <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="grid">
-      <div class="card"><a href="/outils/MD-Convert/">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h2v4M14 13l1.5 4 1.5-4"/></svg></div>
-        <h3>MD Convert</h3>
-        <p>Convertissez vos fichiers en Markdown en local — PDF, DOCX, images — sans rien installer ni envoyer.</p>
-        <span class="go">Ouvrir l'outil →</span>
-      </a></div>
-      <div class="card"><a href="/outils/MonBureauPDF/">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="16" rx="2"/><path d="M8 8h5M8 12h5"/><path d="M8 21h10a2 2 0 0 0 2-2V8"/></svg></div>
-        <h3>MonBureauPDF</h3>
-        <p>Fusionnez, réorganisez, compressez et exportez vos PDF directement dans le navigateur — sans compte, sans upload.</p>
-        <span class="go">Ouvrir l'outil →</span>
-      </a></div>
-      <div class="card"><a href="/outils/MonBureauRECORD/">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg></div>
-        <h3>MonBureauCAPTURE</h3>
-        <p>Enregistrez vos réunions Zoom, Teams ou Meet et obtenez un compte rendu — sans compte, sans upload, sans IA.</p>
-        <span class="go">Ouvrir l'outil →</span>
-      </a></div>
-    </div>
-  </section>
-
 </main>
 </div>
 <script>
@@ -295,19 +247,15 @@ main{flex:1;padding:6px 0 40px;}
 
 <div id="sr-footer"></div>
 
-<script src="/assets/site.js?v=2026120805" defer></script>
+<script src="/assets/site.js?v=2026120901" defer></script>
 <script src="/assets/obs-dashboard.js?v=2026120805" defer></script>
-<script>
-/* Bandeau daté — heure de La Réunion */
-(function(){var e=document.getElementById('today');if(!e)return;try{var s=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Indian/Reunion'}).format(new Date());e.textContent=s.charAt(0).toUpperCase()+s.slice(1);}catch(x){}})();
-</script>
 <script>
 /* Widget calendrier — marchés publics IA. Source : data.json de l'observatoire (même origine).
    Se met à jour tout seul dès que ce data.json est rafraîchi ET commité (= la validation du lundi). */
 (function(){
-  var CAL=document.getElementById('mpCal'), FOOT=document.getElementById('mpFoot');
+  var CAL=document.getElementById('mpCal');
   if(!CAL) return;
-  var MAX=10, MAJ='';
+  var MAX=3, MAJ='';
   var MOIS=['JANV','FÉVR','MARS','AVR','MAI','JUIN','JUIL','AOÛT','SEPT','OCT','NOV','DÉC'];
   var PAL=['#b23b3b','#7345a0','#b8570f','#3f7a4e','#0891b2','#c2410c'];
   var ICO={
@@ -368,49 +316,25 @@ main{flex:1;padding:6px 0 40px;}
   }
   function render(items){
     if(!items.length){
-      CAL.innerHTML='<div class="mpstate">Aucune consultation IA à échéance ouverte en ce moment. <b>C\'est un signal en soi</b> : le volume de marchés publics purement IA reste faible en France.</div>';
-      FOOT.textContent=''; return;
+      CAL.innerHTML='<div class="mpstate">Aucune consultation IA à échéance ouverte en ce moment.</div>'; return;
     }
     var now=Date.now();
     CAL.innerHTML=items.map(function(it){
       var dt=new Date(it.dl), j=Math.ceil((dt.getTime()-now)/86400000), urgent=j<=14, L=linkFor(it);
-      var P=parisParts(dt), hh=P.hour+':'+P.minute;
-      return '<article class="mpev'+(urgent?' urgent':'')+'">'
-        +'<div class="mpd"><span class="m">'+MOIS[parseInt(P.month,10)-1]+'</span><span class="d">'+P.day+'</span></div>'
-        +'<span class="mpmono" style="background:'+colorFor(it.a)+'">'+esc(initials(it.a))+'</span>'
-        /* title= OBLIGATOIRE : le h3 est tronque a 1 ligne (ellipsis) pour la compacite, or l'objet
-           du marche est L'information principale d'un avis. Sans title, elle serait illisible. */
-        +'<div class="mpb"><div class="org">'+esc(it.a||'')+'</div><h3 title="'+esc(it.o||'')+'">'+esc(it.o||'')+'</h3><div class="mpm">'
-          /* ⚠️ « (Paris) » est NON NEGOCIABLE : sans lui l'heure se lisait dans le fuseau du
-             visiteur -> 12:00 Paris affiché 14:00 depuis La Réunion = faute grave sur une date
-             limite de remise des plis. « avant » retiré (le badge date + l'icône horloge suffisent). */
-          +'<span class="mpchip">'+ICO.clock+'Remise '+hh+' (Paris)</span>'
-          +'<span class="mpchip">'+ICO.pin+esc(lieu(it.dep))+'</span>'
-          +(urgent?'<span class="mpchip j">J−'+j+'</span>':'')
-        +'</div></div>'
-        +'<div class="mpa">'
-          +(L?'<a class="mpbtn" href="'+esc(L.url)+'" target="_blank" rel="noopener">'+L.label+' →</a>':'')
-          +'<button type="button" class="mpico" data-ics title="Ajouter à mon calendrier" aria-label="Ajouter à mon calendrier">'+ICO.cal+'</button>'
-          +'<button type="button" class="sr-share icon" data-share data-share-url="'+esc(L?L.url:'/outils/observatoire-ia/')+'" data-share-title="'+esc((it.a||'')+' — '+String(it.o||'').slice(0,80))+'" title="Partager" aria-label="Partager">'+ICO.share+'</button>'
-        +'</div></article>';
+      var P=parisParts(dt);
+      var inner='<div class="mpd"><span class="m">'+MOIS[parseInt(P.month,10)-1]+'</span><span class="d">'+P.day+'</span></div>'
+        +'<div class="mpb"><div class="org">'+esc(it.a||'')+'</div><h3 title="'+esc(it.o||'')+'">'+esc(it.o||'')+'</h3></div>'
+        +'<span class="mpj">J−'+j+'</span>';
+      return L?'<a class="mpr'+(urgent?' urgent':'')+'" href="'+esc(L.url)+'" target="_blank" rel="noopener">'+inner+'</a>'
+              :'<div class="mpr'+(urgent?' urgent':'')+'">'+inner+'</div>';
     }).join('');
-    [].slice.call(CAL.querySelectorAll('[data-ics]')).forEach(function(b,i){
-      b.addEventListener('click',function(){download(items[i]);});
-    });
-    [].slice.call(CAL.querySelectorAll('[data-share]')).forEach(function(b){
-      if(window.srBindShare){window.srBindShare(b);return;}
-      b.addEventListener('click',function(){ /* repli si site.js en cache */
-        var u=b.getAttribute('data-share-url')||''; if(u.indexOf('http')!==0)u=location.origin+u;
-        var t=b.getAttribute('data-share-title')||document.title;
-        if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});}
-        else if(navigator.clipboard){navigator.clipboard.writeText(u).catch(function(){});}
-      });
-    });
-    FOOT.textContent='Consultations IA à échéance ouverte · source : observatoire (BOAMP) · mis à jour le '+(MAJ||'—');
   }
   fetch('/outils/observatoire-ia/data.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){
     MAJ=d.maj||'';
     var now=Date.now();
+    var open=(d.items||[]).filter(function(it){return it.dl && new Date(it.dl).getTime()>now;}).length;
+    var GO=document.getElementById('mpGo');
+    if(GO&&open) GO.firstChild.nodeValue='Les '+open+' consultations ouvertes ';
     var items=(d.items||[]).filter(function(it){
       return (it.ia===1||it.th==='ia') && it.dl && new Date(it.dl).getTime()>now;
     }).sort(function(a,b){return new Date(a.dl)-new Date(b.dl);}).slice(0,MAX);
