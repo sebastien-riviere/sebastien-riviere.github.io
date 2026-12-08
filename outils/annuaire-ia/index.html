@@ -10,8 +10,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../fonts/fonts.css">
-<link rel="stylesheet" href="../../styles/ia-kit.css">
-<link rel="stylesheet" href="/assets/site.css?v=2026082001">
+<link rel="stylesheet" href="../../styles/ia-kit.css?v=2026120801">
+<link rel="stylesheet" href="/assets/site.css?v=2026120801">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120803">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
 /* --- spécifique annuaire-ia (le reste vient de ia-kit.css) --- */
@@ -383,7 +384,7 @@ search.addEventListener('input',render);
     search.addEventListener('input',render);
   }catch(e){
     countEl.textContent='';
-    catalogue.innerHTML='<p style="font-family:Nunito,sans-serif;color:var(--faint);text-align:center;padding:40px 0;grid-column:1/-1;">Chargement de l\'annuaire impossible pour le moment. Réessayez plus tard.</p>';
+    catalogue.innerHTML='<p style="font-family:inherit;color:var(--faint);text-align:center;padding:40px 0;grid-column:1/-1;">Chargement de l\'annuaire impossible pour le moment. Réessayez plus tard.</p>';
   }
 })();
 

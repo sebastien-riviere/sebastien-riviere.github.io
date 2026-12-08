@@ -1,0 +1,143 @@
+/* ============================================================
+   EDITORIAL — surcouche de la refonte (déc. 2026), chargée APRÈS site.css.
+   Validée sur l'accueil le 08/12/2026, puis branchée sur toutes les pages (juste après site.css).
+   - Typo : Inter Tight (auto-hébergée), échelle fluide, titres serrés.
+   - Chrome : barre de navigation en « pilule » flottante + icônes au trait,
+     barre d'onglets en bas d'écran sur mobile (façon appli).
+   - Surfaces : filets fins + ombres douces (fin des ombres « BD » décalées).
+   Palette : celle du site, inchangée (familles --t-*).
+   ============================================================ */
+
+/* --- Jetons : 4 blocs obligatoires (cf. CONTRAINTES-SR) --- */
+:root{
+  --font:'Inter Tight',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --pill:#17202a; --pill-ink:#eef3f8; --pill-mute:rgba(238,243,248,.66); --pill-hover:rgba(255,255,255,.08); --pill-line:rgba(255,255,255,.06);
+  --hair:#d3dce6;
+  --sh:0 1px 2px rgba(16,32,48,.06),0 8px 24px -12px rgba(16,32,48,.20);
+  --sh-sm:0 1px 2px rgba(16,32,48,.06);
+  --sh-lift:0 2px 4px rgba(16,32,48,.06),0 18px 36px -16px rgba(16,32,48,.28);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --pill:#1b2734; --pill-ink:#eef3f8; --pill-mute:rgba(238,243,248,.62); --pill-hover:rgba(255,255,255,.07); --pill-line:rgba(255,255,255,.08);
+    --hair:rgba(221,233,244,.12);
+    --sh:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.65);
+    --sh-sm:0 1px 2px rgba(0,0,0,.3);
+    --sh-lift:0 2px 4px rgba(0,0,0,.3),0 20px 40px -16px rgba(0,0,0,.75);
+  }
+}
+html[data-theme="light"]{
+  --pill:#17202a; --pill-ink:#eef3f8; --pill-mute:rgba(238,243,248,.66); --pill-hover:rgba(255,255,255,.08); --pill-line:rgba(255,255,255,.06);
+  --hair:#d3dce6;
+  --sh:0 1px 2px rgba(16,32,48,.06),0 8px 24px -12px rgba(16,32,48,.20);
+  --sh-sm:0 1px 2px rgba(16,32,48,.06);
+  --sh-lift:0 2px 4px rgba(16,32,48,.06),0 18px 36px -16px rgba(16,32,48,.28);
+}
+html[data-theme="dark"]{
+  --pill:#1b2734; --pill-ink:#eef3f8; --pill-mute:rgba(238,243,248,.62); --pill-hover:rgba(255,255,255,.07); --pill-line:rgba(255,255,255,.08);
+  --hair:rgba(221,233,244,.12);
+  --sh:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.65);
+  --sh-sm:0 1px 2px rgba(0,0,0,.3);
+  --sh-lift:0 2px 4px rgba(0,0,0,.3),0 20px 40px -16px rgba(0,0,0,.75);
+}
+
+body{font-family:var(--font);background-image:none;font-size:16.5px;line-height:1.55;font-feature-settings:"ss01","cv11";}
+button,input,select,textarea{font-family:inherit;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;}
+
+/* ===================== EN-TÊTE « PILULE » ===================== */
+.sr-navband{background:none;border:0;box-shadow:none;padding:12px 24px 0;top:0;}
+.sr-navrow.sr-maxw{max-width:1240px;padding:7px 8px 7px 10px;gap:14px;border-radius:999px;flex-wrap:nowrap;
+  background:var(--pill);color:var(--pill-ink);box-shadow:0 1px 0 var(--pill-line) inset,0 12px 32px -14px rgba(10,18,28,.55);}
+.sr-logo{width:40px;height:40px;border:0;border-radius:50%;box-shadow:none;}
+.sr-logo img{width:27px;height:27px;}
+.sr-nm{color:var(--pill-ink);font-weight:700;font-size:17px;letter-spacing:-.02em;}
+.sr-brand:hover .sr-nm{color:#fff;}
+.sr-tg{font-family:var(--font);font-size:10px;letter-spacing:.12em;color:var(--pill-mute);font-weight:600;margin-top:3px;}
+
+.sr-mainnav{gap:2px;margin:0 auto;}
+.sr-mainnav a{display:inline-flex;align-items:center;gap:7px;color:var(--pill-mute);font-weight:500;font-size:15px;padding:9px 12px;border-radius:999px;}
+.sr-mainnav a::before{content:"";width:18px;height:18px;flex:none;background:currentColor;
+  -webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;}
+.sr-mainnav a:hover{color:var(--pill-ink);background:var(--pill-hover);}
+.sr-mainnav a.active{color:#fff;background:rgba(255,255,255,.1);}
+.sr-mainnav a.active::after{display:none;}
+/* Icônes au trait (dessin type Lucide, trait 1.8) posées par l'adresse du lien :
+   site.js reste inchangé, aucune autre page n'est touchée. */
+.sr-mainnav a[href="/"]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E");}
+.sr-mainnav a[href^="/outils/mediatheque"]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h5v16H4zM9 4h5v16H9z'/%3E%3Cpath d='m14 4.6 4-.9 3.4 15.6-4 .9z'/%3E%3C/svg%3E");}
+.sr-mainnav a[href="/articles/"]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z'/%3E%3Cpath d='M17 9h3v10a2 2 0 0 1-2 2'/%3E%3Cpath d='M8 9h5M8 13h5M8 17h3'/%3E%3C/svg%3E");}
+.sr-mainnav a[href="/outils/"]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='7' rx='1.6'/%3E%3Crect x='13.5' y='3.5' width='7' height='7' rx='1.6'/%3E%3Crect x='3.5' y='13.5' width='7' height='7' rx='1.6'/%3E%3Crect x='13.5' y='13.5' width='7' height='7' rx='1.6'/%3E%3C/svg%3E");}
+
+.sr-actions{gap:6px;margin-left:0;}
+.sr-ibtn{width:40px;height:40px;border:0;border-radius:50%;box-shadow:none;background:var(--pill-hover);color:var(--pill-ink);}
+.sr-ibtn:hover{transform:none;box-shadow:none;background:rgba(255,255,255,.14);}
+.sr-bell{background:var(--pill-hover);color:var(--pill-ink);}
+.sr-badge{border-color:var(--pill);}
+/* Le bouton mail devient l'appel à l'action de l'en-tête (pilule « Me contacter → ») */
+.sr-ibtn.ml{width:auto;padding:0 16px 0 14px;gap:8px;border-radius:999px;background:var(--accent);color:#06231b;font-weight:700;font-size:14.5px;}
+.sr-ibtn.ml::after{content:"Me contacter";}
+.sr-ibtn.ml:hover{background:var(--accent);filter:brightness(1.07);}
+html[data-theme="dark"] .sr-ibtn.ml{color:#06231b;}
+.sr-ibtn.li{background:#0a66c2;}
+.sr-panel{top:54px;border:1px solid var(--hair);box-shadow:var(--sh-lift);color:var(--text);}
+.sr-np-head,.sr-notif+.sr-notif,.sr-np-foot{border-color:var(--hair);border-width:1px;}
+.sr-notif .dot{border:0;box-shadow:none;width:10px;height:10px;}
+
+/* Écran moyen (<1300px) : on masque la devise, puis les libellés du menu (icônes seules + infobulle native) */
+@media(max-width:1300px){ .sr-tg{display:none;} }
+@media(max-width:1140px) and (min-width:601px){
+  .sr-mainnav a{font-size:0;gap:0;padding:11px;}
+  .sr-mainnav a::before{width:20px;height:20px;}
+  .sr-ibtn.ml{width:40px;padding:0;}
+  .sr-ibtn.ml::after{content:none;}
+}
+
+/* Mobile : en-tête compact en haut, menu en BARRE D'ONGLETS en bas (icône au-dessus du libellé) */
+@media(max-width:600px){
+  .sr-navband{padding:8px 10px 0;}
+  .sr-navrow.sr-maxw{padding:6px 6px 6px 8px;gap:8px;}
+  .sr-logo{width:36px;height:36px;}
+  .sr-logo img{width:24px;height:24px;}
+  .sr-nm{font-size:16px;}
+  .sr-actions{margin-left:auto;gap:4px;}
+  .sr-ibtn{width:40px;height:40px;}
+  .sr-ibtn.ml{width:40px;padding:0;}
+  .sr-ibtn.ml::after{content:none;}
+  .sr-ibtn.li{display:none;} /* LinkedIn reste dans le pied de page sur mobile */
+  .sr-mainnav{position:fixed;z-index:45;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));margin:0;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:6px;border:0;border-radius:22px;
+    background:var(--pill);box-shadow:0 14px 34px -12px rgba(10,18,28,.6);flex-basis:auto;order:0;}
+  .sr-mainnav a{flex-direction:column;gap:3px;justify-content:center;min-height:54px;padding:6px 2px;border-radius:16px;font-size:11.5px;font-weight:600;text-align:center;white-space:normal;line-height:1.1;}
+  .sr-mainnav a::before{width:22px;height:22px;}
+  .sr-mainnav a.active{background:rgba(255,255,255,.1);color:var(--accent);}
+  body{padding-bottom:calc(86px + env(safe-area-inset-bottom));}
+}
+
+/* ===================== PIED DE PAGE ===================== */
+.sr-footband{border-top:1px solid var(--hair);background:transparent;}
+.sr-footer .fn{font-weight:700;}
+.sr-footer .fl a{font-weight:500;}
+.sr-footer .fbadge{border:1px solid var(--hair);box-shadow:none;font-weight:600;}
+
+/* ===================== BRIQUES ÉDITORIALES RÉUTILISABLES ===================== */
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--tint,var(--accent-ink));margin:0 0 10px;}
+.dateline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;font-size:13px;color:var(--muted);
+  padding:10px 0;border-bottom:1px solid var(--hair);}
+.dateline b{color:var(--text);font-weight:600;}
+.sr-toast{border-radius:999px;box-shadow:var(--sh);font-weight:600;}
+.sr-share{border:1px solid var(--hair);box-shadow:none;border-radius:50%;}
+
+/* ===================== COUCHE IMMERSIVE (validée par SR le 08/12/2026) =====================
+   Activée par la classe .fx sur <html>, posée en JS seulement si le visiteur n'a PAS demandé
+   à réduire les animations. Sans JS ou avec « réduire les animations » : tout est visible d'emblée.
+   1. Cascade : les tuiles d'accès rapide arrivent l'une après l'autre (--i = rang, posé en JS).
+      Remplissage « backwards » : une fois l'animation finie, la tuile retrouve ses styles normaux
+      (le survol continue de marcher).
+   2. Révélation : chaque .section monte doucement quand elle entre à l'écran. */
+@media(prefers-reduced-motion:no-preference){
+  .fx .tile{animation:fx-pop .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0) * 60ms + 150ms);}
+  @keyframes fx-pop{from{opacity:0;transform:translateY(12px) scale(.94);}}
+  .fx .section{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);}
+  .fx .section.in{opacity:1;transform:none;}
+}

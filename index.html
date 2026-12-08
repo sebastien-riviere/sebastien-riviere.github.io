@@ -17,129 +17,174 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=2026082001">
+<link rel="stylesheet" href="/assets/site.css?v=2026120801">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120803">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
-/* Page Accueil : chrome partagé via /assets/site.css ; ci-dessous le spécifique page */
+/* Page Accueil — refonte éditoriale (pilote). Chrome + jetons : /assets/site.css puis /assets/editorial.css. */
 a{color:inherit;text-decoration:none;}
+h1,h2,h3,p{margin:0;}
 .maxw{max-width:1120px;width:100%;margin:0 auto;padding:0 40px;}
-main{flex:1;padding:40px 0 24px;}
+main{flex:1;padding:6px 0 40px;}
 
-/* HERO */
-.hero{margin-bottom:40px;}
-.hero h1{font-weight:900;font-size:clamp(28px,4.4vw,44px);line-height:1.07;letter-spacing:-.5px;max-width:840px;color:var(--text);}
-.mk{display:inline-block;background:var(--accent);color:var(--mk-fg);padding:0 10px;border:2px solid var(--line);border-radius:8px;box-shadow:var(--sh-sm);transform:rotate(-.5deg);}
-.hero .lead{font-size:clamp(16px,2vw,18px);font-weight:600;color:var(--muted);line-height:1.55;max-width:640px;margin-top:18px;}
-.hero .lead b{color:var(--text);font-weight:800;}
-.hero .cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-top:24px;}
-.btn{font-weight:800;font-size:15px;border:2px solid var(--line);border-radius:12px;padding:12px 20px;box-shadow:var(--sh);transition:transform .12s,box-shadow .12s,filter .15s;}
-.btn:hover{transform:translateY(-2px);}
-.btn:active{transform:translate(1px,1px);box-shadow:var(--sh-sm);}
-.btn.p{background:var(--accent);color:var(--mk-fg);}
-.btn.g{background:var(--card);color:var(--text);}
-.hnote{font-family:'Caveat',cursive;font-weight:700;font-size:23px;color:var(--accent);display:flex;align-items:center;gap:7px;}
-.hnote svg{width:52px;height:26px;stroke:var(--accent);fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;}
+/* Tuiles : couleurs foncées en clair (texte blanc ≥ 4.5:1), pastel en sombre (texte foncé) */
+:root{--tl-ia:#0c7d60;--tl-art:#4453c4;--tl-labo:#7345a0;--tl-block:#9a4a0c;--tl-cp:#b23b3b;--tl-prod:#3f7a4e;--tl-sea:#1f5f86;--tl-ink:#fff;}
+@media(prefers-color-scheme:dark){:root{--tl-ia:#2fd6ab;--tl-art:#9aa5ef;--tl-labo:#c2a3e3;--tl-block:#f0a06a;--tl-cp:#e89a9a;--tl-prod:#8fc09a;--tl-sea:#7fbde3;--tl-ink:#0c141d;}}
+html[data-theme="light"]{--tl-ia:#0c7d60;--tl-art:#4453c4;--tl-labo:#7345a0;--tl-block:#9a4a0c;--tl-cp:#b23b3b;--tl-prod:#3f7a4e;--tl-sea:#1f5f86;--tl-ink:#fff;}
+html[data-theme="dark"]{--tl-ia:#2fd6ab;--tl-art:#9aa5ef;--tl-labo:#c2a3e3;--tl-block:#f0a06a;--tl-cp:#e89a9a;--tl-prod:#8fc09a;--tl-sea:#7fbde3;--tl-ink:#0c141d;}
 
-/* SECTION HEAD */
-.section{margin-bottom:40px;}
-.shead{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
-.shead h2{font-weight:800;font-size:26px;color:var(--text);letter-spacing:-.4px;}
-.shead .sc{font-family:'Caveat',cursive;font-size:21px;color:var(--tint);}
-.shead .more{margin-left:auto;font-weight:800;font-size:14px;color:var(--tint);white-space:nowrap;}
-.shead .more:hover{filter:brightness(1.1);}
+/* ---------- HERO ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding:52px 0 64px;}
+.hero h1{font-size:clamp(38px,5.2vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:800;color:var(--text);text-wrap:balance;}
+.hero h1 .hl{color:var(--accent-ink);}
+.hero .lead{font-size:clamp(17px,1.7vw,19.5px);color:var(--muted);line-height:1.55;max-width:600px;margin-top:22px;}
+.hero .lead b{color:var(--text);font-weight:600;}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px;}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:600;font-size:15.5px;border-radius:999px;padding:0 22px;transition:transform .15s,box-shadow .15s,background .15s,filter .15s;}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s;}
+.btn:hover svg{transform:translateX(3px);}
+.btn.p{background:var(--text);color:var(--bg);}
+.btn.p:hover{box-shadow:var(--sh-lift);transform:translateY(-1px);}
+.btn.g{color:var(--text);box-shadow:inset 0 0 0 1px var(--hair);}
+.btn.g:hover{background:var(--card);}
+.hnote{font-family:'Caveat',cursive;font-weight:700;font-size:23px;color:var(--accent-ink);display:flex;align-items:center;gap:6px;width:100%;margin-bottom:-4px;}
+.hnote svg{width:46px;height:24px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transform:rotate(18deg) translateY(6px);}
 
-/* FEATURED */
-.feat{position:relative;background:radial-gradient(130% 150% at 100% 0%,var(--tint-soft),transparent 62%),var(--card);
-  border:2px solid var(--tint);border-radius:16px;box-shadow:var(--sh);transition:transform .15s;}
-.feat:hover{transform:translateY(-2px);}
-.feat>a{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:26px 28px;}
-.feat-badge{position:absolute;top:-13px;left:22px;background:var(--tint);color:#fff;border:2px solid var(--line);border-radius:9px;
-  padding:4px 13px;font-weight:800;font-size:13px;box-shadow:var(--sh-sm);}
-html[data-theme="dark"] .feat-badge{color:#0f1722;}
-.feat-ic{width:70px;height:70px;flex:none;border-radius:16px;background:var(--tint-soft);border:2px solid var(--tint);display:flex;align-items:center;justify-content:center;color:var(--tint);}
-.feat-ic svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.lbl{font-weight:800;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--tint);}
-.feat h3{font-weight:800;font-size:27px;line-height:1.08;margin:5px 0 8px;color:var(--text);}
-.feat p{font-size:16px;font-weight:600;color:var(--muted);line-height:1.45;max-width:600px;}
-.feat-cta{display:inline-block;margin-top:14px;font-weight:800;font-size:15px;background:var(--tint);color:#fff;border:2px solid var(--line);border-radius:11px;padding:10px 18px;box-shadow:var(--sh-sm);}
-html[data-theme="dark"] .feat-cta{color:#0f1722;}
+/* Accès rapide : grille de tuiles façon écran d'appli */
+.quick{background:var(--card);border:1px solid var(--hair);border-radius:28px;padding:22px;box-shadow:var(--sh);}
+.quick-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;}
+.quick-h p{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
+.quick-h a{font-size:13.5px;font-weight:600;color:var(--accent-ink);}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:12px;aspect-ratio:1/1;padding:13px;border-radius:18px;background:var(--c);color:var(--tl-ink);
+  font-weight:650;font-size:14px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere;transition:transform .15s,box-shadow .15s;}
+.tile svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--sh-lift);}
+.tile:active{transform:scale(.97);}
 
-/* GRID CARDS */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
-.card{background:var(--card);border:2px solid var(--line);border-radius:15px;box-shadow:var(--sh);transition:transform .12s;}
-.card:hover{transform:translateY(-3px);}
-.card>a{display:flex;flex-direction:column;height:100%;padding:22px 20px;}
-.ic{width:48px;height:48px;border-radius:13px;background:var(--tint-soft);border:2px solid var(--tint);display:flex;align-items:center;justify-content:center;color:var(--tint);margin-bottom:13px;}
-.ic svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;}
-.card h3{font-weight:800;font-size:19px;line-height:1.14;color:var(--text);margin-top:2px;}
-.card p{font-size:14.5px;font-weight:600;color:var(--muted);line-height:1.44;margin-top:8px;}
-.card .meta{font-family:'Caveat',cursive;font-size:18px;color:var(--faint);margin-top:10px;}
-.card .go{margin-top:auto;padding-top:13px;font-weight:800;font-size:14.5px;color:var(--tint);}
-.card.wide{grid-column:1/-1;}
-.card.wide h3{font-size:24px;}
-/* card article à la une avec visuel */
-.card.wide.art{overflow:hidden;}
-.card.wide.art>a{flex-direction:row;padding:0;gap:0;align-items:stretch;}
-.art-media{flex:0 0 40%;position:relative;overflow:hidden;background:var(--tint-soft);min-height:210px;}
-.art-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
-.art-body{flex:1;min-width:0;padding:24px 26px;display:flex;flex-direction:column;}
-@media(max-width:640px){
-  .card.wide.art>a{flex-direction:column;}
-  .art-media{flex:none;width:100%;min-height:0;height:180px;}
-  .art-body{padding:20px 20px;}
-}
+/* ---------- EN-TÊTES DE SECTION ---------- */
+.section{padding:44px 0 8px;border-top:1px solid var(--hair);}
+.shead{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px;}
+.shead h2{font-size:clamp(26px,3vw,36px);line-height:1.08;letter-spacing:-.03em;font-weight:750;color:var(--text);}
+.shead .more{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;color:var(--tint);white-space:nowrap;padding:8px 0;}
+.shead .more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s;}
+.shead .more:hover svg{transform:translateX(3px);}
 
-/* ===== WIDGET CALENDRIER — MARCHÉS PUBLICS IA ===== */
-.mpcal{display:flex;flex-direction:column;gap:8px;}
-.mpev{display:grid;grid-template-columns:40px 40px 1fr auto;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:9px 13px;box-shadow:var(--sh-sm);transition:transform .12s,box-shadow .12s;}
-.mpev:hover{transform:translateY(-2px);box-shadow:var(--sh);}
-.mpev.urgent{border-color:var(--tint);background:var(--tint-soft);}
+/* ---------- À LA UNE (quiz) ---------- */
+.feat>a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:center;padding:28px 30px;border-radius:24px;
+  background:radial-gradient(120% 160% at 100% 0%,var(--tint-soft),transparent 60%),var(--card);border:1px solid var(--hair);box-shadow:var(--sh);transition:transform .15s,box-shadow .15s;}
+.feat>a:hover{transform:translateY(-2px);box-shadow:var(--sh-lift);}
+.feat-ic{width:72px;height:72px;border-radius:20px;background:var(--tl-ia);color:var(--tl-ink);display:flex;align-items:center;justify-content:center;}
+.feat-ic svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.feat h3{font-size:clamp(22px,2.4vw,28px);line-height:1.1;letter-spacing:-.025em;font-weight:750;color:var(--text);}
+.feat p{font-size:16px;color:var(--muted);line-height:1.5;max-width:560px;margin-top:8px;}
+.feat-cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--tl-ia);color:var(--tl-ink);font-weight:600;font-size:15px;white-space:nowrap;}
+.feat-cta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ---------- ARTICLE À LA UNE ---------- */
+.art>a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--hair);box-shadow:var(--sh);transition:transform .15s,box-shadow .15s;}
+.art>a:hover{transform:translateY(-2px);box-shadow:var(--sh-lift);}
+.art-media{position:relative;min-height:280px;background:var(--tint-soft);}
+.art-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;}
+.art>a:hover .art-media img{transform:scale(1.03);}
+.art-body{padding:30px 32px;display:flex;flex-direction:column;}
+.art-body h3{font-size:clamp(24px,2.6vw,32px);line-height:1.08;letter-spacing:-.03em;font-weight:750;color:var(--text);}
+.art-body p{font-size:16px;color:var(--muted);line-height:1.55;margin-top:12px;}
+.art-meta{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--faint);}
+.art-meta b{color:var(--tint);font-weight:600;}
+
+/* ---------- LISTE-MENU (ressources) ---------- */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;background:var(--card);border:1px solid var(--hair);border-radius:24px;padding:6px 22px;box-shadow:var(--sh);}
+.mi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--hair);transition:background .15s;}
+.mi:nth-last-child(-n+2){border-bottom:0;}
+.mi-ic{width:44px;height:44px;border-radius:13px;background:var(--c);color:var(--tl-ink);display:flex;align-items:center;justify-content:center;}
+.mi-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.mi h3{font-size:16.5px;font-weight:650;letter-spacing:-.01em;color:var(--text);line-height:1.25;}
+.mi p{font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.mi .chev{width:18px;height:18px;fill:none;stroke:var(--faint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s,stroke .15s;}
+.mi:hover h3{color:var(--accent-ink);}
+.mi:hover .chev{transform:translateX(3px);stroke:var(--accent-ink);}
+
+/* ---------- CARTES OUTILS ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.card>a{display:flex;flex-direction:column;height:100%;padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--hair);box-shadow:var(--sh-sm);transition:transform .15s,box-shadow .15s;}
+.card>a:hover{transform:translateY(-3px);box-shadow:var(--sh-lift);}
+.card .ic{width:48px;height:48px;border-radius:14px;background:var(--tl-prod);color:var(--tl-ink);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.card .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.card h3{font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--text);}
+.card p{font-size:15px;color:var(--muted);line-height:1.5;margin-top:8px;}
+.card .go{margin-top:auto;padding-top:16px;font-weight:600;font-size:14.5px;color:var(--tint);}
+
+/* ===== WIDGET CALENDRIER — MARCHÉS PUBLICS IA (logique inchangée, habillage éditorial) ===== */
+.mpcal{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--hair);border-radius:24px;box-shadow:var(--sh);overflow:hidden;}
+.mpev{display:grid;grid-template-columns:48px 40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;transition:background .15s;}
+.mpev+.mpev{border-top:1px solid var(--hair);}
+.mpev:hover{background:color-mix(in srgb,var(--tint-soft) 45%,transparent);}
+.mpev.urgent .mpd .d{color:var(--tint);}
 .mpd{text-align:center;line-height:1.02;}
-.mpd .m{display:block;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
-.mpd .d{display:block;font-size:20px;font-weight:900;color:var(--tint);}
-.mpmono{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff;letter-spacing:.5px;border:2px solid var(--line);}
+.mpd .m{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);}
+.mpd .d{display:block;font-size:24px;font-weight:750;letter-spacing:-.03em;color:var(--text);}
+.mpmono{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;letter-spacing:.03em;}
 .mpb{min-width:0;}
-.mpb .org{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-/* 1 seule ligne : le titre complet reste dans l'attribut title + sur la page de l'avis.
-   2 lignes doublaient la hauteur de chaque carte pour un objet de marche souvent tres long. */
-.mpb h3{font-size:14.5px;font-weight:800;line-height:1.3;color:var(--text);margin:1px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mpb .org{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+/* 1 seule ligne : le titre complet reste dans l'attribut title + sur la page de l'avis. */
+.mpb h3{font-size:15.5px;font-weight:600;line-height:1.3;color:var(--text);margin:2px 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .mpm{display:flex;flex-wrap:wrap;gap:6px;}
-.mpchip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line-soft);border-radius:999px;padding:3px 10px;}
+.mpchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--muted);background:var(--bg);border-radius:999px;padding:3px 10px;}
 .mpchip svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.mpchip.j{color:var(--tint);border-color:var(--tint);font-weight:900;background:var(--card);}
-.mpa{display:flex;align-items:center;gap:7px;}
-.mpbtn{font-weight:800;font-size:13px;background:var(--tint);color:var(--mk-fg);border:2px solid var(--line);border-radius:10px;padding:9px 14px;white-space:nowrap;box-shadow:var(--sh-sm);}
-.mpbtn:hover{filter:brightness(1.06);}
-.mpico{width:36px;height:36px;flex:none;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--sh-sm);font-family:inherit;}
-.mpico:hover{background:var(--tint);color:var(--mk-fg);border-color:var(--tint);}
+.mpchip.j{color:var(--tint);background:var(--tint-soft);font-weight:700;}
+.mpa{display:flex;align-items:center;gap:6px;}
+.mpbtn{display:inline-flex;align-items:center;min-height:40px;font-weight:600;font-size:13.5px;background:var(--text);color:var(--bg);border-radius:999px;padding:0 16px;white-space:nowrap;}
+.mpbtn:hover{filter:brightness(1.15);}
+.mpico{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--hair);background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;}
+.mpico:hover{background:var(--tint-soft);color:var(--tint);}
 .mpico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.mpstate{background:var(--card);border:2px dashed var(--line-soft);border-radius:14px;padding:20px;text-align:center;color:var(--muted);font-size:14px;font-weight:600;line-height:1.5;}
-.mpstate b{color:var(--text);font-weight:800;}
-.mpfoot{margin-top:11px;font-size:12px;color:var(--faint);font-weight:600;}
-/* Palier TABLETTE / fenetre etroite (560-700px) — on retire le monogramme, mais les actions
-   RESTENT EN LIGNE : a 634px il y a la place (38 date + ~420 texte + ~150 boutons).
-   L'ancien point de bascule a 700px passait les actions sur une ligne entiere des 700px
-   -> +45 px par carte pour rien (mesure 2026-07-14 : 173 px vs 103 px). */
+.mpa .sr-share.icon{width:40px;height:40px;}
+.mpstate{padding:26px;text-align:center;color:var(--muted);font-size:15px;line-height:1.5;}
+.mpstate b{color:var(--text);font-weight:600;}
+.mpfoot{margin-top:12px;font-size:12.5px;color:var(--faint);}
 @media(max-width:700px){
-  .mpev{grid-template-columns:38px 1fr auto;gap:10px;padding:9px 11px;}
+  .mpev{grid-template-columns:42px minmax(0,1fr) auto;gap:12px;padding:13px 14px;}
   .mpmono{display:none;}
-  .mpbtn{padding:7px 12px;font-size:12.5px;}
-  .mpico{width:32px;height:32px;}
 }
-/* Vrai mobile (<560px) : la, il n'y a plus la place -> les actions passent sous le texte,
-   alignees a droite et NON etirees (un CTA pleine largeur par carte, c'est un mur rouge). */
 @media(max-width:560px){
-  .mpev{grid-template-columns:38px 1fr;row-gap:7px;}
+  .mpev{grid-template-columns:42px minmax(0,1fr);row-gap:8px;}
   .mpa{grid-column:2/-1;justify-content:flex-end;}
-  .mpbtn{flex:0 0 auto;}
-  /* On REND les 36px aux icones : au doigt, 32px est trop petit (la reduction du palier
-     700px vise la souris, pas le tactile). La hauteur gagnee ailleurs le permet. */
-  .mpico{width:36px;height:36px;}
 }
 
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1080px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:36px;padding:36px 0 48px;}
+  .quick{max-width:720px;}
+  .tiles{grid-template-columns:repeat(6,minmax(0,1fr));}
+}
+@media(max-width:960px){
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .quick{max-width:520px;}
+  .menu{grid-template-columns:minmax(0,1fr);}
+  .mi:nth-last-child(2){border-bottom:1px solid var(--hair);}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:700px){
+  .feat>a{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px;}
+  .art>a{grid-template-columns:minmax(0,1fr);}
+  .art-media{min-height:200px;}
+  .art-body{padding:22px 22px 24px;}
+}
 @media(max-width:600px){
   .maxw{padding:0 18px;}
+  .hero{padding:26px 0 40px;}
+  .quick{padding:16px;border-radius:24px;}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .tile{font-size:12.5px;padding:10px;border-radius:16px;}
+  .shead .more{margin-left:0;}
+  .menu{padding:2px 14px;}
+  .mi{gap:13px;padding:14px 0;}
+  .grid{grid-template-columns:minmax(0,1fr);}
+  .shead{flex-wrap:wrap;gap:4px 16px;}
+  .dateline span:last-child{display:none;}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important;}.art>a:hover .art-media img{transform:none;}}
 </style>
 </head>
 <body>
@@ -149,115 +194,104 @@ html[data-theme="dark"] .feat-cta{color:#0f1722;}
 <div class="maxw">
 <main>
 
-  <section class="hero">
-    <h1>IA, outils numériques <span class="mk">&amp; ressources pratiques</span></h1>
-    <p class="lead">Comprendre l'IA <b>sans jargon</b>, choisir les bons outils, structurer ses usages — avec des ressources <b>gratuites</b>, la plupart tournant <b>dans votre navigateur</b> (sans compte, sans envoi de vos données).</p>
-    <div class="cta">
-      <span class="hnote">commence ici
-        <svg viewBox="0 0 62 30"><path d="M4 13 C 20 5, 40 22, 58 15"/><path d="M49 9 l10 6 -8 9"/></svg>
-      </span>
-      <a class="btn p" href="/outils/">Découvrir les outils →</a>
-      <a class="btn g" href="/outils/mediatheque-ia/">Explorer la médiathèque IA</a>
+  <div class="dateline"><span id="today">&nbsp;</span><span>Ressources gratuites · <b>sans compte</b> · vos données restent chez vous</span></div>
+
+  <section class="hero" aria-labelledby="h-hero">
+    <div>
+      <p class="kicker">IA · outils · enquêtes — depuis La Réunion</p>
+      <h1 id="h-hero">IA, outils numériques <span class="hl">&amp; ressources pratiques.</span></h1>
+      <p class="lead">Comprendre l'IA <b>sans jargon</b>, choisir les bons outils, structurer ses usages — avec des ressources <b>gratuites</b>, la plupart tournant <b>dans votre navigateur</b> (sans compte, sans envoi de vos données).</p>
+      <div class="cta">
+        <span class="hnote" aria-hidden="true">commence ici
+          <svg viewBox="0 0 62 30"><path d="M4 13 C 20 5, 40 22, 58 15"/><path d="M49 9 l10 6 -8 9"/></svg>
+        </span>
+        <a class="btn p" href="/outils/">Découvrir les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn g" href="/outils/mediatheque-ia/">Explorer la médiathèque IA</a>
+      </div>
     </div>
+
+    <nav class="quick" aria-label="Accès rapide">
+      <div class="quick-h"><p>Accès rapide</p><a href="/outils/">Tout le hub</a></div>
+      <div class="tiles">
+        <a class="tile" style="--c:var(--tl-sea)" href="/outils/diagnostic-ia-act/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Diagnostic IA Act</a>
+        <a class="tile" style="--c:var(--tl-art)" href="/outils/annuaire-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Annuaire des outils</a>
+        <a class="tile" style="--c:var(--tl-labo)" href="/outils/glossaire-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Glossaire</a>
+        <a class="tile" style="--c:var(--tl-cp)" href="/outils/observatoire-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Marchés publics IA</a>
+        <a class="tile" style="--c:var(--tl-block)" href="/outils/mediatheque-ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9z"/><path d="m14 4.6 4-.9 3.4 15.6-4 .9z"/></svg>Livres &amp; films</a>
+        <a class="tile" style="--c:var(--tl-prod)" href="/outils/MonBureauPDF/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 18h4"/></svg>Outils PDF</a>
+      </div>
+    </nav>
   </section>
 
-  <section class="section" style="--tint:var(--t-ia);--tint-soft:var(--t-ia-soft)">
+  <section class="section" style="--tint:var(--accent-ink);--tint-soft:var(--t-ia-soft)" aria-labelledby="h-une">
     <div class="feat">
-      <span class="feat-badge">Pour débuter</span>
       <a href="/outils/quiz-ia/">
-        <div class="feat-ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
-        <div class="feat-body">
-          <div class="lbl">Diagnostic IA</div>
-          <h3>Quelle IA est faite pour vous ?</h3>
+        <div class="feat-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+        <div>
+          <p class="kicker">Pour débuter · Diagnostic IA</p>
+          <h3 id="h-une">Quelle IA est faite pour vous ?</h3>
           <p>Un questionnaire simple pour identifier l'assistant IA le plus adapté à votre profil, vos usages et votre niveau.</p>
-          <span class="feat-cta">Commencer le questionnaire →</span>
         </div>
+        <span class="feat-cta">Commencer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
   </section>
 
-  <section class="section" style="--tint:var(--t-ia);--tint-soft:var(--t-ia-soft)">
-    <div class="shead"><h2>Derniers articles &amp; enquêtes</h2><span class="sc">à lire</span><a class="more" href="/articles/">Toute la rubrique →</a></div>
-    <div class="grid">
-      <div class="card wide art"><a href="/articles/quand-l-ia-chante-en-creole/">
-        <div class="art-media"><img src="/articles/quand-l-ia-chante-en-creole/og-musique-ia.jpg" alt="Un tambour roulèr et un kayamb réunionnais mêlés à des notes et des données numériques" loading="lazy" width="1200" height="630"></div>
-        <div class="art-body">
-          <div class="lbl">Enquête · Culture &amp; IA</div>
-          <h3>Quand l'IA chante en créole</h3>
-          <p>Séga et maloya générés par IA à La Réunion : créateurs, chiffres, droit, culture. La vraie question n'est pas « pour ou contre l'IA », mais : où est passé l'humain ?</p>
-          <div class="meta">4 juillet 2026 · lecture ~10 min</div>
-          <span class="go">Lire l'article →</span>
-        </div>
-      </a></div>
-    </div>
+  <section class="section" style="--tint:var(--accent-ink);--tint-soft:var(--t-ia-soft)" aria-labelledby="h-art">
+    <div class="shead"><div><p class="kicker">À lire</p><h2 id="h-art">Derniers articles &amp; enquêtes</h2></div><a class="more" href="/articles/">Toute la rubrique <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="art"><a href="/articles/quand-l-ia-chante-en-creole/">
+      <div class="art-media"><img src="/articles/quand-l-ia-chante-en-creole/og-musique-ia.jpg" alt="Un tambour roulèr et un kayamb réunionnais mêlés à des notes et des données numériques" loading="lazy" width="1200" height="630"></div>
+      <div class="art-body">
+        <p class="kicker">Enquête · Culture &amp; IA</p>
+        <h3>Quand l'IA chante en créole</h3>
+        <p>Séga et maloya générés par IA à La Réunion : créateurs, chiffres, droit, culture. La vraie question n'est pas « pour ou contre l'IA », mais : où est passé l'humain ?</p>
+        <div class="art-meta"><span>4 juillet 2026</span><span>lecture ~10 min</span><b>Lire l'article →</b></div>
+      </div>
+    </a></div>
   </section>
 
-  <section class="section" style="--tint:var(--t-cp);--tint-soft:var(--t-cp-soft)">
-    <div class="shead"><h2>Marchés publics IA</h2><span class="sc">consultations en cours</span><a class="more" href="/outils/observatoire-ia/">L'observatoire →</a></div>
+  <section class="section" style="--tint:var(--t-cp);--tint-soft:var(--t-cp-soft)" aria-labelledby="h-mp">
+    <div class="shead"><div><p class="kicker">Consultations en cours</p><h2 id="h-mp">Marchés publics IA</h2></div><a class="more" href="/outils/observatoire-ia/">L'observatoire <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="mpcal" id="mpCal"><div class="mpstate">Chargement des consultations…</div></div>
     <p class="mpfoot" id="mpFoot"></p>
   </section>
 
-  <section class="section" style="--tint:var(--t-ia);--tint-soft:var(--t-ia-soft)">
-    <div class="shead"><h2>Ressources IA essentielles</h2><span class="sc">comprendre &amp; apprendre</span><a class="more" href="/outils/">Tout voir →</a></div>
-    <div class="grid">
-      <div class="card"><a href="/outils/diagnostic-ia-act/">
-        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16 8 10.5 10.5 8 16 13.5 13.5"/></svg></div>
-        <div class="lbl">Diagnostic</div><h3>Aux commandes : diagnostic IA Act</h3>
-        <p>Un auto-diagnostic gratuit pour situer votre exposition à l'AI Act et votre maîtrise — matrice, radar et export, sans jargon.</p>
-        <span class="go">Faire le diagnostic →</span>
-      </a></div>
-      <div class="card"><a href="/outils/annuaire-ia/">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-        <div class="lbl">Annuaire</div><h3>Annuaire des outils IA</h3>
-        <p>Une sélection d'outils IA classés par usage et expliqués simplement, avec repères chiffrés. Sans jargon.</p>
-        <span class="go">Ouvrir l'annuaire →</span>
-      </a></div>
-      <div class="card"><a href="/outils/glossaire-ia/">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-        <div class="lbl">Glossaire</div><h3>Glossaire de l'IA</h3>
-        <p>Les mots de l'IA en clair : pour chaque terme, une analogie, pourquoi ça compte et le piège à éviter.</p>
-        <span class="go">Ouvrir le glossaire →</span>
-      </a></div>
-      <div class="card"><a href="/outils/certifications-ia/">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg></div>
-        <div class="lbl">Se former</div><h3>Certifications IA/Data gratuites</h3>
-        <p>Formations et certifications classées par domaine, avec un statut de gratuité honnête : vraiment gratuit, cours gratuit mais certif payante, conditionnel.</p>
-        <span class="go">Voir les formations →</span>
-      </a></div>
-      <div class="card"><a href="/outils/personnalites-ia/">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <div class="lbl">Qui est qui</div><h3>Les personnalités de l'IA</h3>
-        <p>Un who's who pour s'y retrouver : chercheurs, dirigeants, régulateurs, vulgarisateurs — classés par rôle, avec un lien vers leur profil.</p>
-        <span class="go">Voir le who's who →</span>
-      </a></div>
-      <div class="card"><a href="/outils/mediatheque-ia/">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h6v16H4z"/><path d="M10 4h6v16h-6z"/><path d="m16 4 4 .8-2.6 14.4-4-.8z"/></svg></div>
-        <div class="lbl">Médiathèque</div><h3>Livres, films &amp; séries sur l'IA</h3>
-        <p>Une sélection pour comprendre l'IA, explorer son imaginaire et ce qui se joue à l'écran — résumés, couvertures, repères.</p>
-        <span class="go">Ouvrir la médiathèque →</span>
-      </a></div>
+  <section class="section" style="--tint:var(--accent-ink);--tint-soft:var(--t-ia-soft)" aria-labelledby="h-res">
+    <div class="shead"><div><p class="kicker">Comprendre &amp; apprendre</p><h2 id="h-res">Ressources IA essentielles</h2></div><a class="more" href="/outils/">Tout voir <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="menu">
+      <a class="mi" href="/outils/diagnostic-ia-act/"><span class="mi-ic" style="--c:var(--tl-sea)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16 8 10.5 10.5 8 16 13.5 13.5"/></svg></span>
+        <div><h3>Diagnostic IA Act</h3><p>Situez votre exposition à l'AI Act et votre maîtrise — matrice, radar et export.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="mi" href="/outils/annuaire-ia/"><span class="mi-ic" style="--c:var(--tl-art)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span>
+        <div><h3>Annuaire des outils IA</h3><p>Des outils classés par usage, expliqués simplement, avec repères chiffrés.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="mi" href="/outils/glossaire-ia/"><span class="mi-ic" style="--c:var(--tl-labo)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <div><h3>Glossaire de l'IA</h3><p>Les mots de l'IA en clair : une analogie, pourquoi ça compte, le piège à éviter.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="mi" href="/outils/certifications-ia/"><span class="mi-ic" style="--c:var(--tl-ia)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg></span>
+        <div><h3>Certifications IA/Data gratuites</h3><p>Formations classées par domaine, avec un statut de gratuité honnête.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="mi" href="/outils/personnalites-ia/"><span class="mi-ic" style="--c:var(--tl-cp)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <div><h3>Les personnalités de l'IA</h3><p>Chercheurs, dirigeants, régulateurs, vulgarisateurs — classés par rôle.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="mi" href="/outils/mediatheque-ia/"><span class="mi-ic" style="--c:var(--tl-block)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9z"/><path d="m14 4.6 4-.9 3.4 15.6-4 .9z"/></svg></span>
+        <div><h3>Livres, films &amp; séries sur l'IA</h3><p>Pour comprendre l'IA et son imaginaire — résumés, couvertures, repères.</p></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     </div>
   </section>
 
-  <section class="section" style="--tint:var(--t-prod);--tint-soft:var(--t-prod-soft)">
-    <div class="shead"><h2>Outils pratiques</h2><span class="sc">dans le navigateur, sans compte</span><a class="more" href="/outils/#productivite">Voir tous les outils →</a></div>
+  <section class="section" style="--tint:var(--t-prod);--tint-soft:var(--t-prod-soft)" aria-labelledby="h-out">
+    <div class="shead"><div><p class="kicker">Dans le navigateur, sans compte</p><h2 id="h-out">Outils pratiques</h2></div><a class="more" href="/outils/#productivite">Voir tous les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="grid">
       <div class="card"><a href="/outils/MD-Convert/">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h2v4M14 13l1.5 4 1.5-4"/></svg></div>
-        <div class="lbl">Outil</div><h3>MD Convert</h3>
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h2v4M14 13l1.5 4 1.5-4"/></svg></div>
+        <h3>MD Convert</h3>
         <p>Convertissez vos fichiers en Markdown en local — PDF, DOCX, images — sans rien installer ni envoyer.</p>
         <span class="go">Ouvrir l'outil →</span>
       </a></div>
       <div class="card"><a href="/outils/MonBureauPDF/">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="16" rx="2"/><path d="M8 8h5M8 12h5"/><path d="M8 21h10a2 2 0 0 0 2-2V8"/></svg></div>
-        <div class="lbl">Outil</div><h3>MonBureauPDF</h3>
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="16" rx="2"/><path d="M8 8h5M8 12h5"/><path d="M8 21h10a2 2 0 0 0 2-2V8"/></svg></div>
+        <h3>MonBureauPDF</h3>
         <p>Fusionnez, réorganisez, compressez et exportez vos PDF directement dans le navigateur — sans compte, sans upload.</p>
         <span class="go">Ouvrir l'outil →</span>
       </a></div>
       <div class="card"><a href="/outils/MonBureauRECORD/">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg></div>
-        <div class="lbl">Outil</div><h3>MonBureauRECORD</h3>
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg></div>
+        <h3>MonBureauRECORD</h3>
         <p>Enregistrez vos réunions Zoom, Teams ou Meet et obtenez un compte rendu — sans compte, sans upload, sans IA.</p>
         <span class="go">Ouvrir l'outil →</span>
       </a></div>
@@ -266,10 +300,35 @@ html[data-theme="dark"] .feat-cta{color:#0f1722;}
 
 </main>
 </div>
+<script>
+/* Couche immersive — cascade des tuiles + révélation des sections au défilement.
+   Rien ne se passe si le visiteur a demandé à réduire les animations : le contenu reste alors simplement visible. */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [].forEach.call(document.querySelectorAll('.tile'),function(t,i){t.style.setProperty('--i',i);});
+  /* On révèle toute section dont le haut est passé sous 92 % de l'écran — y compris celles
+     qu'on a sautées d'un coup (lien d'ancre, défilement rapide) : rien ne reste invisible. */
+  var todo=[].slice.call(document.querySelectorAll('.section')), tick=false;
+  function check(){
+    tick=false;
+    var lim=innerHeight*.92;
+    todo=todo.filter(function(s){if(s.getBoundingClientRect().top<lim){s.classList.add('in');return false;}return true;});
+    if(!todo.length){removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll);}
+  }
+  function onScroll(){if(!tick){tick=true;requestAnimationFrame(check);}}
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+  check();
+  document.documentElement.classList.add('fx');
+})();
+</script>
 
 <div id="sr-footer"></div>
 
 <script src="/assets/site.js?v=2026082001" defer></script>
+<script>
+/* Bandeau daté — heure de La Réunion */
+(function(){var e=document.getElementById('today');if(!e)return;try{var s=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Indian/Reunion'}).format(new Date());e.textContent=s.charAt(0).toUpperCase()+s.slice(1);}catch(x){}})();
+</script>
 <script>
 /* Widget calendrier — marchés publics IA. Source : data.json de l'observatoire (même origine).
    Se met à jour tout seul dès que ce data.json est rafraîchi ET commité (= la validation du lundi). */
