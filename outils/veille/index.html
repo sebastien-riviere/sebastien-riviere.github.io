@@ -373,8 +373,8 @@ journal:
   const csvq=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':String(v);
   const rows=r.sources.filter(x=>x.url).map(x=>[x.id,x.nom,x.type,x.url,x.rythme,"",r.excl.join(";"),"oui",x.theme,"","","",x.rythme<=24?"chaud":"tiede","rss","","a tester","questionnaire","",""].map(csvq).join(","));
   const csv=head+"\n"+rows.join("\n")+"\n";
-  const envoi=s.canal==="telegram"?[{canal:"dossier"},{canal:"telegram",chat_id:"",jeton_env:"VEILLE_TELEGRAM_JETON"}]
-    :s.canal==="mail"?[{canal:"dossier"},{canal:"mail",a:"",de:"",utilisateur:"",smtp:"",port:465,mot_de_passe_env:"VEILLE_SMTP_MDP"}]:[{canal:"dossier"}];
+  const envoi=s.canal==="telegram"?[{canal:"dossier"},{canal:"telegram",chat_id_env:"VEILLE_TELEGRAM_CHAT",jeton_env:"VEILLE_TELEGRAM_JETON"}]
+    :s.canal==="mail"?[{canal:"dossier"},{canal:"mail",a_env:"VEILLE_MAIL_A",de_env:"VEILLE_MAIL_DE",utilisateur_env:"VEILLE_MAIL_DE",smtp:"",port:465,mot_de_passe_env:"VEILLE_SMTP_MDP"}]:[{canal:"dossier"}];
   const diff=JSON.stringify({titre:(fr?"Veille — ":"Watch — ")+(s.sujet||r.name).slice(0,60),langue:LANG,fuseau:TZ,plafond_elements:r.cap,rapport_si_vide:false,
     ia:{fournisseur:"",modele:"",url:"",cle_env:"VEILLE_IA_CLE",consigne:s.sujet||""},envoi},null,2)+"\n";
   const start=fr
