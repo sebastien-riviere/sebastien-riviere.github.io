@@ -2,14 +2,15 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<link rel="canonical" href="https://sebastien-riviere.github.io/outils/achat-public/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'">
-<title>Calculateur de computation des seuils — Achat public | Sébastien Rivière</title>
-<meta name="description" content="Calculez la computation des seuils de vos marchés publics de fournitures et services : cumul par famille homogène, procédure applicable, alerte de fractionnement, reporting annuel. 100 % dans votre navigateur, sans compte, sans aucun envoi de données.">
+<title>Seuils des marchés publics : calcul et procédure — Sébastien Rivière</title>
+<meta name="description" content="Calculez la computation des seuils de vos marchés de fournitures et services : cumul par famille, procédure applicable, alerte de fractionnement.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sébastien Rivière — Outils & guides gratuits">
-<meta property="og:title" content="Computation des seuils — marchés de fournitures & services">
-<meta property="og:description" content="Cumul par famille homogène, procédure applicable, alerte de fractionnement, reporting annuel. Seuils 2026 sourcés. Web + Excel, 100 % en local.">
+<meta property="og:title" content="Seuils des marchés publics : calcul et procédure">
+<meta property="og:description" content="Calculez la computation des seuils de vos marchés de fournitures et services : cumul par famille, procédure applicable, alerte de fractionnement.">
 <meta property="og:url" content="https://sebastien-riviere.github.io/outils/achat-public/">
 <meta property="og:image" content="https://sebastien-riviere.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,8 +18,9 @@
 <meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css?v=2026120801">
-<link rel="stylesheet" href="/assets/editorial.css?v=2026120901">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120902">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
 /* Comic-lite bleu, accent famille = ROUGE commande publique */
@@ -60,10 +62,10 @@ header{padding:40px 24px 26px;max-width:1040px;width:100%;margin:0 auto;}
 .brand{display:flex;align-items:center;gap:14px;}
 .logo{flex:none;width:46px;height:46px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(30,58,82,0.22);}
 .logo img{width:34px;height:34px;object-fit:contain;display:block;}
-.name{font-family:var(--sans);font-weight:900;font-size:21px;color:var(--title);line-height:1.1;}
+.name{font-family:var(--sans);font-weight:800;font-size:21px;color:var(--title);line-height:1.1;}
 .name a{color:inherit;text-decoration:none;}
 .sub{font-family:var(--sans);font-weight:700;font-size:12px;color:var(--faint);margin-top:2px;}
-h1{font-family:var(--sans);font-weight:900;font-size:26px;color:var(--title);letter-spacing:-0.5px;margin-top:22px;line-height:1.15;}
+h1{font-family:var(--sans);font-weight:800;font-size:26px;color:var(--title);letter-spacing:-0.5px;margin-top:22px;line-height:1.15;}
 .lead{font-family:var(--serif);font-size:15px;line-height:1.65;color:var(--muted);max-width:680px;margin-top:12px;}
 .local-band{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--sans);font-weight:700;font-size:12px;color:var(--ok);background:var(--ok-soft);border:1px solid var(--border);border-radius:20px;padding:6px 13px;}
 .local-band .ic{width:14px;height:14px;}
@@ -74,7 +76,7 @@ main{flex:1;padding:18px 24px 56px;max-width:1040px;width:100%;margin:0 auto;}
 .panel{display:none;} .panel.active{display:block;animation:fade .25s ease;}
 @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px;}
-.card h2{font-family:var(--sans);font-weight:900;font-size:16px;color:var(--title);margin-bottom:4px;}
+.card h2{font-family:var(--sans);font-weight:800;font-size:16px;color:var(--title);margin-bottom:4px;}
 .card .hint{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.55;max-width:640px;}
 .row{display:flex;flex-wrap:wrap;gap:14px;}
 .field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:140px;}
@@ -92,10 +94,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-weight:700;font-size:12.5px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:6px 11px;cursor:pointer;white-space:nowrap;transition:all .12s;}
 .chip .ic{width:15px;height:15px;color:var(--faint);} .chip:hover{border-color:var(--border-hover);}
 .chip.active{background:var(--accent);color:#fff;border-color:var(--accent);} .chip.active .ic{color:#fff;}
-.chip .del{margin-left:3px;color:inherit;opacity:.55;font-weight:900;} .chip .del:hover{opacity:1;color:var(--bad);}
+.chip .del{margin-left:3px;color:inherit;opacity:.55;font-weight:800;} .chip .del:hover{opacity:1;color:var(--bad);}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:8px;}
 .kpi{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:13px 15px;}
-.kpi .v{font-family:var(--sans);font-weight:900;font-size:22px;color:var(--title);line-height:1.1;}
+.kpi .v{font-family:var(--sans);font-weight:800;font-size:22px;color:var(--title);line-height:1.1;}
 .kpi .l{font-family:var(--sans);font-weight:700;font-size:11.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.4px;margin-top:4px;}
 .kpi.alert .v{color:var(--bad);}
 .fam-card{background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:14px 16px;margin-bottom:11px;}
@@ -103,12 +105,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .fam-ic{flex:none;width:36px;height:36px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;}
 .fam-ic .ic{width:19px;height:19px;}
 .fam-name{font-family:var(--sans);font-weight:800;font-size:15px;color:var(--title);}
-.fam-cumul{font-family:var(--sans);font-weight:900;font-size:18px;color:var(--title);margin-left:auto;font-variant-numeric:tabular-nums;}
+.fam-cumul{font-family:var(--sans);font-weight:800;font-size:18px;color:var(--title);margin-left:auto;font-variant-numeric:tabular-nums;}
 .tag{display:inline-block;font-family:var(--sans);font-weight:800;font-size:11px;padding:2px 9px;border-radius:20px;white-space:nowrap;}
 .tag.ok{background:var(--ok-soft);color:var(--ok);} .tag.warn{background:var(--warn-soft);color:var(--warn);} .tag.bad{background:var(--bad-soft);color:var(--bad);} .tag.info{background:var(--accent-soft);color:var(--accent);}
 .procsel{margin-top:9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .procsel select{max-width:300px;}
-.gauge{margin-top:11px;} .gauge svg{width:100%;height:auto;display:block;} .gauge .mk{font-family:var(--sans);font-size:9.5px;font-weight:700;fill:var(--muted);} .gauge .cm{font-family:var(--sans);font-size:10.5px;font-weight:900;}
+.gauge{margin-top:11px;} .gauge svg{width:100%;height:auto;display:block;} .gauge .mk{font-family:var(--sans);font-size:9.5px;font-weight:700;fill:var(--muted);} .gauge .cm{font-family:var(--sans);font-size:10.5px;font-weight:800;}
 .alert{display:flex;gap:9px;border-radius:9px;padding:10px 13px;margin-top:10px;font-family:var(--serif);font-size:13px;line-height:1.5;border:1px solid var(--border);}
 .alert.warn{background:var(--warn-soft);} .alert.bad{background:var(--bad-soft);} .alert.note{background:var(--accent-soft);}
 .alert .ic{width:17px;height:17px;flex:none;margin-top:1px;color:var(--accent);}
@@ -117,7 +119,7 @@ th,td{border-bottom:1px solid var(--border);padding:9px 10px;text-align:left;ver
 th{color:var(--title);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.4px;}
 td{color:var(--text);} .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
 .muted{color:var(--muted);} .det{font-size:12.5px;color:var(--muted);}
-.x{cursor:pointer;color:var(--faint);font-weight:900;border:none;background:none;font-size:16px;line-height:1;padding:2px 6px;} .x:hover{color:var(--bad);}
+.x{cursor:pointer;color:var(--faint);font-weight:800;border:none;background:none;font-size:16px;line-height:1;padding:2px 6px;} .x:hover{color:var(--bad);}
 .drag{cursor:grab;color:var(--faint);user-select:none;padding:0 4px;} tr.dragging{opacity:.4;}
 details summary{cursor:pointer;font-family:var(--sans);font-weight:700;font-size:12.5px;color:var(--accent);}
 .gl{border-bottom:1px dotted var(--faint);cursor:help;}
@@ -134,7 +136,7 @@ details summary{cursor:pointer;font-family:var(--sans);font-weight:700;font-size
 .bp-card{border:1px solid var(--border);border-left:5px solid var(--accent);border-radius:11px;padding:15px 16px;background:var(--bg);}
 .bp-card.t1{border-left-color:var(--ok);} .bp-card.t2,.bp-card.t3{border-left-color:var(--warn);} .bp-card.t4{border-left-color:var(--bad);}
 .bp-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
-.bp-amt{font-family:var(--sans);font-weight:900;font-size:15px;color:var(--title);}
+.bp-amt{font-family:var(--sans);font-weight:800;font-size:15px;color:var(--title);}
 .bp-badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
 .bp-pra{font-family:var(--serif);font-size:13px;color:var(--muted);line-height:1.5;}
 .bp-ic{flex:none;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);}
@@ -162,7 +164,8 @@ footer a{color:var(--faint);text-decoration:none;} footer a:hover{color:var(--ac
 
 <div class="header-band">
   <header>
-    <h1>Computation des seuils — marchés de fournitures &amp; services</h1>
+    <p class="kicker"><a href="/marches-publics/">Marchés publics</a> · Seuils</p>
+    <h1>Seuils et procédures des marchés publics</h1>
     <p class="lead">Additionnez vos achats par <b>famille homogène</b>, et l'outil détermine la <b>procédure applicable</b>, repère les <b>approches de seuil</b> et les risques de <b>fractionnement</b>. Pour les fournitures et services — les travaux (unités fonctionnelles) ne sont pas couverts.</p>
     <span class="local-band"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 6.5 7 9 4-2.5 7-5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg> 100 % dans votre navigateur — aucune donnée n'est envoyée (aucun serveur, aucun cookie, aucun suivi)</span>
     <div style="margin-top:14px"><a class="btn" href="computation-seuils-achat-public.xlsx" download><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 4 5-4M5 21h14"/></svg>Télécharger la version Excel (hors-ligne, prête pour la BI)</a></div>
@@ -505,7 +508,7 @@ function renderResult(){
       '<div class="gauge">'+gauge(c.cumul,f)+'</div>'+al+
       '<details class="no-print" style="margin-top:8px"><summary>'+c.lignes.length+' ligne(s)</summary><table style="margin-top:6px">'+det+'</table></details></div>';
   });
-  if(famFilter==='alert'&&!shown) html='<p class="muted">Aucune famille en alerte. 👍</p>';
+  if(famFilter==='alert'&&!shown) html='<p class="muted">Aucune famille en alerte.</p>';
   el('resultZone').innerHTML=html; renderJustif(); renderReport();
 }
 function renderReport(){ var byYear={}, d0=dispense(state.params.dateRef);

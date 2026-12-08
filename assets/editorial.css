@@ -86,8 +86,8 @@ html[data-theme="dark"] .sr-ibtn.ml{color:#06231b;}
 .sr-np-head,.sr-notif+.sr-notif,.sr-np-foot{border-color:var(--hair);border-width:1px;}
 .sr-notif .dot{border:0;box-shadow:none;width:10px;height:10px;}
 
-/* Écran moyen (<1300px) : on masque la devise, puis les libellés du menu (icônes seules + infobulle native) */
-@media(max-width:1300px){ .sr-tg{display:none;} }
+/* Écran moyen (<1480px, 5 rubriques) : on masque la devise, puis les libellés du menu (icônes seules + infobulle native) */
+@media(max-width:1480px){ .sr-tg{display:none;} }
 @media(max-width:1140px) and (min-width:601px){
   .sr-mainnav a{font-size:0;gap:0;padding:11px;}
   .sr-mainnav a::before{width:20px;height:20px;}
@@ -303,3 +303,11 @@ a.obs-link:hover .obs-kpi{border-color:var(--accent);}
 .kicker a{color:var(--accent-ink);text-decoration:none;}
 .kicker a:hover{text-decoration:underline;text-underline-offset:3px;}
 .hero-badge a{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+
+/* ── En-tête des outils « Marchés publics » (.header-band) aligné sur les rubriques ── */
+.header-band .titleicon{display:none;}
+.header-band .titlewrap{display:block;}
+.header-band header h1{font-size:clamp(32px,4.2vw,50px);line-height:1.05;letter-spacing:-.035em;font-weight:800;text-wrap:balance;margin:0;}
+.header-band header .kicker{margin:0 0 10px;}
+.header-band header .lead{font-size:clamp(16px,1.5vw,18px);line-height:1.55;max-width:680px;}
+@media(max-width:600px){ .header-band header h1{font-size:clamp(28px,8vw,36px);} }
