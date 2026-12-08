@@ -2,24 +2,32 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<link rel="canonical" href="https://sebastien-riviere.github.io/guide/guide-token/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vos tokens Claude, c'est précieux — Guide par Sébastien Rivière</title>
+<title>Comprendre les tokens de Claude : guide pratique — Sébastien Rivière</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<meta name="description" content="Le guide pas à pas pour comprendre, configurer et optimiser votre usage de Claude.">
+<meta name="description" content="Ce que consomme une conversation avec Claude, et comment le régler et l&#x27;utiliser pour en faire plus avec le même forfait.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sébastien Rivière">
+<meta property="og:title" content="Comprendre les tokens de Claude : guide pratique">
+<meta property="og:description" content="Ce que consomme une conversation avec Claude, et comment le régler et l&#x27;utiliser pour en faire plus avec le même forfait.">
+<meta property="og:url" content="https://sebastien-riviere.github.io/guide/guide-token/">
+<meta property="og:image" content="https://sebastien-riviere.github.io/og.png">
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../../styles/ia-kit.css?v=2026120801">
 <link rel="stylesheet" href="/assets/site.css?v=2026120801">
-<link rel="stylesheet" href="/assets/editorial.css?v=2026120805">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120901">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
 /* --- spécifique à cette page (le reste vient de ia-kit.css) --- */
 main{flex:1;padding:14px 24px 80px;max-width:var(--wrap-read);width:100%;margin:0 auto;}
 
 /* NAV */
-nav{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--border);z-index:100;padding:0 24px;}
+/* sommaire du guide : classe dédiée, pour ne pas habiller le menu du site (balise nav aussi) */
+.guide-nav{position:relative;background:var(--card);border-bottom:1px solid var(--border);z-index:1;padding:0 24px;}
 .nav-inner{max-width:var(--wrap-read);margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:52px;gap:16px;}
 .nav-brand{font-family:var(--ui);font-weight:800;font-size:14px;color:var(--ink);white-space:nowrap;}
 .nav-links{display:flex;gap:4px;flex-wrap:wrap;}
@@ -203,7 +211,7 @@ footer.dark-footer strong{color:color-mix(in srgb,var(--code-ink) 78%,transparen
 
 <div id="sr-header" data-active="comprendre"></div>
 
-<nav>
+<nav class="guide-nav" aria-label="Sommaire du guide">
   <div class="nav-inner">
     <div class="nav-brand">Guide tokens Claude</div>
     <div class="nav-links">
@@ -219,8 +227,8 @@ footer.dark-footer strong{color:color-mix(in srgb,var(--code-ink) 78%,transparen
 
 <div class="hero">
   <div class="hero-inner fade-up">
-    <div class="hero-badge">Guide pratique · Juin 2026</div>
-    <h1>Vos tokens Claude,<br>c'est <em>précieux</em></h1>
+    <div class="hero-badge"><a href="/comprendre/">Comprendre</a> · Guide · juin 2026</div>
+    <h1>Comprendre les tokens de Claude</h1>
     <p class="hero-sub">Le guide pas à pas pour comprendre, configurer et optimiser votre usage de Claude — sans jargon, avec tout ce qu'il faut pour le faire en lisant.</p>
     <p class="hero-meta">Par Sébastien Rivière · Libre de partage</p>
   </div>

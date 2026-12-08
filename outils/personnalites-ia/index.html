@@ -2,9 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<link rel="canonical" href="https://sebastien-riviere.github.io/outils/personnalites-ia/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Personnalités de l'IA — qui est qui — Sébastien Rivière</title>
-<meta name="description" content="Un who's who des personnalités de l'intelligence artificielle — chercheurs, dirigeants, régulateurs, vulgarisateurs — classés par rôle, avec un lien vers leur profil officiel.">
+<title>Personnalités de l'IA : qui est qui — Sébastien Rivière</title>
+<meta name="description" content="Chercheurs, dirigeants, régulateurs et vulgarisateurs de l&#x27;IA, classés par rôle et par pays, avec un lien vers leur profil officiel.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sébastien Rivière">
+<meta property="og:title" content="Personnalités de l&#x27;IA : qui est qui">
+<meta property="og:description" content="Chercheurs, dirigeants, régulateurs et vulgarisateurs de l&#x27;IA, classés par rôle et par pays, avec un lien vers leur profil officiel.">
+<meta property="og:url" content="https://sebastien-riviere.github.io/outils/personnalites-ia/">
+<meta property="og:image" content="https://sebastien-riviere.github.io/og.png">
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
@@ -12,7 +19,7 @@
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../../styles/ia-kit.css?v=2026120801">
 <link rel="stylesheet" href="/assets/site.css?v=2026120801">
-<link rel="stylesheet" href="/assets/editorial.css?v=2026120805">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120901">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
 /* --- spécifique personnalites-ia (le reste vient de ia-kit.css) --- */
@@ -130,9 +137,9 @@ main{flex:1;padding:6px 24px 64px;max-width:var(--wrap-app);width:100%;margin:0 
 <div class="ia-band">
   <header class="ia-head">
     <div class="ia-hcopy">
-      <div class="ia-kicker"><svg class="ic" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg> Qui est qui · IA</div>
-      <h1 class="ia-title">Les personnalités de l'IA</h1>
-      <p class="ia-lead">Un <em>who's who</em> pour s'y retrouver dans les figures de l'intelligence artificielle&nbsp;: <strong>chercheurs, dirigeants, régulateurs, vulgarisateurs</strong>. Filtre par rôle, trie, et clique un <strong>profil officiel</strong>. Sélection curée et non exhaustive.</p>
+      <div class="ia-kicker"><a href="/comprendre/">Comprendre</a> · Personnalités</div>
+      <h1 class="ia-title">Personnalités de l'IA</h1>
+      <p class="ia-lead">Chercheurs, dirigeants, régulateurs et vulgarisateurs de l'intelligence artificielle. Filtres par rôle et par pays, lien vers chaque profil officiel. Sélection non exhaustive.</p>
       <div class="ia-stats" id="heroStats"></div>
     </div>
     <div class="ia-deco" aria-hidden="true">
@@ -249,7 +256,7 @@ function renderPaysNav(){
   const counts={}; PERS.forEach(p=>{if(p.pays)counts[p.pays]=(counts[p.pays]||0)+1;});
   const pays=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
   if(pays.length<2){nav.style.display='none';return;}
-  nav.innerHTML='<span class="filter-lbl">Pays</span><span class="chip on" data-pays="">🌍 Tous</span>'
+  nav.innerHTML='<span class="filter-lbl">Pays</span><span class="chip on" data-pays=""><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Tous</span>'
     +pays.map(p=>`<span class="chip" data-pays="${p}">${flagImg(p)}${COUNTRY[p]||p}<span class="cn">${counts[p]}</span></span>`).join('');
   nav.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{nav.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');fPays=c.dataset.pays;filter();}));
 }

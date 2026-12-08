@@ -286,3 +286,20 @@ a.obs-link:hover .obs-kpi{border-color:var(--accent);}
 .obs-table th[scope="row"],.obs-table thead th:first-child{text-align:left;font-weight:600;}
 @media(max-width:860px){ .obs-kpis{grid-template-columns:repeat(2,minmax(0,1fr));} .obs-grid{grid-template-columns:minmax(0,1fr);} }
 @media(max-width:600px){ .obs-card{padding:18px 16px;border-radius:20px;} .obs-kpi{padding:14px;} .obs-hb li{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.4em;font-size:13.5px;} }
+
+/* ── En-tête des pages outils (ia-kit) aligné sur les pages de rubrique ──
+   Plus de « carte » encadrée : titre éditorial posé sur le fond, comme .page-hero.
+   L'illustration .ia-deco est masquée : sans cadre, elle flottait seule.      */
+.ia-band{padding:0 0 4px;}
+.ia-head{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;padding:34px 24px 22px;}
+.ia-kicker{font-size:12.5px;letter-spacing:.09em;color:var(--muted);}
+.ia-kicker a{color:var(--accent-ink);text-decoration:none;}
+.ia-kicker a:hover{text-decoration:underline;text-underline-offset:3px;}
+.ia-kicker .ic{display:none;}
+.ia-title{font-size:clamp(34px,4.6vw,54px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin-top:10px;text-wrap:balance;}
+.ia-lead{font-size:clamp(16.5px,1.6vw,19px);line-height:1.55;max-width:640px;margin-top:14px;}
+.ia-deco{display:none;} .ia-head:has(.ia-deco){display:block;}
+@media(max-width:600px){ .ia-head{padding:22px 20px 12px;} .ia-title{font-size:clamp(30px,8.4vw,38px);} }
+.kicker a{color:var(--accent-ink);text-decoration:none;}
+.kicker a:hover{text-decoration:underline;text-underline-offset:3px;}
+.hero-badge a{color:#fff;text-decoration:underline;text-underline-offset:3px;}
