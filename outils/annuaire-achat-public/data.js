@@ -201,7 +201,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "DECP — Données essentielles de la commande publique",
-   "url": "https://www.data.gouv.fr/fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/",
+   "url": "https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides",
    "url_confiance": "ok",
    "famille": "opendata",
    "type_acteur": "institution",
@@ -472,7 +472,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "MARCO (Agysoft)",
-   "url": "https://www.agysoft.fr/marcoweb",
+   "url": "https://marco.agysoft.fr/",
    "url_confiance": "ok",
    "famille": "plateforme",
    "type_acteur": "editeur",
@@ -517,7 +517,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "Oxalys",
-   "url": "https://www.oxalys.fr/digitalisation-achats-publics/",
+   "url": "https://www.oxalys.fr/plateforme-achats-publics/",
    "url_confiance": "ok",
    "famille": "plateforme",
    "type_acteur": "editeur",
@@ -782,7 +782,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "Contrats Publics (Le Moniteur Juris)",
-   "url": "https://boutique.lemoniteur.fr/contrats-publics-revue.html",
+   "url": "https://boutique.lemoniteur.fr/store/page/103/contrats-publics",
    "url_confiance": "ok",
    "famille": "presse",
    "type_acteur": "media",
@@ -866,7 +866,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "Légibase Marchés publics",
-   "url": "https://marches-publics.legibase.fr/actualites/newsletter",
+   "url": "https://commande-publique.collectivites.legibase.fr/actualites/newsletter",
    "url_confiance": "ok",
    "famille": "presse",
    "type_acteur": "media",
@@ -1288,7 +1288,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "Alsace Marchés Publics (DEMAT-AMPA)",
-   "url": "https://alsacemarchespublics.eu",
+   "url": "https://www.alsacemarchespublics.eu/",
    "url_confiance": "ok",
    "famille": "plateforme",
    "type_acteur": "plateforme",
@@ -1357,7 +1357,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "MPE76 — Marchés Publics Électroniques Seine-Maritime",
-   "url": "https://www.mpe76.fr",
+   "url": "https://www.mpe76.fr/accueil.htm",
    "url_confiance": "ok",
    "famille": "plateforme",
    "type_acteur": "plateforme",
@@ -1426,7 +1426,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "Bordeaux Métropole — Portail des marchés publics",
-   "url": "https://marchespublics-ant.bordeaux-metropole.fr",
+   "url": "https://marchespublics.bordeaux-metropole.fr/accueil.htm",
    "url_confiance": "ok",
    "famille": "plateforme",
    "type_acteur": "plateforme",
@@ -1893,7 +1893,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "Région Guadeloupe — Marchés publics",
-   "url": "https://www.regionguadeloupe.fr/les-aides-les-services/les-e-services/marches-publics/",
+   "url": "https://www.eguadeloupe.com/",
    "url_confiance": "ok",
    "famille": "institution",
    "type_acteur": "institution",
@@ -2114,7 +2114,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "Département de Mayotte — Marchés publics",
-   "url": "https://www.mayotte.fr/services-en-ligne/au-quotidien/marches-publics",
+   "url": "https://www.mayotte.fr/services-en-ligne/opportunites/marches-publics",
    "url_confiance": "ok",
    "famille": "institution",
    "type_acteur": "institution",
@@ -2284,7 +2284,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "EDF (Portail Achats)",
-   "url": "https://portail-achats.edf.com/",
+   "url": "https://pha2.edf.com",
    "url_confiance": "ok",
    "famille": "acheteur",
    "type_acteur": "acheteur",
@@ -2347,7 +2347,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "CDC Habitat (Portail des marchés)",
-   "url": "https://cdc-ha.cdc-habitat.fr/",
+   "url": "https://www.achatpublic.com/",
    "url_confiance": "ok",
    "famille": "acheteur",
    "type_acteur": "acheteur",
@@ -2494,7 +2494,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "Aéroport de La Réunion Roland Garros",
-   "url": "https://marchespublics.reunion.aeroport.fr/",
+   "url": "https://www.marches-securises.fr/perso/AR-Roland-Garros_974",
    "url_confiance": "ok",
    "famille": "acheteur",
    "type_acteur": "acheteur",
@@ -2647,7 +2647,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "Parme Avocats",
-   "url": "https://parme-avocats.com/expertise/commande-publique-et-contrats-publics/",
+   "url": "https://www.parme-avocats.com/expertises",
    "url_confiance": "ok",
    "famille": "expert",
    "type_acteur": "cabinet",
@@ -2757,7 +2757,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "Goutal, Alibert & Associés",
-   "url": "https://www.goutal-alibert.net/publications/",
+   "url": "https://www.goutal-alibert.net/",
    "url_confiance": "ok",
    "famille": "expert",
    "type_acteur": "cabinet",
