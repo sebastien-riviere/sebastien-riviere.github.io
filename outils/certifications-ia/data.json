@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-04",
+ "maj": "2026-12-08",
  "cats": [
   [
    "fondamentaux",
@@ -48,16 +48,16 @@
    "org": "Anthropic (Pearson VUE)",
    "cat": "genai",
    "grat": "conditionnel",
-   "cout": "99$/tentative (0 pour Claude Partner Network)",
+   "cout": "Prix affiché à la réservation (non publié)",
    "duree": "Examen 120 min · prépa 4-6 sem",
    "format": "Examen proctoré en ligne",
    "reco": "1re certification officielle Anthropic",
-   "elig": "Gaté Claude Partner Network ; accès public annoncé sans date",
+   "elig": "Réservé aux organisations du Claude Partner Network ; inscription via Anthropic Partner Academy puis Pearson VUE",
    "lang": "EN",
    "niv": "intermédiaire",
    "u": "https://www.pearsonvue.com/us/en/anthropic.html",
    "note": "Pas librement accessible au grand public aujourd'hui. Gratuit via le Claude Partner Network (5000 premières tentatives). Timing conseillé : après la certif Alyra. | MAJ 11/09/2026 : programme à 4 examens (CCAO-F, CCDV-F, CCAR-F, CCAR-P) selon Pearson VUE (page à jour 24/08/2026) ; code officiel de l'Architect = CCAR-F (pas CCA-F) ; accès toujours réservé au Claude Partner Network ; prix 99-175 $ vus seulement sur sites tiers, à recouper.",
-   "verif": "2026-09-11"
+   "verif": "2026-12-08"
   },
   {
    "n": "Elements of AI — Introduction à l'IA",
@@ -73,23 +73,23 @@
    "niv": "débutant",
    "u": "https://course.elementsofai.com/fr/",
    "note": "Le vrai gratuit de référence : cours ET certificat gratuits, version française complète et officielle. Socle idéal de culture IA.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "Elements of AI — Building AI",
    "org": "University of Helsinki + MinnaLearn/Reaktor",
    "cat": "ml",
-   "grat": "vrai-gratuit",
-   "cout": "0",
+   "grat": "audit",
+   "cout": "0 (cours) ; certificat 50 € TTC",
    "duree": "~50h",
    "format": "théorie + exercices de programmation (3 niveaux)",
-   "reco": "Certificat gratuit",
+   "reco": "Certificat partageable payant (50 €)",
    "elig": "Ouvert à tous ; bases de Python recommandées",
    "lang": "EN",
    "niv": "intermédiaire",
    "u": "https://buildingai.elementsofai.com/",
    "note": "Suite de « Introduction à l'IA ». Gratuité de la série confirmée ; interface surtout anglophone (pas de version FR confirmée).",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "Kaggle Learn (micro-cours)",
@@ -105,7 +105,7 @@
    "niv": "débutant",
    "u": "https://www.kaggle.com/learn",
    "note": "Une dizaine de micro-cours (Intro ML, Pandas, Data Viz, Feature Engineering…) tous gratuits, certificat inclus. Très pratique, « mains dans le code ».",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "Hugging Face — LLM Course",
@@ -143,17 +143,17 @@
    "n": "Hugging Face — AI Agents Course",
    "org": "Hugging Face",
    "cat": "genai",
-   "grat": "sans-certif",
+   "grat": "vrai-gratuit",
    "cout": "0",
    "duree": "plusieurs unités",
    "format": "texte + notebooks + projet final",
-   "reco": "Certificat de complétion (modalités à confirmer)",
+   "reco": "Certificat gratuit, sans date limite (unité 1 + devoir + défi final)",
    "elig": "Ouvert à tous ; Python requis",
    "lang": "EN",
    "niv": "intermédiaire",
    "u": "https://huggingface.co/learn/agents-course",
    "note": "Cours gratuit confirmé ; modalités exactes du certificat non vérifiées. Sujet très aligné conseil IA (les agents = tendance forte).",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "fast.ai — Practical Deep Learning for Coders",
@@ -217,7 +217,7 @@
    "niv": "débutant",
    "u": "https://skillsbuild.org/adult-learners/explore-learning/artificial-intelligence",
    "note": "Accès gratuit confirmé + badge Credly vérifiable — l'un des rares « vrai-gratuit » avec le badge d'un grand éditeur. Interface anglophone.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "IBM Cognitive Class",
@@ -233,7 +233,7 @@
    "niv": "débutant",
    "u": "https://cognitiveclass.ai/courses",
    "note": "Plateforme gratuite (Python for Data Science, ML with Python, Agentic AI…). Nuance : le badge n'est pas délivré pour TOUS les cours — à vérifier au cas par cas.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "DataCamp Donates",
@@ -275,29 +275,29 @@
    "cout": "0",
    "duree": "à son rythme (session jusqu'au 31/12/2026)",
    "format": "vidéos + activités",
-   "reco": "Attestation de suivi FUN gratuite",
+   "reco": "Open Badge sur demande (score global ≥ 50 %)",
    "elig": "Ouvert à tous (7 à 107 ans), sans prérequis",
    "lang": "FR",
    "niv": "débutant",
    "u": "https://www.fun-mooc.fr/fr/cours/lintelligence-artificielle-avec-intelligence/",
    "note": "MOOC citoyen français, idéal vulgarisation. Attestation de suivi gratuite (un certificat institutionnel surveillé serait payant, non proposé ici).",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "DeepLearning.AI — Short Courses",
    "org": "DeepLearning.AI (Andrew Ng)",
    "cat": "genai",
-   "grat": "vrai-gratuit",
-   "cout": "0",
+   "grat": "conditionnel",
+   "cout": "0 (cours, pendant la bêta) ; certificat réservé à l'offre Pro",
    "duree": "~1-2h par cours",
    "format": "vidéos + notebooks Jupyter",
-   "reco": "Certificat de complétion gratuit",
+   "reco": "Cours gratuits (bêta) ; certificat réservé à l'offre payante Pro",
    "elig": "Ouvert à tous (compte gratuit)",
    "lang": "EN",
    "niv": "débutant",
    "u": "https://www.deeplearning.ai/courses/",
    "note": "Les short courses (learn.deeplearning.ai) sont 100 % gratuits (sans CB, certificat inclus), co-produits avec OpenAI/Anthropic/LangChain/Google. À ne pas confondre avec les spécialisations Coursera, payantes.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "Machine Learning Specialization",
@@ -313,10 +313,10 @@
    "niv": "débutant",
    "u": "https://www.coursera.org/specializations/machine-learning-introduction",
    "note": "Référence pédagogique (Andrew Ng) mais NON auditable gratuitement (la FAQ le dit). Seul chemin 0€ = aide financière.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
-   "n": "Azure AI Fundamentals (AI-900 / AI-901)",
+   "n": "Azure AI Fundamentals (AI-901)",
    "org": "Microsoft",
    "cat": "fondamentaux",
    "grat": "audit",
@@ -329,7 +329,7 @@
    "niv": "débutant",
    "u": "https://learn.microsoft.com/fr-fr/credentials/certifications/azure-ai-fundamentals/",
    "note": "La FORMATION Microsoft Learn est gratuite, mais la CERTIFICATION exige l'examen payant (~99$). Depuis 2026 l'examen migre vers le code AI-901. Réductions/vouchers existants.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "Google Cloud Skills Boost",
@@ -361,7 +361,7 @@
    "niv": "débutant",
    "u": "https://skillbuilder.aws/",
    "note": "220+ cours IA gratuits et quelques badges gratuits (Cloud Quest GenAI Practitioner). Les labs avancés et les vraies certifications AWS restent payants.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "CS50's Introduction to AI with Python",
@@ -377,7 +377,7 @@
    "niv": "intermédiaire",
    "u": "https://cs50.harvard.edu/ai/",
    "note": "Contenu auditable gratuitement. Le certificat edX coûte 299$, MAIS Harvard délivre un certificat CS50 GRATUIT via son propre site — le vrai chemin gratuit certifiant.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "Great Learning Academy — cours IA/ML",
@@ -393,14 +393,14 @@
    "niv": "débutant",
    "u": "https://www.mygreatlearning.com/ai/free-courses",
    "note": "1500+ cours gratuits. Nuance : certaines fiches facturent des frais « non remboursables » pour OBTENIR le certificat. Vérifier la mention sur chaque cours.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "Simplilearn SkillUp — cours IA/ML",
    "org": "Simplilearn",
    "cat": "ml",
    "grat": "conditionnel",
-   "cout": "0 (3 premiers cours gratuits)",
+   "cout": "0 ; accès 90 jours après inscription, sans carte bancaire",
    "duree": "2-8h par cours",
    "format": "vidéos auto-rythmées",
    "reco": "Certificat SkillUp téléchargeable",
@@ -409,7 +409,7 @@
    "niv": "débutant",
    "u": "https://www.simplilearn.com/skillup-free-online-courses",
    "note": "Cours + certificat gratuits sans CB. Nuance : « les 3 premiers cours gratuits » — au-delà, pousse vers des bootcamps payants.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "Introduction to Machine Learning (MIT 6.036)",
@@ -432,7 +432,7 @@
    "org": "Stanford University",
    "cat": "ml",
    "grat": "audit",
-   "cout": "0 (matériel libre) ; version créditée payante",
+   "cout": "0 (supports en ligne) ; version créditée Stanford 6 488 $",
    "duree": "self-paced (~10-12 sem)",
    "format": "vidéos (YouTube) + notes + problem sets",
    "reco": "Aucune en accès libre (crédit Stanford payant)",
@@ -441,7 +441,7 @@
    "niv": "avancé",
    "u": "https://online.stanford.edu/courses/cs229-machine-learning",
    "note": "Vidéos et notes accessibles gratuitement (référence académique du ML). Aucun certificat en accès libre : seule la version créditée Stanford Online est certifiante et payante.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "FIDLE — Introduction au Deep Learning",
@@ -471,9 +471,9 @@
    "elig": "Tous, sans prérequis",
    "lang": "FR",
    "niv": "débutant",
-   "u": "https://openclassrooms.com/fr/courses/6417031-objectif-ia-initiez-vous-a-l-intelligence-artificielle",
+   "u": "https://openclassrooms.edu/fr/courses/6417031-objectif-ia-initiez-vous-a-l-intelligence-artificielle",
    "note": "Cours confirmé gratuit et en libre accès (FR, 6h). ⚠️ L'attestation LinkedIn est annoncée gratuite par des sources tierces mais non confirmée sur la page officielle (OpenClassrooms réserve certaines certifs au Premium) — à vérifier après connexion.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "Pratiquer l'IA utile",
@@ -492,20 +492,20 @@
    "verif": "2026-07-09"
   },
   {
-   "n": "Anthropic Academy — parcours Claude",
+   "n": "Claude Academy (Anthropic)",
    "org": "Anthropic",
    "cat": "genai",
    "grat": "vrai-gratuit",
    "cout": "0",
    "duree": "~19 cours courts (30 min à quelques heures)",
    "format": "Vidéos + quiz en ligne",
-   "reco": "Certificat de complétion par cours (partageable LinkedIn)",
+   "reco": "Badge de complétion par cours",
    "elig": "Tous — un email suffit, ni compte Claude ni carte bancaire",
    "lang": "EN",
    "niv": "débutant",
-   "u": "https://anthropic.skilljar.com/",
+   "u": "https://academy.claude.com/",
    "note": "100 % gratuit (email suffit), certificat de complétion gratuit par cours. Catalogue : Claude 101, AI Fluency, MCP, Claude Code, subagents, API… Contenu en anglais uniquement. À distinguer de la certif payante Claude Certified Architect. | MAJ 11/09/2026 (garde, post A. Zeitoun) : catalogue vérifié à 22 cours, dont Introduction to Claude Cowork, Claude Code 101, AI Fluency for Small Businesses ; gratuité non reconfirmée sur la page catalogue ce jour.",
-   "verif": "2026-09-11"
+   "verif": "2026-12-08"
   },
   {
    "n": "Generative AI for Beginners",
@@ -556,22 +556,6 @@
    "verif": "2026-07-09"
   },
   {
-   "n": "Ethics in AI and Data Science (LFS112)",
-   "org": "The Linux Foundation",
-   "cat": "ethique",
-   "grat": "vrai-gratuit",
-   "cout": "0",
-   "duree": "~1 à 2h",
-   "format": "Cours en ligne (portail LF) + quiz",
-   "reco": "Certificat de complétion + badge numérique (gratuits)",
-   "elig": "Tous",
-   "lang": "EN",
-   "niv": "débutant",
-   "u": "https://trainingportal.linuxfoundation.org/courses/ethics-in-ai-and-data-science-lfs112",
-   "note": "Cours d'intro gratuit de la Linux Foundation (les cours « 100-level » LF sont gratuits, certificat de complétion + badge inclus ; seuls les examens de certification sont payants). Anglais. Durée/certificat à reconfirmer sur le portail.",
-   "verif": "2026-07-09"
-  },
-  {
    "n": "OpenAI Academy",
    "org": "OpenAI",
    "cat": "genai",
@@ -585,7 +569,7 @@
    "niv": "débutant",
    "u": "https://academy.openai.com/",
    "note": "Gratuit (0€), certificat de complétion gratuit ; nécessite un compte ChatGPT. Contenu surtout en anglais. À ne pas confondre avec les « OpenAI Certifications », distinctes et payantes.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-08"
   },
   {
    "n": "Google Prompting Essentials",
@@ -604,7 +588,7 @@
    "verif": "2026-07-09"
   },
   {
-   "n": "Generative AI for Educators",
+   "n": "Generative AI for Educators with Gemini",
    "org": "Google (Grow with Google)",
    "cat": "genai",
    "grat": "vrai-gratuit",
@@ -612,12 +596,12 @@
    "duree": "~2h",
    "format": "cours en ligne (vidéos + activités)",
    "reco": "Certificat de complétion gratuit",
-   "elig": "Tous (conçu pour enseignants)",
+   "elig": "Enseignants ; en anglais",
    "lang": "EN",
    "niv": "débutant",
    "u": "https://grow.google/ai-for-educators/",
    "note": "Vraiment gratuit + certificat inclus — rare cours Google 100% gratuit et certifiant (vs AI Essentials/Prompting Essentials payants via Coursera). ~2h, orienté pédagogie. Anglais uniquement. Partie du hub Google for Education/AI.",
-   "verif": "2026-07-12"
+   "verif": "2026-12-08"
   },
   {
    "n": "Initiez-vous au Machine Learning",
@@ -631,9 +615,9 @@
    "elig": "Prérequis annoncés : bases Python data science, algèbre linéaire, probas/stats",
    "lang": "FR",
    "niv": "intermédiaire",
-   "u": "https://openclassrooms.com/fr/courses/8063076-initiez-vous-au-machine-learning",
+   "u": "https://openclassrooms.edu/fr/courses/8063076-initiez-vous-au-machine-learning",
    "note": "Auteur Alexis Perrier (data science). Libre accès + 4 quiz VÉRIFIÉS sur la page officielle le 29/07/2026. ⭐ COUVRE LA GRILLE TECHNIQUE DU JURY RS5487 : P2.1 évaluation de performance (métriques), P2.3 régression logistique et CLASSIFICATION (= la famille de PrudencIA), P3 transformation des jeux de données (préparation), P4.1 amélioration du modèle (hyperparamètres — butoir 15/08), P4.2 robustesse. ⚠️ ERREURS REPÉRÉES dans le chapitre régression linéaire (lu le 29/07) : (1) compare des RMSE calculés sur des échelles de cible différentes et présente l'effet d'échelle comme une amélioration — le MAPE du même tableau montre l'inverse ; (2) le code étiquette RMSE un mean_squared_error (= MSE, racine manquante) ; (3) affirme que le MAPE est borné à 1, ce qui est faux. Cours utile mais à lire en gardant la main. ⚠️ NE PAS CONFONDRE avec l'ancien cours homonyme id 4011851 (obsolète).",
-   "verif": "2026-07-29"
+   "verif": "2026-12-08"
   },
   {
    "n": "Initiez-vous au Deep Learning",
@@ -647,12 +631,12 @@
    "elig": "Prérequis : bases en machine learning",
    "lang": "FR",
    "niv": "intermédiaire",
-   "u": "https://openclassrooms.com/fr/courses/5801891-initiez-vous-au-deep-learning",
+   "u": "https://openclassrooms.edu/fr/courses/5801891-initiez-vous-au-deep-learning",
    "note": "Auteurs Clément Chatelain et Romain Hérault, maîtres de conférences INSA Rouen Normandie — caution ACADÉMIQUE (autorité supérieure à la moyenne des MOOC). Libre accès vérifié le 29/07/2026. Contenu : neurone formel, réseaux en couches, autoencodeurs, convolutions, réseaux génératifs, puis séquences (RNN, LSTM, architectures modulaires). Utile pour la culture technique du jury (savoir situer les familles de modèles) ; NON prioritaire avant la soutenance du 03/09.",
-   "verif": "2026-07-29"
+   "verif": "2026-12-08"
   },
   {
-   "n": "Utilisez ChatGPT pour améliorer votre productivité",
+   "n": "Intégrez l'IA générative dans votre quotidien",
    "org": "OpenClassrooms",
    "cat": "genai",
    "grat": "sans-certif",
@@ -664,7 +648,8 @@
    "lang": "FR",
    "niv": "débutant",
    "u": "https://openclassrooms.com/fr/courses/8204091-utilisez-chatgpt-pour-ameliorer-votre-productivite",
-   "note": "Auteur Mathieu Nebra (co-fondateur OpenClassrooms). Licence CC BY-SA 4.0. MAJ 29/07/2025. Membre du CYCLE IA GRATUIT (3 cours, 14h). ⚠️ Niveau très en deçà de SR : valeur = support PRÊT À RECOMMANDER en formation/mission à des débutants, pas à suivre soi-même. Ancré sur GPT-4o / DALL-E 3 (écosystème 2025) : socle de méthode, pas état de l'art. Dossier local : Documents/01_PROJETS/Formation OpenClassrooms IA (PDF + liens vidéo, constitué le 29/07/2026)."
+   "note": "Auteur Mathieu Nebra (co-fondateur OpenClassrooms). Licence CC BY-SA 4.0. MAJ 29/07/2025. Membre du CYCLE IA GRATUIT (3 cours, 14h). ⚠️ Niveau très en deçà de SR : valeur = support PRÊT À RECOMMANDER en formation/mission à des débutants, pas à suivre soi-même. Ancré sur GPT-4o / DALL-E 3 (écosystème 2025) : socle de méthode, pas état de l'art. Dossier local : Documents/01_PROJETS/Formation OpenClassrooms IA (PDF + liens vidéo, constitué le 29/07/2026).",
+   "verif": "2026-12-08"
   },
   {
    "n": "Introduction to Emerging Technologies",
@@ -678,8 +663,9 @@
    "elig": "Aucun prérequis",
    "lang": "EN (pas de version FR)",
    "niv": "débutant",
-   "u": "https://openclassrooms.com/fr/courses/7727016-introduction-to-emerging-technologies",
-   "note": "Auteurs Kary Bheemaiah (CTO & Innovation, Capgemini Invent) et Mike Weston (SMTW Advisory). Licence CC BY-SA 4.0. MAJ 23/01/2025. Membre du CYCLE IA GRATUIT. ⭐ LE PLUS UTILE DES TROIS pour SR : apporte des OUTILS DE DIAGNOSTIC absents de la boîte à outils conseil — value chain mapping, Technology Readiness Level (TRL), grille d'analyse appliquée successivement à l'IA, au Web3, à la biologie de synthèse et au quantique. Croise les casquettes ia-conseil ET blockchain-web3. Dossier local : Documents/01_PROJETS/Formation OpenClassrooms IA (PDF + liens vidéo, constitué le 29/07/2026)."
+   "u": "https://openclassrooms.edu/fr/courses/7727016-introduction-to-emerging-technologies",
+   "note": "Auteurs Kary Bheemaiah (CTO & Innovation, Capgemini Invent) et Mike Weston (SMTW Advisory). Licence CC BY-SA 4.0. MAJ 23/01/2025. Membre du CYCLE IA GRATUIT. ⭐ LE PLUS UTILE DES TROIS pour SR : apporte des OUTILS DE DIAGNOSTIC absents de la boîte à outils conseil — value chain mapping, Technology Readiness Level (TRL), grille d'analyse appliquée successivement à l'IA, au Web3, à la biologie de synthèse et au quantique. Croise les casquettes ia-conseil ET blockchain-web3. Dossier local : Documents/01_PROJETS/Formation OpenClassrooms IA (PDF + liens vidéo, constitué le 29/07/2026).",
+   "verif": "2026-12-08"
   },
   {
    "n": "Découvrez les enjeux de l'IA générative pour un citoyen européen",
@@ -693,9 +679,9 @@
    "elig": "Aucun prérequis",
    "lang": "FR",
    "niv": "débutant",
-   "u": "https://openclassrooms.com/fr/courses/8531141-decouvrez-les-enjeux-de-l-ia-generative-pour-un-citoyen-europeen",
+   "u": "https://openclassrooms.edu/fr/courses/8531141-decouvrez-les-enjeux-de-l-ia-generative-pour-un-citoyen-europeen",
    "note": "Licence CC BY-SA 4.0. Libre accès vérifié le 29/07/2026. ⭐⭐ LE PLUS ALIGNÉ sur le positionnement SR : fonctionnement, usages, LIMITES et ENJEUX ÉTHIQUES de l'IA générative sous l'angle du CITOYEN EUROPÉEN. Croise ia-conseil ET assistant-juridique ; matière directe pour PrudencIA et pour le contenu. Cours très dense en vidéo (37). Dossier local : Documents/01_PROJETS/Formation OpenClassrooms IA (PDF + liens vidéo, 29/07/2026).",
-   "verif": "2026-07-29"
+   "verif": "2026-12-08"
   },
   {
    "n": "Maîtrisez l'apprentissage supervisé",
@@ -709,9 +695,9 @@
    "elig": "Niveau intermédiaire ; bases ML recommandées",
    "lang": "FR",
    "niv": "intermédiaire",
-   "u": "https://openclassrooms.com/fr/courses/8431846-maitrisez-l-apprentissage-supervise",
+   "u": "https://openclassrooms.edu/fr/courses/8431846-maitrisez-l-apprentissage-supervise",
    "note": "Licence CC BY-SA 4.0. Libre accès vérifié le 29/07/2026. ⭐⭐ LE PLUS PROCHE DE PRUDENCIA et de la grille technique du jury RS5487 : préparation et nettoyage des données, conception d'une stratégie de modélisation, test et préparation du déploiement, bases du MLOps. À traiter AVANT le cours Initiez-vous au ML pour la prépa soutenance. Dossier local : Documents/01_PROJETS/Formation OpenClassrooms IA (PDF + liens vidéo, 29/07/2026).",
-   "verif": "2026-07-29"
+   "verif": "2026-12-08"
   },
   {
    "n": "Découvrez la science des données pour les objets connectés",
@@ -725,9 +711,9 @@
    "elig": "Niveau intermédiaire",
    "lang": "FR",
    "niv": "intermédiaire",
-   "u": "https://openclassrooms.com/fr/courses/5919236-decouvrez-la-science-des-donnees-pour-les-objets-connectes",
+   "u": "https://openclassrooms.edu/fr/courses/5919236-decouvrez-la-science-des-donnees-pour-les-objets-connectes",
    "note": "Licence CC BY-SA 4.0. Libre accès vérifié le 29/07/2026. Data science appliquée à l'IoT (capteurs, séries temporelles). Utilité SECONDAIRE pour SR — à mobiliser si une mission touche capteurs/industrie/traçabilité (croise blockchain-web3 traçabilité). Dossier local : Documents/01_PROJETS/Formation OpenClassrooms IA (PDF + liens vidéo, 29/07/2026).",
-   "verif": "2026-07-29"
+   "verif": "2026-12-08"
   },
   {
    "n": "AI Agents for Beginners",
@@ -778,22 +764,6 @@
    "verif": "2026-09-01"
   },
   {
-   "n": "NVIDIA Tools for Generative AI in Digital Health",
-   "org": "NVIDIA (Deep Learning Institute)",
-   "cat": "genai",
-   "grat": "sans-certif",
-   "cout": "0",
-   "duree": "2h",
-   "format": "en ligne (autoformation, no-code)",
-   "reco": "",
-   "elig": "Grand public",
-   "lang": "EN",
-   "niv": "débutant",
-   "u": "https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-HX-03+V1",
-   "note": "Correction 01/09/2026 : code cours réel = S-HX-03 (trouvé par résolution du lien lnkd.in/gaMUhSVR), pas S-FX-12 comme le suggérait une première recherche libre (cours visiblement différent/ancien). Gratuit/2h/débutant confirmés par sources convergentes (Threads, Daidu.ai).",
-   "verif": "2026-09-01"
-  },
-  {
    "n": "Introduction to Generative AI",
    "org": "Google Cloud (Google Cloud Skills Boost)",
    "cat": "genai",
@@ -805,15 +775,16 @@
    "elig": "Ouvert à tous",
    "lang": "EN",
    "niv": "débutant",
-   "u": "https://www.cloudskillsboost.google/course_templates/536",
-   "note": "Lien réel résolu le 02/09/2026 en ouvrant le post LinkedIn de Loïc Youmba (item 3, « Magie de l'IA Google » / lnkd.in/eBQXfBe9) : titre FR sur la plateforme = « Présentation de l'IA générative ». Correspond bien au cours déjà en base sous son titre EN."
+   "u": "https://www.skills.google/course_templates/536",
+   "note": "Lien réel résolu le 02/09/2026 en ouvrant le post LinkedIn de Loïc Youmba (item 3, « Magie de l'IA Google » / lnkd.in/eBQXfBe9) : titre FR sur la plateforme = « Présentation de l'IA générative ». Correspond bien au cours déjà en base sous son titre EN.",
+   "verif": "2026-12-08"
   },
   {
    "n": "What Is Generative AI?",
    "org": "LinkedIn Learning",
    "cat": "genai",
-   "grat": "vrai-gratuit",
-   "cout": "0",
+   "grat": "conditionnel",
+   "cout": "0 pendant l'essai d'un mois, puis abonnement LinkedIn Learning",
    "duree": "1h03",
    "format": "vidéos",
    "reco": "certificat de complétion LinkedIn Learning",
@@ -821,37 +792,40 @@
    "lang": "FR (à confirmer)",
    "niv": "débutant",
    "u": "https://www.linkedin.com/learning/what-is-generative-ai",
-   "note": "Lien réel résolu le 02/09/2026 (post Loïc Youmba, item 5 « Bases de l'IA Microsoft » / lnkd.in/eYNWzXUX) : titre réel = « What Is Generative AI? » par Pinar Seyhan Demirdag, fait partie d'un Professional Certificate Microsoft sur LinkedIn Learning. Accès gaté : connexion + abonnement LinkedIn Learning (ou essai gratuit) requis pour voir le cours et le certificat."
+   "note": "Lien réel résolu le 02/09/2026 (post Loïc Youmba, item 5 « Bases de l'IA Microsoft » / lnkd.in/eYNWzXUX) : titre réel = « What Is Generative AI? » par Pinar Seyhan Demirdag, fait partie d'un Professional Certificate Microsoft sur LinkedIn Learning. Accès gaté : connexion + abonnement LinkedIn Learning (ou essai gratuit) requis pour voir le cours et le certificat.",
+   "verif": "2026-12-08"
   },
   {
    "n": "ChatGPT Prompt Engineering for Developers",
    "org": "DeepLearning.AI & OpenAI",
    "cat": "genai",
-   "grat": "vrai-gratuit",
+   "grat": "conditionnel",
    "cout": "0",
    "duree": "",
    "format": "vidéos + notebooks",
-   "reco": "certificat de complétion DeepLearning.AI",
+   "reco": "Accomplishment réservé à l'offre payante Pro (cours gratuit pendant la bêta)",
    "elig": "Développeurs / niveau intermédiaire",
    "lang": "EN",
    "niv": "intermédiaire",
    "u": "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/",
-   "note": "Lien réel résolu le 02/09/2026 (post Loïc Youmba, item 1 « Maîtrise de ChatGPT » / lnkd.in/eiRtk-6q) : titre exact = « ChatGPT Prompt Engineering for Developers » (DeepLearning.AI x OpenAI, Isa Fulford/Andrew Ng). Doute levé : ce n'est PAS un doublon générique de la ligne « DeepLearning.AI — Short Courses », c'est bien ce cours précis."
+   "note": "Lien réel résolu le 02/09/2026 (post Loïc Youmba, item 1 « Maîtrise de ChatGPT » / lnkd.in/eiRtk-6q) : titre exact = « ChatGPT Prompt Engineering for Developers » (DeepLearning.AI x OpenAI, Isa Fulford/Andrew Ng). Doute levé : ce n'est PAS un doublon générique de la ligne « DeepLearning.AI — Short Courses », c'est bien ce cours précis.",
+   "verif": "2026-12-08"
   },
   {
    "n": "Foundations of Prompt Engineering",
    "org": "AWS (AWS Skill Builder)",
    "cat": "genai",
-   "grat": "vrai-gratuit",
+   "grat": "sans-certif",
    "cout": "0",
    "duree": "",
    "format": "cours en ligne AWS Skill Builder",
-   "reco": "badge digital AWS",
+   "reco": "Badge à confirmer",
    "elig": "Ouvert à tous",
-   "lang": "EN",
+   "lang": "FR+EN",
    "niv": "débutant",
-   "u": "https://explore.skillbuilder.aws/learn/course/external/view/elearning/17763/foundations-of-prompt-engineering",
-   "note": "Lien réel résolu le 02/09/2026 (post Loïc Youmba, item 2 « Principes fondamentaux de l'ingénierie de l'incitation » / lnkd.in/dyEt4DGt)."
+   "u": "https://skillbuilder.aws/learn/VF6H4SZ1BU/foundations-of-prompt-engineering-franais/1QSP87MPHN",
+   "note": "Lien réel résolu le 02/09/2026 (post Loïc Youmba, item 2 « Principes fondamentaux de l'ingénierie de l'incitation » / lnkd.in/dyEt4DGt).",
+   "verif": "2026-12-08"
   },
   {
    "n": "Introduction to Responsible AI",
@@ -865,25 +839,25 @@
    "elig": "Ouvert à tous (compte Google Cloud Skills Boost)",
    "lang": "EN",
    "niv": "débutant",
-   "u": "https://www.cloudskillsboost.google/course_templates/554",
+   "u": "https://www.skills.google/course_templates/554",
    "note": "Vérifié 02/09/2026 : correspondance réelle identifiée pour « Google's Ethical AI », l'un des 5 titres non recoupés du post LinkedIn Loïc Youmba « top 10 cours IA gratuits 2026 » (relayé par SR le 02/09/2026). Présente les 7 principes IA de Google, gratuit, badge inclus.",
-   "verif": "2026-09-02"
+   "verif": "2026-12-08"
   },
   {
    "n": "LangChain for LLM Application Development",
    "org": "DeepLearning.AI x LangChain",
    "cat": "genai",
-   "grat": "vrai-gratuit",
+   "grat": "conditionnel",
    "cout": "0",
    "duree": "~1h",
    "format": "vidéos courtes + notebooks Jupyter",
-   "reco": "Certificat de complétion gratuit (DeepLearning.AI)",
+   "reco": "Accomplishment réservé à l'offre payante Pro (cours gratuit pendant la bêta)",
    "elig": "Ouvert à tous",
    "lang": "EN",
    "niv": "débutant",
    "u": "https://www.deeplearning.ai/short-courses/langchain-for-llm-application-development/",
    "note": "CORRECTION 02/09/2026 : la première insertion pointait par erreur vers le cours « Quickstart: LangChain Essentials » de LangChain Academy (aussi gratuit, non retiré de la base par ailleurs mais mal attribué) — en ouvrant réellement le lien du post Loïc Youmba (item 9, « Modèles de langage par LangChain » / lnkd.in/evZVJbNy), la cible exacte est ce cours DeepLearning.AI x LangChain (Harrison Chase). Corrigé pour refléter le lien réel.",
-   "verif": "2026-09-02"
+   "verif": "2026-12-08"
   },
   {
    "n": "Learn Prompting",
@@ -893,20 +867,20 @@
    "cout": "0",
    "duree": "variable (12-34 leçons selon le parcours)",
    "format": "leçons interactives + guide en ligne, communauté Discord",
-   "reco": "Pas de certificat gratuit confirmé (offre « Get Certified » distincte, tarif non vérifié)",
+   "reco": "Pas de certificat gratuit : certificat sur les cours Plus (dès 39 $/mois)",
    "elig": "Ouvert à tous",
    "lang": "EN",
    "niv": "débutant",
    "u": "https://learnprompting.org",
    "note": "Lien réel résolu le 02/09/2026 (post Loïc Youmba, item 6 « Cours d'ingénierie Avancé » / lnkd.in/eNi_YNSe). Ressource indépendante réputée (3M+ apprenants revendiqués, citée par des chercheurs IA sur X depuis 2022) — pas Coursera/edX. Couvre débutant (« Introduction to Prompt Engineering ») à avancé (« Advanced Prompt Engineering », chain-of-thought…).",
-   "verif": "2026-09-02"
+   "verif": "2026-12-08"
   },
   {
    "n": "Data Science: Building Machine Learning Models",
    "org": "Harvard University (HarvardX)",
    "cat": "ml",
    "grat": "audit",
-   "cout": "0 (audit) ; Professional Certificate payant via edX",
+   "cout": "0 (audit) ; certificat vérifié 149 $",
    "duree": "non précisée sur la page",
    "format": "vidéos + labs R",
    "reco": "Aucune en accès libre ; Professional Certificate in Data Science (edX, payant) si le parcours complet est suivi",
@@ -915,7 +889,7 @@
    "niv": "intermédiaire",
    "u": "https://pll.harvard.edu/course/data-science-building-machine-learning-models",
    "note": "Lien réel résolu le 02/09/2026 (post Loïc Youmba, item 8 « Apprentissage automatique par Harvard » / lnkd.in/eX28syMJ). Fait partie du Professional Certificate in Data Science (HarvardX/edX, Rafael Irizarry) — distinct de CS50's Introduction to AI with Python déjà en base (celui-ci = un module du parcours Data Science, construction d'un système de recommandation).",
-   "verif": "2026-09-02"
+   "verif": "2026-12-08"
   },
   {
    "n": "Claude Code: A Highly Agentic Coding Assistant",

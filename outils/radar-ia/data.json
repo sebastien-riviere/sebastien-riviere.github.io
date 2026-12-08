@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-04",
+ "maj": "2026-12-06",
  "version": 1,
  "providers": [
   {
@@ -2525,11 +2525,11 @@
     "us"
    ],
    "prix": {
-    "in": 4,
-    "out": 20,
-    "cache": 0.4,
+    "in": 5,
+    "out": 30,
+    "cache": 0.5,
     "src": "https://developers.openai.com/api/docs/pricing",
-    "le": "2026-11-04",
+    "le": "2026-12-06",
     "conf": "officiel"
    },
    "scores": {
