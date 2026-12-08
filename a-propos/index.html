@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>À propos — Sébastien Rivière</title>
 <link rel="canonical" href="https://sebastien-riviere.github.io/a-propos/">
-<meta name="description" content="Qui porte ce site, pourquoi il existe, et les expertises de fond : marchés publics, IA & conformité, blockchain & traçabilité, automatisation.">
+<meta name="description" content="Ce que contient ce site, comment il est fait (gratuit, sources citées, IA signalée) et qui l'écrit.">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Sébastien Rivière">
 <meta property="og:title" content="À propos — Sébastien Rivière">
-<meta property="og:description" content="Un espace de veille, d'outils et d'analyse autour de l'IA, de la conformité, de l'automatisation et des usages numériques professionnels.">
+<meta property="og:description" content="Ce que contient ce site, comment il est fait (gratuit, sources citées, IA signalée) et qui l'écrit.">
 <meta property="og:url" content="https://sebastien-riviere.github.io/a-propos/">
 <meta property="og:image" content="https://sebastien-riviere.github.io/og.png">
 <meta name="theme-color" content="#e9eef4" media="(prefers-color-scheme: light)">
@@ -29,10 +29,13 @@ main{flex:1;padding:40px 0 24px;}
 
 /* PAGE HEAD */
 .page-head{margin-bottom:10px;}
-.page-head .kick{font-family:'Caveat',cursive;font-size:22px;color:var(--accent-ink);}
 .page-head h1{font-weight:800;font-size:clamp(27px,4vw,38px);line-height:1.09;letter-spacing:-.5px;color:var(--text);margin-top:2px;}
 
+.page-head .lead{font-size:clamp(16.5px,1.6vw,19px);line-height:1.55;color:var(--muted);font-weight:500;margin-top:12px;max-width:640px;}
 /* BLOCKS */
+.block a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;}
+.block li a b{color:inherit;}
+.block .contact a{text-decoration:none;}
 .block{margin-top:34px;}
 .block h2{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;color:var(--text);margin-bottom:13px;letter-spacing:-.3px;}
 .block h2 .n{width:30px;height:30px;flex:none;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;box-shadow:var(--sh-sm);}
@@ -42,16 +45,6 @@ main{flex:1;padding:40px 0 24px;}
 .block ul li{position:relative;padding-left:22px;font-size:15.5px;color:var(--muted);font-weight:600;line-height:1.6;margin-bottom:9px;}
 .block ul li b{color:var(--text);font-weight:800;}
 .block ul li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent);border:1.5px solid var(--line);}
-
-/* EXPERTISES */
-.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;}
-.exp{border:2px solid var(--line);border-top:5px solid var(--c);border-radius:15px;background:var(--card);padding:20px 22px;box-shadow:var(--sh);}
-.exp .ic{width:44px;height:44px;border-radius:12px;background:var(--cs);color:var(--c);border:2px solid var(--c);display:flex;align-items:center;justify-content:center;margin-bottom:13px;}
-.exp .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.exp h3{font-weight:800;font-size:17px;color:var(--text);margin-bottom:7px;}
-.exp p{font-size:14px;color:var(--muted);font-weight:600;line-height:1.55;}
-.exp .badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:var(--c);border:2px solid var(--line);border-radius:20px;padding:3px 11px;margin-top:12px;box-shadow:var(--sh-sm);}
-html[data-theme="dark"] .exp .badge{color:#0f1722;}
 
 /* CONTACT */
 .contact{display:flex;flex-wrap:wrap;gap:13px;margin-top:8px;}
@@ -63,13 +56,9 @@ html[data-theme="dark"] .exp .badge{color:#0f1722;}
 html[data-theme="dark"] .cbtn.mail{color:#0f1722;}
 .cbtn.li{background:#0a66c2;border-color:#0a66c2;color:#fff;}
 .cbtn.li svg{fill:currentColor;stroke:none;width:19px;height:19px;}
-.linkrow{display:flex;flex-wrap:wrap;gap:11px;margin-top:14px;}
-.linkchip{font-weight:800;font-size:13.5px;color:var(--accent-ink);background:var(--accent-soft);border:2px solid var(--accent);border-radius:10px;padding:8px 14px;box-shadow:var(--sh-sm);transition:transform .1s;}
-.linkchip:active{transform:translate(1px,1px);}
 
 @media(max-width:600px){
   .maxw{padding:0 18px;}
-  .exp-grid{grid-template-columns:1fr;}
 }
 </style>
 </head>
@@ -81,62 +70,38 @@ html[data-theme="dark"] .cbtn.mail{color:#0f1722;}
 <main class="readw">
   <div class="page-head">
     <h1>À propos</h1>
+    <p class="lead">Un site pour comprendre l'IA et le numérique, choisir ses outils, et suivre ce qui se passe dans les marchés publics. Gratuit, sans compte.</p>
   </div>
 
   <div class="block">
-    <h2><span class="n">1</span>Qui suis-je&nbsp;?</h2>
-    <p>Je suis <b>Sébastien Rivière</b>, basé à La&nbsp;Réunion. Après un parcours dans la <b>commande publique</b>, je construis aujourd'hui une activité de <b>conseil en IA et transformation numérique</b>, en me formant à un niveau <b>certifiant</b> (Consulting IA notamment).</p>
-    <p>Ce site est mon <b>atelier</b> : j'y publie les <b>outils</b> que je fabrique pour mon propre usage et celui des organisations que j'accompagne, les <b>ressources</b> que je capitalise, et les <b>analyses</b> qui en découlent.</p>
-  </div>
-
-  <div class="block">
-    <h2><span class="n">2</span>Pourquoi ce site&nbsp;?</h2>
-    <p>Parce que l'IA et le numérique avancent vite, souvent dans le jargon et la survente. Mon parti pris : des ressources <b>concrètes, sourcées et vulgarisées</b>, qui aident à <b>comprendre</b>, à <b>choisir</b> et à <b>agir</b> — plutôt qu'à impressionner.</p>
-    <p>Tout est <b>gratuit</b>, la plupart des outils tournent <b>en local</b> dans votre navigateur (sans compte, sans installation, sans envoi de vos données).</p>
-  </div>
-
-  <div class="block">
-    <h2><span class="n">3</span>Ce que vous trouverez ici</h2>
+    <h2><span class="n">1</span>Ce qu'on trouve ici</h2>
     <ul>
-      <li><b>Des outils</b> pratiques&nbsp;: diagnostic IA, productivité (PDF, Markdown, comptes rendus), commande publique, fiscalité crypto.</li>
-      <li><b>Une médiathèque IA</b>&nbsp;: livres, films, séries et documentaires pour comprendre et explorer l'imaginaire de l'IA.</li>
-      <li><b>Des ressources de référence</b>&nbsp;: annuaire d'outils IA, glossaire pédagogique, guides pour bien utiliser les assistants.</li>
-      <li><b>Des enquêtes</b>&nbsp;: analyses, décryptages et dossiers autour de l'IA, des outils et de la conformité.</li>
+      <li><a href="/comprendre/"><b>Comprendre</b></a>&nbsp;: glossaire, guides, médiathèque, personnalités et formations pour s'y retrouver dans l'IA.</li>
+      <li><a href="/choisir/"><b>Choisir</b></a>&nbsp;: annuaire des outils IA, radar, quiz et diagnostic AI&nbsp;Act.</li>
+      <li><a href="/creations/"><b>Créations</b></a>&nbsp;: des outils pratiques (PDF, Markdown, comptes rendus de réunion, veille) qui tournent dans le navigateur.</li>
+      <li><a href="/marches-publics/"><b>Marchés publics</b></a>&nbsp;: l'observatoire des marchés IA et numériques, et des outils pour l'achat public.</li>
+      <li><a href="/articles/"><b>Enquêtes</b></a>&nbsp;: des sujets traités à fond, sourcés et datés.</li>
     </ul>
   </div>
 
   <div class="block">
-    <h2><span class="n">4</span>Expertises &amp; parcours</h2>
-    <div class="exp-grid">
-      <div class="exp" style="--c:var(--t-cp);--cs:var(--t-cp-soft)">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M6 7h12M6 7l-3 6a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z"/></svg></div>
-        <h3>Marchés publics</h3>
-        <p>Expérience en commande publique, achats, procédures, analyse des besoins, sécurisation contractuelle et pilotage opérationnel.</p>
-        <span class="badge">Expertise initiale</span>
-      </div>
-      <div class="exp" style="--c:var(--t-ia);--cs:var(--t-ia-soft)">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
-        <h3>IA / conformité</h3>
-        <p>Usages professionnels de l'intelligence artificielle, gouvernance, RGPD, AI Act et mise en conformité opérationnelle.</p>
-        <span class="badge">Valeur ajoutée</span>
-      </div>
-      <div class="exp" style="--c:var(--t-block);--cs:var(--t-block-soft)">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></div>
-        <h3>Blockchain / traçabilité</h3>
-        <p>Approche orientée preuve, traçabilité, transparence, Web3 utile, NFT utilitaires et architectures de confiance numérique.</p>
-        <span class="badge">À venir</span>
-      </div>
-      <div class="exp" style="--c:var(--t-prod);--cs:var(--t-prod-soft)">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.7 2.7-2-2z"/></svg></div>
-        <h3>Automatisation</h3>
-        <p>Assistants IA, outils no-code, workflows, tableaux de bord, structuration documentaire et productivité augmentée.</p>
-        <span class="badge">Pratique quotidienne</span>
-      </div>
-    </div>
+    <h2><span class="n">2</span>Comment c'est fait</h2>
+    <ul>
+      <li><b>Gratuit et sans compte.</b> La plupart des outils fonctionnent dans votre navigateur&nbsp;: vos fichiers ne sont envoyés nulle part.</li>
+      <li><b>Sourcé.</b> Les chiffres et les faits renvoient à leur source, avec une date.</li>
+      <li><b>L'IA est un outil, pas un auteur.</b> Les textes sont écrits et vérifiés par un humain&nbsp;; ce qui est généré par une IA est signalé là où il apparaît. Détails dans la <a href="/mentions-legales/#ia">politique IA</a>.</li>
+      <li><b>Pas d'entraînement.</b> Le contenu du site ne peut pas servir à entraîner des modèles d'IA.</li>
+    </ul>
   </div>
 
   <div class="block">
-    <h2><span class="n">5</span>Contact &amp; liens utiles</h2>
+    <h2><span class="n">3</span>Qui écrit</h2>
+    <p><b>Sébastien Rivière</b>, à La&nbsp;Réunion. Un parcours dans la commande publique, d'où la rubrique Marchés publics. Le fil conducteur du site&nbsp;: apprendre, comprendre, transmettre — en rendant simple ce qui est complexe, sans le trahir.</p>
+  </div>
+
+  <div class="block">
+    <h2><span class="n">4</span>Contact</h2>
+    <p>Une erreur, une source à ajouter, une question&nbsp;: écrivez.</p>
     <div class="contact">
       <a class="cbtn mail" href="mailto:rsebastien@protonmail.com">
         <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
@@ -146,13 +111,6 @@ html[data-theme="dark"] .cbtn.mail{color:#0f1722;}
         <svg viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5zM3 9h4v12H3zM9 9h3.8v1.64h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9z"/></svg>
         LinkedIn
       </a>
-    </div>
-    <div class="linkrow">
-      <a class="linkchip" href="/comprendre/">Comprendre</a>
-      <a class="linkchip" href="/choisir/">Choisir</a>
-      <a class="linkchip" href="/creations/">Créations</a>
-      <a class="linkchip" href="/marches-publics/">Marchés publics</a>
-      <a class="linkchip" href="/articles/">Enquêtes</a>
     </div>
   </div>
 </main>
