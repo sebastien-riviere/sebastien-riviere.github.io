@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-04",
+ "maj": "2026-12-08",
  "persons": [
   {
    "n": "Yann LeCun",
@@ -46,9 +46,9 @@
   {
    "n": "Fei-Fei Li",
    "role": "recherche",
-   "org": "Stanford (HAI) / World Labs",
+   "org": "AMD / Stanford (HAI)",
    "pays": "US",
-   "bio": "Créatrice d'ImageNet, pionnière de la vision par ordinateur, voix de l'« IA centrée humain »",
+   "bio": "Créatrice d'ImageNet, pionnière de la vision par ordinateur, voix de l'« IA centrée humain » ; directrice scientifique d'AMD depuis le rachat de sa start-up World Labs (nov. 2026)",
    "u": "https://fr.wikipedia.org/wiki/Fei-Fei_Li",
    "x": "drfeifei",
    "notoriete": 3,
@@ -216,7 +216,7 @@
    "role": "entreprise",
    "org": "Google DeepMind",
    "pays": "GB",
-   "bio": "Cofondateur de DeepMind (AlphaGo, AlphaFold), prix Nobel de chimie 2024",
+   "bio": "Cofondateur de DeepMind (AlphaGo, AlphaFold), prix Nobel de chimie 2024 ; depuis août 2026, président de Google DeepMind et directeur scientifique d'Alphabet",
    "u": "https://fr.wikipedia.org/wiki/Demis_Hassabis",
    "x": "demishassabis",
    "notoriete": 3,
@@ -230,7 +230,7 @@
    "role": "entreprise",
    "org": "NVIDIA",
    "pays": "US",
-   "bio": "Cofondateur et CEO de NVIDIA, dont les puces GPU font tourner l'IA mondiale",
+   "bio": "Cofondateur de NVIDIA, dont les puces GPU font tourner l'IA mondiale ; PDG de 1993 à sa démission en novembre 2026",
    "u": "https://fr.wikipedia.org/wiki/Jensen_Huang",
    "x": "",
    "notoriete": 3,
@@ -248,10 +248,10 @@
    "u": "https://fr.wikipedia.org/wiki/Elon_Musk",
    "x": "elonmusk",
    "notoriete": 3,
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/The_White_House_-_54409525537_%28cropped%29_%28cropped%29.jpg/330px-The_White_House_-_54409525537_%28cropped%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "photo_credit": "The White House",
-   "photo_license": "Public domain",
-   "photo_src": "https://commons.wikimedia.org/wiki/File:The_White_House_-_54409525537_(cropped)_(cropped).jpg"
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg/330px-Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "Gage Skidmore",
+   "photo_license": "CC BY-SA 4.0",
+   "photo_src": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg"
   },
   {
    "n": "Mark Zuckerberg",
@@ -346,9 +346,9 @@
   {
    "n": "Clara Chappaz",
    "role": "regulation",
-   "org": "Ambassadrice au Numérique et à l'IA (FR)",
+   "org": "Présidence de la République (Élysée)",
    "pays": "FR",
-   "bio": "Ex-ministre déléguée à l'IA/Numérique, désormais ambassadrice au numérique",
+   "bio": "Ex-ministre déléguée à l'IA et au Numérique puis ambassadrice pour le numérique, désormais conseillère « attractivité, numérique et intelligence artificielle » du président de la République",
    "u": "https://fr.wikipedia.org/wiki/Clara_Chappaz",
    "x": "",
    "notoriete": 2
@@ -482,9 +482,9 @@
   {
    "n": "Andrej Karpathy",
    "role": "influence",
-   "org": "Eureka Labs (ex-OpenAI, ex-Tesla)",
+   "org": "Anthropic (ex-OpenAI, ex-Tesla ; Eureka Labs en pause)",
    "pays": "US",
-   "bio": "Ex-directeur IA de Tesla, cofondateur d'OpenAI, pédagogue star du deep learning",
+   "bio": "Ex-directeur IA de Tesla, cofondateur d'OpenAI, pédagogue star du deep learning ; a rejoint Anthropic en mai 2026 (recherche en pré-entraînement), son projet Eureka Labs étant suspendu",
    "u": "https://fr.wikipedia.org/wiki/Andrej_Karpathy",
    "x": "karpathy",
    "notoriete": 3,
@@ -852,10 +852,10 @@
    "u": "https://en.wikipedia.org/wiki/Eliezer_Yudkowsky",
    "x": "",
    "notoriete": 2,
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Eliezer_Yudkowsky%2C_Stanford_2006_%28square_crop%29.jpg/330px-Eliezer_Yudkowsky%2C_Stanford_2006_%28square_crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "photo_credit": "\"null0\"",
-   "photo_license": "CC BY-SA 2.0",
-   "photo_src": "https://commons.wikimedia.org/wiki/File:Eliezer_Yudkowsky,_Stanford_2006_(square_crop).jpg"
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Eliezer_Yudkowsky_portrait%2C_c._2023.jpg/330px-Eliezer_Yudkowsky_portrait%2C_c._2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "Not credited by the source (published in the If Anyone Builds It, Everyone Dies ",
+   "photo_license": "CC0",
+   "photo_src": "https://commons.wikimedia.org/wiki/File:Eliezer_Yudkowsky_portrait,_c._2023.jpg"
   },
   {
    "n": "Helen Toner",
@@ -1056,14 +1056,88 @@
    "photo_src": "https://commons.wikimedia.org/wiki/File:Portrait_of_Henry_Markram.jpg"
   },
   {
+   "n": "Karl Friston",
+   "role": "recherche",
+   "org": "University College London (UCL)",
+   "pays": "GB",
+   "bio": "Neuroscientifique britannique, professeur à l'University College London, connu pour le principe d'énergie libre (free energy principle) en neurosciences computationnelles.",
+   "u": "https://fr.wikipedia.org/wiki/Karl_J._Friston",
+   "x": "",
+   "notoriete": 3
+  },
+  {
+   "n": "Thomas Hartung",
+   "role": "recherche",
+   "org": "Johns Hopkins University",
+   "pays": "US",
+   "bio": "Toxicologue, professeur à la Bloomberg School of Public Health et à la Whiting School of Engineering (Johns Hopkins). Auteur principal de la Baltimore Declaration (Frontiers in Science, 28 février 2023), qui propose le terme « organoid intelligence » pour des biocalculateurs à base d'organoïdes cérébraux.",
+   "u": "https://hub.jhu.edu/2023/02/28/organoid-intelligence-biocomputers/",
+   "x": "",
+   "notoriete": 2
+  },
+  {
+   "n": "Brett Kagan",
+   "role": "recherche",
+   "org": "Cortical Labs",
+   "pays": "AU",
+   "bio": "Neuroscientifique, cofondateur de Cortical Labs (Melbourne), où il dirige la recherche. Premier auteur de l'étude DishBrain (Neuron, octobre 2022) : des neurones en culture apprennent à jouer à Pong.",
+   "u": "https://en.wikipedia.org/wiki/Cortical_Labs",
+   "x": "",
+   "notoriete": 2
+  },
+  {
+   "n": "Hon Weng Chong",
+   "role": "entreprise",
+   "org": "Cortical Labs",
+   "pays": "AU",
+   "bio": "Médecin de formation, cofondateur de Cortical Labs (Melbourne), présenté comme fondateur et CEO dans un communiqué de mars 2026. La société a lancé le CL1, présenté comme le premier ordinateur biologique commercial, en mars 2025.",
+   "u": "https://en.wikipedia.org/wiki/Cortical_Labs",
+   "x": "",
+   "notoriete": 2
+  },
+  {
+   "n": "Kyle Fish",
+   "role": "regulation",
+   "org": "Anthropic / Eleos AI",
+   "pays": "US",
+   "bio": "Chercheur en bien-être des modèles d'IA (model welfare) chez Anthropic, qu'il a rejoint fin 2024 comme premier employé dédié à ce sujet. Cofondateur d'Eleos AI Research et coauteur du rapport « Taking AI Welfare Seriously » (2024).",
+   "u": "https://arxiv.org/abs/2411.00986",
+   "x": "",
+   "notoriete": 2
+  },
+  {
+   "n": "David Chalmers",
+   "role": "recherche",
+   "org": "New York University (NYU)",
+   "pays": "US",
+   "bio": "Philosophe australien de l'esprit, professeur à New York University ; auteur de la formulation du « problème difficile de la conscience » et coauteur du rapport « Taking AI Welfare Seriously » (2024).",
+   "u": "https://fr.wikipedia.org/wiki/David_Chalmers",
+   "x": "",
+   "notoriete": 3,
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/David_chalmers.jpg/330px-David_chalmers.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "DannyGolcman",
+   "photo_license": "CC BY-SA 4.0",
+   "photo_src": "https://commons.wikimedia.org/wiki/File:David_chalmers.jpg"
+  },
+  {
    "n": "David Silver",
    "role": "recherche",
-   "org": "Google DeepMind",
+   "org": "Ineffable Intelligence (ex-Google DeepMind)",
    "pays": "GB",
-   "bio": "Architecte d'AlphaGo (projet lancé vers 2014), puis d'AlphaGo Zero et AlphaZero ; figure centrale de l'apprentissage par renforcement",
+   "bio": "Architecte d'AlphaGo (projet lancé vers 2014), puis d'AlphaGo Zero et AlphaZero ; figure centrale de l'apprentissage par renforcement, a quitté Google DeepMind début 2026 pour fonder Ineffable Intelligence",
    "u": "https://en.wikipedia.org/wiki/David_Silver_(computer_scientist)",
    "x": "",
    "notoriete": 3
+  },
+  {
+   "n": "Hubert Guillaud",
+   "role": "media",
+   "org": "Vecteur · Dans les algorithmes",
+   "pays": "FR",
+   "bio": "Journaliste et essayiste français, ancien responsable d'InternetActu.net (Fing), rédacteur en chef de la lettre Dans les algorithmes (association Vecteur). Auteur de « Les algorithmes contre la société » (La Fabrique, 2025).",
+   "u": "https://danslesalgorithmes.net/",
+   "x": "",
+   "notoriete": 2
   },
   {
    "n": "Jeremy Howard",
@@ -1078,6 +1152,34 @@
    "photo_credit": "Hr0207",
    "photo_license": "CC0",
    "photo_src": "https://commons.wikimedia.org/wiki/File:Jeremy_Howard.jpg"
+  },
+  {
+   "n": "Zvi Mowshowitz",
+   "role": "influence",
+   "org": "Don't Worry About the Vase",
+   "pays": "US",
+   "bio": "Auteur américain de la communauté rationaliste, ancien joueur professionnel de Magic: The Gathering. Publie sur Substack la lettre hebdomadaire Don't Worry About the Vase, consacrée aux développements de l'IA et à sa sûreté.",
+   "u": "https://en.wikipedia.org/wiki/Zvi_Mowshowitz",
+   "x": "",
+   "notoriete": 2,
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Zvi_Mowshowitz_playing_poker_at_Manifest_2023.jpg/330px-Zvi_Mowshowitz_playing_poker_at_Manifest_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "Nikita Sokolsky",
+   "photo_license": "CC BY-SA 4.0",
+   "photo_src": "https://commons.wikimedia.org/wiki/File:Zvi_Mowshowitz_playing_poker_at_Manifest_2023.jpg"
+  },
+  {
+   "n": "Laurent Alexandre",
+   "role": "essayiste / entrepreneur",
+   "org": "cofondateur Doctissimo ; DNA Vision",
+   "pays": "FR",
+   "bio": "Chirurgien urologue de formation, cofondateur de Doctissimo, président de DNAVision. Essayiste sur l'IA, auteur notamment de « La Guerre des intelligences » (2017) et de « Ne faites plus d'études » (2025, avec Olivier Babeau).",
+   "u": "https://fr.wikipedia.org/wiki/Laurent_Alexandre",
+   "x": "dr_l_alexandre",
+   "notoriete": 3,
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Laurent_Alexandre%2C_2014_%28cropped%29.jpg/330px-Laurent_Alexandre%2C_2014_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "Olivier EZRATTY",
+   "photo_license": "CC BY 2.0",
+   "photo_src": "https://commons.wikimedia.org/wiki/File:Laurent_Alexandre,_2014_(cropped).jpg"
   },
   {
    "n": "Maxime Fournes",
@@ -1100,6 +1202,74 @@
    "notoriete": 2
   },
   {
+   "n": "Nate B Jones",
+   "role": "influence",
+   "org": "Créateur indépendant (stratégie IA)",
+   "pays": "US",
+   "bio": "Créateur de contenu américain sur la stratégie IA en entreprise : newsletter Substack, vidéos YouTube et podcast « AI News & Strategy Daily ». Passé d'un rythme quotidien à un format hebdomadaire approfondi en juin 2026.",
+   "u": "https://natesnewsletter.substack.com/about",
+   "x": "",
+   "notoriete": 1
+  },
+  {
+   "n": "Jack Clark",
+   "role": "influence",
+   "org": "Anthropic",
+   "pays": "GB",
+   "bio": "Cofondateur d'Anthropic, où il est head of public benefit et dirige l'Anthropic Institute ; ancien directeur des politiques d'OpenAI. Auteur de la lettre Import AI.",
+   "u": "https://en.wikipedia.org/wiki/Jack_Clark_(AI_policy_expert)",
+   "x": "jackclarkSF",
+   "notoriete": 2
+  },
+  {
+   "n": "Dwarkesh Patel",
+   "role": "influence",
+   "org": "Dwarkesh Podcast",
+   "pays": "US",
+   "bio": "Podcasteur et écrivain américain, animateur du Dwarkesh Podcast (entretiens longs sur l'IA, la science et l'histoire). Coauteur en 2025 d'un livre avec Gavin Leech, tiré de ses entretiens.",
+   "u": "https://en.wikipedia.org/wiki/Dwarkesh_Patel",
+   "x": "dwarkesh_sp",
+   "notoriete": 2,
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Dwarkesh-Panel-2026.jpg/330px-Dwarkesh-Panel-2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "DwarkeshPod",
+   "photo_license": "CC BY 4.0",
+   "photo_src": "https://commons.wikimedia.org/wiki/File:Dwarkesh-Panel-2026.jpg"
+  },
+  {
+   "n": "Jeff Dean",
+   "role": "recherche",
+   "org": "Discovery Loop (ex-Google)",
+   "pays": "US",
+   "bio": "Ingénieur logiciel américain, entré chez Google en 1999 ; chief scientist de Google de 2023 à 2026, après avoir dirigé Google AI (2018-2023). Cofondateur en 2026 de Discovery Loop, start-up (public benefit corporation) visant à automatiser la recherche scientifique par l'IA.",
+   "u": "https://en.wikipedia.org/wiki/Jeff_Dean",
+   "x": "JeffDean",
+   "notoriete": 3,
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Jeff_Dean_in_2025_x.jpg/330px-Jeff_Dean_in_2025_x.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "Cmichel67",
+   "photo_license": "CC BY-SA 4.0",
+   "photo_src": "https://commons.wikimedia.org/wiki/File:Jeff_Dean_in_2025_x.jpg"
+  },
+  {
+   "n": "Sanjay Ghemawat",
+   "role": "recherche",
+   "org": "Discovery Loop (ex-Google)",
+   "pays": "US",
+   "bio": "Ingénieur logiciel américain, Senior Fellow chez Google pendant 27 ans, coauteur de systèmes distribués tels que MapReduce, Google File System, Bigtable et Spanner. Cofondateur de Discovery Loop (2026) avec Jeff Dean.",
+   "u": "https://en.wikipedia.org/wiki/Sanjay_Ghemawat",
+   "x": "",
+   "notoriete": 3
+  },
+  {
+   "n": "Koray Kavukcuoglu",
+   "role": "entreprise",
+   "org": "Google DeepMind",
+   "pays": "GB",
+   "bio": "Ancien directeur technique (CTO) de DeepMind. Depuis août 2026, SVP de Google DeepMind rattaché à Sundar Pichai, tout en restant Chief AI Architect de Google ; Demis Hassabis devient chair de GDM et Chief Scientist d'Alphabet.",
+   "u": "https://blog.google/company-news/inside-google/message-ceo/next-chapter-ai-momentum/",
+   "x": "koraykv",
+   "notoriete": 2
+  },
+  {
    "n": "Bill Gates",
    "role": "influence",
    "org": "Gates Foundation (chairman) / Breakthrough Energy — cofondateur de Microsoft",
@@ -1108,6 +1278,34 @@
    "u": "https://www.gatesnotes.com/",
    "x": "BillGates",
    "notoriete": 3
+  },
+  {
+   "n": "Karen Hao",
+   "role": "influence",
+   "org": "Journaliste indépendante (ex-MIT Technology Review, ex-Wall Street Journal)",
+   "pays": "US",
+   "bio": "Journaliste américaine, ancienne rédactrice en chef IA de MIT Technology Review et correspondante du Wall Street Journal, spécialisée dans les impacts sociaux de l'IA. Autrice d'« Empire of AI » (Penguin Press, 2025), prix National Book Critics Circle 2025 (catégorie non-fiction).",
+   "u": "https://en.wikipedia.org/wiki/Karen_Hao",
+   "x": "",
+   "notoriete": 2,
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Karen_Hao_at_author_talk_on_%22Empire_of_AI_Dreams_and_Nightmares_in_Sam_Altman%27s_OpenAI%22_at_Politics_and_Prose.jpg/330px-Karen_Hao_at_author_talk_on_%22Empire_of_AI_Dreams_and_Nightmares_in_Sam_Altman%27s_OpenAI%22_at_Politics_and_Prose.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "Sdkb",
+   "photo_license": "CC BY-SA 4.0",
+   "photo_src": "https://commons.wikimedia.org/wiki/File:Karen_Hao_at_author_talk_on_%22Empire_of_AI_Dreams_and_Nightmares_in_Sam_Altman%27s_OpenAI%22_at_Politics_and_Prose.jpg"
+  },
+  {
+   "n": "Connor Leahy",
+   "role": "regulation",
+   "org": "ControlAI (ex-Conjecture, cofondateur d'EleutherAI)",
+   "pays": "US",
+   "bio": "Chercheur germano-américain en IA, cofondateur d'EleutherAI et ancien CEO de Conjecture. Depuis mars 2026, US Director de ControlAI, qui plaide pour un moratoire sur le développement de la superintelligence ; signataire de la lettre FLI de mars 2023.",
+   "u": "https://en.wikipedia.org/wiki/Connor_Leahy",
+   "x": "NPCollapse",
+   "notoriete": 2,
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Connor_Leahy_at_Web_Summit_Rio_2026.jpg/330px-Connor_Leahy_at_Web_Summit_Rio_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "Felipe.bzra",
+   "photo_license": "CC BY-SA 4.0",
+   "photo_src": "https://commons.wikimedia.org/wiki/File:Connor_Leahy_at_Web_Summit_Rio_2026.jpg"
   },
   {
    "n": "Nate Soares",
@@ -1132,6 +1330,98 @@
    "u": "https://en.wikipedia.org/wiki/Kate_Dolan",
    "x": "",
    "notoriete": 2
+  },
+  {
+   "n": "Victoria Krakovna",
+   "role": "recherche",
+   "org": "Google DeepMind ; Future of Life Institute",
+   "pays": "",
+   "bio": "Chercheuse en sécurité de l'IA chez Google DeepMind, cofondatrice du Future of Life Institute (membre de son conseil d'administration). Tient un blog et une liste « AI Safety Resources » (mise à jour en octobre 2026).",
+   "u": "https://futureoflife.org/person/victoria-krakovna",
+   "x": "",
+   "notoriete": 2
+  },
+  {
+   "n": "Stéphane Mallard",
+   "role": "influence",
+   "org": "",
+   "pays": "FR",
+   "bio": "Conférencier et entrepreneur français, spécialiste de l'IA et de la transformation numérique. Auteur de « Disruption » (Dunod) sur l'intelligence artificielle, la fin du salariat et l'humanité augmentée.",
+   "u": "https://www.dunod.com/livres-stephane-mallard",
+   "x": "",
+   "notoriete": 0
+  },
+  {
+   "n": "Michel Lévy-Provençal",
+   "role": "entreprise",
+   "org": "Brightness",
+   "pays": "FR",
+   "bio": "Entrepreneur et ingénieur français, fondateur de TEDxParis, qui a créé en 2012 l'agence éditoriale Brightness. Publie régulièrement sur l'IA et ses usages.",
+   "u": "https://fr.wikipedia.org/wiki/Michel_Lévy-Provençal",
+   "x": "",
+   "notoriete": 0,
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Michel_Levy-Provencal_%28cropped%29.jpg/330px-Michel_Levy-Provencal_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "Olivier Ezratty",
+   "photo_license": "CC BY-SA 3.0",
+   "photo_src": "https://commons.wikimedia.org/wiki/File:Michel_Levy-Provencal_(cropped).jpg"
+  },
+  {
+   "n": "Carina Hong",
+   "role": "entreprise",
+   "org": "Axiom Math",
+   "pays": "",
+   "bio": "Fondatrice et CEO d'Axiom Math, start-up qui développe un « mathématicien IA » fondé sur des preuves formelles dans le langage Lean. Ancienne boursière Rhodes à Oxford.",
+   "u": "https://www.madrona.com/agi-needs-formal-reasoning-carina-hong-is-building-it-at-axiom/",
+   "x": "",
+   "notoriete": 0
+  },
+  {
+   "n": "Jakub Pachocki",
+   "role": "recherche",
+   "org": "OpenAI",
+   "pays": "",
+   "bio": "Informaticien polonais, directeur scientifique (Chief Scientist) d'OpenAI depuis mai 2024, où il a succédé à Ilya Sutskever ; chez OpenAI depuis 2017.",
+   "u": "https://en.wikipedia.org/wiki/Jakub_Pachocki",
+   "x": "",
+   "notoriete": 0,
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Jakub_Pachocki_in_2012_%28cropped%29.jpg/330px-Jakub_Pachocki_in_2012_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "ICPCNews",
+   "photo_license": "CC BY 2.0",
+   "photo_src": "https://commons.wikimedia.org/wiki/File:Jakub_Pachocki_in_2012_(cropped).jpg"
+  },
+  {
+   "n": "Marc Brooker",
+   "role": "entreprise",
+   "org": "AWS",
+   "pays": "",
+   "bio": "Vice-président et Distinguished Engineer chez AWS. Coauteur, avec Soonho Kong, de l'annonce du Project C2 (30 novembre 2026), qui associe LLM et preuve formelle pour détecter des bugs rares.",
+   "u": "https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss",
+   "x": "",
+   "notoriete": 0
+  },
+  {
+   "n": "Daniel Kokotajlo",
+   "role": "recherche",
+   "org": "AI Futures Project",
+   "pays": "",
+   "bio": "Chercheur en IA, membre de la division gouvernance d'OpenAI de 2022 à 2024. Dirige l'AI Futures Project et a coécrit le scénario « AI 2027 » (avril 2025).",
+   "u": "https://en.wikipedia.org/wiki/Daniel_Kokotajlo_(researcher)",
+   "x": "",
+   "notoriete": 0
+  },
+  {
+   "n": "Colette Kress",
+   "role": "entreprise",
+   "org": "Nvidia",
+   "pays": "US",
+   "bio": "Directrice financière de Nvidia depuis 2013. Nommée CEO par intérim en novembre 2026 après la démission de Jensen Huang, tout en conservant ses fonctions financières ; une recherche d'un successeur permanent est en cours.",
+   "u": "https://en.wikipedia.org/wiki/Colette_Kress",
+   "x": "",
+   "notoriete": 0,
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Colette_Kress_%281%29.png/330px-Colette_Kress_%281%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "SiliconANGLE theCUBE",
+   "photo_license": "CC BY 4.0",
+   "photo_src": "https://commons.wikimedia.org/wiki/File:Colette_Kress_(1).png"
   }
  ]
 }
