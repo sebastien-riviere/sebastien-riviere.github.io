@@ -111,7 +111,7 @@ main{flex:1;padding:26px 24px 60px;max-width:var(--wrap-read);width:100%;margin:
     <div class="ia-kicker"><a href="/choisir/">Choisir</a> · Questionnaire</div>
     <h1 class="ia-title">Quelle IA est faite pour vous ?</h1>
     <div class="ia-meta">
-      <span>À jour juin 2026</span><span>21 questions · ~5 min</span><span>Aucune donnée envoyée</span>
+      <span>À jour décembre 2026</span><span>20 questions · ~5 min</span><span>Aucune donnée envoyée</span>
     </div>
     <p class="ia-lead">Répondez spontanément, une question à la fois. En chemin, vous découvrez ce qu'une IA sait faire aujourd'hui — puis l'outil vous indique l'assistant qui vous correspond le mieux, et pourquoi.</p>
     <p class="disclaimer-lead">Outil d'introduction pour s'orienter — pas un benchmark rigoureux. Il reflète des usages courants et comporte des biais assumés ; le paysage évolue vite. Testez toujours par vous-même avant de choisir.</p>
@@ -148,65 +148,62 @@ const ICON_LEAF = `<svg class="ic-lg" viewBox="0 0 24 24"><path d="M11 20A7 7 0 
 const ICON_CHECK_SM = `<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>`;
 
 const TOOLS = {
-  chatgpt:{name:"ChatGPT Plus", base:"ChatGPT", price:"OpenAI · ~20 €/mois",
-    why:"L'IA la plus <b>polyvalente et grand public</b> : elle <b>génère elle-même des images</b>, propose un <b>mode vocal</b>, sait <b>naviguer sur le web</b> pour vous, et offre la plus grande bibliothèque d'assistants prêts à l'emploi. Le bon réflexe « un seul outil qui fait tout »."},
-  claude:{name:"Claude", base:"Claude", price:"Anthropic · ~20 €/mois",
-    why:"Le plus fort en <b>écriture et longs documents</b>, et en tête sur les <b>connecteurs</b> (Gmail, Agenda, Drive, Canva, Notion…) : il se branche à vos outils, applique vos <b>méthodes</b> (« Skills ») et <b>agit</b> pour vous. Il ne génère pas d'images lui-même (mais il pilote Canva)."},
-  gemini:{name:"Gemini Advanced", base:"Gemini", price:"Google · ~22 €/mois",
-    why:"Le choix naturel si votre quotidien est dans <b>Google</b> : intégré nativement à <b>Gmail, Docs et Sheets</b>, idéal pour la collaboration dans l'écosystème Google. Ses assistants = les « Gems »."},
-  mistral:{name:"Le Chat Pro (Mistral)", base:"Le Chat", price:"Français · ~15 €/mois",
-    why:"L'option <b>française et européenne</b> : vos données restent hébergées en Europe (le plus solide côté <b>RGPD</b>), c'est la <b>moins chère</b>, et elle gère très bien le français. Ses assistants = les « Agents »."}
+  chatgpt:{name:"ChatGPT Plus", base:"ChatGPT", price:"OpenAI · ~23 €/mois",
+    why:"L'IA la plus <b>polyvalente et grand public</b> : elle <b>génère des images</b> (ChatGPT Images), propose un <b>mode vocal en temps réel</b>, se branche à <b>Gmail, Outlook et Drive</b>, s'intègre à Word, Excel et PowerPoint, et prépare des tâches en mode <b>Work</b>. Le bon réflexe « un seul outil qui fait tout »."},
+  claude:{name:"Claude Pro", base:"Claude", price:"Anthropic · ~22 €/mois",
+    why:"Le plus fort en <b>écriture et longs documents</b>, et le plus avancé pour <b>agir à votre place</b> : avec <b>Cowork</b>, il travaille sur votre ordinateur et dans le navigateur (formulaires, tâches planifiées). Il se branche à vos outils (<b>Gmail, Agenda, Drive, Microsoft 365, Canva, Notion…</b>), applique vos <b>méthodes</b> (« Skills ») et compose slides et visuels avec <b>Claude Design</b>. Il ne crée pas de photos ni d'illustrations."},
+  gemini:{name:"Google AI Pro (Gemini)", base:"Gemini", price:"Google · ~22 €/mois",
+    why:"Le choix naturel si votre quotidien est dans <b>Google</b> : intégré nativement à <b>Gmail, Docs et Drive</b>, il <b>génère images et vidéos</b> (Nano Banana, Veo) et lit des <b>documents très longs</b>. Il apprend aussi vos méthodes (« Skills »). À savoir : ses fonctions d'agent dans Chrome ne sont pas encore proposées en France."},
+  mistral:{name:"Mistral Pro (Vibe)", base:"Mistral Vibe", price:"Français · ~18 €/mois",
+    why:"L'option <b>française et européenne</b> : une société soumise au <b>droit européen</b>, la <b>moins chère</b> des quatre, très à l'aise en français. Elle <b>génère des images</b>, apprend vos méthodes (« Skills ») et se branche à vos outils (connecteurs MCP). Pensez à couper l'entraînement sur vos données dans les réglages."}
 };
 
 const QUESTIONS = [
  {s:"Ce que vous produisez"},
  {q:"Pour vos visuels (publications, supports)…",
-  tip:"Certaines IA génèrent les images elles-mêmes ; d'autres se connectent à Canva.",
-  a:[["Je veux que l'IA crée les images elle-même",{chatgpt:3},"vous voulez que l'IA génère les images elle-même"],
-     ["Je fais mes visuels dans Canva",{claude:3},"vous créez vos visuels dans Canva"],
+  tip:"ChatGPT, Gemini et Mistral créent des images ; Claude compose plutôt des mises en page (slides, affiches) et pilote Canva.",
+  a:[["Je veux que l'IA crée les images elle-même",{chatgpt:2,gemini:2,mistral:1},"vous voulez que l'IA génère les images elle-même"],
+     ["Je fais des mises en page (slides, affiches) ou j'utilise Canva",{claude:2,chatgpt:1},"vous créez des mises en page et des visuels dans Canva"],
      ["Surtout du texte, peu d'images",{}]]},
+ {q:"Créer de courtes vidéos avec l'IA vous intéresse ?",
+  tip:"Fin 2026, seul Gemini génère des vidéos dans son abonnement grand public (OpenAI a arrêté Sora).",
+  a:[["Oui",{gemini:3},"la création de vidéos par l'IA"],["Non",{}]]},
  {q:"Écrire des contenus longs et soignés (articles, supports de formation), c'est…",
   tip:"La qualité de rédaction sur de longs textes varie d'une IA à l'autre.",
   a:[["Central dans mon travail",{claude:2},"l'écriture de contenus longs et soignés"],["De temps en temps",{}],["Pas vraiment",{}]]},
  {q:"Vous travaillez avec des documents longs (PDF, supports de dizaines de pages) ?",
   tip:"Certaines IA « tiennent » de très longs documents en mémoire mieux que d'autres.",
-  a:[["Oui, souvent",{claude:1},"le travail sur de longs documents"],["Parfois",{}],["Non",{}]]},
- {q:"Vous produisez des quizz / ateliers / contenus interactifs ?",
-  tip:"Une IA peut générer quizz et supports d'atelier en quelques secondes.",
-  a:[["Oui, régulièrement",{chatgpt:1},"la production de contenus interactifs"],["Parfois",{}],["Non",{}]]},
+  a:[["Oui, souvent",{claude:1,gemini:1},"le travail sur de longs documents"],["Parfois",{}],["Non",{}]]},
 
  {s:"Votre univers & vos connexions"},
  {q:"Votre quotidien numérique se passe surtout dans…",
-  tip:"Certaines IA sont intégrées DANS Google ; d'autres dans Microsoft ; d'autres sont indépendantes.",
+  tip:"Gemini est intégré DANS Google ; ChatGPT et Claude s'installent dans Word, Excel, PowerPoint et Outlook.",
   a:[["L'univers Google (Gmail, Docs, Sheets)",{gemini:4},"votre quotidien est dans l'univers Google"],
-     ["L'univers Microsoft (Outlook, Word)",{chatgpt:1},"votre quotidien est dans l'univers Microsoft"],
+     ["L'univers Microsoft (Outlook, Word, Excel)",{chatgpt:2,claude:2},"votre quotidien est dans l'univers Microsoft"],
      ["Un peu de tout / autre",{}]]},
  {q:"Vous collaborez à plusieurs dans des documents partagés (Google Docs/Sheets) ?",
   tip:"Le travail collaboratif en temps réel est un point fort de l'écosystème Google.",
   a:[["Oui, souvent",{gemini:3},"la collaboration dans des documents partagés"],["Non",{}]]},
  {q:"Sur mobile, vous êtes plutôt…",
-  tip:"L'IA de votre écosystème mobile est souvent la plus fluide à utiliser au quotidien.",
+  tip:"Sur Android, Gemini est l'assistant intégré au téléphone.",
   a:[["Android (écosystème Google)",{gemini:2},"vous êtes sur Android"],["iPhone",{}],["Autre / peu importe",{}]]},
- {q:"Vous utilisez Canva pour vos visuels ?",
-  tip:"Une IA peut piloter Canva directement via un connecteur — pratique si vous l'utilisez déjà.",
-  a:[["Oui",{claude:2},"vous utilisez déjà Canva"],["Non / pas encore",{}]]},
  {q:"Aimeriez-vous que l'IA accède à votre messagerie / agenda / Drive ?",
-  tip:"Les « connecteurs » laissent l'IA lire et écrire dans vos outils.",
-  a:[["Oui, ce serait pratique",{claude:1,gemini:3},"l'accès à vos mail / agenda / Drive"],["Non, je préfère copier-coller",{}]]},
- {q:"Brancher l'IA à des outils variés (Notion, gestionnaire de tâches…) vous intéresse ?",
-  tip:"Le standard « MCP » permet de brancher une IA à beaucoup d'outils ; toutes ne sont pas au même niveau.",
-  a:[["Oui, plein d'outils différents",{claude:2},"brancher l'IA à de nombreux outils"],["Un ou deux, peut-être",{}],["Non",{}]]},
+  tip:"Les quatre s'y connectent désormais ; Gemini le fait nativement avec Google.",
+  a:[["Oui, ce serait pratique",{gemini:2,claude:1,chatgpt:1},"l'accès à vos mail / agenda / Drive"],["Non, je préfère copier-coller",{}]]},
+ {q:"Brancher l'IA à des outils variés (Notion, Canva, gestionnaire de tâches…) vous intéresse ?",
+  tip:"Le standard « MCP » permet de brancher une IA à beaucoup d'outils ; Claude et Mistral l'ouvrent le plus largement.",
+  a:[["Oui, plein d'outils différents",{claude:2,mistral:1,chatgpt:1},"brancher l'IA à de nombreux outils"],["Un ou deux, peut-être",{}],["Non",{}]]},
 
  {s:"Ce que vous voulez qu'elle fasse"},
  {q:"Qu'elle AGISSE (envoyer un mail, créer un rendez-vous, préparer un doc) et pas seulement réponde ?",
-  tip:"Connectée à vos outils, une IA peut accomplir des actions à votre place.",
-  a:[["Oui, j'adorerais déléguer ça",{claude:1,chatgpt:1,gemini:1},"déléguer des actions (envoyer, créer, préparer)"],["Plus tard, peut-être",{}]]},
+  tip:"Claude (Cowork) et ChatGPT (Work) accomplissent des tâches à votre place ; chez Gemini, ces fonctions ne sont pas encore ouvertes en France.",
+  a:[["Oui, j'adorerais déléguer ça",{claude:2,chatgpt:1},"déléguer des actions (envoyer, créer, préparer)"],["Plus tard, peut-être",{}]]},
  {q:"Lui apprendre vos méthodes une fois pour qu'elle les rejoue à l'identique ?",
-  tip:"Les « Skills » = des procédures que vous lui enseignez et qu'elle réapplique seule.",
-  a:[["Oui, très utile",{claude:2},"apprendre vos méthodes et les rejouer"],["Pas pour l'instant",{}]]},
+  tip:"Les « Skills » = des procédures que vous lui enseignez et qu'elle réapplique seule. Claude les a lancées ; Gemini et Mistral les ont adoptées en 2026.",
+  a:[["Oui, très utile",{claude:2,gemini:1,mistral:1},"apprendre vos méthodes et les rejouer"],["Pas pour l'instant",{}]]},
  {q:"Qu'elle navigue sur le web / remplisse des formulaires à votre place ?",
-  tip:"Certaines IA peuvent piloter un navigateur pour vous.",
-  a:[["Oui, ce serait top",{chatgpt:3,gemini:1},"naviguer sur le web / remplir des formulaires"],["Non",{}]]},
+  tip:"Claude pilote votre navigateur (Claude dans Chrome) ; ChatGPT le fait dans un navigateur à distance.",
+  a:[["Oui, ce serait top",{claude:2,chatgpt:1},"naviguer sur le web / remplir des formulaires"],["Non",{}]]},
  {q:"Analyser des fichiers (tableaux, données, PDF) ?",
   tip:"L'IA peut lire un tableau ou un PDF et en sortir une synthèse.",
   a:[["Oui, souvent",{claude:1,chatgpt:1,gemini:1},"l'analyse de fichiers (tableaux, PDF)"],["Parfois",{}],["Non",{}]]},
@@ -215,26 +212,26 @@ const QUESTIONS = [
  {q:"Vous préférez un résultat…",
   tip:"Certaines IA privilégient la vitesse, d'autres la nuance.",
   a:[["Rapide, qui sort tout de suite",{chatgpt:2},"vous préférez un résultat rapide"],["Fouillé et nuancé, quitte à cadrer un peu",{claude:2},"vous préférez un résultat fouillé et nuancé"]]},
- {q:"Dicter à l'oral / mode vocal (préparer une conférence en marchant) ?",
-  tip:"Le mode vocal vous laisse parler à l'IA et l'écouter répondre.",
-  a:[["Oui, utile",{chatgpt:2,gemini:1},"le mode vocal (dicter / écouter)"],["Non",{}]]},
+ {q:"Converser à l'oral (préparer une conférence en marchant) ?",
+  tip:"Le mode vocal vous laisse parler à l'IA et l'écouter répondre. ChatGPT et Gemini sont les plus aboutis.",
+  a:[["Oui, utile",{chatgpt:2,gemini:2,claude:1},"le mode vocal (parler / écouter)"],["Non",{}]]},
  {q:"Vous travaillez en plusieurs langues ?",
   tip:"Les grandes IA gèrent toutes bien le multilingue (info, sans incidence sur le choix).",
   a:[["Oui, régulièrement",{}],["Non, français surtout",{}]]},
 
  {s:"Vos contraintes"},
- {q:"L'hébergement de vos données en Europe (RGPD) est…",
-  tip:"Une option française héberge vos données en Europe.",
-  a:[["Très important",{mistral:4},"l'hébergement de vos données en Europe (RGPD)"],["Plutôt, sans être décisif",{mistral:1},"votre sensibilité au RGPD"],["Pas un critère",{}]]},
+ {q:"Que votre fournisseur relève du droit européen (RGPD) est…",
+  tip:"Mistral est une société française ; les trois autres sont américaines.",
+  a:[["Très important",{mistral:4},"un fournisseur soumis au droit européen (RGPD)"],["Plutôt, sans être décisif",{mistral:1},"votre sensibilité au RGPD"],["Pas un critère",{}]]},
  {q:"Privilégier une solution française / européenne vous parle ?",
   tip:"Souveraineté des données = un vrai critère pour certaines professions.",
   a:[["Oui",{mistral:3},"votre préférence pour une solution française / européenne"],["Indifférent",{}]]},
  {q:"Côté budget…",
-  tip:"Les prix vont d'environ 15 à 22 €/mois.",
-  a:[["Le moins cher possible",{mistral:3},"un budget serré"],["~20 €/mois si l'outil est top, ça me va",{}]]},
+  tip:"Les prix vont d'environ 18 à 23 €/mois (TTC, décembre 2026).",
+  a:[["Le moins cher possible",{mistral:3},"un budget serré"],["~20 € par mois si l'outil est top, ça me va",{}]]},
  {q:"Vous manipulez des données sensibles (santé de clients, situations RPS) ?",
-  tip:"Données sensibles = vigilance RGPD maximale, quel que soit l'outil.",
-  a:[["Oui, régulièrement",{mistral:3},"vous manipulez des données sensibles"],["Rarement",{}]]}
+  tip:"Données sensibles = vigilance RGPD maximale, quel que soit l'outil : anonymisez et coupez l'entraînement.",
+  a:[["Oui, régulièrement",{mistral:2},"vous manipulez des données sensibles"],["Rarement",{}]]}
 ];
 
 /* Aplatir : chaque question porte sa section */
@@ -334,21 +331,21 @@ function computeResult(){
   ranked.forEach(([k,v])=>{ html+=`${TOOLS[k].name}<div class="bar"><i style="width:${Math.round(v/max*100)}%"></i></div>`; });
   html+=`</div>`;
   html+=`<h3>${ICON_SPARK}Ce qu'une IA assistante sait faire en 2026 (pour info)</h3><div class="box"><ul>
-    <li>Générer des images, ou piloter <b>Canva</b></li>
+    <li>Générer des images (et, chez Gemini, des vidéos), ou piloter <b>Canva</b></li>
     <li>Se connecter à vos outils (mail, agenda, Drive, Canva, Notion…) via les <b>connecteurs / MCP</b></li>
     <li><b>Agir</b>, pas juste répondre (envoyer, créer, préparer)</li>
     <li>Apprendre vos méthodes (<b>Skills</b>) et les rejouer seule</li>
-    <li>Enchaîner des tâches en autonomie (<b>agents</b>)</li>
+    <li>Enchaîner des tâches en autonomie, sur votre ordinateur ou dans le navigateur (<b>agents</b>)</li>
     <li>Lire et analyser vos fichiers</li>
     <li>Vous parler à l'oral (mode vocal)</li>
     <li>Travailler en <b>mode projet</b> (un espace fermé qui garde votre contexte)</li>
   </ul></div>`;
   html+=`<h3>${ICON_TOOL}Le vrai levier : configurez un assistant dédié</h3><div class="box">
     Plutôt que de tout redemander à chaque fois, créez un <b>« projet » / assistant</b> où vous déposez <b>une fois</b> votre contexte (votre métier, votre style, vos documents). Chaque conversation dedans le réutilise → résultats plus justes et constants. <i>Le secret, ce n'est pas le prompt, c'est le contexte.</i>
-    <ul><li><b>ChatGPT</b> : GPTs + Projects + images natives + voix</li>
-    <li><b>Claude</b> : Projects + Skills + connecteurs (Google, Canva, Notion…)</li>
-    <li><b>Gemini</b> : Gems + intégration native Google</li>
-    <li><b>Mistral</b> : Agents + hébergement Europe</li></ul></div>`;
+    <ul><li><b>ChatGPT</b> : Projets + GPTs + mémoire + images + voix</li>
+    <li><b>Claude</b> : Projets + Skills + connecteurs (Google, Microsoft, Canva, Notion…) + Cowork</li>
+    <li><b>Gemini</b> : Gems / Skills + intégration native Google</li>
+    <li><b>Mistral</b> : Skills + bibliothèques de documents + droit européen</li></ul></div>`;
   if(!light){
     html+=`<div class="note">${ICON_INFO}<span><b>Astuce</b> : la plupart des offres proposent un <b>essai gratuit</b> de quelques jours — profitez-en pour vous faire votre propre avis avant de payer.</span></div>`;
   }
