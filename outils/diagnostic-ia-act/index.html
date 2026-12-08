@@ -137,7 +137,7 @@
   <header class="ia-head read">
     <div class="ia-kicker"><a href="/choisir/">Choisir</a> · Diagnostic AI Act</div>
     <h1 class="ia-title">Diagnostic AI Act</h1>
-    <div class="ia-meta"><span>Fondé sur l'EU AI Act (2024/1689)</span><span>~7 min · 15 questions</span><span>Aucune donnée envoyée</span></div>
+    <div class="ia-meta"><span>AI Act 2024/1689, modifié par l'Omnibus 2026/1744</span><span>~7 min · 15 questions</span><span>Aucune donnée envoyée</span></div>
     <p class="ia-lead"><strong>Êtes-vous aux commandes de vos IA&nbsp;?</strong> La plupart des diagnostics AI Act donnent une étiquette de risque, puis s'arrêtent. Celui-ci mesure aussi <strong>ce que vous maîtrisez vraiment</strong> — supervision humaine, transparence, données, sécurité. Parce qu'un système exposé mais tenu n'est pas un danger&nbsp;: un système exposé et livré à lui-même, si.</p>
     <p class="disclaimer-lead">Outil en <strong>version de test</strong> — il ne s'agit pas d'un conseil juridique. Pour contrôler votre conformité, rapprochez-vous d'un avocat ou d'un juriste spécialisé.</p>
   </header>
@@ -478,7 +478,7 @@
       if(contenu){D("Marquer les contenus générés comme artificiels, en format lisible par machine (art. 50§2)");D("Signaler clairement les « deepfakes » et contenus manipulés (art. 50§4)");}
     }
     if(tier==='minimal')D("Aucune obligation forte spécifique — codes de conduite volontaires encouragés (art. 95).");
-    D("Assurer une littératie IA suffisante de vos équipes — obligatoire pour tous depuis février 2025 (art. 4)");
+    D("Former vos équipes à l'IA : prendre des mesures adaptées à leur rôle et à leur niveau (art. 4, obligation de moyens depuis l'Omnibus de juillet 2026)");
     if(perso)D("RGPD : base légale, minimisation, information ; AIPD si traitement à risque ; art. 22 pour toute décision entièrement automatisée.");
 
     // gaps with mandatory flag
@@ -503,14 +503,14 @@
 
     // timeline
     const TL={
-      interdit:[['2 fév. 2025','Interdictions applicables']],
+      interdit:[['2 fév. 2025','Interdictions applicables'],['2 déc. 2026','Nouvelles interdictions : images intimes non consenties, contenus pédocriminels']],
       haut:annexIHigh?[['2 août 2028','Obligations haut risque (produits Annexe I)']]:[['2 déc. 2027','Obligations haut risque (Annexe III)']],
       exempt:[['2 déc. 2027','Cadre haut risque applicable si l\'exemption tombe']],
       gpai:[['2 août 2025','Obligations GPAI applicables']],
-      transparence:[['2 août 2026','Obligations de transparence (art. 50)']],
+      transparence:[['2 août 2026','Obligations de transparence (art. 50) applicables'],['2 déc. 2026','Marquage des contenus générés : fin du délai pour les systèmes déjà sur le marché']],
       minimal:[['—','Pas d\'échéance spécifique']]
     }[tier]||[];
-    TL.push(['Depuis fév. 2025','Littératie IA obligatoire (art. 4)']);
+    TL.push(['Depuis fév. 2025','Former les équipes à l\'IA (art. 4, obligation de moyens)']);
 
     const penalty={
       interdit:'Jusqu\'à 35 M€ ou 7 % du CA mondial',
@@ -599,7 +599,7 @@
         <ul class="obl">${gapLi}</ul>
         ${d.oks.length?`<div class="subhead">Déjà en place</div><ul class="obl">${okLi}</ul>`:''}
 
-        <div class="disclaim"><strong>Outil en version de test.</strong> Il ne s'agit pas d'un conseil juridique. Pour contrôler votre conformité, rapprochez-vous d'un conseil juridique (avocat ou juriste spécialisé). Ce diagnostic repère les grands enjeux du règlement (UE) 2024/1689 (AI&nbsp;Act) à partir de vos réponses ; la qualification définitive dépend d'une analyse du contexte d'usage.</div>
+        <div class="disclaim"><strong>Outil en version de test.</strong> Il ne s'agit pas d'un conseil juridique. Pour contrôler votre conformité, rapprochez-vous d'un conseil juridique (avocat ou juriste spécialisé). Ce diagnostic repère les grands enjeux du règlement (UE) 2024/1689 (AI&nbsp;Act), tel que modifié par le règlement (UE) 2026/1744 dit « Omnibus » (haut risque reporté au 2 décembre 2027, ou au 2 août 2028 pour les produits ; dates vérifiées le 8 décembre 2026), à partir de vos réponses ; la qualification définitive dépend d'une analyse du contexte d'usage.</div>
       </section>
 
       <div class="btn-row no-print">
