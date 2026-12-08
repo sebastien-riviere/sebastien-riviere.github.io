@@ -1,4 +1,4 @@
-/* MonBureauRECORD — Presets d'export */
+/* MonBureauCAPTURE — Presets d'export */
 const Presets = {
   list: [
     {

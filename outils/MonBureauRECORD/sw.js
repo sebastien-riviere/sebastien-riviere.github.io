@@ -2,7 +2,7 @@
  * Cache l'app pour usage offline + installabilité PWA.
  * Ne contacte aucun serveur tiers.
  */
-const CACHE_NAME = 'mbr-v1.7.1';
+const CACHE_NAME = 'mbr-v1.7.2';
 const ASSETS = [
   './',
   './index.html',

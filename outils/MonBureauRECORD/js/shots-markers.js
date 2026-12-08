@@ -1,4 +1,4 @@
-/* MonBureauRECORD — Captures utilities */
+/* MonBureauCAPTURE — Captures utilities */
 const Shots = {
   remove(id) {
     Session.removeScreenshot(id);

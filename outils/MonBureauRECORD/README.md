@@ -1,4 +1,4 @@
-# MonBureauRECORD
+# MonBureauCAPTURE
 
 > Outil local de capture vidéo/audio et de post-traitement — par [Sébastien Rivière](https://www.linkedin.com/in/s%C3%A9bastien-riviere-conseil/).
 
@@ -159,4 +159,4 @@ Voir le projet sur GitHub. Code conçu pour être audité, forké et adapté.
 
 ---
 
-*MonBureauRECORD v1.6.0 · 2026 · [Sébastien Rivière](https://www.linkedin.com/in/s%C3%A9bastien-riviere-conseil/)*
+*MonBureauCAPTURE v1.6.0 · 2026 · [Sébastien Rivière](https://www.linkedin.com/in/s%C3%A9bastien-riviere-conseil/)*

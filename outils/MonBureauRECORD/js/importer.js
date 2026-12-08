@@ -1,4 +1,4 @@
-/* MonBureauRECORD — Import fichier */
+/* MonBureauCAPTURE — Import fichier */
 const Importer = {
   _objectUrl: null,
 

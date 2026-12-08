@@ -1,4 +1,4 @@
-/* MonBureauRECORD — Session média */
+/* MonBureauCAPTURE — Session média */
 const Session = {
   create(mode, file = null) {
     const id = Utils.generateSessionId();

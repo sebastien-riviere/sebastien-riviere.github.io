@@ -1,6 +1,6 @@
-/* MonBureauRECORD — Config */
+/* MonBureauCAPTURE — Config */
 const CONFIG = Object.freeze({
-  APP_NAME: 'MonBureauRECORD',
+  APP_NAME: 'MonBureauCAPTURE',
   VERSION: '1.7.0',
   BUILD: '2025.05',
 

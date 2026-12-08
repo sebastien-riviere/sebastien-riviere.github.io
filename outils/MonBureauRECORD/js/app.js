@@ -1,4 +1,4 @@
-/* MonBureauRECORD — Main controller */
+/* MonBureauCAPTURE — Main controller */
 const App = {
   init() {
     this._bindNavigation();

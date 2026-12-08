@@ -1,4 +1,4 @@
-/* MonBureauRECORD — Capture live (getDisplayMedia + MediaRecorder) */
+/* MonBureauCAPTURE — Capture live (getDisplayMedia + MediaRecorder) */
 const Recorder = {
   _stream: null,
   _displayStream: null,

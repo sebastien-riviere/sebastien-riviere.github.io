@@ -1,4 +1,4 @@
-/* MonBureauRECORD — State store réactif */
+/* MonBureauCAPTURE — State store réactif */
 const State = (() => {
   const initial = () => ({
     mode: null, // 'capture' | 'import'

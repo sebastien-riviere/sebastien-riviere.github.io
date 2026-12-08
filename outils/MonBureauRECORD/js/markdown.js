@@ -1,4 +1,4 @@
-/* MonBureauRECORD — Export Markdown */
+/* MonBureauCAPTURE — Export Markdown */
 const Markdown = {
   _header(s) {
     return [

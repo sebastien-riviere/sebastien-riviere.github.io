@@ -1,4 +1,4 @@
-/* MonBureauRECORD — UI Manager */
+/* MonBureauCAPTURE — UI Manager */
 const UI = {
   // ════════════════════════════════════════════════════
   //  HELPER : Icon SVG

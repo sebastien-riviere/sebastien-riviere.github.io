@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Assistant de veille — votre veille prête en 5 minutes — Sébastien Rivière</title>
+<title>Assistant de veille : préparer sa veille sur un sujet — Sébastien Rivière</title>
 <meta name="description" content="Questionnaire gratuit : décrivez ce que vous voulez suivre, repartez avec une veille prête à l'emploi pour votre IA (Claude, ChatGPT, Gemini, Mistral, Copilot, Perplexity) ou sans IA. 100 % dans votre navigateur, rien n'est envoyé.">
 <link rel="canonical" href="https://sebastien-riviere.github.io/outils/veille/">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Assistant de veille — votre veille prête en 5 minutes">
+<meta property="og:title" content="Assistant de veille : préparer sa veille sur un sujet">
 <meta property="og:description" content="Décrivez ce que vous voulez suivre, repartez avec une veille qui tourne seule, pour votre IA ou sans IA. Rien n'est envoyé.">
 <meta property="og:url" content="https://sebastien-riviere.github.io/outils/veille/">
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
@@ -114,11 +114,11 @@ pre.file{background:var(--code-bg);color:var(--code-ink);font:13px/1.5 var(--mon
 
 <div class="ia-band">
   <header class="ia-head read">
-    <div class="ia-kicker"><a href="/creations/">Créations</a> · Assistant de veille</div>
+    <div class="ia-kicker"><a href="/creations/">Créations</a> · En test</div>
     <svg class="radar" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.2"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="20"/><path d="M60 4v112M4 60h112" opacity=".4"/></g><path class="sweep" d="M60 60L60 4A56 56 0 0 1 108 32Z" fill="var(--accent)" opacity=".28"/><circle class="blip" cx="84" cy="38" r="4" fill="var(--accent)"/><circle class="blip" cx="40" cy="78" r="3" fill="var(--accent)" style="animation-delay:1.3s"/><circle class="blip" cx="78" cy="86" r="3.5" fill="var(--accent)" style="animation-delay:2.6s"/></svg>
-    <h1 class="ia-title" data-t="title">Votre veille prête en 5 minutes</h1>
+    <h1 class="ia-title" data-t="title">Assistant de veille</h1>
     <div class="ia-meta"><span data-t="meta1">~5 min · 13 questions</span><span data-t="meta2">Pour votre IA, ou sans IA</span><span data-t="meta3">Rien n'est envoyé</span></div>
-    <p class="ia-lead" data-t="lead">Dites ce que vous voulez suivre. Vous repartez avec une veille qui <strong>tourne toute seule</strong> : premières sources prêtes, réglages, et le pas-à-pas exact pour l'IA que vous utilisez déjà.</p>
+    <p class="ia-lead" data-t="lead">Dites ce que vous voulez suivre&nbsp;: en 5&nbsp;minutes environ, vous repartez avec une veille qui <strong>tourne toute seule</strong> : premières sources prêtes, réglages, et le pas-à-pas exact pour l'IA que vous utilisez déjà.</p>
     <div class="lang" role="group" aria-label="Langue / Language">
       <button type="button" data-lang="fr" aria-pressed="true">FR</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -168,12 +168,12 @@ const T=(o)=>typeof o==="string"?o:(o[LANG]||o.fr);
 /* ---------- static texts ---------- */
 const TXT={
  kicker:{fr:"Outil · Veille",en:"Tool · Monitoring"},
- title:{fr:"Votre veille prête en 5 minutes",en:"Your monitoring watch ready in 5 minutes"},
+ title:{fr:"Assistant de veille",en:"Monitoring assistant"},
  meta1:{fr:"~5 min · 13 questions",en:"~5 min · 13 questions"},
  meta2:{fr:"Pour votre IA, ou sans IA",en:"For your AI, or without AI"},
  meta3:{fr:"Rien n'est envoyé",en:"Nothing is sent"},
- lead:{fr:"Dites ce que vous voulez suivre. Vous repartez avec une veille qui <strong>tourne toute seule</strong> : premières sources prêtes, réglages, et le pas-à-pas exact pour l'IA que vous utilisez déjà.",
-       en:"Say what you want to follow. You leave with a watch that <strong>runs on its own</strong>: first sources ready, settings, and the exact step-by-step for the AI you already use."},
+ lead:{fr:"Dites ce que vous voulez suivre&nbsp;: en 5&nbsp;minutes environ, vous repartez avec une veille qui <strong>tourne toute seule</strong> : premières sources prêtes, réglages, et le pas-à-pas exact pour l'IA que vous utilisez déjà.",
+       en:"Say what you want to follow: in about 5 minutes, you leave with a watch that <strong>runs on its own</strong>: first sources ready, settings, and the exact step-by-step for the AI you already use."},
  s1:{fr:"Ce que vous voulez suivre",en:"What you want to follow"},
  s2:{fr:"Comment vous voulez le recevoir",en:"How you want to receive it"},
  s3:{fr:"Vos outils",en:"Your tools"},
@@ -475,7 +475,7 @@ function applyLang(){
   document.documentElement.lang=LANG;
   document.querySelectorAll("[data-t]").forEach(n=>{const v=TXT[n.dataset.t];if(v)n.innerHTML=T(v);});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
-  document.title=LANG==="fr"?"Assistant de veille — votre veille prête en 5 minutes — Sébastien Rivière":"Monitoring assistant — your watch ready in 5 minutes — Sébastien Rivière";
+  document.title=LANG==="fr"?"Assistant de veille : préparer sa veille sur un sujet — Sébastien Rivière":"Monitoring assistant: set up a watch on any topic — Sébastien Rivière";
   renderQuestions();
   if(!$("#result").hidden)render();
   lastSig="";updatePreview();
