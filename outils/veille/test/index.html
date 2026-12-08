@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tester l'Assistant de veille : guide et retours — Sébastien Rivière</title>
+<meta name="description" content="Guide pas à pas pour tester l'Assistant de veille, avec vos retours notés au fur et à mesure.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../styles/ia-kit.css?v=2026120801">
+<link rel="stylesheet" href="/assets/site.css?v=2026120801">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120903">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+:root{--accent:var(--ia);--accent-ink:var(--ia-ink);--accent-soft:var(--ia-soft);--line:var(--border-soft);}
+*{box-sizing:border-box;}
+body{margin:0;}
+main{padding:8px 20px 72px;max-width:var(--wrap-read);width:100%;margin:0 auto;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:18px;}
+.intro p{margin:0 0 10px;line-height:1.55;}
+.intro ul{margin:6px 0 0;padding-left:20px;line-height:1.55;}
+.progress{position:sticky;top:76px;z-index:5;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden;}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s;}
+.progress span{font:700 13px var(--ui);color:var(--accent-ink);white-space:nowrap;}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:4px;}
+.step-n{font:700 13px var(--mono);color:#fff;background:var(--accent);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;}
+.step.done .step-n{background:var(--accent-ink);}
+.step h2{font-size:18px;margin:0;}
+.when{font-size:12.5px;color:var(--muted);font-weight:600;}
+.todo{margin:10px 0 4px;padding:12px 14px;background:var(--accent-soft);border-radius:11px;line-height:1.55;font-size:15px;}
+.todo ol{margin:4px 0 0;padding-left:20px;}
+.todo a{color:var(--accent-ink);font-weight:700;}
+.f{margin-top:14px;}
+.f > label,.f > .lbl{display:block;font-weight:700;font-size:15px;margin-bottom:6px;}
+.f .hint{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:1px;}
+.opts{display:flex;flex-wrap:wrap;gap:8px;}
+.opt{flex:1 1 auto;min-width:92px;min-height:44px;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:9px 12px;border-radius:11px;font:600 14px var(--ui);}
+.opt:hover{border-color:var(--accent);}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-ink);}
+input[type=text],input[type=number],textarea{width:100%;min-height:44px;font:500 15px var(--ui);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;}
+input[type=number]{max-width:140px;}
+textarea{min-height:76px;resize:vertical;}
+.saved{font-size:12.5px;color:var(--muted);margin-top:10px;min-height:1em;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;cursor:pointer;border:none;background:var(--accent);color:#fff;font:750 15px var(--ui);padding:12px 18px;border-radius:12px;text-decoration:none;}
+.btn.ghost{background:transparent;color:var(--accent-ink);border:1.5px solid var(--line);}
+[data-theme="dark"] .btn:not(.ghost),[data-theme="dark"] .step-n{color:#08261d;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost),:root:not([data-theme="light"]) .step-n{color:#08261d;}}
+[data-theme="light"] .btn:not(.ghost),[data-theme="light"] .step-n{color:#fff;}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .btn:not(.ghost),:root:not([data-theme="dark"]) .step-n{color:#fff;}}
+.send{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font:600 14px var(--ui);opacity:0;pointer-events:none;transition:opacity .2s;}
+.toast.on{opacity:1;}
+@media (max-width:700px){.progress{top:70px;}.card{padding:18px 16px;}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none;}}
+</style>
+</head>
+<body>
+
+<div id="sr-header" data-active="creations"></div>
+
+<div class="ia-band">
+  <header class="ia-head read">
+    <div class="ia-kicker"><a href="/outils/veille/">Assistant de veille</a> · Test</div>
+    <h1 class="ia-title">Tester l'Assistant de veille</h1>
+    <div class="ia-meta"><span>8 étapes</span><span>~45 min + 2 min le lendemain</span><span>Retours gardés sur votre appareil jusqu'à l'envoi</span></div>
+  </header>
+</div>
+
+<main>
+  <section class="card intro" aria-label="Avant de commencer">
+    <p><strong>Merci de tester&nbsp;!</strong> Vous allez monter une vraie veille sur un sujet qui vous intéresse, avec l'IA que vous utilisez déjà. Suivez les étapes dans l'ordre et, <strong>à chaque étape, notez tout de suite</strong> ce qui s'est passé : c'est plus précis qu'un souvenir à la fin.</p>
+    <ul>
+      <li>Faites comme si personne ne pouvait vous aider : ce qui vous bloque est exactement ce que je cherche.</li>
+      <li>Vos réponses s'enregistrent toutes seules sur cet appareil : vous pouvez fermer la page et reprendre plus tard.</li>
+      <li>Rien n'est envoyé tant que vous n'appuyez pas sur « Envoyer mes retours », à la fin.</li>
+      <li>Ne notez jamais un mot de passe ou une clé ici.</li>
+    </ul>
+  </section>
+
+  <div class="progress" aria-live="polite"><div class="bar" aria-hidden="true"><i id="barfill"></i></div><span id="progtxt">0 / 8 étapes</span></div>
+
+  <div id="steps"></div>
+
+  <section class="card" aria-labelledby="send-t">
+    <h2 id="send-t" style="font-size:18px;margin:0">Envoyer mes retours</h2>
+    <p style="margin:8px 0 0;color:var(--muted);font-size:14.5px">Vous pouvez envoyer à tout moment, même si vous n'êtes pas allé·e au bout : un abandon est un retour précieux.</p>
+    <div class="send">
+      <a class="btn" id="mail" href="#">Envoyer par mail</a>
+      <button type="button" class="btn ghost" id="copy">Copier mes retours</button>
+      <button type="button" class="btn ghost" id="dl">Télécharger (.txt)</button>
+    </div>
+    <p class="saved" id="mailnote">Si votre messagerie coupe le texte, utilisez « Copier » puis collez dans un mail.</p>
+    <button type="button" class="btn ghost" id="reset" style="margin-top:6px">Effacer mes réponses</button>
+  </section>
+</main>
+
+<div id="sr-footer"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+const KEY="veille-test-retours-v1", TO="rsebastien@protonmail.com";
+const COMMON=[
+  {id:"statut",type:"single",t:"Où en êtes-vous ?",o:["Fait","Bloqué·e","Sauté"]},
+  {id:"minutes",type:"number",t:"Temps passé (minutes, environ)"},
+  {id:"diff",type:"single",t:"Difficulté",o:["1 · facile","2","3","4","5 · très difficile"]},
+  {id:"bloque",type:"long",t:"Ce qui vous a fait hésiter, bloqué, ou un mot pas compris",h:"Même un détail. Dites sur quel écran."}
+];
+const STEPS=[
+  {id:"profil",t:"Vous",when:"1 min",todo:"<p>Quelques mots sur vous, pour que je comprenne vos retours.</p>",noCommon:true,q:[
+    {id:"nom",type:"text",t:"Prénom ou pseudo (facultatif)"},
+    {id:"ia",type:"single",t:"L'IA que vous utilisez",o:["Claude","ChatGPT","Gemini","Mistral","Copilot","Perplexity","Une autre","Aucune"]},
+    {id:"forfait",type:"single",t:"Votre formule",o:["Gratuite","Payante (~20 €)","Entreprise / école"]},
+    {id:"aise",type:"single",t:"Avec l'informatique, vous êtes…",o:["Débutant·e","Moyen·ne","À l'aise"]},
+    {id:"sujet",type:"text",t:"Ce que vous voulez suivre, en une phrase",h:"Un vrai sujet qui vous sert : votre métier, votre commune, une passion, des aides…"}]},
+  {id:"questionnaire",t:"Le questionnaire en ligne",when:"~5 min",todo:"<ol><li>Ouvrez <a href=\"/outils/veille/\" target=\"_blank\" rel=\"noopener\">le questionnaire</a> (nouvel onglet).</li><li>Répondez avec votre vrai sujet, puis « Construire ma veille ».</li><li>Lisez le résultat et téléchargez vos fichiers.</li></ol>",q:[
+    {id:"clair",type:"single",t:"Le résultat vous dit-il clairement quoi faire ensuite ?",o:["Oui","À peu près","Non"]}]},
+  {id:"installer",t:"Installer le skill dans votre IA",when:"~5 min",todo:"<ol><li>Prenez le fichier <strong>veille-assistant-skill.zip</strong> que je vous ai envoyé.</li><li>Installez-le en suivant les consignes données pour votre IA dans le résultat du questionnaire.</li><li>Pas d'installation possible avec votre IA ? Suivez l'autre méthode indiquée (consignes à coller).</li></ol>",q:[
+    {id:"methode",type:"single",t:"Comment l'avez-vous installé ?",o:["Skill (zip)","Consignes collées","Je n'ai pas réussi"]}]},
+  {id:"lancer",t:"Lancer la veille avec l'assistant",when:"~10 min",todo:"<ol><li>Ouvrez une conversation et collez le <strong>message de démarrage</strong> donné par le questionnaire, avec vos fichiers.</li><li>Répondez aux questions de l'assistant.</li></ol>",q:[
+    {id:"nbq",type:"number",t:"Combien de questions l'assistant vous a-t-il posées ?"},
+    {id:"qclaires",type:"single",t:"Ses questions étaient…",o:["Claires","Parfois floues","Difficiles à comprendre"]}]},
+  {id:"sources",t:"Les sources proposées",when:"~5 min",todo:"<p>L'assistant propose des sources (sites, flux, alertes) et les teste. Regardez sa liste.</p>",q:[
+    {id:"pertinent",type:"single",t:"Ces sources correspondent-elles à votre sujet ?",o:["Oui, bien vues","En partie","Pas du tout"]},
+    {id:"manque",type:"text",t:"Une source évidente qui manque ?"}]},
+  {id:"auto",t:"Faire tourner la veille toute seule",when:"~15 min",todo:"<p>Suivez l'assistant pour rendre la veille automatique : tâche programmée dans votre IA, ou service gratuit GitHub avec envoi par mail. C'est l'étape la plus technique : notez précisément où vous hésitez.</p>",q:[
+    {id:"mode",type:"single",t:"Quelle solution avez-vous mise en place ?",o:["Tâche programmée de mon IA","GitHub + mail","Autre","Aucune (abandon)"]}]},
+  {id:"rapport",t:"Le premier rapport",when:"~5 min",todo:"<p>Lisez le premier rapport (mail, notification ou fichier).</p>",q:[
+    {id:"utile",type:"single",t:"Utile pour vous ?",o:["1 · pas du tout","2","3","4","5 · très"]},
+    {id:"volume",type:"single",t:"Le nombre d'articles",o:["Trop","Juste bien","Pas assez"]},
+    {id:"pourquoi",type:"long",t:"Pourquoi cette note ?"}]},
+  {id:"lendemain",t:"Le lendemain",when:"2 min, à faire demain",todo:"<p>Revenez sur cette page demain (vos réponses sont gardées) : la veille a-t-elle tourné seule ?</p>",q:[
+    {id:"arrive",type:"single",t:"Le rapport automatique est-il arrivé ?",o:["Oui","Non","Pas encore de nouveauté (normal)","Je ne sais pas"]},
+    {id:"garder",type:"single",t:"La garderiez-vous dans un mois ?",o:["Oui","Peut-être","Non"]},
+    {id:"changer",type:"long",t:"Que changeriez-vous en premier ?"}]}
+];
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){data={};}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}progress();}
+function val(sid,qid){return (data[sid]||{})[qid]||"";}
+function field(sid,q){
+  const name=`${sid}-${q.id}`, v=val(sid,q.id), h=q.h?`<span class="hint">${q.h}</span>`:"";
+  if(q.type==="single")return `<div class="f"><span class="lbl" id="${name}-l">${q.t}${h}</span><div class="opts" role="group" aria-labelledby="${name}-l">${q.o.map(o=>`<button type="button" class="opt" data-s="${sid}" data-q="${q.id}" data-v="${esc(o)}" aria-pressed="${v===o}">${esc(o)}</button>`).join("")}</div></div>`;
+  if(q.type==="long")return `<div class="f"><label for="${name}">${q.t}${h}</label><textarea id="${name}" data-s="${sid}" data-q="${q.id}">${esc(v)}</textarea></div>`;
+  return `<div class="f"><label for="${name}">${q.t}${h}</label><input id="${name}" type="${q.type==="number"?"number":"text"}" ${q.type==="number"?'min="0" inputmode="numeric"':''} data-s="${sid}" data-q="${q.id}" value="${esc(v)}"></div>`;
+}
+function render(){
+  $("#steps").innerHTML=STEPS.map((s,i)=>`<section class="card step" id="st-${s.id}" aria-labelledby="h-${s.id}">
+    <div class="step-head"><span class="step-n">${i+1}</span><div><h2 id="h-${s.id}">${s.t}</h2><span class="when">${s.when}</span></div></div>
+    <div class="todo">${s.todo}</div>
+    ${s.q.map(q=>field(s.id,q)).join("")}
+    ${s.noCommon?"":COMMON.map(q=>field(s.id,q)).join("")}
+    <p class="saved" id="sv-${s.id}" aria-live="polite"></p></section>`).join("");
+  progress();
+}
+function isDone(s){const d=data[s.id]||{};return s.noCommon?!!(d.ia&&d.sujet):!!d.statut;}
+function progress(){
+  const n=STEPS.filter(isDone).length;
+  $("#barfill").style.width=(n/STEPS.length*100)+"%";
+  $("#progtxt").textContent=`${n} / ${STEPS.length} étapes`;
+  STEPS.forEach(s=>{const el=$("#st-"+s.id);if(el)el.classList.toggle("done",isDone(s));});
+  $("#mail").href=`mailto:${TO}?subject=${encodeURIComponent("Test Assistant de veille — "+(val("profil","nom")||"retours"))}&body=${encodeURIComponent(mailBody())}`;
+}
+let tmr={};
+function flash(sid){const el=$("#sv-"+sid);if(!el)return;el.textContent="Enregistré ✓";clearTimeout(tmr[sid]);tmr[sid]=setTimeout(()=>el.textContent="",1500);}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  const s=b.dataset.s,q=b.dataset.q;data[s]=data[s]||{};
+  data[s][q]=data[s][q]===b.dataset.v?"":b.dataset.v;
+  b.parentNode.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===data[s][q])));
+  save();flash(s);
+});
+document.addEventListener("input",e=>{
+  const t=e.target;if(!t.dataset||!t.dataset.s)return;
+  data[t.dataset.s]=data[t.dataset.s]||{};data[t.dataset.s][t.dataset.q]=t.value;save();flash(t.dataset.s);
+});
+function mailBody(){const t=text();return t.length>1800?t.slice(0,1800)+"\n\n[… texte coupé : utilisez « Copier mes retours » et collez la suite ici]":t;}
+function text(){
+  const lines=["Retours de test — Assistant de veille",new Date().toLocaleDateString("fr-FR"),""];
+  STEPS.forEach((s,i)=>{
+    const d=data[s.id]||{};const qs=[...s.q,...(s.noCommon?[]:COMMON)];
+    const filled=qs.filter(q=>d[q.id]);
+    lines.push(`${i+1}. ${s.t}${filled.length?"":" — (non renseigné)"}`);
+    filled.forEach(q=>lines.push(`   ${q.t} : ${String(d[q.id]).replace(/\n+/g," / ")}`));
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800);}
+$("#copy").addEventListener("click",()=>navigator.clipboard.writeText(text()).then(()=>toast("Retours copiés"),()=>toast("Copie impossible : utilisez Télécharger")));
+$("#dl").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text()],{type:"text/plain;charset=utf-8"}));a.download="retours-test-veille.txt";a.click();URL.revokeObjectURL(a.href);});
+$("#reset").addEventListener("click",()=>{if(confirm("Effacer toutes vos réponses sur cet appareil ?")){data={};save();render();toast("Réponses effacées");}});
+render();
+})();
+</script>
+<script src="/assets/site.js?v=2026120901" defer></script>
+</body>
+</html>
