@@ -1,5 +1,5 @@
 // Généré par tools/build_data.py depuis acteurs-ia-reunion.csv — ne pas éditer à la main.
-window.ACTEURS_MAJ = '2026-12-07';
+window.ACTEURS_MAJ = '2026-12-08';
 window.ACTEURS = [
 {
 "nom": "Académie des Savoirs",
@@ -508,6 +508,29 @@ window.ACTEURS = [
 "ajout": "2026-07-24",
 "etiq": [],
 "logo": "bnb-solutions-digitales"
+},
+{
+"nom": "BNI La Réunion",
+"type": "Réseau d'entreprises",
+"ia": "Écosystème",
+"commune": "Toute l'île",
+"activite": "Réseau d'affaires fondé sur la recommandation entre professionnels : 6 groupes actifs dans l'île, chacun se réunit chaque semaine (antenne régionale du réseau international BNI)",
+"site": "https://bnireunion.com/fr/index",
+"pappers": "",
+"reseaux": [
+{
+"t": "Facebook",
+"u": "https://www.facebook.com/bni.lareunion974"
+},
+{
+"t": "LinkedIn",
+"u": "https://www.linkedin.com/company/bni-la-reunion/"
+}
+],
+"verif": "2026-12-08",
+"ajout": "2026-12-08",
+"etiq": [],
+"logo": "bni-la-reunion"
 },
 {
 "nom": "Boris Wattier (EIRL)",
