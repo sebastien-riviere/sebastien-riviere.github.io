@@ -1,7 +1,7 @@
 {
  "meta": {
   "titre": "Annuaire de l'écosystème de l'achat public",
-  "verifie_le": "2026-06-20",
+  "verifie_le": "2026-12-08",
   "note": "Base d'information neutre — aucun classement. Sélection notable, non exhaustive (notamment AMO). Signaler une erreur / proposer un ajout via le lien de la page.",
   "familles": {
    "reglementaire": "Réglementation & doctrine",
@@ -1014,26 +1014,6 @@
    "desc": "Centrale d'achat (AGIR Transport) spécialisée mobilité/transport public : bus, logiciels et services."
   },
   {
-   "nom": "UNADERE",
-   "url": "https://www.unadere.fr/",
-   "url_confiance": "ok",
-   "famille": "centrale",
-   "type_acteur": "centrale",
-   "secteur": "médico-social-social",
-   "type": "prive",
-   "portee": "national",
-   "region": "",
-   "acces": "mixte",
-   "personas": [
-    "acheteur"
-   ],
-   "usages": [
-    "acheter-mutualiser"
-   ],
-   "format": "site",
-   "desc": "Centrale de référencement associative (réseau ADERE) pour l'ESS et le médico-social : conditions négociées auprès de ~170 fournisseurs pour ses adhérents (ESMS, associations)."
-  },
-  {
    "nom": "SDE — Syndicats Départementaux d'Énergie (groupements d'achat)",
    "url": "https://www.fnccr.asso.fr/",
    "url_confiance": "ok",
@@ -1779,8 +1759,8 @@
    "desc": "Achats hospitaliers du CHU (médical, biomédical, services, travaux), gros volume ; alerte gratuite via AWS."
   },
   {
-   "nom": "CCI Réunion — Alerte Marchés Publics + accompagnement",
-   "url": "https://www.alerte-marchespublics.reunion.cci.fr",
+   "nom": "CCI Réunion — Conseils en marchés publics",
+   "url": "https://reunion.cci.fr/produit/12229/diag-marches-publics",
    "url_confiance": "ok",
    "famille": "institution",
    "type_acteur": "asso-reseau",
@@ -1789,17 +1769,16 @@
    "portee": "regional",
    "region": "La Réunion",
    "acces": "gratuit",
-   "alerte": "oui",
+   "alerte": "inconnu",
    "personas": [
     "entreprise"
    ],
    "usages": [
-    "trouver-ao",
     "s-accompagner",
     "se-former"
    ],
    "format": "site",
-   "desc": "Agrégateur d'AO de plusieurs donneurs d'ordre du 974 + accompagnement à la réponse : le point d'entrée le plus pratique. Propose aussi un Diag Marchés Publics (diagnostic) en plus de l'alerte AO."
+   "desc": "Conseil gratuit pour les entreprises (prédiagnostic, conseils individuels et collectifs, réseau TPE-PME de suivi des marchés publics), pris en charge par la CCI sur fonds FEDER. L'ancien service d'alerte AO de la CCI ne répond plus (vérifié en décembre 2026)."
   },
   {
    "nom": "CMA Réunion — Mission Marchés Publics",
@@ -3719,6 +3698,30 @@
    ],
    "format": "site",
    "desc": "Financeur solidaire des entrepreneurs et des structures de l'ESS à La Réunion : prêts, garanties, structuration de projet."
+  }
+ ],
+ "retires": [
+  {
+   "nom": "UNADERE",
+   "url": "https://www.unadere.fr/",
+   "url_confiance": "ok",
+   "famille": "centrale",
+   "type_acteur": "centrale",
+   "secteur": "médico-social-social",
+   "type": "prive",
+   "portee": "national",
+   "region": "",
+   "acces": "mixte",
+   "personas": [
+    "acheteur"
+   ],
+   "usages": [
+    "acheter-mutualiser"
+   ],
+   "format": "site",
+   "desc": "Centrale de référencement associative (réseau ADERE) pour l'ESS et le médico-social : conditions négociées auprès de ~170 fournisseurs pour ses adhérents (ESMS, associations).",
+   "retire_le": "2026-12-08",
+   "motif": "Site injoignable et aucune trace web en 2026 ; réintégrable en remettant la fiche dans sources."
   }
  ]
 }
