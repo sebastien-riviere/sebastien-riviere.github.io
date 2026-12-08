@@ -14,7 +14,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2026-12-14ia-et-artisans-les-outils-utiles-en-2026-les-pieges-a-eviter-et-les-tendances-2027@ecosysteme974
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;TZID=Indian/Reunion:20261214T151500
 DTEND;TZID=Indian/Reunion:20261214T171500
 SUMMARY:IA et artisans : les outils utiles en 2026\, les pièges à éviter et les tendances 2027

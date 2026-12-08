@@ -1,5 +1,5 @@
 // Généré par tools/build_data.py depuis evenements-ia-reunion.csv — ne pas éditer à la main.
-window.EVENEMENTS_MAJ = '2026-12-07';
+window.EVENEMENTS_MAJ = '2026-12-08';
 window.EVENEMENTS = [
 {
 "titre": "Webinaire AI Act",
@@ -124,5 +124,59 @@ window.EVENEMENTS_REGULIERS = [
 "categorie": "Rencontre",
 "theme": "IA",
 "rythme": "Mensuel, en général un mardi soir"
+},
+{
+"titre": "Réunion BNI Kayamb (La Saline)",
+"orga": "BNI La Réunion",
+"lieu": "Akoya Hotel, La Saline-les-Bains",
+"url": "https://bnireunion.com/bni-la-saline-kayamb/fr/index",
+"categorie": "Rencontre",
+"theme": "Entrepreneuriat & financement",
+"rythme": "Hebdomadaire, le lundi à 8h30"
+},
+{
+"titre": "Réunion BNI Human Connect (Étang-Salé)",
+"orga": "BNI La Réunion",
+"lieu": "The Kazz To Be, L'Étang-Salé",
+"url": "https://bnireunion.com/fr/chapterdetail?chapterId=6OewpzVvoNsdpbVJshw%2BGA%3D%3D&name=974-02%20BNI%20Etang%20Sal%E9%20Human%20Connect",
+"categorie": "Rencontre",
+"theme": "Entrepreneuriat & financement",
+"rythme": "Hebdomadaire, le mardi à 11h"
+},
+{
+"titre": "Réunion BNI Les Lataniers (La Possession)",
+"orga": "BNI La Réunion",
+"lieu": "Ekwalis, ZAC Moulin Joli, La Possession",
+"url": "https://bnireunion.com/lapossession-leslataniers/fr/index",
+"categorie": "Rencontre",
+"theme": "Entrepreneuriat & financement",
+"rythme": "Hebdomadaire, le mardi à 6h30"
+},
+{
+"titre": "Réunion BNI Paille-en-Queue (Sainte-Marie)",
+"orga": "BNI La Réunion",
+"lieu": "Golf de Beauséjour, Sainte-Marie",
+"url": "https://bnireunion.com/saintemarie-pailleenqueue/fr/index",
+"categorie": "Rencontre",
+"theme": "Entrepreneuriat & financement",
+"rythme": "Hebdomadaire, le mardi à 6h30"
+},
+{
+"titre": "Réunion BNI Les Flamboyants (Saint-Pierre)",
+"orga": "BNI La Réunion",
+"lieu": "Hôtel Villa Delisle, Saint-Pierre",
+"url": "https://bnireunion.com/saintpierre-lesflamboyants/fr/index",
+"categorie": "Rencontre",
+"theme": "Entrepreneuriat & financement",
+"rythme": "Hebdomadaire, le mercredi à 6h30"
+},
+{
+"titre": "Réunion BNI Les Alizés (Saint-Gilles)",
+"orga": "BNI La Réunion",
+"lieu": "Relais de l'Hermitage, Saint-Gilles-les-Bains",
+"url": "https://www.facebook.com/bni.les.alizes",
+"categorie": "Rencontre",
+"theme": "Entrepreneuriat & financement",
+"rythme": "Hebdomadaire, le vendredi à 11h30, en présentiel ou à distance"
 }
 ];
