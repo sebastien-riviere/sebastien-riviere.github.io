@@ -73,6 +73,12 @@ textarea{min-height:76px;resize:vertical;}
 </div>
 
 <main>
+  <section class="card dlcard" aria-labelledby="dl-t">
+    <h2 id="dl-t" style="font-size:18px;margin:0 0 6px">Le fichier à installer</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14.5px">Téléchargez-le maintenant : vous en aurez besoin à l'étape 3. Ne l'ouvrez pas, il s'installe tel quel dans votre IA.</p>
+    <a class="btn" href="veille-assistant-skill.zip" download>Télécharger le skill (.zip, 99 Ko)</a>
+  </section>
+
   <section class="card intro" aria-label="Avant de commencer">
     <p><strong>Merci de tester&nbsp;!</strong> Vous allez monter une vraie veille sur un sujet qui vous intéresse, avec l'IA que vous utilisez déjà. Suivez les étapes dans l'ordre et, <strong>à chaque étape, notez tout de suite</strong> ce qui s'est passé : c'est plus précis qu'un souvenir à la fin.</p>
     <ul>
@@ -122,7 +128,7 @@ const STEPS=[
     {id:"sujet",type:"text",t:"Ce que vous voulez suivre, en une phrase",h:"Un vrai sujet qui vous sert : votre métier, votre commune, une passion, des aides…"}]},
   {id:"questionnaire",t:"Le questionnaire en ligne",when:"~5 min",todo:"<ol><li>Ouvrez <a href=\"/outils/veille/\" target=\"_blank\" rel=\"noopener\">le questionnaire</a> (nouvel onglet).</li><li>Répondez avec votre vrai sujet, puis « Construire ma veille ».</li><li>Lisez le résultat et téléchargez vos fichiers.</li></ol>",q:[
     {id:"clair",type:"single",t:"Le résultat vous dit-il clairement quoi faire ensuite ?",o:["Oui","À peu près","Non"]}]},
-  {id:"installer",t:"Installer le skill dans votre IA",when:"~5 min",todo:"<ol><li>Prenez le fichier <strong>veille-assistant-skill.zip</strong> que je vous ai envoyé.</li><li>Installez-le en suivant les consignes données pour votre IA dans le résultat du questionnaire.</li><li>Pas d'installation possible avec votre IA ? Suivez l'autre méthode indiquée (consignes à coller).</li></ol>",q:[
+  {id:"installer",t:"Installer le skill dans votre IA",when:"~5 min",todo:"<ol><li>Prenez le fichier <strong>veille-assistant-skill.zip</strong> téléchargé <a href=\"#dl-t\">en haut de cette page</a>.</li><li>Installez-le en suivant les consignes données pour votre IA dans le résultat du questionnaire.</li><li>Pas d'installation possible avec votre IA ? Suivez l'autre méthode indiquée (consignes à coller).</li></ol>",q:[
     {id:"methode",type:"single",t:"Comment l'avez-vous installé ?",o:["Skill (zip)","Consignes collées","Je n'ai pas réussi"]}]},
   {id:"lancer",t:"Lancer la veille avec l'assistant",when:"~10 min",todo:"<ol><li>Ouvrez une conversation et collez le <strong>message de démarrage</strong> donné par le questionnaire, avec vos fichiers.</li><li>Répondez aux questions de l'assistant.</li></ol>",q:[
     {id:"nbq",type:"number",t:"Combien de questions l'assistant vous a-t-il posées ?"},
