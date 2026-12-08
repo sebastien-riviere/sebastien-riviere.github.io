@@ -3381,13 +3381,14 @@ function startDictation(targetInput) {
   r.interimResults = false;
   r.maxAlternatives = 1;
   const mic = document.getElementById('aiMicBtn');
-  r.onstart = () => { if (mic) mic.textContent = '⏺'; };
+  const micIcon = mic ? mic.innerHTML : '';
+  r.onstart = () => { if (mic) { mic.textContent = '⏺'; mic.setAttribute('aria-pressed','true'); } };
   r.onresult = e => {
     const txt = e.results[0][0].transcript;
     targetInput.value = (targetInput.value + ' ' + txt).trim();
   };
   r.onerror = () => showToast('Dictée : erreur micro', 'error');
-  r.onend = () => { if (mic) mic.textContent = '🎤'; };
+  r.onend = () => { if (mic) { mic.innerHTML = micIcon; mic.setAttribute('aria-pressed','false'); } };
   try { r.start(); } catch { /* déjà en cours */ }
 }
 
