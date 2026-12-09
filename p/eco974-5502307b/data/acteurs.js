@@ -1,5 +1,5 @@
 // Généré par tools/build_data.py depuis acteurs-ia-reunion.csv — ne pas éditer à la main.
-window.ACTEURS_MAJ = '2026-12-08';
+window.ACTEURS_MAJ = '2026-12-09';
 window.ACTEURS = [
 {
 "nom": "Académie des Savoirs",
@@ -1634,6 +1634,20 @@ window.ACTEURS = [
 "reseaux": [],
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
+"etiq": [],
+"logo": ""
+},
+{
+"nom": "IDPEI",
+"type": "Agence / ESN",
+"ia": "Conseil & formation",
+"commune": "Saint-Louis",
+"activite": "Conseil aux TPE et PME réunionnaises : repérer les tâches qui font perdre du temps, puis les automatiser avec des outils sur mesure et de l'IA (pré-audit gratuit). Son Académie propose des formations et les « Rendez-vous IA péï », des initiations gratuites en petits groupes.",
+"site": "https://idpei.re",
+"pappers": "https://www.pappers.fr/entreprise/131804262",
+"reseaux": [],
+"verif": "2026-12-09",
+"ajout": "2026-12-09",
 "etiq": [],
 "logo": ""
 },
