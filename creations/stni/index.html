@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STNI, prouver une présence sans collecter de données — Sébastien Rivière</title>
+<meta name="description" content="STNI, Système de Traçabilité Non Intrusif : une preuve de présence horodatée, sans donnée personnelle ni cloud. Présenté au Concours de Création d'Entreprises Innovantes 2025 de la Technopole de La Réunion.">
+<link rel="canonical" href="https://sebastien-riviere.github.io/creations/stni/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sébastien Rivière">
+<meta property="og:title" content="STNI : prouver une présence sans collecter de données">
+<meta property="og:description" content="STNI, Système de Traçabilité Non Intrusif : une preuve de présence horodatée, sans donnée personnelle ni cloud. Présenté au Concours de Création d'Entreprises Innovantes 2025 de la Technopole de La Réunion.">
+<meta property="og:url" content="https://sebastien-riviere.github.io/creations/stni/">
+<meta property="og:image" content="https://sebastien-riviere.github.io/creations/stni/stni-cas-usage.jpg">
+<meta name="theme-color" content="#e9eef4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=2026120902">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120903">
+<link rel="stylesheet" href="/assets/etude-de-cas.css?v=2026120902">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "STNI : prouver une présence sans collecter de données", "description": "STNI, Système de Traçabilité Non Intrusif : une preuve de présence horodatée, sans donnée personnelle ni cloud. Présenté au Concours de Création d'Entreprises Innovantes 2025 de la Technopole de La Réunion.", "inLanguage": "fr", "datePublished": "2026-12-09", "author": {"@type": "Person", "name": "Sébastien Rivière", "url": "https://sebastien-riviere.github.io/a-propos/"}, "isPartOf": {"@type": "CollectionPage", "name": "Créations", "url": "https://sebastien-riviere.github.io/creations/"}}</script>
+<style>.ed-wrap{--tint:var(--tl-block);}</style>
+</head>
+<body>
+<div id="sr-header" data-active="creations"></div>
+<main class="ed-main">
+<div class="ed-wrap cs">
+<p class="crumb"><a href="/creations/">Créations</a> · Prototypes et soutenances</p>
+<header class="page-hero">
+<p class="kicker">Prototype · Concours 2025</p>
+<h1>STNI&nbsp;: prouver une présence sans collecter de données</h1>
+<p class="lead">Système de Traçabilité Non Intrusif. Une preuve fiable, sans identifiant et sans cloud, pour remplacer la feuille d’émargement.</p>
+</header>
+<dl class="cs-facts"><div><dt>Concours</dt><dd>Création d’Entreprises Innovantes 2025, Technopole de La Réunion</dd></div><div><dt>Oral</dt><dd>Devant le jury, 17 juin 2025</dd></div><div><dt>Équipe</dt><dd>Sébastien Rivière, Johan Hoarau (développement)</dd></div><div><dt>Statut</dt><dd>Prototype testé sur le terrain</dd></div></dl>
+<div class="cs-body">
+<figure class="cs-fig"><img src="/creations/stni/stni-cas-usage.jpg" width="1200" height="800" alt="À gauche, des personnes signent une feuille d'émargement papier. À droite, un participant scanne un QR code STNI avec son téléphone ; autour de lui, un bouclier, un rapport PDF et une coche de validation." loading="lazy"><figcaption>Le cas d’usage présenté au jury : la feuille papier remplacée par un code à scanner.</figcaption></figure>
+
+<h2><span class="n">1.</span> Le problème</h2>
+<p>Pour prouver qu’une action a eu lieu, on fait signer une feuille : nom, mail, signature. Des données personnelles collectées pour un simple constat de présence, souvent mal conservées. L’autre option, ne rien collecter, ne laisse aucune preuve.</p>
+
+<h2><span class="n">2.</span> La réponse</h2>
+<ol class="cs-steps">
+<li><b>Créer l’événement</b><span>Depuis un poste local, sans compte en ligne.</span></li>
+<li><b>Scanner à l’entrée</b><span>Un QR code ou un code court. Aucun nom demandé.</span></li>
+<li><b>Récupérer la preuve</b><span>Une empreinte horodatée (identifiant unique et empreinte SHA-256) et un dossier PDF / ZIP prêt pour le financeur, vérifiable par un tiers.</span></li>
+</ol>
+<p>Le format suit les standards des attestations vérifiables (eIDAS 2.0), avec un ancrage blockchain possible mais pas obligatoire.</p>
+
+<h2><span class="n">3.</span> Ce qui a été fait</h2>
+<ul>
+<li>Un test terrain avec une association locale : <strong>3 sessions, 25 preuves générées, zéro donnée personnelle collectée</strong>.</li>
+<li>Un dossier complet : étude de la concurrence, modèle économique (gratuit pour tester, abonnement, licence pour les réseaux de collectivités), plan de financement.</li>
+<li>L’idée déposée à l’INPI par enveloppe Soleau, le 17 mai 2025.</li>
+<li>Un pitch de 12 diapositives devant le jury du concours.</li>
+</ul>
+</div>
+<div class="cs-end">
+<a class="main" href="https://www.technopole-reunion.com/" target="_blank" rel="noopener">La Technopole de La Réunion <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="/creations/">Retour aux créations</a>
+</div>
+</div>
+</main>
+<div id="sr-footer"></div>
+<script src="/assets/site.js?v=2026120902" defer></script>
+</body>
+</html>

@@ -59,6 +59,11 @@
 .cs-end a:hover{border-color:var(--accent);}
 .cs-end a.main{background:var(--text);color:var(--bg);border-color:var(--text);}
 
+/* Figure (illustration, capture) */
+.cs-fig{margin:6px 0 30px;}
+.cs-fig img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--hair);box-shadow:var(--sh);background:var(--card);}
+.cs-fig figcaption{margin-top:10px;font-size:14px;color:var(--muted);line-height:1.45;}
+
 @media(max-width:600px){
   .cs-facts{grid-template-columns:1fr 1fr;}
   .cs-ba{grid-template-columns:minmax(0,1fr);}
