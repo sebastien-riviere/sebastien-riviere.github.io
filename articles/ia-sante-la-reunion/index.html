@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA et santé à La Réunion — Sébastien Rivière</title>
+<link rel="canonical" href="https://sebastien-riviere.github.io/articles/ia-sante-la-reunion/">
+<meta name="description" content="Télé-AVC, pathologie numérique, hébergement HDS : La Réunion a bâti le socle, pas encore l'IA clinique. État des lieux sourcé, risques de biais, cadre juridique et cinq priorités.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sébastien Rivière">
+<meta property="og:title" content="IA et santé à La Réunion : les fondations sont là, l'IA pas encore">
+<meta property="og:description" content="Télé-AVC, pathologie numérique, hébergement HDS : La Réunion a bâti le socle, pas encore l'IA clinique. État des lieux sourcé, risques de biais, cadre juridique et cinq priorités.">
+<meta property="og:url" content="https://sebastien-riviere.github.io/articles/ia-sante-la-reunion/">
+<meta property="og:image" content="https://sebastien-riviere.github.io/articles/ia-sante-la-reunion/og-ia-sante.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration : l'île de La Réunion vue de haut, ses volcans et quatre hôpitaux reliés par des liaisons lumineuses et trois câbles sous-marins ; au-dessus de l'île, un réseau de neurones encore dessiné en pointillés.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sebastien-riviere.github.io/articles/ia-sante-la-reunion/og-ia-sante.jpg">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=2026120902">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120903">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+/* Palette comic-lite bleu (base remappée ; familles inchangées) */
+:root{
+  --ui:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#e9eef4; --bg-band:#dfe7f0;
+  --text:#1c2a37; --muted:#57697a; --faint:#8496a5;
+  --card:#ffffff; --border:#1b2836; --border-soft:#d5dee8;
+  --title:#1c2a37; --accent:#12a082; --accent-ink:#0c7d60; --accent-soft:#dcf3ec;
+  --pop:#d64550; --pop-ink:#b23131; --pop-soft:#f6dede;
+  --shadow:3px 3px 0 rgba(20,33,46,.12);
+  --t-ia:#12a082; --t-ia-soft:#dcf3ec; --t-cp:#b23b3b; --t-cp-soft:#f6dede;
+  --t-prod:#3f7a4e; --t-prod-soft:#e3efe1; --t-block:#b8570f; --t-block-soft:#fae0cc;
+  --t-labo:#7345a0; --t-labo-soft:#ece2f6; --t-art:#12a082; --t-art-soft:#e4e6f8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1722; --bg-band:#16212e; --text:#e7eef5; --muted:#a3b3c2; --faint:#728398;
+    --card:#16212e; --border:rgba(221,233,244,.24); --border-soft:rgba(221,233,244,.10); --title:#e7eef5;
+    --accent:#2fd6ab; --accent-ink:#3ee6bb; --accent-soft:#12312a;
+    --pop:#e5686f; --pop-ink:#e08c8c; --pop-soft:#2f1a1a; --shadow:3px 3px 0 rgba(0,0,0,.42);
+    --t-ia:#2fd6ab; --t-ia-soft:#12312a; --t-cp:#e08c8c; --t-cp-soft:#2f1a1a;
+    --t-prod:#8fc09a; --t-prod-soft:#1a2a20; --t-block:#f07838; --t-block-soft:#28180a;
+    --t-labo:#c2a3e3; --t-labo-soft:#251a33; --t-art:#2fd6ab; --t-art-soft:#1a1e33;
+  }
+}
+html[data-theme="light"]{
+  --ui:'Inter Tight',system-ui,sans-serif; --bg:#e9eef4; --bg-band:#dfe7f0; --text:#1c2a37; --muted:#57697a; --faint:#8496a5;
+  --card:#ffffff; --border:#1b2836; --border-soft:#d5dee8; --title:#1c2a37;
+  --accent:#12a082; --accent-ink:#0c7d60; --accent-soft:#dcf3ec;
+  --pop:#d64550; --pop-ink:#b23131; --pop-soft:#f6dede; --shadow:3px 3px 0 rgba(20,33,46,.12);
+  --t-art:#12a082; --t-art-soft:#e4e6f8; --t-ia:#12a082; --t-ia-soft:#dcf3ec; --t-cp:#b23b3b; --t-cp-soft:#f6dede;
+  --t-prod:#3f7a4e; --t-prod-soft:#e3efe1; --t-block:#b8570f; --t-block-soft:#fae0cc;
+}
+html[data-theme="dark"]{
+  --ui:'Inter Tight',system-ui,sans-serif; --bg:#0f1722; --bg-band:#16212e; --text:#e7eef5; --muted:#a3b3c2; --faint:#728398;
+  --card:#16212e; --border:rgba(221,233,244,.24); --border-soft:rgba(221,233,244,.10); --title:#e7eef5;
+  --accent:#2fd6ab; --accent-ink:#3ee6bb; --accent-soft:#12312a;
+  --pop:#e5686f; --pop-ink:#e08c8c; --pop-soft:#2f1a1a; --shadow:3px 3px 0 rgba(0,0,0,.42);
+  --t-art:#2fd6ab; --t-art-soft:#1a1e33; --t-ia:#2fd6ab; --t-ia-soft:#12312a; --t-cp:#e08c8c; --t-cp-soft:#2f1a1a;
+  --t-prod:#8fc09a; --t-prod-soft:#1a2a20; --t-block:#f07838; --t-block-soft:#28180a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);background-image:radial-gradient(var(--border-soft) 1.2px,transparent 1.3px);background-size:34px 34px;color:var(--text);font-family:var(--ui);font-size:16px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+a{color:inherit;text-decoration:none;}
+.maxw{max-width:1120px;width:100%;margin:0 auto;}
+main{flex:1;padding:34px 40px 64px;}
+
+/* ===== ARTICLE ===== */
+.art{max-width:720px;margin:0 auto;}
+.art .breadcrumb{font-size:13px;font-weight:600;color:var(--faint);margin-bottom:20px;}
+.art .breadcrumb a:hover{color:var(--accent-ink);}
+.art-kick{font-weight:800;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--t-labo);}
+.art h1{font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.02em;color:var(--title);margin:10px 0 16px;}
+.art-meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;font-weight:600;color:var(--muted);padding-bottom:22px;border-bottom:1px solid var(--border);margin-bottom:8px;}
+.art-meta .dot{color:var(--faint);}
+.lede{font-size:clamp(18px,2.4vw,21px);line-height:1.55;color:var(--text);font-weight:500;margin:26px 0;text-align:justify;-webkit-hyphens:auto;hyphens:auto;}
+.lede strong{color:var(--title);font-weight:700;}
+
+.art h2{font-weight:800;font-size:clamp(22px,3.2vw,28px);line-height:1.2;letter-spacing:-.01em;color:var(--title);margin:44px 0 14px;padding-top:8px;}
+.art h2 .num{color:var(--t-labo);margin-right:6px;}
+.art h3{font-weight:800;font-size:18px;color:var(--title);margin:26px 0 8px;}
+.art p{margin:0 0 16px;text-align:justify;-webkit-hyphens:auto;hyphens:auto;}
+.art p strong{color:var(--title);font-weight:700;}
+.art em{font-style:italic;}
+.art a.inline{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);}
+.art a.inline:hover{color:var(--pop-ink);}
+.art hr{border:0;height:1px;background:var(--border);margin:40px 0;}
+
+/* Citation */
+.art blockquote{border-left:3px solid var(--accent);background:var(--bg-band);border-radius:0 10px 10px 0;padding:14px 20px;margin:22px 0;font-size:17px;line-height:1.55;color:var(--text);}
+.art blockquote .src{display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--faint);font-style:normal;}
+
+/* Encadré */
+.box{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--bc,var(--t-ia));border-radius:12px;padding:18px 22px;margin:26px 0;box-shadow:var(--shadow);}
+.box h4{font-size:15px;font-weight:800;color:var(--title);margin:0 0 8px;display:flex;align-items:center;gap:8px;}
+.box p{font-size:14.5px;line-height:1.6;margin:0 0 8px;color:var(--text);text-align:justify;-webkit-hyphens:auto;hyphens:auto;}
+.box p:last-child{margin-bottom:0;}
+.box .note{font-size:12.5px;color:var(--muted);}
+.box.ia{--bc:var(--t-ia);} .box.block{--bc:var(--t-block);} .box.prod{--bc:var(--t-prod);}
+.box.muted{--bc:var(--faint);background:var(--bg-band);box-shadow:none;}
+
+/* Deux pièges — colonnes */
+.pieges{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0;}
+.piege{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--card);box-shadow:var(--shadow);}
+.piege .lbl{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:3px 10px;margin-bottom:8px;}
+.piege.a .lbl{color:var(--t-cp);background:var(--t-cp-soft);}
+.piege.b .lbl{color:var(--t-ia);background:var(--t-ia-soft);}
+.piege p{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0;}
+.piege b{color:var(--title);}
+
+/* Figure / graphique — surface claire constante (data-viz) */
+.figure{margin:28px 0;}
+.figure .surface{background:#ffffff;border:1px solid #e3e8ef;border-radius:14px;padding:18px 20px;overflow-x:auto;}
+.figure svg{display:block;max-width:100%;height:auto;margin:0 auto;}
+.figure figcaption{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:10px;padding:0 2px;}
+.figure figcaption a{color:var(--accent-ink);text-decoration:underline;}
+
+/* Tableaux */
+.tbl-wrap{overflow-x:auto;margin:26px 0;border:1px solid var(--border);border-radius:12px;background:var(--card);box-shadow:var(--shadow);}
+table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:520px;}
+table.data caption{text-align:left;font-weight:800;font-size:16px;color:var(--title);padding:16px 16px 2px;}
+table.data .capsub{font-weight:500;font-size:12.5px;color:var(--muted);}
+table.data th{text-align:left;font-weight:700;color:var(--muted);border-bottom:1px solid var(--border);padding:10px 14px;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;}
+table.data td{border-bottom:1px solid var(--border-soft);padding:11px 14px;vertical-align:top;}
+table.data tr:last-child td{border-bottom:0;}
+table.data .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+table.data a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap;}
+.badge.yes{color:var(--t-prod);background:var(--t-prod-soft);}
+.badge.no{color:var(--muted);background:var(--bg-band);}
+.tbl-src{font-size:12px;color:var(--muted);padding:10px 16px 14px;line-height:1.5;}
+
+/* Stat strip */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:26px 0;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;box-shadow:var(--shadow);}
+.stat .big{font-weight:800;font-size:26px;color:var(--title);letter-spacing:-.02em;}
+.stat .lab{font-size:12px;color:var(--muted);line-height:1.4;margin-top:4px;}
+
+/* Embed vidéo */
+.embed{margin:26px 0;}
+.embed .frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--border);}
+.embed .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.embed figcaption{font-size:13px;color:var(--muted);line-height:1.5;margin-top:9px;}
+.embed figcaption b{color:var(--title);}
+
+/* Carte-lien / repli */
+.callout{border:1px solid var(--border);border-left:4px solid var(--t-cp);border-radius:12px;background:var(--bg-band);padding:16px 20px;margin:26px 0;}
+.callout p{font-size:14px;line-height:1.6;color:var(--text);margin:0;}
+.callout b{color:var(--title);}
+.callout a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;}
+
+/* Sources + signature */
+.sources{margin:44px 0 0;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);}
+.sources h2{font-size:20px;margin:0 0 6px;padding:0;}
+.sources .intro{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:16px;}
+.sources h4{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--t-labo);margin:18px 0 8px;}
+.sources ul{margin:0;padding-left:18px;}
+.sources li{font-size:13.5px;line-height:1.6;margin-bottom:6px;color:var(--muted);}
+.sources a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;}
+.legal{font-size:13px;color:var(--muted);line-height:1.6;margin:24px 0 0;padding:14px 18px;border:1px dashed var(--border);border-radius:10px;background:var(--bg-band);}
+.signature{font-size:13px;font-style:italic;color:var(--faint);text-align:center;margin:26px 0 0;line-height:1.6;}
+
+footer{padding:22px 40px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;font-weight:600;color:var(--faint);border-top:1px solid var(--border);}
+footer a{color:var(--faint);}footer a:hover{color:var(--accent-ink);}
+.foot-links{display:flex;flex-wrap:wrap;gap:14px;}
+@media(max-width:600px){
+  header{padding:20px 18px 0;}main{padding:26px 18px 44px;}footer{padding:18px;}
+  .name{font-size:22px;}.mainnav{margin-top:16px;}.mainnav a{font-size:14px;padding:10px 12px;}
+  .pieges{grid-template-columns:1fr;}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none!important;}}
+
+/* ===== Ajouts propres à cet article (IA et santé à La Réunion) ===== */
+/* Statuts des projets */
+.st{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;padding:2px 9px;border-radius:999px;white-space:nowrap;vertical-align:1px;}
+.st.dep{color:var(--t-prod);background:var(--t-prod-soft);}
+.st.cours{color:var(--t-ia);background:var(--t-ia-soft);}
+.st.ann{color:var(--t-block);background:var(--t-block-soft);}
+.st.refl{color:var(--muted);background:var(--bg-band);border:1px solid var(--border-soft);}
+.legend-st{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:10px;}
+.legend-st span.d{font-size:12.5px;color:var(--muted);}
+
+/* Graphique en barres HTML (lisible sur mobile, suit le thème) */
+.bars{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);}
+.bars .ttl{font-weight:800;font-size:16px;color:var(--title);line-height:1.3;}
+.bars .sub{font-size:12.5px;color:var(--muted);margin:2px 0 10px;}
+.bars .lgd{display:flex;gap:16px;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:12px;}
+.bars .lgd i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+.bar-row{display:grid;grid-template-columns:minmax(150px,38%) 1fr;gap:4px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--border-soft);}
+.bar-row:first-of-type{border-top:0;}
+.bar-row .lab{font-size:13.5px;font-weight:600;color:var(--text);line-height:1.35;}
+.bar-row .lab small{display:block;font-weight:500;font-size:12px;color:var(--faint);}
+.bar-pair{display:flex;flex-direction:column;gap:5px;}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums;}
+.bar b{display:block;height:13px;border-radius:3px;min-width:4px;}
+.bar.run b{background:var(--accent);}
+.bar.run span{font-weight:800;color:var(--title);}
+.bar.hex b{background:var(--faint);opacity:.55;}
+.bar.hex span{color:var(--muted);}
+.c-run{background:var(--accent);} .c-hex{background:var(--faint);opacity:.55;}
+
+/* Schéma des acteurs en HTML (s'empile sur mobile) */
+.eco{display:grid;gap:12px;}
+.eco .row{display:grid;gap:12px;}
+.eco .row.two{grid-template-columns:1fr 1fr;}
+.eco .row.four{grid-template-columns:repeat(4,1fr);}
+.eco .n{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);}
+.eco .n h5{font-size:14.5px;font-weight:800;color:var(--title);margin:0 0 4px;line-height:1.3;}
+.eco .n p{font-size:12.5px;line-height:1.45;color:var(--text);margin:0;text-align:left;}
+.eco .n p.q{color:var(--muted);font-style:italic;}
+.eco .n.hub{border-left:4px solid var(--accent);}
+.eco .n.dash{border-style:dashed;box-shadow:none;}
+.eco .n.ext{background:var(--bg-band);box-shadow:none;text-align:center;}
+.eco .arr{text-align:center;color:var(--faint);font-size:18px;line-height:1;margin:-4px 0;}
+.eco-note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5;}
+
+/* Priorités numérotées */
+ol.prio{list-style:none;counter-reset:p;margin:20px 0;padding:0;}
+ol.prio li{counter-increment:p;position:relative;padding:14px 18px 14px 58px;margin-bottom:12px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);font-size:15px;line-height:1.6;text-align:left;}
+ol.prio li::before{content:counter(p);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;}
+ol.prio li strong{color:var(--title);}
+.art ul.lst,.art ol.lst{margin:0 0 18px;padding-left:22px;}
+.art ul.lst li,.art ol.lst li{margin-bottom:7px;line-height:1.6;}
+.art ul.lst li strong,.art ol.lst li strong{color:var(--title);}
+
+/* Sommaire */
+.toc{background:var(--bg-band);border:1px solid var(--border-soft);border-radius:12px;padding:14px 18px;margin:24px 0;}
+.toc b{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px;}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px;}
+.toc li{font-size:14px;line-height:1.55;margin-bottom:3px;break-inside:avoid;}
+.toc a{color:var(--accent-ink);}
+.toc a:hover{text-decoration:underline;}
+.art h2[id]{scroll-margin-top:90px;}
+
+@media(max-width:700px){
+  .eco .row.four{grid-template-columns:1fr 1fr;}
+  .toc ol{columns:1;}
+}
+@media(max-width:600px){
+  .bar-row{grid-template-columns:1fr;}
+  .eco .row.two{grid-template-columns:1fr;}
+  .eco .row.four{grid-template-columns:1fr;}
+  .eco .arr{display:none;}
+  ol.prio li{padding-left:52px;}
+}
+</style>
+</head>
+<body>
+
+<div id="sr-header" data-active="articles"></div>
+
+<main class="maxw">
+<article class="art">
+
+  <div class="breadcrumb"><a href="/articles/" class="inline">← Enquêtes</a></div>
+  <div class="art-kick">Enquête · Santé &amp; IA</div>
+  <h1>IA et santé à La Réunion : les fondations sont là, l'IA pas encore</h1>
+  <div class="art-meta">
+    <span>Par Sébastien Rivière</span><span class="dot">·</span>
+    <span>Décembre 2026</span><span class="dot">·</span>
+    <span>Lecture ~12 min</span><span class="dot">·</span>
+    <span>La Réunion</span><span class="dot">·</span>
+    <a class="sr-cue" data-audio="resume-audio" href="#resume-audio"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Écouter · 1:31</a>
+    <span class="dot">·</span>
+    <button type="button" class="sr-share inline" data-share data-share-title="IA et santé à La Réunion : les fondations sont là, l'IA pas encore" aria-label="Partager cet article" title="Partager"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button>
+  </div>
+
+  <p class="lede">Au 9 décembre 2026, <strong>aucune IA d'aide au diagnostic n'est déployée à l'échelle de La Réunion</strong> et documentée comme telle. Ce n'est pas forcément un retard. L'île a passé ces dernières années à construire ce qui rend l'IA possible : un hébergement de données de santé sur place, une télé-AVC qui couvre toute la filière, la numérisation des lames d'anatomopathologie au CHU, une cybersécurité organisée à l'échelle régionale.</p>
+
+  <div class="sr-audio" id="resume-audio" data-src="resume-audio.m4a" data-title="Le résumé en audio — l'essentiel de l'enquête" data-dur="1:31" data-note="Ce résumé audio a été généré par une IA (Google NotebookLM) à partir de l'article. Voix synthétiques.">
+    <audio controls preload="none" src="resume-audio.m4a" style="width:100%"></audio>
+  </div>
+
+  <p>L'IA arrive maintenant, d'abord par la gouvernance et l'IA générative. Et elle arrive sur un terrain qui ne ressemble à aucun autre en France : plus de deux fois plus de diabète que dans l'Hexagone, une langue du quotidien qui n'est pas celle des modèles, des épidémies qui reviennent, des câbles sous-marins dont dépend tout ce qui est hébergé ailleurs.</p>
+
+  <p>Cet article fait le point : ce qui existe, qui fait quoi, ce qui rend l'île particulière, et ce que je ferais en priorité.</p>
+
+  <div class="box muted">
+    <h4>Méthode</h4>
+    <p>Les faits viennent des documents publics de l'ARS (Agence régionale de santé), de Santé publique France, de l'INSEE et des textes officiels, consultés début décembre 2026. Chaque projet est qualifié par un statut. Ce qui relève de mon analyse est signalé comme tel.</p>
+    <div class="legend-st">
+      <span><span class="st dep">Déployé</span> <span class="d">en service</span></span>
+      <span><span class="st cours">En cours</span> <span class="d">lancé et financé</span></span>
+      <span><span class="st ann">Annoncé</span> <span class="d">programmé</span></span>
+      <span><span class="st refl">En réflexion</span> <span class="d">piste</span></span>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Sommaire">
+    <b>Au sommaire</b>
+    <ol>
+      <li><a href="#chiffres">Les chiffres qui changent la donne</a></li>
+      <li><a href="#existe">Ce qui existe vraiment</a></li>
+      <li><a href="#acteurs">Qui fait quoi sur l'île</a></li>
+      <li><a href="#cas-a-part">Pourquoi l'île est un cas à part</a></li>
+      <li><a href="#biais">Le risque silencieux</a></li>
+      <li><a href="#cyber">Cybersécurité et souveraineté</a></li>
+      <li><a href="#cadre">Le cadre juridique</a></li>
+      <li><a href="#arrive">Ce qui arrive</a></li>
+      <li><a href="#priorites">Ce que je ferais</a></li>
+    </ol>
+  </nav>
+
+  <hr>
+
+  <!-- ===== 1 ===== -->
+  <h2 id="chiffres"><span class="num">1.</span> Les chiffres qui changent la donne</h2>
+
+  <figure class="figure">
+    <div class="bars" role="img" aria-label="La Réunion comparée à l'Hexagone : diabète 13,6 % contre 5,7 % ; pauvreté 36 % contre 15 % ; difficultés à l'écrit 17 % contre 10 % ; jamais connectés à Internet 23 % contre 16 %.">
+      <div class="ttl">Un terrain à part : plus de diabète, plus de pauvreté, plus d'écart numérique</div>
+      <div class="sub">En % de la population concernée</div>
+      <div class="lgd"><span><i class="c-run"></i>La Réunion</span><span><i class="c-hex"></i>Hexagone</span></div>
+      <div class="bar-row">
+        <div class="lab">Diabète connu<small>18-85 ans, 2021</small></div>
+        <div class="bar-pair"><div class="bar run"><b style="width:28.9%"></b><span>13,6 %</span></div><div class="bar hex"><b style="width:12.1%"></b><span>5,7 %</span></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="lab">Sous le seuil de pauvreté<small>2021</small></div>
+        <div class="bar-pair"><div class="bar run"><b style="width:76.5%"></b><span>36 %</span></div><div class="bar hex"><b style="width:31.9%"></b><span>15 %</span></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="lab">Difficultés à l'écrit<small>18-64 ans, 2022</small></div>
+        <div class="bar-pair"><div class="bar run"><b style="width:36.1%"></b><span>17 %</span></div><div class="bar hex"><b style="width:21.3%"></b><span>10 %</span></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="lab">Jamais connectés à Internet<small>2017, dernière mesure</small></div>
+        <div class="bar-pair"><div class="bar run"><b style="width:48.9%"></b><span>23 %</span></div><div class="bar hex"><b style="width:34%"></b><span>16 %</span></div></div>
+      </div>
+    </div>
+    <figcaption>Sources : <a href="https://www.santepubliquefrance.fr/regions-et-territoires/antilles/article/prevalence-du-diabete-connu-a-la-reunion-prises-en-charge-et-caracteristiques-des-personnes">Santé publique France</a> (diabète) ; INSEE (<a href="https://www.insee.fr/fr/statistiques/7767624">pauvreté</a>, <a href="https://www.insee.fr/fr/statistiques/8279889">écrit</a>, <a href="https://www.insee.fr/fr/statistiques/4173254">Internet</a>).</figcaption>
+  </figure>
+
+  <div class="stats">
+    <div class="stat"><div class="big">911 000</div><div class="lab">habitants au 1<sup>er</sup> janvier 2026 (estimation INSEE)</div></div>
+    <div class="stat"><div class="big">48 ans</div><div class="lab">âge moyen au diagnostic du diabète</div></div>
+    <div class="stat"><div class="big">54 242</div><div class="lab">cas de chikungunya confirmés, janvier à mi-juin 2025</div></div>
+    <div class="stat"><div class="big">81 %</div><div class="lab">des 15 ans et plus maîtrisent le créole</div></div>
+  </div>
+  <p class="tbl-src" style="padding:0;margin:-14px 0 22px;">Sources : <a class="inline" href="https://www.insee.fr/fr/statistiques/8745404">INSEE</a> (population) ; <a class="inline" href="https://www.lareunion.ars.sante.fr/system/files/2026-02/Dossier%20de%20presse-%20PRNDO-12022026.pdf">ARS</a> (diabète) ; <a class="inline" href="https://www.santepubliquefrance.fr/regions-et-territoires/ocean-indien/bulletin-regional/chikungunya-a-la-reunion-bulletin-du-25-juin-2025">Santé publique France</a> (chikungunya) ; <a class="inline" href="https://www.insee.fr/fr/statistiques/6676745">INSEE</a> (créole).</p>
+
+  <p>Quelques repères de plus, qui pèsent directement sur l'IA en santé :</p>
+  <ul class="lst">
+    <li><strong>Obésité</strong> chez près d'un adulte sur cinq (<a class="inline" href="https://www.lareunion.ars.sante.fr/system/files/2026-02/Dossier%20de%20presse-%20PRNDO-12022026.pdf">ARS</a>). Le <a class="inline" href="https://www.santepubliquefrance.fr/sites/default/files/cadic_files/documents/spf00006385.pdf">Baromètre santé 2024</a> confirme que l'île reste la région la plus touchée de France.</li>
+    <li><strong>Dialyse</strong> : 2 920 patients par million d'habitants, contre 1 198 dans l'Hexagone (données 2015, les plus récentes que j'ai trouvées).</li>
+    <li><strong>Santé mentale</strong> : environ 90 décès par suicide et près de 1 300 tentatives par an ; le suicide est la deuxième cause de mortalité des jeunes Réunionnais (<a class="inline" href="https://www.lareunion.ars.sante.fr/system/files/2025-09/CP-ARS-Journ%C3%A9e%20mondiale%20pr%C3%A9vention%20suicide-10092025_.pdf">ARS</a>).</li>
+    <li><strong>Médecins</strong> : 364 pour 100 000 habitants en 2023, plus que dans l'Hexagone (341). Mayotte n'en compte que 89 (<a class="inline" href="https://www.lecese.fr/sites/default/files/articles/fichiers/CESE%20-%20Sante%CC%81%20DROM.pdf">CESE</a>).</li>
+  </ul>
+
+  <!-- ===== 2 ===== -->
+  <h2 id="existe"><span class="num">2.</span> Ce qui existe vraiment</h2>
+
+  <h3><span class="st dep">Déployé</span></h3>
+  <p><strong>Télé-AVC.</strong> Depuis 2024, le module SOS AVC de la plateforme ITIS (Deeplink Medical) relie toute la filière AVC de La Réunion et de Mayotte : CHU Nord et Sud, Centre hospitalier Ouest Réunion (CHOR), Groupe hospitalier Est Réunion (GHER), Centre hospitalier de Mayotte. Il permet d'obtenir vite un avis neurologique pour décider d'une thrombolyse, le traitement qui dissout le caillot (<a class="inline" href="https://www.lareunion.ars.sante.fr/system/files/2026-06/Comit%C3%A9%20suivi%20PRS_num%C3%A9rique%20en%20sant%C3%A9_20260219%20VF.pdf">ARS, comité de suivi du 26/02/2026</a>). C'est de la télémédecine : rien d'officiel n'indique qu'un algorithme d'IA y soit activé à La Réunion.</p>
+  <p><strong>Un scanner avec IA intégrée.</strong> Le CHOR et son partenaire privé d'imagerie, le GIMO, ont mis en service en juin 2026 un scanner à Saint-Gilles-les-Hauts, présenté comme « intégrant des outils d'intelligence artificielle » pour réduire la dose de rayons et de produit de contraste (<a class="inline" href="https://outremers360.com/bassin-indien-appli/la-reunion-a-saint-gilles-les-hauts-un-nouveau-scanner-pour-rapprocher-limagerie-medicale-des-patients">Outremers 360</a>). Selon toute vraisemblance (c'est mon analyse, le modèle n'est pas précisé), il s'agit d'IA de reconstruction d'image fournie par le constructeur. C'est la forme d'IA la plus répandue, et la moins visible.</p>
+  <p><strong>Le socle numérique.</strong> Messagerie sécurisée entre soignants, outil régional de coordination des parcours, 77 000 profils Mon espace santé activés en 2025, 11 millions de documents versés au dossier médical partagé en quatre ans. Ce n'est pas de l'IA, mais sans données partagées et structurées, il n'y a pas d'IA utile.</p>
+
+  <h3><span class="st cours">En cours</span></h3>
+  <p><strong>Pathologie numérique au CHU</strong>, lancée en décembre 2025, financée par le FEDER (Fonds européen de développement régional) et l'ARS. Numériser les lames est le préalable à toute IA en anatomopathologie : aide au comptage, au tri, à la détection. Aucune brique IA n'est annoncée à ce stade.</p>
+  <p><strong>Ocean Care</strong>, tiers-lieu d'expérimentation porté par le CHU de Martinique et financé par France 2030. Il teste des solutions numériques adaptées aux patients ultramarins, dans cinq territoires dont La Réunion (<a class="inline" href="https://gnius.esante.gouv.fr/en/national-programs/health-innovation-hubs/ocean-care">G_NIUS</a>).</p>
+  <p><strong>Cybersécurité régionale</strong> : centre de surveillance de la sécurité (SOC) et collecte centralisée des journaux techniques en cours de mise en place pour 2026-2027.</p>
+
+  <h3><span class="st ann">Annoncé</span> <span class="st refl">En réflexion</span></h3>
+  <p>La feuille de route numérique 2026-2027 du Projet régional de santé, complétée par les annonces des acteurs régionaux, fait entrer l'IA dans la programmation (<a class="inline" href="https://www.lareunion.ars.sante.fr/system/files/2026-06/FR%20NUMERIQUE%20CYBER%202026-2027.pdf">ARS</a>) :</p>
+
+  <div class="tbl-wrap">
+    <table class="data">
+      <caption>L'IA dans la programmation régionale<br><span class="capsub">Statut au 9 décembre 2026</span></caption>
+      <thead><tr><th>Action</th><th>Statut</th></tr></thead>
+      <tbody>
+        <tr><td>Appel à projets pour un agent conversationnel en santé mentale destiné aux 9-25 ans</td><td><span class="st ann">Annoncé</span><br><small>lancement non trouvé</small></td></tr>
+        <tr><td>IA générative « souveraine » branchée sur des bases documentaires internes</td><td><span class="st refl">En réflexion</span></td></tr>
+        <tr><td>Formations à l'IA dans l'offre de formation continue régionale</td><td><span class="st ann">Annoncé</span></td></tr>
+        <tr><td>Forum régional cyber sur le thème « IA et désinformation »</td><td><span class="st ann">Annoncé</span></td></tr>
+        <tr><td>Feuille de route régionale de l'IA en santé</td><td><span class="st ann">Annoncée pour 2027</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="data">
+      <caption>Où en est l'île, brique par brique<br><span class="capsub">Grille de lecture de l'auteur, établie à partir des documents de l'ARS</span></caption>
+      <thead><tr><th>Brique</th><th>Niveau</th><th>Ce qui le justifie</th></tr></thead>
+      <tbody>
+        <tr><td>Hébergement et réseau</td><td><span class="st dep">Élevé</span></td><td>Centre de données certifié HDS (hébergeur de données de santé) sur l'île, services mutualisés</td></tr>
+        <tr><td>Télémédecine</td><td><span class="st dep">Moyen à élevé</span></td><td>Télé-AVC généralisée ; téléexpertise et télésurveillance à développer</td></tr>
+        <tr><td>Données partagées</td><td><span class="st cours">Moyen</span></td><td>Dossier médical partagé alimenté, mais encore peu consulté</td></tr>
+        <tr><td>IA générative</td><td><span class="st ann">Émergente</span></td><td>Projets annoncés en 2026</td></tr>
+        <tr><td>Gouvernance de l'IA</td><td><span class="st ann">Naissante</span></td><td>Feuille de route régionale à écrire</td></tr>
+        <tr><td>IA clinique d'aide à la décision</td><td><span class="st refl">Faible</span></td><td>Aucun déploiement régional public identifié</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== 3 ===== -->
+  <h2 id="acteurs"><span class="num">3.</span> Qui fait quoi sur l'île</h2>
+
+  <figure class="figure">
+    <div class="eco" role="group" aria-label="Schéma des acteurs du numérique en santé à La Réunion">
+      <div class="row two">
+        <div class="n"><h5>ARS La Réunion</h5><p>Pilote le Projet régional de santé</p><p class="q">impulse, oriente, contrôle, finance</p></div>
+        <div class="n"><h5>Région Réunion</h5><p>Autorité de gestion du FEDER</p><p class="q">cofinance les projets numériques</p></div>
+      </div>
+      <div class="arr" aria-hidden="true">↓</div>
+      <div class="n hub"><h5>GCS TESIS, opérateur régional e-santé (GRADeS)</h5><p class="q">met en œuvre, construit, rend compte : hébergement HDS, cybersécurité, services socles, formation</p></div>
+      <div class="arr" aria-hidden="true">↓</div>
+      <div class="row four">
+        <div class="n"><h5>Hôpitaux publics</h5><p>CHU Nord et Sud, CHOR, GHER, EPSMR (santé mentale)</p></div>
+        <div class="n"><h5>Cliniques privées</h5><p>Groupes privés, dont Clinifutur</p><p class="q">peu d'infos publiques</p></div>
+        <div class="n"><h5>Médecine de ville</h5><p>URML OI (médecins), URPS infirmiers</p><p class="q">colloque IA, oct. 2026</p></div>
+        <div class="n dash"><h5>Recherche, innovation</h5><p>CIC 1410, Université, CYROI, Technopole</p><p class="q">hors circuit régional</p></div>
+      </div>
+      <div class="n ext"><p>Éditeurs extérieurs : Deeplink Medical (télé-AVC), Coexya (parcours), NXO OI (centre de données)</p></div>
+    </div>
+    <figcaption>Acteurs du numérique en santé à La Réunion · rôles selon le <a href="https://www.lareunion.ars.sante.fr/system/files/2026-06/Comit%C3%A9%20suivi%20PRS_num%C3%A9rique%20en%20sant%C3%A9_20260219%20VF.pdf">comité de suivi ARS du 26/02/2026</a>. GRADeS : groupement régional d'appui au développement de la e-santé. URML OI : Union régionale des médecins libéraux de l'océan Indien. CIC : Centre d'investigation clinique.</figcaption>
+  </figure>
+
+  <p>Le partage des rôles est écrit noir sur blanc par l'ARS : elle « impulse, oriente, contrôle, finance » ; l'opérateur régional « met en œuvre, construit, rend compte ». Sa doctrine est claire aussi : priorité aux outils nationaux et régionaux, et pas de financement dédié pour un outil qui ne s'interconnecte pas avec l'existant (<a class="inline" href="https://www.lareunion.ars.sante.fr/system/files/2026-06/FR%20NUMERIQUE%20CYBER%202026-2027.pdf">ARS</a>). Toute IA proposée aux établissements devra donc s'insérer dans ce socle.</p>
+  <p>Ce qui manque dans les sources publiques, c'est le privé : cliniques, radiologie libérale, éditeurs locaux. Des IA y tournent sans doute déjà, dans les logiciels d'imagerie ou de dictée. Personne n'en tient la liste.</p>
+  <p>L'IA s'installe aussi dans le débat local : table ronde au salon e-Nov dès 2023, demi-journée « IA &amp; Santé à La Réunion » du CYROI en septembre 2026 (<a class="inline" href="https://cyroi.re/ia-sante-la-reunion/">CYROI</a>), colloque de l'Union régionale des médecins libéraux en octobre 2026 (<a class="inline" href="https://www.ors-reunion.fr/colloque-ia-2026-l-intelligence-artificielle-au-service-des-pratiques-en-sante.html">ORS</a>).</p>
+
+  <!-- ===== 4 ===== -->
+  <h2 id="cas-a-part"><span class="num">4.</span> Pourquoi l'île est un cas à part</h2>
+
+  <h3>Un profil épidémiologique hors norme</h3>
+  <p>Diabète, obésité, insuffisance rénale, épidémies à répétition : la charge de maladies chroniques et infectieuses est sans équivalent en France. Ce sont précisément des domaines où l'IA progresse ailleurs, à des degrés de maturité très différents. Le dépistage de la rétinopathie est le plus avancé ; la prévision des épidémies reste largement expérimentale :</p>
+  <ul class="lst">
+    <li>dépistage de la rétinopathie diabétique sur photo du fond d'œil ;</li>
+    <li>prédiction de l'évolution vers l'insuffisance rénale ;</li>
+    <li>télésurveillance des patients diabétiques, avec tri automatique des alertes ;</li>
+    <li>prévision des épidémies de dengue et de chikungunya.</li>
+  </ul>
+  <p>L'île a déjà une culture de la modélisation : Santé publique France a comparé trois modèles intégrant la météo pour prévoir l'épidémie de dengue de 2018-2019 (<a class="inline" href="https://www.santepubliquefrance.fr/regions-et-territoires/ocean-indien/article/comparing-performance-three-models-incorporating-weather-data-forecast-dengue-epidemics-reunion">SpF</a>). Ce sont des modèles statistiques, pas de l'apprentissage profond. Mais la compétence est là.</p>
+
+  <h3>Une langue du quotidien que les modèles parlent mal</h3>
+  <p>81 % des Réunionnais déclarent maîtriser le créole. 17 % des 18-64 ans ont des difficultés à l'écrit en français, contre 10 % dans l'Hexagone (<a class="inline" href="https://www.insee.fr/fr/statistiques/8279889">INSEE</a>). Les grands modèles de langage, eux, ont selon toute probabilité peu appris le créole réunionnais (c'est à tester), dont l'orthographe n'est pas fixée et qui se mêle souvent au français à l'écrit.</p>
+  <p>Pour un agent conversationnel destiné aux 9-25 ans, c'est un critère de conception, pas un détail. L'ARS l'a d'ailleurs posé dans ses objectifs : « valoriser une approche réunionnaise ou ultramarine ». Elle a déjà produit un tutoriel vidéo en créole pour Mon espace santé.</p>
+
+  <h3>Une fracture numérique plus large</h3>
+  <p>36 % de la population vit sous le seuil de pauvreté. En 2017, dernière mesure disponible, 23 % des Réunionnais ne s'étaient jamais connectés à Internet. Et le dispositif national des conseillers numériques s'arrête en 2026 : ils représentaient près de 30 % des ambassadeurs locaux de Mon espace santé. Une IA « grand public » peut creuser l'écart entre ceux qui savent s'en servir et les autres. Les associations d'usagers ultramarins le disent : elles demandent un accompagnement humain et refusent une santé déshumanisée (<a class="inline" href="https://www.france-assos-sante.org/wp-content/uploads/2026/01/Note-daudition-Panorama-E-Sante-DROM-rapport-enquete.pdf">France Assos Santé</a>).</p>
+
+  <h3>Pas un désert médical</h3>
+  <p>C'est l'idée reçue à corriger. En moyenne, La Réunion compte plus de médecins par habitant que l'Hexagone. L'argument « l'IA compense le manque de médecins » vaut pour Mayotte, beaucoup moins pour La Réunion. Ici, l'IA a du sens pour alléger la <strong>charge</strong> des maladies chroniques et des épidémies, et pour mieux <strong>coordonner</strong> les parcours.</p>
+
+  <!-- ===== 5 ===== -->
+  <h2 id="biais"><span class="num">5.</span> Le risque silencieux : des modèles entraînés ailleurs</h2>
+  <p>Une IA apprend sur des données. Si ces données viennent surtout de patients hexagonaux, européens ou nord-américains, l'outil peut moins bien fonctionner sur une population différente. C'est ce qu'on appelle un biais de représentativité.</p>
+  <p>Or la population réunionnaise diffère sur presque tous les points qui comptent : métissage, âge, fréquence du diabète, âge d'apparition des maladies, pathologies tropicales. Un détecteur de lésions cutanées entraîné sur des peaux claires, un score de risque calibré sur des patients de 65 ans : ce sont typiquement les cas où la performance annoncée par le fabricant ne se retrouve pas sur le terrain.</p>
+
+  <div class="box block">
+    <h4>Le point le plus important de cet article</h4>
+    <p>Je n'ai trouvé <b>aucune étude publique</b> qui mesure, à La Réunion, la performance des IA médicales vendues en France.</p>
+  </div>
+
+  <p>Les leviers existent pourtant :</p>
+  <ul class="lst">
+    <li>pour les systèmes à haut risque, l'AI Act impose aux fabricants des données d'entraînement représentatives de la population visée (article 10), à partir de décembre 2027 ou août 2028 selon les cas ;</li>
+    <li>l'Omnibus de juillet 2026 élargit la possibilité de traiter des données sensibles dans le but précis de détecter et corriger les biais ;</li>
+    <li>le guide HAS-CNIL de novembre 2026 demande aux établissements d'évaluer un outil avant et pendant son usage (<a class="inline" href="https://cnil.fr/fr/node/169212">CNIL</a>) ;</li>
+    <li>le Centre d'investigation clinique (CIC 1410) du CHU sait conduire des études épidémiologiques locales.</li>
+  </ul>
+  <p>Ce qui manque, c'est la brique qui relie tout ça : un entrepôt de données de santé réunionnais, qui permettrait de tester un outil sur des cas locaux avant de l'acheter. Je n'en ai pas trouvé de trace publique.</p>
+
+  <!-- ===== 6 ===== -->
+  <h2 id="cyber"><span class="num">6.</span> Cybersécurité et souveraineté sur une île</h2>
+
+  <h3>La sécurité passe avant l'innovation</h3>
+  <p>Le CHU de La Réunion a été attaqué le 6 février 2023. L'attaque a été détectée tôt, mais sa gestion a mobilisé une dizaine de personnes à temps plein pendant près de trois semaines (<a class="inline" href="https://www.lequotidiendumedecin.fr/hopital/lobjectif-est-de-ne-pas-paniquer-dans-les-coulisses-de-la-cyberattaque-du-ght-de-la-reunion">Le Quotidien du Médecin</a>). Le 21 novembre 2026, le CHU de Guadeloupe a dû déclencher son plan blanc et revenir au papier après une cyberattaque.</p>
+  <p>L'île a appris de 2023 :</p>
+  <ul class="lst">
+    <li>un premier exercice de crise cyber territorial avec la préfecture en février 2024 ;</li>
+    <li>en 2025, 17 établissements de santé sur 29 ont fait un exercice de crise, et plus de 1 200 professionnels ont été sensibilisés ;</li>
+    <li>en 2026-2027, un centre régional de surveillance de la sécurité et une collecte centralisée des journaux techniques.</li>
+  </ul>
+  <p>Pourquoi c'est un sujet IA : chaque outil d'IA, surtout s'il est branché sur des documents ou des données internes, ajoute une porte d'entrée. Un texte piégé dans un document peut détourner les instructions d'une IA générative. Le forum régional cyber de 2026 porte d'ailleurs sur « l'IA et la désinformation ».</p>
+
+  <h3>Souverain, sur une île, ça veut dire quoi ?</h3>
+  <p>La réglementation impose d'héberger les données de santé chez un prestataire certifié HDS, dans l'Espace économique européen. Sur une île, ce n'est pas suffisant.</p>
+  <p>La Réunion est reliée au monde par trois câbles sous-marins (SAFE, LION, METISS). En mai 2024, deux d'entre eux ont été touchés en même temps (<a class="inline" href="https://next.ink/123794/des-incidents-sur-deux-cables-sous-marins-perturbent-internet-a-la-reunion-et-mayotte/">Next</a>). Une IA générative hébergée en Europe ou aux États-Unis dépend de ces câbles. Si les liaisons tombent, l'outil s'arrête.</p>
+  <p>D'où l'intérêt d'un hébergement <strong>sur l'île</strong>. Le centre de données régional certifié HDS existe déjà ; son infogérance a été attribuée en mai 2026, pour une durée pouvant aller jusqu'à six ans (<a class="inline" href="https://www.boamp.fr/telechargements/FILES/PDF/2026/05/26-51259.pdf">BOAMP</a>). C'est un atout rare.</p>
+  <p>Quand l'ARS parle d'une IA générative « souveraine », trois questions restent à trancher :</p>
+  <ol class="lst">
+    <li><strong>Quel modèle ?</strong> Ouvert, européen, américain ?</li>
+    <li><strong>Où tourne-t-il ?</strong> Sur l'île, dans un cloud national, chez un fournisseur étranger ?</li>
+    <li><strong>Sur quelles données ?</strong> Protocoles et annuaires, ou dossiers patients ? Les exigences ne sont pas du tout les mêmes.</li>
+  </ol>
+
+  <!-- ===== 7 ===== -->
+  <h2 id="cadre"><span class="num">7.</span> Le cadre : les mêmes règles qu'ailleurs</h2>
+  <p>Aucune règle spécifique à l'Outre-mer n'encadre l'IA en santé. Deux statuts l'expliquent :</p>
+  <ul class="lst">
+    <li><strong>Article 73 de la Constitution.</strong> Dans les départements et régions d'outre-mer, les lois s'appliquent de plein droit, avec des adaptations possibles. La Réunion est même le seul de ces territoires à ne pas pouvoir fixer elle-même certaines règles.</li>
+    <li><strong>Article 349 du traité sur le fonctionnement de l'Union européenne.</strong> La Réunion est une région ultrapériphérique : le droit européen s'y applique pleinement, avec des mesures d'adaptation possibles. C'est ce statut qui ouvre des taux élevés de financement européen (FEDER).</li>
+  </ul>
+  <p>Concrètement, ce qui s'applique à Paris s'applique à Saint-Denis :</p>
+
+  <div class="tbl-wrap">
+    <table class="data">
+      <caption>Les textes qui s'appliquent à La Réunion</caption>
+      <thead><tr><th>Texte</th><th>Ce qu'il impose</th><th>Depuis ou à partir de</th></tr></thead>
+      <tbody>
+        <tr><td>RGPD</td><td>Données de santé protégées, analyse d'impact</td><td>En vigueur</td></tr>
+        <tr><td>Certification HDS</td><td>Hébergeur certifié, stockage dans l'Espace économique européen</td><td>En vigueur ; nouveau référentiel obligatoire pour tous les hébergeurs depuis le 16 mai 2026</td></tr>
+        <tr><td>Article L.4001-3 du Code de la santé publique</td><td>Informer le patient quand un dispositif médical à base d'IA intervient</td><td>En vigueur depuis 2021</td></tr>
+        <tr><td>Code de déontologie médicale, article R.4127-13-1</td><td>Précautions indispensables du médecin qui utilise le numérique ou l'IA</td><td>30 juillet 2026</td></tr>
+        <tr><td>AI Act, article 50</td><td>Dire qu'on parle à une IA, marquer les contenus générés (délai jusqu'au 2 décembre 2026 pour les systèmes déjà sur le marché)</td><td>2 août 2026</td></tr>
+        <tr><td>AI Act, haut risque (triage, accès aux soins, assurance)</td><td>Gestion des risques, contrôle humain, documentation</td><td>2 décembre 2027</td></tr>
+        <tr><td>AI Act, dispositifs médicaux à base d'IA</td><td>Double conformité AI Act et règlement sur les dispositifs médicaux</td><td>2 août 2028</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-src">RGPD : règlement général sur la protection des données. HDS : hébergeur de données de santé. AI Act : règlement européen sur l'intelligence artificielle, modifié par l'Omnibus de juillet 2026.</p>
+  </div>
+
+  <p>Côté doctrine, deux références nationales suffisent pour démarrer : les <a class="inline" href="https://has-sante.fr/jcms/p_3703115/fr/premieres-clefs-d-usage-de-l-ia-generative-en-sante">Premières clefs d'usage de l'IA générative</a> de la Haute Autorité de santé, et le <a class="inline" href="https://cnil.fr/fr/node/169212">guide HAS-CNIL « IA en contexte de soins »</a> publié le 27 novembre 2026. Ce dernier aide aussi les établissements à répondre aux critères IA de la certification HAS.</p>
+
+  <div class="callout">
+    <p>Pour le détail juridique (AI Act article par article, responsabilité, déontologie, comparaison internationale), voir mon livre blanc <b>IA en santé : ce que le droit impose, ce que la pratique fait, ce que l'éthique exige</b> (à paraître).</p>
+  </div>
+
+  <!-- ===== 8 ===== -->
+  <h2 id="arrive"><span class="num">8.</span> Ce qui arrive</h2>
+
+  <h3>Un agent conversationnel pour la santé mentale des jeunes</h3>
+  <p>C'est le projet d'IA le plus concret de la programmation régionale. Ses objectifs, fixés en février 2026 : prévention, repérage précoce, orientation et soutien au quotidien des 9-25 ans, avec une approche réunionnaise. Au 9 décembre 2026, je n'ai pas trouvé trace du lancement de l'appel à projets.</p>
+  <p>Le sujet est sensible, et les points durs sont connus :</p>
+  <ul class="lst">
+    <li><strong>la crise suicidaire</strong> : l'outil doit savoir passer la main immédiatement au 3114 ou aux urgences ;</li>
+    <li><strong>les mineurs</strong> : consentement, information des parents, protection des données ;</li>
+    <li><strong>la langue</strong> : comprendre un message écrit en créole, ou en mélange créole-français ;</li>
+    <li><strong>le droit</strong> : l'AI Act impose de dire qu'on parle à une IA ; s'il revendique une finalité médicale (repérage, prévention d'un trouble), il peut relever du statut de dispositif médical ;</li>
+    <li><strong>la preuve</strong> : prévoir dès le départ comment mesurer s'il aide vraiment.</li>
+  </ul>
+
+  <h3>Une IA générative branchée sur les documents régionaux</h3>
+  <p>L'ARS veut réfléchir à un « RAG santé souverain ». Un RAG (génération augmentée par recherche) est une IA qui va chercher ses réponses dans une base de documents choisie, au lieu de répondre de mémoire. Elle invente moins et cite ses sources. Premier usage plausible, et le plus simple : aider les professionnels à retrouver protocoles, annuaires et procédures régionales. L'usage sur données patients serait beaucoup plus exigeant.</p>
+
+  <h3>L'épidémiosurveillance</h3>
+  <p>L'épidémie de chikungunya de 2025 a produit plus de 54 000 cas confirmés. À mon sens, c'est un jeu de données rare, qui pourrait servir à entraîner et surtout à valider des modèles de prévision. Aucun outil d'IA de prévision opérationnel n'a été trouvé sur l'île à ce jour.</p>
+
+  <h3>La télésurveillance des malades chroniques</h3>
+  <p>Prise en charge par l'Assurance maladie depuis juillet 2023, la télésurveillance est le terrain le plus naturel pour l'IA dans une région où diabète et insuffisance rénale pèsent autant : tri des alertes, détection des dégradations. L'ARS l'identifie comme une opportunité ; son déploiement régional reste à définir.</p>
+
+  <h3>L'océan Indien</h3>
+  <p>La Commission de l'océan Indien fait tourner depuis 2009 le réseau SEGA-One Health de surveillance épidémiologique (<a class="inline" href="https://www.afd.fr/fr/actualites/reseau-sega-epidemies-ocean-indien-et-indopacifique">AFD</a>). Maurice a lancé sa stratégie nationale d'IA en avril 2026 avec le PNUD (<a class="inline" href="https://www.undp.org/node/578586">PNUD</a>). Avec Mayotte, La Réunion est le seul territoire de la zone soumis à l'AI Act et au RGPD.</p>
+  <p><em>Mon hypothèse :</em> l'île pourrait devenir un lieu de validation, conforme aux règles européennes, d'outils d'IA utiles à toute la région, sur les épidémies et le diabète. À condition de régler la question du partage de données avec des pays hors Union.</p>
+
+  <hr>
+
+  <!-- ===== 9 ===== -->
+  <h2 id="priorites"><span class="num">9.</span> Ce que je ferais : cinq priorités</h2>
+  <p>L'île a les fondations. Les priorités qui suivent ne demandent pas de technologie nouvelle. Elles demandent de la méthode.</p>
+  <ol class="prio">
+    <li><strong>Faire l'inventaire de ce qui tourne déjà.</strong> Scanners, logiciels de dictée, outils de codage, agents conversationnels utilisés sans le dire : une partie de l'IA est déjà là, invisible. Le guide HAS-CNIL demande aux établissements une gouvernance et une traçabilité de leurs outils d'IA, ce qui commence par savoir lesquels sont en service. Un registre régional donnerait enfin une image fidèle.</li>
+    <li><strong>Tester avant d'acheter, sur des patients réunionnais.</strong> Exiger des fabricants des performances mesurées sur une population comparable, et prévoir une évaluation locale avant tout déploiement. C'est la réponse directe au risque de biais, et c'est ce que l'île peut apporter de plus utile au reste du pays.</li>
+    <li><strong>Commencer par les maladies qui pèsent le plus.</strong> Diabète, rein, épidémies : c'est là que l'IA progresse le plus ailleurs, et là que le besoin est le plus fort ici. La télésurveillance en est la porte d'entrée naturelle.</li>
+    <li><strong>Penser créole et accompagnement dès la conception.</strong> Un outil destiné au grand public qui ne comprend pas le créole, ou qui exige d'écrire couramment, ratera une partie de son public. Il faut tester ces critères avant de choisir, et garder un relais humain.</li>
+    <li><strong>Former, et sécuriser en même temps.</strong> L'AI Act demande de développer la maîtrise de l'IA chez ceux qui l'utilisent (article 4). L'Omnibus a assoupli cette obligation, mais le guide HAS-CNIL en fait un axe à part entière. Sur une île qui a vécu une cyberattaque, chaque formation à l'IA doit aussi être une formation à ses risques : fuite de données, outils non certifiés, documents piégés. Sans oublier la médecine de ville, qui n'a ni direction informatique ni délégué à la protection des données.</li>
+  </ol>
+
+  <blockquote>L'IA en santé à La Réunion ne se jouera pas sur la puissance des modèles. Elle se jouera sur la capacité à les choisir, à les vérifier sur la population de l'île, et à les faire adopter par ceux qui soignent.</blockquote>
+
+  <h3>Questions ouvertes</h3>
+  <p>Ce que je n'ai pas pu établir à partir des sources publiques, et qui mériterait une réponse :</p>
+  <ul class="lst">
+    <li>La télé-AVC utilise-t-elle un algorithme d'IA à La Réunion, et quels résultats depuis 2024 ?</li>
+    <li>La pathologie numérique prévoit-elle une phase IA ?</li>
+    <li>Quelles IA sont déjà en service dans les cliniques et en radiologie libérale ?</li>
+    <li>Existe-t-il des données réunionnaises pour tester les outils avant achat ?</li>
+  </ul>
+
+  <!-- SOURCES -->
+  <section class="sources">
+    <h2>Sources</h2>
+    <p class="intro">Sources publiques consultées entre le 8 et le 9 décembre 2026. Les liens renvoient à la source première quand elle est en ligne.</p>
+
+    <h4>Documents régionaux (ARS, Région, opérateurs)</h4>
+    <ul>
+      <li>ARS La Réunion, <a href="https://www.lareunion.ars.sante.fr/system/files/2026-06/FR%20NUMERIQUE%20CYBER%202026-2027.pdf">Feuille de route PRS numérique 2026-2027</a></li>
+      <li>ARS La Réunion, <a href="https://www.lareunion.ars.sante.fr/system/files/2026-06/Comit%C3%A9%20suivi%20PRS_num%C3%A9rique%20en%20sant%C3%A9_20260219%20VF.pdf">Comité de suivi Numérique en santé, 26/02/2026</a> ; <a href="https://www.lareunion.ars.sante.fr/system/files/2026-06/Comit%C3%A9%20suivi%20PRS%20Cyber_20042026%20VF.pdf">Comité de suivi Cybersécurité, 20/04/2026</a></li>
+      <li>ARS La Réunion, <a href="https://www.lareunion.ars.sante.fr/system/files/2026-02/Dossier%20de%20presse-%20PRNDO-12022026.pdf">Dossier de presse PRNDO, 12/02/2026</a> ; <a href="https://www.lareunion.ars.sante.fr/system/files/2025-09/CP-ARS-Journ%C3%A9e%20mondiale%20pr%C3%A9vention%20suicide-10092025_.pdf">Communiqué prévention du suicide, 10/09/2025</a></li>
+      <li>BOAMP, <a href="https://www.boamp.fr/telechargements/FILES/PDF/2026/05/26-51259.pdf">avis d'attribution n° 26-51259, infogérance du centre de données HDS</a></li>
+      <li>Région Réunion, <a href="https://regionreunion.com/IMG/pdf/v2-_fa_1.2.2_de_veloppement_des_usages_du_nume_rique_dans_le_domaine_de_la_sante_.pdf">fiche action FEDER 1.2.2</a></li>
+      <li>G_NIUS (ANS), <a href="https://gnius.esante.gouv.fr/en/national-programs/health-innovation-hubs/ocean-care">Tiers-lieu Ocean Care</a></li>
+      <li><a href="https://cyroi.re/ia-sante-la-reunion/">CYROI, IA &amp; Santé à La Réunion</a> ; <a href="https://www.ors-reunion.fr/colloque-ia-2026-l-intelligence-artificielle-au-service-des-pratiques-en-sante.html">ORS, colloque URML OI</a></li>
+    </ul>
+
+    <h4>Données de santé et de population</h4>
+    <ul>
+      <li>Santé publique France, <a href="https://www.santepubliquefrance.fr/regions-et-territoires/antilles/article/prevalence-du-diabete-connu-a-la-reunion-prises-en-charge-et-caracteristiques-des-personnes">Prévalence du diabète à La Réunion</a> ; <a href="https://www.santepubliquefrance.fr/sites/default/files/cadic_files/documents/spf00006385.pdf">Baromètre santé 2024</a></li>
+      <li>Santé publique France, <a href="https://www.santepubliquefrance.fr/regions-et-territoires/ocean-indien/bulletin-regional/chikungunya-a-la-reunion-bulletin-du-25-juin-2025">Chikungunya, bulletin du 25/06/2025</a> ; <a href="https://www.santepubliquefrance.fr/regions-et-territoires/ocean-indien/bulletin-regional/dengue-a-la-reunion-bilan-2024-2025">Dengue, bilan 2024-2025</a> ; <a href="https://www.santepubliquefrance.fr/regions-et-territoires/ocean-indien/article/comparing-performance-three-models-incorporating-weather-data-forecast-dengue-epidemics-reunion">Modèles de prévision de la dengue</a></li>
+      <li>INSEE : <a href="https://www.insee.fr/fr/statistiques/8745404">bilan démographique</a> ; <a href="https://www.insee.fr/fr/statistiques/7767624">pauvreté 2021</a> ; <a href="https://www.insee.fr/fr/statistiques/8279889">difficultés à l'écrit 2022</a> ; <a href="https://www.insee.fr/fr/statistiques/6676745">langue créole</a> ; <a href="https://www.insee.fr/fr/statistiques/4173254">usages d'Internet 2017</a></li>
+      <li>CESE, <a href="https://www.lecese.fr/sites/default/files/articles/fichiers/CESE%20-%20Sante%CC%81%20DROM.pdf">La santé dans les Outre-mer</a> ; France Assos Santé, <a href="https://www.france-assos-sante.org/wp-content/uploads/2026/01/Note-daudition-Panorama-E-Sante-DROM-rapport-enquete.pdf">Panorama prospectif de la e-santé dans les Outre-mer</a></li>
+    </ul>
+
+    <h4>Cadre juridique et doctrine</h4>
+    <ul>
+      <li>EUR-Lex, <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">AI Act, règlement (UE) 2024/1689</a> ; Commission européenne, <a href="https://digital-strategy.ec.europa.eu/fr/news/ai-omnibus-enters-force">entrée en vigueur de l'Omnibus IA</a></li>
+      <li>HAS, <a href="https://has-sante.fr/jcms/p_3703115/fr/premieres-clefs-d-usage-de-l-ia-generative-en-sante">Premières clefs d'usage de l'IA générative en santé</a> ; CNIL, <a href="https://cnil.fr/fr/node/169212">guide CNIL-HAS « IA en contexte de soins »</a></li>
+      <li>ANS, <a href="https://esante.gouv.fr/espace-presse/publication-au-journal-officiel-du-referentiel-de-certification-hds-souverainete-des-donnees-et-ameliorations-du-referentiel">Référentiel de certification HDS</a> ; CNOM, <a href="https://www.conseil-national.medecin.fr/code-deontologie/devoirs-generaux-medecins-art-2-31/article-13-1-numerique-ia-innovations">article 13-1 du code de déontologie</a></li>
+      <li><a href="https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur">Constitution, article 73</a> ; <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12016E349">TFUE, article 349</a></li>
+    </ul>
+
+    <h4>Cybersécurité, réseaux, océan Indien</h4>
+    <ul>
+      <li>Le Quotidien du Médecin, <a href="https://www.lequotidiendumedecin.fr/hopital/lobjectif-est-de-ne-pas-paniquer-dans-les-coulisses-de-la-cyberattaque-du-ght-de-la-reunion">Dans les coulisses de la cyberattaque du GHT de La Réunion</a> ; <a href="https://www.lequotidiendumedecin.fr/hopital/le-chu-de-guadeloupe-victime-dune-cyberattaque-de-grande-ampleur">CHU de Guadeloupe</a></li>
+      <li>CERT Santé, <a href="https://cyberveille.esante.gouv.fr/sites/default/files/media/document/2024-02/RETEX_GHT%20LA%20REUNION.pdf">Retour d'expérience GHT La Réunion</a> ; Next, <a href="https://next.ink/123794/des-incidents-sur-deux-cables-sous-marins-perturbent-internet-a-la-reunion-et-mayotte/">Incidents sur deux câbles sous-marins (2024)</a></li>
+      <li>Outremers 360, <a href="https://outremers360.com/bassin-indien-appli/la-reunion-a-saint-gilles-les-hauts-un-nouveau-scanner-pour-rapprocher-limagerie-medicale-des-patients">Nouveau scanner à Saint-Gilles-les-Hauts</a></li>
+      <li>AFD, <a href="https://www.afd.fr/fr/actualites/reseau-sega-epidemies-ocean-indien-et-indopacifique">Réseau SEGA</a> ; PNUD, <a href="https://www.undp.org/node/578586">Stratégie IA de Maurice</a></li>
+    </ul>
+
+    <p class="legal"><b>Droit de réponse.</b> Cet article s'appuie uniquement sur des sources publiques et distingue ce qui est déployé, en cours, annoncé ou en réflexion. Un acteur cité souhaite une précision ou un rectificatif ? <a href="/a-propos/">Écrivez-moi</a>, je corrigerai.</p>
+
+    <p class="signature">Article rédigé par un humain et augmenté par une IA (recherche documentaire, vérification des sources, mise en forme et code de l'article).</p>
+  </section>
+
+</article>
+</main>
+
+<div id="sr-footer"></div>
+
+<script src="/assets/site.js?v=2026120902" defer></script>
+<script data-goatcounter="https://sebastienriviere.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
