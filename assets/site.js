@@ -255,6 +255,63 @@
     window.srBindShare=bindTrigger;
   }
 
+  /* --- MOUVEMENT (09/12/2026) — voir site.css « MOUVEMENT ». Tout se coupe si le visiteur
+     a demandé de réduire les animations (réglage du téléphone / de l'ordinateur). --- */
+  var CALM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Retour en haut — pages longues seulement (> 3 écrans). */
+  function buildToTop(){
+    var b=document.createElement('button');b.type='button';b.className='sr-totop';
+    b.setAttribute('aria-label','Revenir en haut de la page');b.title='Revenir en haut';
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    document.body.appendChild(b);
+    function place(){ /* au-dessus de la barre d'onglets mobile quand elle est fixée en bas */
+      var nav=document.querySelector('.sr-mainnav'),off=22;
+      if(nav&&getComputedStyle(nav).position==='fixed'){off=window.innerHeight-nav.getBoundingClientRect().top+12;}
+      b.style.setProperty('--totop-b',off+'px');}
+    var tick=false;
+    function upd(){tick=false;
+      var long=document.documentElement.scrollHeight>window.innerHeight*3;
+      b.classList.toggle('on',long&&window.scrollY>window.innerHeight*1.5);}
+    window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+    window.addEventListener('resize',function(){place();upd();});
+    b.addEventListener('click',function(){
+      window.scrollTo(0,0); /* le CSS (scroll-behavior) décide d'animer ou non */
+      var t=document.querySelector('h1')||document.body; /* clavier : le focus repart du haut */
+      if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
+      t.focus({preventScroll:true});});
+    place();upd();
+  }
+
+  /* Apparition — cartes des pages de rubrique (.menu, .proj) situées SOUS le premier écran. */
+  function buildReveal(){
+    if(CALM||!('IntersectionObserver' in window))return;
+    var els=[].slice.call(document.querySelectorAll('.menu,.proj'))
+      .filter(function(el){return el.getBoundingClientRect().top>window.innerHeight*0.92;});
+    if(!els.length)return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target;
+      el.classList.add('in');
+      setTimeout(function(){el.classList.remove('sr-rv','in');},600);});},
+      {rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){el.classList.add('sr-rv');io.observe(el);});
+  }
+
+  /* Carte inclinée — page Créations (.proj), souris fine uniquement, 4° max. */
+  function buildTilt(){
+    if(CALM||!window.matchMedia||!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+    [].slice.call(document.querySelectorAll('.proj')).forEach(function(c){
+      c.classList.add('sr-tilt');var raf=0,px=0,py=0;
+      function apply(){raf=0;var r=c.getBoundingClientRect();
+        var x=(px-r.left)/r.width-.5,y=(py-r.top)/r.height-.5;
+        c.style.setProperty('--ry',(x*8).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');}
+      c.addEventListener('pointerenter',function(){c.classList.add('live');});
+      c.addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;if(!raf)raf=requestAnimationFrame(apply);});
+      c.addEventListener('pointerleave',function(){if(raf){cancelAnimationFrame(raf);raf=0;}
+        c.classList.remove('live');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});
+    });
+  }
+
   function mount(){
     var h=document.getElementById('sr-header');
     var f=document.getElementById('sr-footer');
@@ -264,6 +321,9 @@
     buildAudio();
     buildCarousels();
     buildYT();
+    buildToTop();
+    buildReveal();
+    buildTilt();
 
     /* toast (mail) */
     var toast=document.createElement('span');toast.className='sr-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);

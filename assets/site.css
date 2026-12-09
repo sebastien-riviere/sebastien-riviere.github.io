@@ -267,3 +267,24 @@ html[data-theme="dark"] .sr-np-head .cnt{color:#0f1722;}
   font:inherit;font-weight:700;font-size:14px;color:var(--text);}
 .sr-sharemenu button:hover{background:var(--accent-soft);color:var(--accent-ink);}
 .sr-sharemenu svg{width:18px;height:18px;fill:currentColor;stroke:none;flex:none;}
+
+/* ============ MOUVEMENT (09/12/2026) — retour en haut · apparition · carte inclinée ============ */
+/* Retour en haut : n'apparaît que sur les pages longues, après 1,5 écran de défilement. */
+.sr-totop{position:fixed;right:18px;bottom:var(--totop-b,22px);z-index:44;width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  background:var(--card);color:var(--text);border:2px solid var(--line);box-shadow:var(--sh);
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .2s ease-out,transform .2s ease-out,visibility 0s linear .2s,background .15s,color .15s;}
+.sr-totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease-out,transform .2s ease-out,visibility 0s,background .15s,color .15s;}
+.sr-totop:hover{background:var(--accent-soft);color:var(--accent-ink);}
+.sr-totop:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+.sr-totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+@media print{.sr-totop{display:none;}}
+/* Apparition au défilement : cartes des pages de rubrique uniquement, une seule fois. */
+.sr-rv{opacity:0;transform:translateY(14px);}
+.sr-rv.in{opacity:1;transform:none;transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1);}
+/* Carte inclinée : page Créations, souris uniquement (rien au tactile). */
+body .proj.sr-tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .15s;}
+body .proj.sr-tilt.live{transition:transform .08s linear,box-shadow .15s;}
+body .proj.sr-tilt:hover{--ty:-2px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));}
