@@ -1201,26 +1201,6 @@ window.ANNUAIRE_DATA = {
    "desc": "Première association d'élus locaux : notes, modèles et appui juridique aux communes et intercos sur la commande publique."
   },
   {
-   "nom": "AMRF — Association des Maires Ruraux de France",
-   "url": "https://www.amrf.fr/",
-   "url_confiance": "ok",
-   "famille": "institution",
-   "type_acteur": "asso-reseau",
-   "secteur": "multi",
-   "type": "institutionnel",
-   "portee": "national",
-   "region": "",
-   "acces": "gratuit",
-   "personas": [
-    "acheteur"
-   ],
-   "usages": [
-    "s-accompagner"
-   ],
-   "format": "site",
-   "desc": "Réseau des maires ruraux : entraide et mutualisation utiles à l'achat public des petites collectivités."
-  },
-  {
    "nom": "Maximilien",
    "url": "https://www.maximilien.fr",
    "url_confiance": "ok",
@@ -3722,6 +3702,28 @@ window.ANNUAIRE_DATA = {
    "desc": "Centrale de référencement associative (réseau ADERE) pour l'ESS et le médico-social : conditions négociées auprès de ~170 fournisseurs pour ses adhérents (ESMS, associations).",
    "retire_le": "2026-12-08",
    "motif": "Site injoignable et aucune trace web en 2026 ; réintégrable en remettant la fiche dans sources."
+  },
+  {
+   "nom": "AMRF — Association des Maires Ruraux de France",
+   "url": "https://www.amrf.fr/",
+   "url_confiance": "ok",
+   "famille": "institution",
+   "type_acteur": "asso-reseau",
+   "secteur": "multi",
+   "type": "institutionnel",
+   "portee": "national",
+   "region": "",
+   "acces": "gratuit",
+   "personas": [
+    "acheteur"
+   ],
+   "usages": [
+    "s-accompagner"
+   ],
+   "format": "site",
+   "desc": "Réseau des maires ruraux : entraide et mutualisation utiles à l'achat public des petites collectivités.",
+   "retire_le": "2026-12-09",
+   "motif": "Association active (congrès oct. 2026) mais site injoignable les 8 et 9/12/2026 (connexion refusée) ; réintégrable en remettant la fiche dans sources."
   }
  ]
 };
