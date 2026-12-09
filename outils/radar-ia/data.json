@@ -339,13 +339,19 @@
    },
    "arena_absent": "absent de l'Arena",
    "arena_variante": "Qwen3.8-27B",
-   "note": "CHANGEMENT : l'API hébergée annoncée « coming soon » est désormais ouverte (page Qwen Cloud mise à jour le 17/08/2026). heberg : le tarif relevé est celui de la région Singapour ; laisser 'cn' (siège) ou passer à une valeur 'sg' si le schéma l'admet — à trancher.",
+   "note": "API Qwen Cloud ouverte (régions Pékin et Singapour, prix relevé à Singapour).",
    "cout_1000_mots": {
     "eur_usd": 0.00201,
     "ratio_tokens_par_mot": 1.435,
     "melange": "1 000 mots en entrée et 300 mots en sortie",
     "methode": "HF Qwen/Qwen3.8-2.4T-A95B",
     "conf": "mesure"
+   },
+   "heberg_src": {
+    "src": "https://www.qwencloud.com/models/qwen3.8-27b?region=eu-central-1",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "API disponible seulement en Chine (Pékin) et à Singapour : « The current region does not support this model » pour Francfort."
    }
   },
   {
@@ -376,7 +382,8 @@
     "multimodal"
    ],
    "heberg": [
-    "cn"
+    "cn",
+    "ue"
    ],
    "prix": {
     "in": 2,
@@ -385,7 +392,7 @@
     "src": "https://www.qwencloud.com/models/qwen3.8-max",
     "le": "2026-12-09",
     "conf": "officiel",
-    "note": "Qwen Cloud, région ap-southeast-1 (Singapour). Cache = « Input (Implicit Cache) » ; lecture de cache explicite 0,17 $ ; batch 1 $ / 3 $."
+    "note": "Prix de la région Singapour (région internationale par défaut). La région Allemagne (Francfort) est moins chère : 1,65 $ / 4,951 $, cache 0,206 $. Cache = « Input (Implicit Cache) » ; batch 1 $ / 3 $."
    },
    "scores": {
     "arena-elo": {
@@ -446,6 +453,12 @@
     "melange": "1 000 mots en entrée et 300 mots en sortie",
     "methode": "HF Qwen/Qwen3.8-2.4T-A95B",
     "conf": "mesure"
+   },
+   "heberg_src": {
+    "src": "https://www.qwencloud.com/models/qwen3.8-max?region=eu-central-1",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Régions Qwen Cloud : Chine (Pékin), Singapour, Allemagne (Francfort). Tarif Francfort : 1,65 $ / 4,951 $ / cache 0,206 $."
    }
   },
   {
@@ -625,7 +638,7 @@
     "src": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
     "le": "2026-12-09",
     "conf": "officiel",
-    "note": "Active ; date de retrait indicative « Not sooner than October 15, 2026 », déjà passée mais aucune dépréciation annoncée"
+    "note": "claude-haiku-4-5-20251001 : « Active », aucune date de retrait fixée (seulement « pas avant le 15 octobre 2026 »)."
    },
    "statut_note": "Présenté comme « legacy » : Anthropic recommande de migrer vers Claude Haiku 5.5."
   },
@@ -2498,7 +2511,6 @@
    "sortie": null,
    "statut": "actif",
    "acces": [
-    "chat",
     "api"
    ],
    "ouvert": false,
@@ -2580,7 +2592,13 @@
     "note": "aucune dépréciation annoncée"
    },
    "statut_note": "Rangé dans « More models » ; OpenAI met en avant GPT-6.2 Astra comme modèle phare.",
-   "acces_note": "Accès « chat » non reconfirmé : GPT-5.5 n'apparaît plus nommément dans le tableau des modèles de ChatGPT (seulement une ligne générique « Legacy models » pour Plus/Pro)."
+   "acces_note": "Accès « chat » non reconfirmé : GPT-5.5 n'apparaît plus nommément dans le tableau des modèles de ChatGPT (seulement une ligne générique « Legacy models » pour Plus/Pro).",
+   "acces_src": {
+    "src": "https://help.openai.com/en/articles/9624314-model-release-notes",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Retiring GPT-5.5 » (14/10/2026) : retiré de ChatGPT, ChatGPT Work et Codex ; l'accès API n'est pas affecté."
+   }
   },
   {
    "id": "gpt-5-5-pro",
@@ -3698,7 +3716,7 @@
     "src": "https://help.openai.com/en/articles/11909943-gpt-5-in-chatgpt",
     "le": "2026-12-09",
     "conf": "officiel",
-    "note": "dans ChatGPT Work et Codex (pas dans l'onglet Chat) ; « Latest » sur la page API"
+    "note": "Sélectionnable dans ChatGPT Work et Codex ; dans le chat, GPT-6 Astra alimente le niveau Pro (offres Pro, Business, Enterprise)."
    },
    "scores": {
     "arena-elo": {
@@ -3959,7 +3977,7 @@
     "src": "https://help.openai.com/en/articles/11909943-gpt-5-in-chatgpt",
     "le": "2026-12-09",
     "conf": "officiel",
-    "note": "dans ChatGPT Work et Codex, « not available in Chat »"
+    "note": "Dans ChatGPT Work et Codex uniquement, « not available in Chat » : interface de discussion, mais pas la conversation standard."
    },
    "scores": {
     "arena-elo": {
@@ -4293,6 +4311,7 @@
    },
    "statut": "actif",
    "acces": [
+    "chat",
     "api"
    ],
    "ouvert": false,
@@ -4327,10 +4346,10 @@
     "note": "À partir de 200 k jetons de prompt, toute la requête passe au tarif haut : 4,00 $ en entrée, 1,00 $ en cache, 12,00 $ en sortie."
    },
    "acces_src": {
-    "src": "https://x.ai/news/grok-4-7",
+    "src": "https://x.com/grok/status/2105888260283146509",
     "le": "2026-12-09",
-    "conf": "officiel",
-    "note": "« available today in Cursor and Grok Build […] through the Grok API » ; présence dans l'app Grok (chat) non affirmée explicitement"
+    "conf": "tiers",
+    "note": "Lancé le 21/09 dans Cursor, Grok Build et l'API (x.ai/news/grok-4-7) ; déploiement dans l'appli Grok et SuperGrok à partir du 1er octobre selon le compte @grok, sans note officielle xAI : à recouper."
    },
    "scores": {
     "arena-elo": {
