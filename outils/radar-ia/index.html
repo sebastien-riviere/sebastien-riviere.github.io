@@ -714,6 +714,18 @@ function videHTML(b,n){
     cout:'les tarifs ne sont pas encore relevés en source officielle',
     fraicheur:'la date de première apparition au classement public n\'est pas encore relevée'
   }[b.axe]||'la donnée n\'est pas encore collectée';
+  // Donnee presente mais trop ancienne : le dire, plutot que « pas encore importee ».
+  const brut={preference_humaine:m=>m.scores&&m.scores['arena-elo'],
+              preference_humaine_fr:m=>m.scores&&m.scores['arena-elo-fr'],
+              cout:m=>m.prix&&m.prix.in!=null&&m.prix}[b.axe];
+  if(brut){
+    const dates=MODELS.map(brut).filter(x=>x&&x.le).map(x=>x.le).sort();
+    if(dates.length>n){
+      return '<div class="vide"><b>Mise à jour en attente</b>Les chiffres de ce classement ont été relevés le '
+        +new Date(dates[dates.length-1]+'T00:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})
+        +' : trop ancien pour classer sans tromper. Il réapparaîtra dès le prochain relevé à la source.</div>';
+    }
+  }
   return '<div class="vide"><b>Collecte en cours</b>Ce classement attend sa donnée : '+quoi+
     (n?' ('+n+' modèle'+(n>1?'s':'')+' seulement, pas assez pour classer)':'')+
     '. Il apparaîtra dès qu\'elle sera relevée à la source — plutôt que d\'afficher un palmarès bancal.</div>';

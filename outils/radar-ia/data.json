@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-06",
+ "maj": "2026-12-09",
  "version": 1,
  "providers": [
   {
@@ -71,6 +71,11 @@
    "id": "microsoft",
    "nom": "Microsoft",
    "pays": "US"
+  },
+  {
+   "id": "xiaomi",
+   "nom": "Xiaomi",
+   "pays": "CN"
   }
  ],
  "tags": [
@@ -270,16 +275,18 @@
    "scores": {},
    "params_src": {
     "src": "https://huggingface.co/api/models/Qwen/Qwen3-8B",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 8 190 735 360"
    },
    "ctx_src": {
     "src": "https://huggingface.co/Qwen/Qwen3-8B/blob/main/config.json",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "max_position_embeddings = 40960"
    },
-   "arena_absent": "absent de l'Arena"
+   "arena_absent": "absent de l'Arena",
+   "note": "Reconfirmé, inchangé. Toujours sans API de première main (qwencloud.com/models/qwen3-8b renvoie 404 le 09/12/2026)."
   },
   {
    "id": "qwen3-8-27b",
@@ -289,6 +296,7 @@
    "sortie": null,
    "statut": "actif",
    "acces": [
+    "api",
     "telechargement"
    ],
    "ouvert": true,
@@ -304,83 +312,109 @@
     "local",
     "multimodal"
    ],
-   "heberg": [],
-   "prix": null,
-   "prix_absent": "aucune API de première main : ce modèle s'exécute sur votre machine, sans facture au jeton",
+   "heberg": [
+    "cn"
+   ],
+   "prix": {
+    "in": 0.5,
+    "out": 3,
+    "cache": 0.1,
+    "src": "https://www.qwencloud.com/models/qwen3.8-27b",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Qwen Cloud (Alibaba Cloud Model Studio, région internationale ap-southeast-1 Singapour). Cache = « Input (Implicit Cache) » ; lecture de cache explicite 0,05 $."
+   },
    "scores": {},
    "params_src": {
     "src": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 27 781 427 952"
    },
    "ctx_src": {
     "src": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "poids : 262 144 natifs (extensibles à 1 M) ; la version hébergée Qwen Cloud annonce « Context 1M »"
    },
-   "arena_absent": "absent de l'Arena"
+   "arena_absent": "absent de l'Arena",
+   "arena_variante": "Qwen3.8-27B",
+   "note": "CHANGEMENT : l'API hébergée annoncée « coming soon » est désormais ouverte (page Qwen Cloud mise à jour le 17/08/2026). heberg : le tarif relevé est celui de la région Singapour ; laisser 'cn' (siège) ou passer à une valeur 'sg' si le schéma l'admet — à trancher."
   },
   {
    "id": "qwen-3-8",
-   "nom": "Qwen3.8-2.4T-A95B",
+   "nom": "Qwen3.8 Max",
    "prov": "alibaba",
    "famille": "qwen",
    "sortie": "2026-08",
    "statut": "actif",
    "acces": [
+    "chat",
     "api",
     "telechargement"
    ],
    "ouvert": true,
    "params_b": 2446.2,
-   "ctx_k": 256,
+   "ctx_k": 1000,
    "modal": [
-    "texte"
+    "texte",
+    "image"
    ],
    "tags": [
     "ouvert",
-    "raisonnement"
+    "frontiere",
+    "raisonnement",
+    "code",
+    "agentique",
+    "multimodal"
    ],
    "heberg": [
     "cn"
    ],
-   "prix": null,
+   "prix": {
+    "in": 2,
+    "out": 6,
+    "cache": 0.25,
+    "src": "https://www.qwencloud.com/models/qwen3.8-max",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Qwen Cloud, région ap-southeast-1 (Singapour). Cache = « Input (Implicit Cache) » ; lecture de cache explicite 0,17 $ ; batch 1 $ / 3 $."
+   },
    "scores": {
     "arena-elo": {
-     "v": 1483,
-     "rang_arena": 10,
-     "ic": 6.9,
-     "votes": 9271,
+     "v": 1485,
+     "rang_arena": 18,
+     "ic": 4.4,
+     "votes": 41147,
      "variante": "qwen3.8-max",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1501.8,
-     "rang_arena": 7,
-     "ic": 32.2,
-     "votes": 340,
+     "v": 1504,
+     "rang_arena": 10,
+     "ic": 16.9,
+     "votes": 1459,
      "variante": "qwen3.8-max",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
    },
    "licence": "qwen3.8-max",
-   "note": "2,4 T parametres dont 95 B actifs ; contexte natif 262 144 tokens, extensible a 1 010 000. Licence proprietaire qwen3.8-max, PAS Apache 2.0 (contrairement aux Qwen 3.5 et anterieurs).",
+   "note": "NOMMAGE : la fiche HF officielle Qwen/Qwen3.8-2.4T-A95B dit textuellement que « Qwen3.8-Max is the official version based on Qwen3.8-2.4T-A95B with more features, such as vision input & non-thinking support, 1M context length by default ». C'est donc le MÊME modèle : le nom public (Arena, API, chat.qwen.ai?models=qwen3.8-max) est « Qwen3.8 Max » ; « Qwen3.8-2.4T-A95B » est le nom du dépôt de poids. Proposition : renommer en « Qwen3.8 Max », garder l'id. Prix désormais publié (était null). Modal : l'API accepte texte, image et vidéo ; les poids publiés sont décrits texte. Licence propriétaire qwen3.8-max (PAS Apache 2.0) confirmée.",
    "src": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
    "le": "2026-08-20",
    "params_src": {
     "src": "https://huggingface.co/api/models/Qwen/Qwen3.8-2.4T-A95B",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 2 446 182 725 504 (2,4 T total, 95 B actifs)"
    },
    "sortie_arena": {
     "v": "2026-08-02",
@@ -393,11 +427,12 @@
     "attribution": "LMArena"
    },
    "ctx_src": {
-    "src": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/main/config.json",
-    "le": "2026-08-20",
+    "src": "https://www.qwencloud.com/models/qwen3.8-max",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "max_position_embeddings = 262144, soit la même fenêtre que Qwen3.8 27B, déjà noté 256"
-   }
+    "note": "« Context 1M » pour l'API ; les poids ouverts : 262 144 natifs, extensibles à 1 010 000 (config.json + fiche HF)"
+   },
+   "arena_variante": "Qwen3.8-Max"
   },
   {
    "id": "claude-fable-5",
@@ -430,30 +465,30 @@
     "out": 50,
     "cache": 1,
     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel"
    },
    "scores": {
     "arena-elo": {
-     "v": 1494.3,
-     "rang_arena": 5,
-     "ic": 5.2,
-     "votes": 23626,
-     "variante": "claude-fable-5",
+     "v": 1492,
+     "rang_arena": 15,
+     "ic": 4.2,
+     "votes": 45277,
+     "variante": "claude-fable-5-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1511.1,
-     "rang_arena": 3,
-     "ic": 21.7,
-     "votes": 890,
-     "variante": "claude-fable-5",
+     "v": 1510,
+     "rang_arena": 8,
+     "ic": 16.6,
+     "votes": 1562,
+     "variante": "claude-fable-5-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -461,9 +496,10 @@
    },
    "cout_1000_mots": null,
    "sortie_src": {
-    "src": "https://platform.claude.com/docs/en/about-claude/models/overview",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "src": "https://platform.claude.com/docs/en/models/fable-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Released June 9, 2026 »"
    },
    "sortie_arena": {
     "v": "2026-06-10",
@@ -476,18 +512,25 @@
     "attribution": "LMArena"
    },
    "ctx_src": {
-    "src": "https://platform.claude.com/docs/en/about-claude/models/overview",
-    "le": "2026-08-20",
+    "src": "https://platform.claude.com/docs/en/models/fable-5/overview",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "« 1M tokens » au tableau comparatif"
-   }
+    "note": "« 1M tokens »"
+   },
+   "statut_src": {
+    "src": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Active (legacy) ; retrait pas avant le 9 juin 2027"
+   },
+   "statut_note": "Présenté comme « legacy » : Anthropic recommande de migrer vers Claude Fable 5.2."
   },
   {
    "id": "claude-haiku-4-5",
    "nom": "Claude Haiku 4.5",
    "prov": "anthropic",
    "famille": "claude",
-   "sortie": null,
+   "sortie": "2025-10-15",
    "statut": "actif",
    "acces": [
     "chat",
@@ -512,30 +555,30 @@
     "out": 5,
     "cache": 0.1,
     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel"
    },
    "scores": {
     "arena-elo": {
-     "v": 1394.9,
-     "rang_arena": 142,
-     "ic": 2.6,
-     "votes": 121458,
-     "variante": "claude-haiku-4-5-20251001",
+     "v": 1397,
+     "rang_arena": 169,
+     "ic": 2.4,
+     "votes": 153535,
+     "variante": "claude-haiku-4.5-20251001",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1407.9,
-     "rang_arena": 126,
-     "ic": 12.6,
-     "votes": 3281,
-     "variante": "claude-haiku-4-5-20251001",
+     "v": 1410,
+     "rang_arena": 150,
+     "ic": 10.7,
+     "votes": 4423,
+     "variante": "claude-haiku-4.5-20251001",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -543,9 +586,10 @@
    },
    "cout_1000_mots": null,
    "ctx_src": {
-    "src": "https://platform.claude.com/docs/en/about-claude/models/overview",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "src": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 200K tokens »"
    },
    "sortie_arena": {
     "v": "2025-10-16",
@@ -556,7 +600,20 @@
     "variante": "claude-haiku-4-5-20251001",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "sortie_src": {
+    "src": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Released October 15, 2025 »"
+   },
+   "statut_src": {
+    "src": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Active ; date de retrait indicative « Not sooner than October 15, 2026 », déjà passée mais aucune dépréciation annoncée"
+   },
+   "statut_note": "Présenté comme « legacy » : Anthropic recommande de migrer vers Claude Haiku 5.5."
   },
   {
    "id": "claude-mythos-5",
@@ -586,32 +643,40 @@
     "in": 10,
     "out": 50,
     "cache": 1,
-    "note": "Disponibilité limitée.",
     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Disponibilité limitée (programmes de vérification Anthropic)."
    },
    "scores": {},
    "cout_1000_mots": null,
    "arena_absent": "absent de l'Arena (accès restreint)",
    "sortie_src": {
-    "src": "https://platform.claude.com/docs/en/about-claude/models/overview",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "src": "https://platform.claude.com/docs/en/models/mythos-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Released June 9, 2026 »"
    },
    "ctx_src": {
-    "src": "https://platform.claude.com/docs/en/about-claude/models/overview",
-    "le": "2026-08-20",
+    "src": "https://platform.claude.com/docs/en/models/mythos-5/overview",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "hors tableau : la page indique que Mythos 5 partage les spécifications de Fable 5"
-   }
+    "note": "« 1M tokens » (la page du modèle donne désormais sa propre fiche)"
+   },
+   "statut_src": {
+    "src": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Active (verification required) ; retrait pas avant le 9 juin 2027"
+   },
+   "statut_note": "Anthropic indique que Claude Mythos 5.2 est désormais le modèle Mythos courant."
   },
   {
    "id": "claude-opus-5",
    "nom": "Claude Opus 5",
    "prov": "anthropic",
    "famille": "claude",
-   "sortie": null,
+   "sortie": "2026-07-24",
    "statut": "actif",
    "acces": [
     "chat",
@@ -638,30 +703,30 @@
     "out": 25,
     "cache": 0.5,
     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel"
    },
    "scores": {
     "arena-elo": {
-     "v": 1505.1,
-     "rang_arena": 1,
-     "ic": 4.9,
-     "votes": 25628,
+     "v": 1502,
+     "rang_arena": 8,
+     "ic": 3.6,
+     "votes": 73350,
      "variante": "claude-opus-5-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1516.6,
-     "rang_arena": 2,
-     "ic": 22,
-     "votes": 840,
+     "v": 1521,
+     "rang_arena": 4,
+     "ic": 14.2,
+     "votes": 2333,
      "variante": "claude-opus-5-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -679,18 +744,31 @@
     "attribution": "LMArena"
    },
    "ctx_src": {
-    "src": "https://platform.claude.com/docs/en/about-claude/models/overview",
-    "le": "2026-08-20",
+    "src": "https://platform.claude.com/docs/en/models/opus-5/overview",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "« 1M tokens » au tableau comparatif"
-   }
+    "note": "« 1M tokens »"
+   },
+   "sortie_src": {
+    "src": "https://platform.claude.com/docs/en/models/opus-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Released July 24, 2026 »"
+   },
+   "statut_src": {
+    "src": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Active (legacy) ; retrait pas avant le 24 juillet 2027"
+   },
+   "statut_note": "Présenté comme « legacy » : Anthropic recommande de migrer vers Claude Opus 5.5."
   },
   {
    "id": "claude-sonnet-5",
    "nom": "Claude Sonnet 5",
    "prov": "anthropic",
    "famille": "claude",
-   "sortie": null,
+   "sortie": "2026-06-30",
    "statut": "actif",
    "acces": [
     "chat",
@@ -715,32 +793,32 @@
     "in": 2,
     "out": 10,
     "cache": 0.2,
-    "note": "Prix de lancement devenu le tarif standard : la hausse prévue au 01/09/2026 n'aura pas lieu.",
     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Prix de lancement devenu le tarif standard : la hausse prévue au 01/09/2026 n'a pas eu lieu."
    },
    "scores": {
     "arena-elo": {
      "v": 1442,
-     "rang_arena": 58,
-     "ic": 5,
-     "votes": 26291,
+     "rang_arena": 78,
+     "ic": 4.0,
+     "votes": 52744,
      "variante": "claude-sonnet-5-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1454,
-     "rang_arena": 61,
-     "ic": 21,
-     "votes": 929,
+     "v": 1464,
+     "rang_arena": 62,
+     "ic": 15.6,
+     "votes": 1769,
      "variante": "claude-sonnet-5-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -758,11 +836,24 @@
     "attribution": "LMArena"
    },
    "ctx_src": {
-    "src": "https://platform.claude.com/docs/en/about-claude/models/overview",
-    "le": "2026-08-20",
+    "src": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "« 1M tokens » au tableau comparatif"
-   }
+    "note": "« 1M tokens »"
+   },
+   "sortie_src": {
+    "src": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Released June 30, 2026 »"
+   },
+   "statut_src": {
+    "src": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Active (legacy) ; retrait pas avant le 30 juin 2027"
+   },
+   "statut_note": "Présenté comme « legacy » : Anthropic recommande de migrer vers Claude Sonnet 5.5."
   },
   {
    "id": "deepseek-v4-flash",
@@ -770,10 +861,8 @@
    "prov": "deepseek",
    "famille": "deepseek",
    "sortie": null,
-   "statut": "actif",
+   "statut": "deprecie",
    "acces": [
-    "chat",
-    "api",
     "telechargement"
    ],
    "ouvert": true,
@@ -790,53 +879,37 @@
    "heberg": [
     "cn"
    ],
-   "prix": {
-    "in": 0.22,
-    "out": 0.66,
-    "cache": 0.007,
-    "note": "Tarif heures creuses. En heures pleines : 0,44 $ en entrée, 1,32 $ en sortie, 0,014 $ pour le contexte en cache.",
-    "src": "https://api-docs.deepseek.com/quick_start/pricing",
-    "le": "2026-08-20",
-    "conf": "officiel"
-   },
    "scores": {
     "arena-elo": {
-     "v": 1431.7,
-     "rang_arena": 78,
-     "ic": 4.1,
-     "votes": 49015,
+     "v": 1432,
+     "rang_arena": 95,
+     "ic": 4.0,
+     "votes": 51186,
      "variante": "deepseek-v4-flash",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1434.3,
-     "rang_arena": 94,
-     "ic": 15.7,
-     "votes": 1907,
+     "v": 1439,
+     "rang_arena": 110,
+     "ic": 14.8,
+     "votes": 1956,
      "variante": "deepseek-v4-flash",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
    },
-   "cout_1000_mots": {
-    "eur_usd": 0.00067,
-    "ratio_tokens_par_mot": 1.597,
-    "melange": "1 000 mots en entrée et 300 mots en sortie",
-    "methode": "HF deepseek-ai/DeepSeek-V4-Pro",
-    "conf": "mesure"
-   },
    "params_src": {
     "src": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4-Flash",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 290 944 616 402"
    },
    "sortie_arena": {
     "v": "2026-04-23",
@@ -853,7 +926,12 @@
     "le": "2026-08-20",
     "conf": "officiel",
     "note": "max_position_embeddings = 1048576 ; la doc API DeepSeek affiche « CONTEXT LENGTH: 1M »"
-   }
+   },
+   "prix_absent": "retiré de l'API DeepSeek : le nom deepseek-v4-flash est encore accepté mais sert DeepSeek-V4.1-Flash-1017, facturé au tarif Flash",
+   "remplace_par": "deepseek-v4-1-flash",
+   "note": "La page tarifs officielle dit que les noms legacy deepseek-v4-flash et deepseek-v4-flash-vision-exp sont acceptés mais que « the corresponding models have been retired ». Les poids restent téléchargeables (MIT) : statut 'deprece' plutôt que 'retire' — à trancher. cout_1000_mots à retirer avec le prix.",
+   "src": "https://api-docs.deepseek.com/quick_start/pricing",
+   "le": "2026-12-09"
   },
   {
    "id": "deepseek-v4-pro",
@@ -886,32 +964,32 @@
     "in": 0.66,
     "out": 1.98,
     "cache": 0.022,
-    "note": "Tarif heures creuses. En heures pleines : 1,32 $ en entrée, 3,96 $ en sortie, 0,044 $ pour le contexte en cache.",
+    "note": "Tarif heures creuses. En heures pleines (01:00–04:00 et 06:00–10:00 UTC, lun–ven hors jours fériés chinois) : 1,32 $ en entrée, 3,96 $ en sortie, 0,044 $ pour le contexte en cache. Version servie : DeepSeek-V4-Pro-0813.",
     "src": "https://api-docs.deepseek.com/quick_start/pricing",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel"
    },
    "scores": {
     "arena-elo": {
-     "v": 1450.9,
-     "rang_arena": 39,
-     "ic": 4,
-     "votes": 54307,
+     "v": 1451,
+     "rang_arena": 53,
+     "ic": 3.9,
+     "votes": 56644,
      "variante": "deepseek-v4-pro",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1470.8,
-     "rang_arena": 36,
-     "ic": 15.2,
-     "votes": 2112,
+     "v": 1471,
+     "rang_arena": 52,
+     "ic": 14.4,
+     "votes": 2163,
      "variante": "deepseek-v4-pro",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -926,9 +1004,9 @@
    },
    "params_src": {
     "src": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4-Pro",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 1 598 839 674 782"
    },
    "sortie_arena": {
     "v": "2026-04-23",
@@ -941,21 +1019,21 @@
     "attribution": "LMArena"
    },
    "ctx_src": {
-    "src": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/config.json",
-    "le": "2026-08-20",
+    "src": "https://api-docs.deepseek.com/quick_start/pricing",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "max_position_embeddings = 1048576 ; la doc API DeepSeek affiche « CONTEXT LENGTH: 1M »"
-   }
+    "note": "« Context length 1M » ; config.json max_position_embeddings = 1048576"
+   },
+   "note": "Reconfirmé, inchangé (prix, contexte, paramètres). Pas de vision côté API."
   },
   {
    "id": "gemini-2-5-pro",
    "nom": "Gemini 2.5 Pro",
    "prov": "google",
    "famille": "gemini",
-   "sortie": null,
-   "statut": "actif",
+   "sortie": "2025-06-17",
+   "statut": "deprecie",
    "acces": [
-    "chat",
     "api"
    ],
    "ouvert": false,
@@ -972,41 +1050,32 @@
     "us",
     "ue"
    ],
-   "prix": {
-    "in": 1.25,
-    "out": 10,
-    "note": "Au-delà de 200 k jetons de contexte, le tarif double : 2,50 $ en entrée et 15,00 $ en sortie.",
-    "src": "https://ai.google.dev/gemini-api/docs/pricing",
-    "le": "2026-08-20",
-    "conf": "officiel"
-   },
    "scores": {
     "arena-elo": {
-     "v": 1457.3,
-     "rang_arena": 32,
-     "ic": 2.5,
-     "votes": 124829,
+     "v": 1458,
+     "rang_arena": 46,
+     "ic": 2.4,
+     "votes": 124637,
      "variante": "gemini-2.5-pro",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1470.6,
-     "rang_arena": 37,
-     "ic": 14.1,
-     "votes": 2208,
+     "v": 1474,
+     "rang_arena": 43,
+     "ic": 13.3,
+     "votes": 2357,
      "variante": "gemini-2.5-pro",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
    },
-   "cout_1000_mots": null,
    "sortie_arena": {
     "v": "2025-06-24",
     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -1019,20 +1088,31 @@
    },
    "ctx_src": {
     "src": "https://ai.google.dev/gemini-api/docs/models/gemini-2.5-pro",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "1 048 576 jetons en entrée"
-   }
+    "note": "1 048 576 jetons en entrée (fiche toujours en ligne, marquée dépréciée)"
+   },
+   "retrait": "2026-12-01",
+   "note": "Déprécié : n'est plus sélectionnable dans Google AI Studio ; depuis le 1er décembre 2026 les appels API à gemini-2.5-pro sont redirigés automatiquement vers Gemini 3.8 Flash, facturés au tarif de Gemini 3.8 Flash. Plus de ligne tarifaire propre sur la page tarifs.",
+   "remplace_par": "gemini-3-8-flash",
+   "prix_absent": "retiré de la page tarifs de Google : les appels sont facturés au tarif de Gemini 3.8 Flash (0,75 $ / 3,75 $ jusqu'au 31/12/2026)",
+   "statut_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "gemini-2.5-pro : sortie 17 juin 2025, arrêt 1er décembre 2026, remplacement gemini-3.8-flash (routage automatique)"
+   },
+   "le": "2026-12-09",
+   "conf": "officiel"
   },
   {
    "id": "gemini-3-5-flash",
    "nom": "Gemini 3.5 Flash",
    "prov": "google",
    "famille": "gemini",
-   "sortie": null,
-   "statut": "actif",
+   "sortie": "2026-05-19",
+   "statut": "deprecie",
    "acces": [
-    "chat",
     "api"
    ],
    "ouvert": false,
@@ -1049,41 +1129,32 @@
     "us",
     "ue"
    ],
-   "prix": {
-    "in": 1.5,
-    "out": 9,
-    "cache": 0.15,
-    "src": "https://ai.google.dev/gemini-api/docs/pricing",
-    "le": "2026-08-20",
-    "conf": "officiel"
-   },
    "scores": {
     "arena-elo": {
-     "v": 1483.2,
-     "rang_arena": 9,
-     "ic": 4.5,
-     "votes": 28931,
+     "v": 1483,
+     "rang_arena": 21,
+     "ic": 3.9,
+     "votes": 47406,
      "variante": "gemini-3.5-flash-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1479.5,
-     "rang_arena": 27,
-     "ic": 20.6,
-     "votes": 968,
+     "v": 1491,
+     "rang_arena": 26,
+     "ic": 16.6,
+     "votes": 1504,
      "variante": "gemini-3.5-flash-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
    },
-   "cout_1000_mots": null,
    "ctx_absent": "non publiée par Google, comme pour Gemini 3.7 Flash",
    "sortie_arena": {
     "v": "2026-07-10",
@@ -1097,17 +1168,28 @@
    },
    "ctx_src": {
     "src": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
     "note": "1 048 576 jetons en entrée"
-   }
+   },
+   "note": "Remplacé par Gemini 3.6 Flash : plus disponible dans Google AI Studio ; l'endpoint n'est pas arrêté mais redirige automatiquement les appels API vers gemini-3.6-flash (date d'arrêt « N/A » chez Google).",
+   "remplace_par": "gemini-3-6-flash",
+   "prix_absent": "plus de ligne tarifaire propre sur la page tarifs de Google : les appels sont routés vers Gemini 3.6 Flash",
+   "statut_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "gemini-3.5-flash : sortie 19 mai 2026, arrêt N/A, routage automatique vers gemini-3.6-flash"
+   },
+   "le": "2026-12-09",
+   "conf": "officiel"
   },
   {
    "id": "gemini-3-5-flash-lite",
    "nom": "Gemini 3.5 Flash-Lite",
    "prov": "google",
    "famille": "gemini",
-   "sortie": null,
+   "sortie": "2026-07-21",
    "statut": "actif",
    "acces": [
     "api"
@@ -1130,38 +1212,39 @@
    "prix": {
     "in": 0.3,
     "out": 2.5,
+    "cache": 0.03,
     "src": "https://ai.google.dev/gemini-api/docs/pricing",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "prix d'entrée identique texte/image/vidéo/audio ; cache 0,03 $ (ajouté : publié par Google)"
    },
    "scores": {
     "arena-elo": {
-     "v": 1436.5,
-     "rang_arena": 72,
-     "ic": 5.6,
-     "votes": 16859,
+     "v": 1435,
+     "rang_arena": 92,
+     "ic": 4.5,
+     "votes": 34934,
      "variante": "gemini-3.5-flash-lite",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1455.7,
-     "rang_arena": 58,
-     "ic": 25.9,
-     "votes": 571,
+     "v": 1448,
+     "rang_arena": 94,
+     "ic": 19.1,
+     "votes": 1076,
      "variante": "gemini-3.5-flash-lite",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
    },
    "cout_1000_mots": null,
-   "ctx_absent": "non publiée par Google, comme pour Gemini 3.7 Flash",
    "sortie_arena": {
     "v": "2026-07-21",
     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -1174,17 +1257,25 @@
    },
    "ctx_src": {
     "src": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
     "note": "1 048 576 jetons en entrée"
-   }
+   },
+   "statut_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "gemini-3.5-flash-lite : sortie 21 juillet 2026, pas de date d'arrêt ; c'est aussi la cible de routage de gemini-2.5-flash depuis le 1er décembre 2026"
+   },
+   "le": "2026-12-09",
+   "conf": "officiel"
   },
   {
    "id": "gemini-3-6-flash",
    "nom": "Gemini 3.6 Flash",
    "prov": "google",
    "famille": "gemini",
-   "sortie": null,
+   "sortie": "2026-07-21",
    "statut": "actif",
    "acces": [
     "chat",
@@ -1216,37 +1307,36 @@
      "cache": 0.15
     },
     "src": "https://ai.google.dev/gemini-api/docs/pricing",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel"
    },
    "scores": {
     "arena-elo": {
-     "v": 1476.6,
-     "rang_arena": 16,
-     "ic": 5.6,
-     "votes": 16883,
+     "v": 1479,
+     "rang_arena": 24,
+     "ic": 4.4,
+     "votes": 35239,
      "variante": "gemini-3.6-flash-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1496,
-     "rang_arena": 12,
-     "ic": 24.9,
-     "votes": 617,
+     "v": 1502,
+     "rang_arena": 15,
+     "ic": 18.8,
+     "votes": 1127,
      "variante": "gemini-3.6-flash-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
    },
    "cout_1000_mots": null,
-   "ctx_absent": "non publiée par Google, comme pour Gemini 3.7 Flash",
    "sortie_arena": {
     "v": "2026-08-12",
     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -1259,20 +1349,28 @@
    },
    "ctx_src": {
     "src": "https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
     "note": "1 048 576 jetons en entrée"
-   }
+   },
+   "note": "Google le présente désormais comme « notre modèle Flash de génération précédente » (le Flash courant est Gemini 3.8 Flash). Pas de date d'arrêt annoncée.",
+   "statut_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "gemini-3.6-flash : sortie 21 juillet 2026, pas de date d'arrêt"
+   },
+   "le": "2026-12-09",
+   "conf": "officiel"
   },
   {
    "id": "gemini-3-7-flash",
    "nom": "Gemini 3.7 Flash",
    "prov": "google",
    "famille": "gemini",
-   "sortie": null,
-   "statut": "actif",
+   "sortie": "2026-08-13",
+   "statut": "deprecie",
    "acces": [
-    "chat",
     "api"
    ],
    "ouvert": false,
@@ -1291,48 +1389,32 @@
     "us",
     "ue"
    ],
-   "prix": {
-    "in": 0.75,
-    "out": 3.75,
-    "cache": 0.075,
-    "jusqu_au": "2026-12-31",
-    "apres": {
-     "in": 1.5,
-     "out": 7.5,
-     "cache": 0.15
-    },
-    "src": "https://ai.google.dev/gemini-api/docs/pricing",
-    "le": "2026-08-20",
-    "conf": "officiel"
-   },
    "scores": {
     "arena-elo": {
-     "v": 1490.6,
-     "rang_arena": 6,
-     "ic": 8.1,
-     "votes": 5723,
+     "v": 1489,
+     "rang_arena": 17,
+     "ic": 4.7,
+     "votes": 33059,
      "variante": "gemini-3.7-flash-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1501,
-     "rang_arena": 9,
-     "ic": 42.8,
-     "votes": 212,
+     "v": 1492,
+     "rang_arena": 25,
+     "ic": 19.7,
+     "votes": 1047,
      "variante": "gemini-3.7-flash-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
    },
-   "cout_1000_mots": null,
-   "ctx_absent": "Google ne publie la fenêtre de ses modèles Flash ni sur sa page tarifs, ni sur sa page modèles",
    "sortie_arena": {
     "v": "2026-08-19",
     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -1345,10 +1427,21 @@
    },
    "ctx_src": {
     "src": "https://ai.google.dev/gemini-api/docs/models/gemini-3.7-flash",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
     "note": "1 048 576 jetons en entrée"
-   }
+   },
+   "note": "Remplacé par Gemini 3.8 Flash : plus disponible dans Google AI Studio ; l'endpoint n'est pas arrêté mais redirige automatiquement les appels API vers gemini-3.8-flash (date d'arrêt « N/A »).",
+   "remplace_par": "gemini-3-8-flash",
+   "prix_absent": "plus de ligne tarifaire propre sur la page tarifs de Google : les appels sont routés vers Gemini 3.8 Flash",
+   "statut_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "gemini-3.7-flash : sortie 13 août 2026, arrêt N/A, routage automatique vers gemini-3.8-flash"
+   },
+   "le": "2026-12-09",
+   "conf": "officiel"
   },
   {
    "id": "gemma-4-12b",
@@ -1362,7 +1455,7 @@
    ],
    "ouvert": true,
    "licence": "apache-2.0",
-   "params_b": 12,
+   "params_b": 12.0,
    "ctx_k": 256,
    "modal": [
     "texte",
@@ -1378,17 +1471,21 @@
    "prix_absent": "aucune API de première main : ce modèle s'exécute sur votre machine, sans facture au jeton",
    "scores": {},
    "params_src": {
-    "src": "https://huggingface.co/api/models/google/gemma-4-12b-it",
-    "le": "2026-08-20",
+    "src": "https://huggingface.co/api/models/google/gemma-4-12B-it",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 11 959 730 224 ; le dépôt a été renommé gemma-4-12B-it (B majuscule), l'ancienne URL redirige"
    },
    "ctx_src": {
-    "src": "https://huggingface.co/google/gemma-4-12b-it/blob/main/config.json",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "src": "https://huggingface.co/google/gemma-4-12B-it/blob/main/config.json",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "text_config.max_position_embeddings = 262 144 ; la fiche indique 256K pour le 12B"
    },
-   "arena_absent": "absent de l'Arena (le 31B et le 26B y figurent, pas le 12B)"
+   "arena_absent": "absent de l'Arena (le 31B et le 26B y figurent, pas le 12B)",
+   "note": "La fiche officielle indique que le 12B accepte aussi l'audio en entrée. Gemma 4 est aussi listé sur la page tarifs de l'API Gemini, gratuit en palier Free et non disponible en palier payant.",
+   "le": "2026-12-09",
+   "conf": "officiel"
   },
   {
    "id": "gemma-4-31b",
@@ -1418,41 +1515,44 @@
    "prix_absent": "aucune API de première main : ce modèle s'exécute sur votre machine, sans facture au jeton",
    "scores": {
     "arena-elo": {
-     "v": 1441.8,
-     "rang_arena": 60,
-     "ic": 7.5,
-     "votes": 5896,
+     "v": 1443,
+     "rang_arena": 74,
+     "ic": 7.4,
+     "votes": 6118,
      "variante": "gemma-4-31b",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1437.8,
-     "rang_arena": 86,
-     "ic": 37,
-     "votes": 242,
+     "v": 1435,
+     "rang_arena": 115,
+     "ic": 35.1,
+     "votes": 265,
      "variante": "gemma-4-31b",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
    },
    "params_src": {
-    "src": "https://huggingface.co/api/models/google/gemma-4-31b-it",
-    "le": "2026-08-20",
+    "src": "https://huggingface.co/api/models/google/gemma-4-31B-it",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 31 273 088 876 ; dépôt renommé gemma-4-31B-it, l'ancienne URL redirige"
    },
    "ctx_src": {
-    "src": "https://huggingface.co/google/gemma-4-31b-it/blob/main/config.json",
-    "le": "2026-08-20",
-    "conf": "officiel"
-   }
+    "src": "https://huggingface.co/google/gemma-4-31B-it/blob/main/config.json",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "text_config.max_position_embeddings = 262 144"
+   },
+   "le": "2026-12-09",
+   "conf": "officiel"
   },
   {
    "id": "smollm3-3b",
@@ -1482,23 +1582,26 @@
    "scores": {},
    "params_src": {
     "src": "https://huggingface.co/api/models/HuggingFaceTB/SmolLM3-3B",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 3 075 098 624"
    },
    "ctx_src": {
     "src": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/main/config.json",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "max_position_embeddings = 65 536 ; la fiche indique une extension à 128k via YaRN"
    },
-   "arena_absent": "absent de l'Arena (seul SmolLM2 1.7B y figure, génération précédente)"
+   "arena_absent": "absent de l'Arena (seul SmolLM2 1.7B y figure, génération précédente)",
+   "le": "2026-12-09",
+   "conf": "officiel"
   },
   {
    "id": "granite-4-1-3b",
    "nom": "Granite 4.1 3B",
    "prov": "ibm",
    "famille": "granite",
-   "sortie": null,
+   "sortie": "2026-04-29",
    "statut": "actif",
    "acces": [
     "telechargement"
@@ -1521,23 +1624,27 @@
    "scores": {},
    "params_src": {
     "src": "https://huggingface.co/api/models/ibm-granite/granite-4.1-3b",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 3 402 836 480"
    },
    "ctx_src": {
     "src": "https://huggingface.co/ibm-granite/granite-4.1-3b/blob/main/config.json",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "max_position_embeddings = 131 072"
    },
-   "arena_absent": "absent de l'Arena (le 8B y figure, mais c'est un autre modèle)"
+   "arena_absent": "absent de l'Arena (le 8B y figure, mais c'est un autre modèle)",
+   "note": "Toujours en ligne, non marqué déprécié. La génération suivante Granite 4.2 (25/08/2026) est post-entraînée à partir des bases Granite 4.1.",
+   "le": "2026-12-09",
+   "conf": "officiel"
   },
   {
    "id": "granite-4-1-8b",
    "nom": "Granite 4.1 8B",
    "prov": "ibm",
    "famille": "granite",
-   "sortie": null,
+   "sortie": "2026-04-29",
    "statut": "actif",
    "acces": [
     "telechargement"
@@ -1559,13 +1666,13 @@
    "prix_absent": "aucune API de première main : ce modèle s'exécute sur votre machine, sans facture au jeton",
    "scores": {
     "arena-elo": {
-     "v": 1291.9,
-     "rang_arena": 232,
-     "ic": 10.1,
-     "votes": 4029,
+     "v": 1291,
+     "rang_arena": 266,
+     "ic": 10.0,
+     "votes": 4120,
      "variante": "granite-4.1-8b",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -1573,15 +1680,19 @@
    },
    "params_src": {
     "src": "https://huggingface.co/api/models/ibm-granite/granite-4.1-8b",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 8 791 592 960"
    },
    "ctx_src": {
     "src": "https://huggingface.co/ibm-granite/granite-4.1-8b/blob/main/config.json",
-    "le": "2026-08-20",
-    "conf": "officiel"
-   }
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "max_position_embeddings = 131 072"
+   },
+   "note": "Toujours en ligne, non marqué déprécié ; Granite 4.2 8B (25/08/2026) est construit sur Granite-4.1-8B-Base.",
+   "le": "2026-12-09",
+   "conf": "officiel"
   },
   {
    "id": "lfm2-5-2-6b",
@@ -1611,24 +1722,28 @@
    "scores": {},
    "params_src": {
     "src": "https://huggingface.co/api/models/LiquidAI/LFM2.5-2.6B",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 2 697 198 592"
    },
    "ctx_src": {
     "src": "https://huggingface.co/LiquidAI/LFM2.5-2.6B/blob/main/config.json",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "max_position_embeddings = 131 072"
    },
-   "arena_absent": "absent de l'Arena"
+   "arena_absent": "absent de l'Arena",
+   "note": "Licence propriétaire Liquid « lfm1.0 » (déclarée other sur Hugging Face).",
+   "le": "2026-12-09",
+   "conf": "officiel"
   },
   {
    "id": "llama-4",
    "nom": "Llama 4",
    "prov": "meta",
    "famille": "llama",
-   "sortie": null,
-   "statut": "a_verifier",
+   "sortie": "2025-04-05",
+   "statut": "actif",
    "acces": [
     "telechargement"
    ],
@@ -1636,7 +1751,8 @@
    "params_b": 401.6,
    "ctx_k": 1024,
    "modal": [
-    "texte"
+    "texte",
+    "image"
    ],
    "tags": [
     "ouvert",
@@ -1646,41 +1762,42 @@
    "prix": null,
    "scores": {
     "arena-elo": {
-     "v": 1287.6,
-     "rang_arena": 238,
-     "ic": 4.2,
-     "votes": 40050,
+     "v": 1287,
+     "rang_arena": 271,
+     "ic": 4.3,
+     "votes": 39384,
      "variante": "llama-4-maverick-17b-128e-instruct",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1255.8,
-     "rang_arena": 216,
-     "ic": 26.1,
-     "votes": 565,
+     "v": 1260,
+     "rang_arena": 248,
+     "ic": 25.5,
+     "votes": 595,
      "variante": "llama-4-maverick-17b-128e-instruct",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
    },
-   "note": "Dépôt Hugging Face sous autorisation : aucune caractéristique n'a pu être vérifiée à la source le 20/08/2026.",
+   "note": "Fiche lisible sans connexion le 09/12/2026 : sortie 5 avril 2025, licence Llama 4 Community License (personnalisée), entrée texte + image. Poids toujours téléchargeables sur demande d'accès ; llama.com présente encore Llama 4 Scout et Maverick, mais Meta met désormais en avant sa gamme Muse (API) et ses modèles ouverts Muse Spark Open et Muse Glimmer.",
    "params_src": {
     "src": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E-Instruct",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 401 583 781 376 (Maverick ; la fiche dit 400B total, 17B activés)"
    },
    "ctx_src": {
-    "src": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct/blob/main/config.json",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "src": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "fiche officielle (tableau d'architecture) : Maverick 1M de contexte, Scout 10M. config.json inaccessible (dépôt sous autorisation). Remplace l'ancienne source unsloth, qui est un tiers."
    },
    "sortie_arena": {
     "v": "2025-04-09",
@@ -1691,14 +1808,23 @@
     "variante": "llama-4-maverick-17b-128e-instruct",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "licence": "other",
+   "statut_src": {
+    "src": "https://www.llama.com/models/llama-4/",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "page Llama 4 toujours en ligne (redirige vers dev.meta.ai/llama/models/llama-4), liens de téléchargement actifs"
+   },
+   "le": "2026-12-09",
+   "conf": "officiel"
   },
   {
    "id": "phi-4",
    "nom": "Phi-4",
    "prov": "microsoft",
    "famille": "phi",
-   "sortie": null,
+   "sortie": "2024-12-12",
    "statut": "actif",
    "acces": [
     "telechargement"
@@ -1719,25 +1845,25 @@
    "prix_absent": "aucune API de première main : ce modèle s'exécute sur votre machine, sans facture au jeton",
    "scores": {
     "arena-elo": {
-     "v": 1216.8,
-     "rang_arena": 291,
+     "v": 1217,
+     "rang_arena": 325,
      "ic": 4.6,
      "votes": 24126,
      "variante": "phi-4",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1223.5,
-     "rang_arena": 225,
+     "v": 1224,
+     "rang_arena": 258,
      "ic": 39.7,
      "votes": 205,
      "variante": "phi-4",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -1745,15 +1871,18 @@
    },
    "params_src": {
     "src": "https://huggingface.co/api/models/microsoft/phi-4",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 14 659 507 200"
    },
    "ctx_src": {
     "src": "https://huggingface.co/microsoft/phi-4/blob/main/config.json",
-    "le": "2026-08-20",
-    "conf": "officiel"
-   }
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "max_position_embeddings = 16 384 ; fiche : 16K tokens"
+   },
+   "le": "2026-12-09",
+   "conf": "officiel"
   },
   {
    "id": "magistral-small",
@@ -1783,16 +1912,18 @@
    "scores": {},
    "params_src": {
     "src": "https://huggingface.co/api/models/mistralai/Magistral-Small-2507",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 23 572 403 200"
    },
    "ctx_src": {
     "src": "https://huggingface.co/mistralai/Magistral-Small-2507/blob/main/config.json",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel"
    },
-   "arena_absent": "absent de l'Arena (magistral-medium y figure, mais c'est un autre modèle)"
+   "arena_absent": "absent de l'Arena (magistral-medium y figure, mais c'est un autre modèle)",
+   "remplace_par": "mistral-small-4",
+   "note": "Poids 2507 toujours en ligne (Apache 2.0). Côté API, Mistral liste magistral-small-2507 comme déprécié (31/10/2025) puis retiré (30/11/2025), remplaçant désigné Mistral Small 4. La grille tarifaire affiche encore une ligne « Magistral Small » à 0,5 $/1,5 $ sans préciser la version : non reprise, ambiguë. Candidat à 'deprece' si on veut refléter la succession — à trancher."
   },
   {
    "id": "ministral-3-14b",
@@ -1806,7 +1937,7 @@
     "telechargement"
    ],
    "ouvert": true,
-   "params_b": 14,
+   "params_b": 13.9,
    "ctx_k": 256,
    "modal": [
     "texte",
@@ -1824,19 +1955,27 @@
    "prix": {
     "in": 0.2,
     "out": 0.2,
-    "src": "https://mistral.ai/pricing/api",
-    "le": "2026-08-20",
+    "src": "https://docs.mistral.ai/inference/pricing",
+    "le": "2026-12-09",
     "conf": "officiel"
    },
    "scores": {},
    "cout_1000_mots": null,
    "arena_absent": "absent de l'Arena (seul ministral-8b-2410 y figure, et c'est la génération précédente)",
-   "ctx_absent": "fiche modèle Mistral introuvable (erreur 404) le 20/08/2026",
    "ctx_src": {
     "src": "https://docs.mistral.ai/models/ministral-3-14b-25-12",
-    "le": "2026-08-20",
-    "conf": "officiel"
-   }
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 256K » (fiche de nouveau accessible) ; config.json : 262144"
+   },
+   "params_src": {
+    "src": "https://huggingface.co/api/models/mistralai/Ministral-3-14B-Instruct-2512-BF16",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total, encodeur vision inclus ; la doc Mistral arrondit à 14B"
+   },
+   "licence": "apache-2.0",
+   "note": "Prix et contexte reconfirmés."
   },
   {
    "id": "ministral-3-3b",
@@ -1850,16 +1989,18 @@
     "telechargement"
    ],
    "ouvert": true,
-   "params_b": 3,
+   "params_b": 3.8,
    "ctx_k": 256,
    "modal": [
-    "texte"
+    "texte",
+    "image"
    ],
    "tags": [
     "ouvert",
     "souverain",
     "local",
-    "economique"
+    "economique",
+    "multimodal"
    ],
    "heberg": [
     "ue"
@@ -1867,19 +2008,27 @@
    "prix": {
     "in": 0.1,
     "out": 0.1,
-    "src": "https://mistral.ai/pricing/api",
-    "le": "2026-08-20",
+    "src": "https://docs.mistral.ai/inference/pricing",
+    "le": "2026-12-09",
     "conf": "officiel"
    },
    "scores": {},
    "cout_1000_mots": null,
    "arena_absent": "absent de l'Arena",
-   "ctx_absent": "fiche modèle Mistral introuvable (erreur 404) le 20/08/2026",
    "ctx_src": {
     "src": "https://docs.mistral.ai/models/ministral-3-3b-25-12",
-    "le": "2026-08-20",
-    "conf": "officiel"
-   }
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 256K » (fiche de nouveau accessible) ; config.json : 262144"
+   },
+   "params_src": {
+    "src": "https://huggingface.co/api/models/mistralai/Ministral-3-3B-Instruct-2512-BF16",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total, encodeur vision inclus ; la doc Mistral arrondit à 3B"
+   },
+   "licence": "apache-2.0",
+   "note": "Prix et contexte reconfirmés. CHANGEMENT : le 3B est aussi multimodal (vision_config dans config.json), comme les 8B/14B."
   },
   {
    "id": "ministral-3-8b",
@@ -1893,7 +2042,7 @@
     "telechargement"
    ],
    "ouvert": true,
-   "params_b": 8,
+   "params_b": 8.9,
    "ctx_k": 256,
    "modal": [
     "texte",
@@ -1910,19 +2059,27 @@
    "prix": {
     "in": 0.15,
     "out": 0.15,
-    "src": "https://mistral.ai/pricing/api",
-    "le": "2026-08-20",
+    "src": "https://docs.mistral.ai/inference/pricing",
+    "le": "2026-12-09",
     "conf": "officiel"
    },
    "scores": {},
    "cout_1000_mots": null,
    "arena_absent": "absent de l'Arena (ministral-8b-2410 y figure, mais c'est la génération précédente)",
-   "ctx_absent": "fiche modèle Mistral introuvable (erreur 404) le 20/08/2026",
    "ctx_src": {
     "src": "https://docs.mistral.ai/models/ministral-3-8b-25-12",
-    "le": "2026-08-20",
-    "conf": "officiel"
-   }
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 256K » (fiche de nouveau accessible) ; config.json : 262144"
+   },
+   "params_src": {
+    "src": "https://huggingface.co/api/models/mistralai/Ministral-3-8B-Instruct-2512-BF16",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total, encodeur vision inclus ; la doc Mistral arrondit à 8B"
+   },
+   "licence": "apache-2.0",
+   "note": "Prix et contexte reconfirmés."
   },
   {
    "id": "mistral-large-3",
@@ -1930,14 +2087,14 @@
    "prov": "mistral",
    "famille": "mistral",
    "sortie": null,
-   "statut": "actif",
+   "statut": "deprecie",
    "acces": [
     "chat",
     "api",
     "telechargement"
    ],
    "ouvert": true,
-   "params_b": null,
+   "params_b": 675,
    "ctx_k": 256,
    "modal": [
     "texte"
@@ -1950,41 +2107,32 @@
    "heberg": [
     "ue"
    ],
-   "prix": {
-    "in": 0.5,
-    "out": 1.5,
-    "src": "https://mistral.ai/pricing/api",
-    "le": "2026-08-20",
-    "conf": "officiel"
-   },
    "scores": {
     "arena-elo": {
-     "v": 1428.2,
-     "rang_arena": 83,
-     "ic": 3.1,
-     "votes": 61772,
+     "v": 1429,
+     "rang_arena": 100,
+     "ic": 2.8,
+     "votes": 88330,
      "variante": "mistral-large-3",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1461,
-     "rang_arena": 48,
-     "ic": 16.1,
-     "votes": 1643,
+     "v": 1455,
+     "rang_arena": 75,
+     "ic": 13.0,
+     "votes": 2587,
      "variante": "mistral-large-3",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
    },
-   "cout_1000_mots": null,
-   "params_absent": "dépôt Hugging Face sous autorisation (lecture anonyme refusée)",
    "sortie_arena": {
     "v": "2025-12-01",
     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -1997,10 +2145,22 @@
    },
    "ctx_src": {
     "src": "https://docs.mistral.ai/models/mistral-large-3-25-12",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "« 256k »"
-   }
+    "note": "« 256K » ; « This model is deprecated since October 31, 2026 »"
+   },
+   "params_src": {
+    "src": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "fiche HF officielle : « 41B active parameters and 675B total parameters » (dépôt désormais lisible ; safetensors.total non exposé) ; doc Mistral : 675B total / 41B actifs"
+   },
+   "licence": "apache-2.0",
+   "prix_absent": "déprécié depuis le 31/10/2026 (retrait de l'API prévu le 30/04/2027) ; ne figure plus dans la grille tarifaire Mistral",
+   "remplace_par": "mistral-large-4",
+   "note": "Remplaçant désigné par Mistral : Mistral Large 4. Poids Apache 2.0 toujours téléchargeables.",
+   "src": "https://docs.mistral.ai/getting-started/models/",
+   "le": "2026-12-09"
   },
   {
    "id": "mistral-medium-3-5",
@@ -2008,14 +2168,14 @@
    "prov": "mistral",
    "famille": "mistral",
    "sortie": null,
-   "statut": "actif",
+   "statut": "deprecie",
    "acces": [
     "chat",
     "api",
     "telechargement"
    ],
    "ouvert": true,
-   "params_b": null,
+   "params_b": 127.7,
    "ctx_k": 256,
    "modal": [
     "texte",
@@ -2030,42 +2190,32 @@
    "heberg": [
     "ue"
    ],
-   "prix": {
-    "in": 1.5,
-    "out": 7.5,
-    "src": "https://mistral.ai/pricing/api",
-    "le": "2026-08-20",
-    "conf": "officiel"
-   },
    "scores": {
     "arena-elo": {
-     "v": 1420.9,
-     "rang_arena": 96,
-     "ic": 6.5,
-     "votes": 11016,
+     "v": 1421,
+     "rang_arena": 117,
+     "ic": 6.4,
+     "votes": 11621,
      "variante": "mistral-medium-3.5",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1449.3,
-     "rang_arena": 72,
-     "ic": 30.5,
-     "votes": 439,
+     "v": 1449,
+     "rang_arena": 88,
+     "ic": 30.2,
+     "votes": 437,
      "variante": "mistral-medium-3.5",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
    },
-   "cout_1000_mots": null,
-   "params_absent": "dépôt Hugging Face sous autorisation (lecture anonyme refusée)",
-   "ctx_absent": "fiche modèle Mistral introuvable (erreur 404) le 20/08/2026",
    "sortie_arena": {
     "v": "2026-06-03",
     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -2078,9 +2228,21 @@
    },
    "ctx_src": {
     "src": "https://docs.mistral.ai/models/mistral-medium-3-5-26-04",
-    "le": "2026-08-20",
-    "conf": "officiel"
-   }
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 256K » (fiche de nouveau accessible)"
+   },
+   "params_src": {
+    "src": "https://huggingface.co/api/models/mistralai/Mistral-Medium-3.5-128B",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total = 127 704 210 176 (dépôt désormais lisible) ; doc Mistral : 128B dense"
+   },
+   "prix_absent": "déprécié depuis le 31/10/2026 (retrait de l'API prévu le 30/04/2027) ; ne figure plus dans la grille tarifaire Mistral",
+   "remplace_par": "mistral-large-4",
+   "note": "Licence HF : « other » (pas Apache). Remplaçant désigné : Mistral Large 4.",
+   "src": "https://docs.mistral.ai/getting-started/models/",
+   "le": "2026-12-09"
   },
   {
    "id": "mistral-small-4",
@@ -2095,16 +2257,18 @@
     "telechargement"
    ],
    "ouvert": true,
-   "params_b": null,
+   "params_b": 119.4,
    "ctx_k": 256,
    "modal": [
-    "texte"
+    "texte",
+    "image"
    ],
    "tags": [
     "ouvert",
     "souverain",
     "economique",
-    "local"
+    "local",
+    "multimodal"
    ],
    "heberg": [
     "ue"
@@ -2112,20 +2276,27 @@
    "prix": {
     "in": 0.15,
     "out": 0.6,
-    "src": "https://mistral.ai/pricing/api",
-    "le": "2026-08-20",
+    "src": "https://docs.mistral.ai/inference/pricing",
+    "le": "2026-12-09",
     "conf": "officiel"
    },
    "scores": {},
    "cout_1000_mots": null,
    "arena_absent": "l'Arena ne connaît que des Mistral Small ANTÉRIEURS (2506, 3.1, 24b) : ce serait un autre modèle",
-   "params_absent": "dépôt Hugging Face sous autorisation (lecture anonyme refusée)",
    "ctx_src": {
     "src": "https://docs.mistral.ai/models/mistral-small-4-0-26-03",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "« 256k »"
-   }
+    "note": "« 256K » côté API ; le config.json des poids indique max_position_embeddings = 1048576"
+   },
+   "params_src": {
+    "src": "https://huggingface.co/api/models/mistralai/Mistral-Small-4-119B-2603",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total = 119 401 317 376 ; doc Mistral : 119B total / 6,5B actifs"
+   },
+   "licence": "apache-2.0",
+   "note": "Prix reconfirmé. CHANGEMENT : multimodal (config.json avec vision_config, doc Mistral : entrée image) → ajouter tag 'multimodal'. Le tag 'local' est discutable pour 119 B paramètres (MoE, 6,5 B actifs) — à trancher."
   },
   {
    "id": "kimi-k3",
@@ -2143,49 +2314,59 @@
    "params_b": 2779.9,
    "ctx_k": 1024,
    "modal": [
-    "texte"
+    "texte",
+    "image"
    ],
    "tags": [
     "ouvert",
     "code",
-    "agentique"
+    "agentique",
+    "multimodal"
    ],
    "heberg": [],
-   "prix": null,
+   "prix": {
+    "in": 3,
+    "out": 15,
+    "cache": 0.3,
+    "src": "https://platform.kimi.ai/docs/pricing/chat",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Écriture de cache facturée à part : 3 $ (TTL 5 min) ou 6 $ (TTL 1 h). Batch : 60 % du tarif standard. Page rendue en JavaScript (tableau vide en lecture brute)."
+   },
    "scores": {
     "arena-elo": {
-     "v": 1476.9,
-     "rang_arena": 15,
-     "ic": 5.9,
-     "votes": 14241,
+     "v": 1475,
+     "rang_arena": 28,
+     "ic": 4.1,
+     "votes": 45111,
      "variante": "kimi-k3-max",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1494.5,
-     "rang_arena": 14,
-     "ic": 27.1,
-     "votes": 533,
+     "v": 1483,
+     "rang_arena": 34,
+     "ic": 16.0,
+     "votes": 1720,
      "variante": "kimi-k3-max",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
    },
-   "note": "Modèle phare de Moonshot, fenêtre de 1 M de jetons. Aucun tarif publié sur la page consultée.",
+   "note": "CHANGEMENT : tarif désormais publié (était null). Multimodal : « native visual understanding » (guide Kimi K3) et pipeline HF image-text-to-text. Moonshot le qualifie de « previous-generation flagship » : supplanté par Kimi K3.1 Pro mais toujours au catalogue.",
    "src": "https://platform.kimi.ai/docs/pricing",
    "le": "2026-08-20",
    "params_src": {
     "src": "https://huggingface.co/api/models/moonshotai/Kimi-K3",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 2 779 931 837 184"
    },
    "sortie_arena": {
     "v": "2026-07-26",
@@ -2198,11 +2379,12 @@
     "attribution": "LMArena"
    },
    "ctx_src": {
-    "src": "https://huggingface.co/moonshotai/Kimi-K3/blob/main/config.json",
-    "le": "2026-08-20",
+    "src": "https://platform.kimi.ai/docs/pricing",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "max_position_embeddings = 1048576 ; platform.kimi.ai annonce « a 1M-token context window »"
-   }
+    "note": "« All K3 series models support a 1,048,576-token context window »"
+   },
+   "remplace_par": "kimi-k3-1-pro"
   },
   {
    "id": "gpt-5-4-mini",
@@ -2232,30 +2414,30 @@
     "out": 4.5,
     "cache": 0.075,
     "src": "https://developers.openai.com/api/docs/pricing",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel"
    },
    "scores": {
     "arena-elo": {
-     "v": 1412.2,
-     "rang_arena": 119,
-     "ic": 3.8,
-     "votes": 59547,
+     "v": 1412,
+     "rang_arena": 145,
+     "ic": 3.7,
+     "votes": 62577,
      "variante": "gpt-5.4-mini-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1437.4,
-     "rang_arena": 87,
-     "ic": 15.2,
-     "votes": 2121,
+     "v": 1442,
+     "rang_arena": 106,
+     "ic": 14.4,
+     "votes": 2179,
      "variante": "gpt-5.4-mini-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -2280,11 +2462,18 @@
     "attribution": "LMArena"
    },
    "ctx_src": {
-    "src": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
-    "le": "2026-08-20",
+    "src": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+    "le": "2026-12-09",
     "conf": "officiel",
     "note": "272 000 jetons en entrée (fenêtre totale de 400 000, sortie comprise)"
-   }
+   },
+   "statut_src": {
+    "src": "https://developers.openai.com/api/docs/deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "aucune dépréciation annoncée pour gpt-5.4-mini (seulement pour l'option EU data residency + fast/priority, retrait 11/01/2027)"
+   },
+   "statut_note": "Rangé par OpenAI dans « More models », hors modèles phares."
   },
   {
    "id": "gpt-5-5",
@@ -2316,30 +2505,31 @@
     "out": 30,
     "cache": 0.5,
     "src": "https://developers.openai.com/api/docs/pricing",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Au-delà de 272 k jetons en entrée, l'entrée et le cache doublent et la sortie est multipliée par 1,5 pour toute la requête : 10 $ en entrée, 45 $ en sortie."
    },
    "scores": {
     "arena-elo": {
-     "v": 1465.6,
-     "rang_arena": 26,
-     "ic": 3.9,
-     "votes": 59847,
+     "v": 1466,
+     "rang_arena": 39,
+     "ic": 3.7,
+     "votes": 69649,
      "variante": "gpt-5.5",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1487.7,
-     "rang_arena": 18,
-     "ic": 15,
-     "votes": 2205,
+     "v": 1484,
+     "rang_arena": 33,
+     "ic": 13.7,
+     "votes": 2468,
      "variante": "gpt-5.5",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -2363,11 +2553,19 @@
     "attribution": "LMArena"
    },
    "ctx_src": {
-    "src": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
-    "le": "2026-08-20",
+    "src": "https://developers.openai.com/api/docs/models/gpt-5.5",
+    "le": "2026-12-09",
     "conf": "officiel",
     "note": "« 1,050,000 context window »"
-   }
+   },
+   "statut_src": {
+    "src": "https://developers.openai.com/api/docs/deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "aucune dépréciation annoncée"
+   },
+   "statut_note": "Rangé dans « More models » ; OpenAI met en avant GPT-6.2 Astra comme modèle phare.",
+   "acces_note": "Accès « chat » non reconfirmé : GPT-5.5 n'apparaît plus nommément dans le tableau des modèles de ChatGPT (seulement une ligne générique « Legacy models » pour Plus/Pro)."
   },
   {
    "id": "gpt-5-5-pro",
@@ -2396,9 +2594,11 @@
    "prix": {
     "in": 30,
     "out": 180,
+    "cache": null,
     "src": "https://developers.openai.com/api/docs/pricing",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Pas de tarif de cache publié. Au-delà de 272 k jetons : 60 $ en entrée, 270 $ en sortie."
    },
    "scores": {},
    "cout_1000_mots": {
@@ -2410,11 +2610,12 @@
    },
    "arena_absent": "absent de l'Arena",
    "ctx_src": {
-    "src": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
-    "le": "2026-08-20",
+    "src": "https://developers.openai.com/api/docs/models/gpt-5.5-pro",
+    "le": "2026-12-09",
     "conf": "officiel",
     "note": "« 1,050,000 context window »"
-   }
+   },
+   "statut_note": "Rangé dans « More models »."
   },
   {
    "id": "gpt-5-6-luna",
@@ -2446,30 +2647,31 @@
     "out": 1.2,
     "cache": 0.02,
     "src": "https://developers.openai.com/api/docs/pricing",
-    "le": "2026-11-04",
-    "conf": "officiel"
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Au-delà de 272 k jetons en entrée, l'entrée et le cache doublent et la sortie est multipliée par 1,5 pour toute la requête : 0,40 $ en entrée, 1,80 $ en sortie."
    },
    "scores": {
     "arena-elo": {
-     "v": 1429,
-     "rang_arena": 81,
-     "ic": 5.3,
-     "votes": 19631,
+     "v": 1431,
+     "rang_arena": 96,
+     "ic": 4.3,
+     "votes": 40411,
      "variante": "gpt-5.6-luna-xhigh",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1439.8,
-     "rang_arena": 85,
-     "ic": 24.3,
-     "votes": 678,
+     "v": 1453,
+     "rang_arena": 78,
+     "ic": 17.5,
+     "votes": 1318,
      "variante": "gpt-5.6-luna-xhigh",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -2483,9 +2685,10 @@
     "conf": "mesure"
    },
    "ctx_src": {
-    "src": "https://developers.openai.com/api/docs/models",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "src": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1,050,000 context window » (922 000 en entrée max)"
    },
    "sortie_arena": {
     "v": "2026-07-30",
@@ -2496,7 +2699,14 @@
     "variante": "gpt-5.6-luna-xhigh",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "acces_src": {
+    "src": "https://chatgpt.com/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "listé dans les modèles ChatGPT (Plus, Pro)"
+   },
+   "statut_note": "Rangé dans « More models » ; successeur économique mis en avant : GPT-6 Luna."
   },
   {
    "id": "gpt-5-6-sol",
@@ -2529,30 +2739,31 @@
     "out": 30,
     "cache": 0.5,
     "src": "https://developers.openai.com/api/docs/pricing",
-    "le": "2026-12-06",
-    "conf": "officiel"
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Au-delà de 272 k jetons en entrée, l'entrée et le cache doublent et la sortie est multipliée par 1,5 pour toute la requête : 10 $ en entrée, 45 $ en sortie."
    },
    "scores": {
     "arena-elo": {
-     "v": 1453.6,
-     "rang_arena": 35,
-     "ic": 5.5,
-     "votes": 18535,
+     "v": 1457,
+     "rang_arena": 48,
+     "ic": 4.2,
+     "votes": 43730,
      "variante": "gpt-5.6-sol-xhigh",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1481.7,
-     "rang_arena": 25,
-     "ic": 24.8,
-     "votes": 647,
+     "v": 1474,
+     "rang_arena": 42,
+     "ic": 17.0,
+     "votes": 1473,
      "variante": "gpt-5.6-sol-xhigh",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -2566,9 +2777,10 @@
     "conf": "mesure"
    },
    "ctx_src": {
-    "src": "https://developers.openai.com/api/docs/models",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "src": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1,050,000 context window » (922 000 en entrée max)"
    },
    "sortie_arena": {
     "v": "2026-07-10",
@@ -2579,7 +2791,14 @@
     "variante": "gpt-5.6-sol-xhigh",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "acces_src": {
+    "src": "https://chatgpt.com/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "listé dans les modèles ChatGPT (Plus, Pro)"
+   },
+   "statut_note": "Rangé dans « More models »."
   },
   {
    "id": "gpt-5-6-terra",
@@ -2611,30 +2830,31 @@
     "out": 12,
     "cache": 0.2,
     "src": "https://developers.openai.com/api/docs/pricing",
-    "le": "2026-11-04",
-    "conf": "officiel"
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Au-delà de 272 k jetons en entrée, l'entrée et le cache doublent et la sortie est multipliée par 1,5 pour toute la requête : 4 $ en entrée, 18 $ en sortie."
    },
    "scores": {
     "arena-elo": {
-     "v": 1445.3,
-     "rang_arena": 48,
-     "ic": 5.4,
-     "votes": 19110,
+     "v": 1449,
+     "rang_arena": 58,
+     "ic": 4.1,
+     "votes": 48549,
      "variante": "gpt-5.6-terra-xhigh",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1486.2,
-     "rang_arena": 20,
-     "ic": 25.7,
-     "votes": 608,
+     "v": 1471,
+     "rang_arena": 51,
+     "ic": 16.4,
+     "votes": 1592,
      "variante": "gpt-5.6-terra-xhigh",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -2648,9 +2868,10 @@
     "conf": "mesure"
    },
    "ctx_src": {
-    "src": "https://developers.openai.com/api/docs/models",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "src": "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1,050,000 context window » (922 000 en entrée max)"
    },
    "sortie_arena": {
     "v": "2026-07-30",
@@ -2661,7 +2882,14 @@
     "variante": "gpt-5.6-terra-xhigh",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "acces_src": {
+    "src": "https://chatgpt.com/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "listé dans les modèles ChatGPT (Plus, Pro ; accès limité dans Work et Codex pour Free/Go)"
+   },
+   "statut_note": "Rangé dans « More models »."
   },
   {
    "id": "gpt-oss-20b",
@@ -2675,7 +2903,7 @@
    ],
    "ouvert": true,
    "licence": "apache-2.0",
-   "params_b": 21.5,
+   "params_b": 21,
    "ctx_k": 128,
    "modal": [
     "texte"
@@ -2689,27 +2917,33 @@
    "prix_absent": "aucune API de première main : ce modèle s'exécute sur votre machine, sans facture au jeton",
    "scores": {
     "arena-elo": {
-     "v": 1287.8,
-     "rang_arena": 237,
-     "ic": 6.3,
-     "votes": 10669,
+     "v": 1288,
+     "rang_arena": 270,
+     "ic": 6.4,
+     "votes": 10393,
      "variante": "gpt-oss-20b",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
    },
    "params_src": {
-    "src": "https://huggingface.co/api/models/openai/gpt-oss-20b",
-    "le": "2026-08-20",
+    "src": "https://developers.openai.com/api/docs/models/gpt-oss-20b",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "« 21B parameters with 3.6B active parameters » (total). L'ancienne valeur 21,5 ne correspond à aucune source : l'API Hugging Face donne aujourd'hui safetensors.total = 20 914 757 184."
    },
    "ctx_src": {
-    "src": "https://huggingface.co/openai/gpt-oss-20b/blob/main/config.json",
-    "le": "2026-08-20",
+    "src": "https://developers.openai.com/api/docs/models/gpt-oss-20b",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 131,072 context window » (= 128 Ki ; à arrondir à 131 si la convention du site est le millier décimal)"
+   },
+   "licence_src": {
+    "src": "https://huggingface.co/api/models/openai/gpt-oss-20b",
+    "le": "2026-12-09",
     "conf": "officiel"
    }
   },
@@ -2728,7 +2962,8 @@
    "params_b": null,
    "ctx_k": 1000,
    "modal": [
-    "texte"
+    "texte",
+    "image"
    ],
    "tags": [
     "economique"
@@ -2739,33 +2974,33 @@
    "prix": {
     "in": 1.25,
     "out": 2.5,
-    "note": "Au-delà de 200 k jetons de contexte, le tarif double : 2,50 $ en entrée et 5,00 $ en sortie.",
+    "cache": 0.2,
     "src": "https://docs.x.ai/docs/models",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "cache": 0.2
+    "note": "À partir de 200 k jetons de prompt, toute la requête passe au tarif haut : 2,50 $ en entrée, 0,40 $ en cache, 5,00 $ en sortie."
    },
    "scores": {
     "arena-elo": {
-     "v": 1397.3,
-     "rang_arena": 140,
-     "ic": 3.9,
-     "votes": 59827,
+     "v": 1397,
+     "rang_arena": 168,
+     "ic": 3.6,
+     "votes": 69922,
      "variante": "grok-4.3",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1413.4,
-     "rang_arena": 119,
-     "ic": 14.9,
-     "votes": 2250,
+     "v": 1413,
+     "rang_arena": 146,
+     "ic": 13.6,
+     "votes": 2524,
      "variante": "grok-4.3",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -2784,9 +3019,9 @@
    },
    "ctx_src": {
     "src": "https://docs.x.ai/developers/models/grok-4.3",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "« 1,000,000 tokens »"
+    "note": "« 1,000,000 tokens » ; modalités « text, image → text »"
    }
   },
   {
@@ -2804,7 +3039,8 @@
    "params_b": null,
    "ctx_k": 500,
    "modal": [
-    "texte"
+    "texte",
+    "image"
    ],
    "tags": [
     "frontiere",
@@ -2816,21 +3052,21 @@
    "prix": {
     "in": 2,
     "out": 6,
-    "note": "Au-delà de 200 k jetons de contexte, le tarif double : 4,00 $ en entrée et 12,00 $ en sortie.",
+    "cache": 0.5,
     "src": "https://docs.x.ai/docs/models",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "cache": 0.5
+    "note": "À partir de 200 k jetons de prompt, toute la requête passe au tarif haut : 4,00 $ en entrée, 1,00 $ en cache, 12,00 $ en sortie."
    },
    "scores": {
     "arena-elo": {
-     "v": 1444.4,
-     "rang_arena": 54,
-     "ic": 10.1,
-     "votes": 3478,
+     "v": 1430,
+     "rang_arena": 98,
+     "ic": 4.7,
+     "votes": 34413,
      "variante": "grok-4.6-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -2849,52 +3085,11 @@
    },
    "ctx_src": {
     "src": "https://docs.x.ai/developers/models/grok-4.6",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "« 500,000 tokens »"
-   }
-  },
-  {
-   "id": "grok-build-0-1",
-   "nom": "Grok Build 0.1",
-   "prov": "xai",
-   "famille": "grok",
-   "sortie": null,
-   "statut": "actif",
-   "acces": [
-    "api"
-   ],
-   "ouvert": false,
-   "params_b": null,
-   "ctx_k": 256,
-   "modal": [
-    "texte"
-   ],
-   "tags": [
-    "code",
-    "agentique"
-   ],
-   "heberg": [
-    "us"
-   ],
-   "prix": {
-    "in": 1,
-    "out": 2,
-    "note": "Au-delà de 200 k jetons de contexte, le tarif double : 2,00 $ en entrée et 4,00 $ en sortie.",
-    "src": "https://docs.x.ai/docs/models",
-    "le": "2026-08-20",
-    "conf": "officiel",
-    "cache": 0.2
+    "note": "« 500,000 tokens » ; modalités « text, image → text »"
    },
-   "scores": {},
-   "cout_1000_mots": null,
-   "arena_absent": "absent de l'Arena",
-   "ctx_src": {
-    "src": "https://docs.x.ai/developers/models/grok-build-0.1",
-    "le": "2026-08-20",
-    "conf": "officiel",
-    "note": "« 256,000 tokens »"
-   }
+   "statut_note": "xAI présente désormais Grok 4.7 comme son modèle le plus capable, au même prix."
   },
   {
    "id": "glm-5-2",
@@ -2921,32 +3116,33 @@
    "prix": {
     "in": 1.4,
     "out": 4.4,
-    "note": "Tarif relevé chez Mistral, qui distribue ce modèle. Le tarif pratiqué par Z.ai lui-même n'a pas été vérifié.",
-    "src": "https://mistral.ai/pricing/api",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "cache": 0.26,
+    "src": "https://docs.z.ai/guides/overview/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Tarif Z.ai de première main (remplace le relevé chez Mistral). Stockage du cache : gratuit pour une durée limitée."
    },
    "scores": {
     "arena-elo": {
-     "v": 1465.3,
-     "rang_arena": 27,
-     "ic": 4.9,
-     "votes": 29677,
+     "v": 1470,
+     "rang_arena": 35,
+     "ic": 4.1,
+     "votes": 53923,
      "variante": "glm-5.2-max",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1475.7,
-     "rang_arena": 32,
-     "ic": 19.6,
-     "votes": 1057,
+     "v": 1477,
+     "rang_arena": 39,
+     "ic": 14.6,
+     "votes": 2010,
      "variante": "glm-5.2-max",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-08-19",
+     "le": "2026-11-22",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -2961,14 +3157,15 @@
    },
    "params_src": {
     "src": "https://huggingface.co/api/models/zai-org/GLM-5.2",
-    "le": "2026-08-20",
+    "le": "2026-12-09",
     "conf": "officiel",
-    "note": "compté dans les fichiers de poids (safetensors.total), total et non actif"
+    "note": "safetensors.total = 753 329 940 480"
    },
    "ctx_src": {
-    "src": "https://huggingface.co/zai-org/GLM-5.2/blob/main/config.json",
-    "le": "2026-08-20",
-    "conf": "officiel"
+    "src": "https://docs.z.ai/guides/llm/glm-5.2",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Context Length 1M », sortie max 128K"
    },
    "sortie_arena": {
     "v": "2026-07-26",
@@ -2977,6 +3174,2509 @@
     "conf": "officiel",
     "note": "première apparition au classement public, et non date d'annonce du fournisseur",
     "variante": "glm-5.2-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   },
+   "licence": "mit",
+   "remplace_par": "glm-5-3",
+   "note": "CHANGEMENT de source de prix : Z.ai lui-même, mêmes 1,4/4,4 $ + cache 0,26 $. Classé par Z.ai sous « Text Models » (plus dans « Latest Models ») : supplanté par GLM-5.3 et GLM-5.4."
+  },
+  {
+   "id": "claude-opus-5-5",
+   "nom": "Claude Opus 5.5",
+   "prov": "anthropic",
+   "famille": "claude",
+   "sortie": "2026-09-22",
+   "sortie_src": {
+    "src": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Released September 22, 2026 »"
+   },
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1000,
+   "ctx_src": {
+    "src": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1M tokens »"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "raisonnement",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 4,
+    "out": 20,
+    "cache": 0.2,
+    "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Lecture du cache à 0,05× le prix d'entrée (et non 0,1×)."
+   },
+   "acces_src": {
+    "src": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "API ; la page renvoie au prompt système utilisé « on claude.ai and the Claude apps »"
+   },
+   "scores": {
+    "arena-elo": {
+     "v": 1514,
+     "rang_arena": 4,
+     "ic": 5.6,
+     "votes": 18959,
+     "variante": "claude-opus-5.5-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1508,
+     "rang_arena": 9,
+     "ic": 24.1,
+     "votes": 670,
+     "variante": "claude-opus-5.5-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-09-25",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "claude-opus-5.5-high",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "claude-sonnet-5-5",
+   "nom": "Claude Sonnet 5.5",
+   "prov": "anthropic",
+   "famille": "claude",
+   "sortie": "2026-09-28",
+   "sortie_src": {
+    "src": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Released September 28, 2026 »"
+   },
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1000,
+   "ctx_src": {
+    "src": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1M tokens »"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 2,
+    "out": 10,
+    "cache": 0.1,
+    "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Lecture du cache à 0,05× le prix d'entrée."
+   },
+   "acces_src": {
+    "src": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "API ; prompt système publié pour claude.ai et les apps Claude"
+   },
+   "scores": {
+    "arena-elo": {
+     "v": 1469,
+     "rang_arena": 36,
+     "ic": 5.6,
+     "votes": 17616,
+     "variante": "claude-sonnet-5.5-xhigh",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1490,
+     "rang_arena": 27,
+     "ic": 24.1,
+     "votes": 645,
+     "variante": "claude-sonnet-5.5-xhigh",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-10-02",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "claude-sonnet-5.5-xhigh",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "claude-haiku-5-5",
+   "nom": "Claude Haiku 5.5",
+   "prov": "anthropic",
+   "famille": "claude",
+   "sortie": "2026-10-07",
+   "sortie_src": {
+    "src": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Released October 7, 2026 »"
+   },
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1000,
+   "ctx_src": {
+    "src": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1M tokens »"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "economique",
+    "volume"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 0.1,
+    "out": 0.5,
+    "cache": 0.01,
+    "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Tarif pour les prompts jusqu'à 100 000 jetons. Au-delà, toute la requête : 0,50 $ en entrée, 0,05 $ en cache, 2,50 $ en sortie."
+   },
+   "acces_src": {
+    "src": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "API ; prompt système publié pour claude.ai et les apps Claude"
+   },
+   "scores": {
+    "arena-elo": {
+     "v": 1398,
+     "rang_arena": 166,
+     "ic": 5.7,
+     "votes": 18415,
+     "variante": "claude-haiku-5.5-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1425,
+     "rang_arena": 131,
+     "ic": 24.2,
+     "votes": 674,
+     "variante": "claude-haiku-5.5-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-10-22",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "claude-haiku-5.5-high",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "claude-fable-5-2",
+   "nom": "Claude Fable 5.2",
+   "prov": "anthropic",
+   "famille": "claude",
+   "sortie": "2026-11-09",
+   "sortie_src": {
+    "src": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Released November 9, 2026 »"
+   },
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1000,
+   "ctx_src": {
+    "src": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1M tokens »"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "raisonnement",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 8,
+    "out": 40,
+    "cache": 0.2,
+    "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Lecture du cache à 0,025× le prix d'entrée. Rétention des données de 30 jours obligatoire."
+   },
+   "acces_src": {
+    "src": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "API ; prompt système publié pour claude.ai et les apps Claude"
+   },
+   "scores": {
+    "arena-elo": {
+     "v": 1477,
+     "rang_arena": 27,
+     "ic": 8.4,
+     "votes": 5842,
+     "variante": "claude-fable-5.2-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1510,
+     "rang_arena": 7,
+     "ic": 42.4,
+     "votes": 211,
+     "variante": "claude-fable-5.2-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-11-19",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "claude-fable-5.2-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "claude-fable-5-1",
+   "nom": "Claude Fable 5.1",
+   "prov": "anthropic",
+   "famille": "claude",
+   "sortie": "2026-09-01",
+   "sortie_src": {
+    "src": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Released September 1, 2026 »"
+   },
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1000,
+   "ctx_src": {
+    "src": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1M tokens »"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "raisonnement",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 10,
+    "out": 50,
+    "cache": 0.25,
+    "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Lecture du cache à 0,025× le prix d'entrée."
+   },
+   "acces_src": {
+    "src": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "API ; prompt système publié pour claude.ai et les apps Claude"
+   },
+   "statut_note": "Présenté comme « legacy » dès aujourd'hui : Anthropic recommande de migrer vers Claude Fable 5.2 ; retrait pas avant le 1er septembre 2027.",
+   "scores": {
+    "arena-elo": {
+     "v": 1512,
+     "rang_arena": 5,
+     "ic": 5.3,
+     "votes": 22920,
+     "variante": "claude-fable-5.1-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1522,
+     "rang_arena": 3,
+     "ic": 22.5,
+     "votes": 804,
+     "variante": "claude-fable-5.1-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-09-02",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "claude-fable-5.1-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "gpt-6-2-astra",
+   "nom": "GPT-6.2 Astra",
+   "prov": "openai",
+   "famille": "gpt",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1050,
+   "ctx_src": {
+    "src": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1,050,000 context window » (922 000 en entrée max)"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "raisonnement",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 8,
+    "out": 40,
+    "cache": 0.4,
+    "src": "https://developers.openai.com/api/docs/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Au-delà de 272 k jetons en entrée, l'entrée et le cache doublent et la sortie est multipliée par 1,5 pour toute la requête : 16 $ en entrée, 60 $ en sortie. Date de sortie non publiée sur les pages officielles."
+   },
+   "acces_src": {
+    "src": "https://help.openai.com/en/articles/11909943-gpt-5-in-chatgpt",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "dans ChatGPT Work et Codex (pas dans l'onglet Chat) ; « Latest » sur la page API"
+   },
+   "scores": {
+    "arena-elo": {
+     "v": 1413,
+     "rang_arena": 142,
+     "ic": 8.6,
+     "votes": 5268,
+     "variante": "gpt-6.2-astra-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-11-19",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "gpt-6.2-astra-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "gpt-6-2-sol",
+   "nom": "GPT-6.2 Sol",
+   "prov": "openai",
+   "famille": "gpt",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1050,
+   "ctx_src": {
+    "src": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1,050,000 context window » (922 000 en entrée max)"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 2,
+    "out": 10,
+    "cache": 0.1,
+    "src": "https://developers.openai.com/api/docs/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Au-delà de 272 k jetons en entrée, l'entrée et le cache doublent et la sortie est multipliée par 1,5 pour toute la requête : 4 $ en entrée, 15 $ en sortie. Date de sortie non publiée sur les pages officielles."
+   },
+   "acces_src": {
+    "src": "https://chatgpt.com/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "listé dans les modèles ChatGPT (Plus, Pro)"
+   },
+   "scores": {
+    "arena-elo": {
+     "v": 1414,
+     "rang_arena": 141,
+     "ic": 8.4,
+     "votes": 5526,
+     "variante": "gpt-6.2-sol-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1440,
+     "rang_arena": 108,
+     "ic": 48.6,
+     "votes": 161,
+     "variante": "gpt-6.2-sol-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-11-19",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "gpt-6.2-sol-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "gpt-6-1-sol",
+   "nom": "GPT-6.1 Sol",
+   "prov": "openai",
+   "famille": "gpt",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1050,
+   "ctx_src": {
+    "src": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1,050,000 context window » (922 000 en entrée max)"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 2,
+    "out": 10,
+    "cache": 0.1,
+    "src": "https://developers.openai.com/api/docs/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Au-delà de 272 k jetons en entrée, l'entrée et le cache doublent et la sortie est multipliée par 1,5 pour toute la requête : 4 $ en entrée, 15 $ en sortie. Date de sortie non publiée sur les pages officielles."
+   },
+   "acces_src": {
+    "src": "https://chatgpt.com/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "listé dans les modèles ChatGPT (Plus, Pro)"
+   },
+   "statut_note": "Rangé dans « More models » : OpenAI met en avant GPT-6.2 Sol au même prix.",
+   "scores": {
+    "arena-elo": {
+     "v": 1446,
+     "rang_arena": 65,
+     "ic": 5.8,
+     "votes": 16525,
+     "variante": "gpt-6.1-sol-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1450,
+     "rang_arena": 85,
+     "ic": 24.9,
+     "votes": 619,
+     "variante": "gpt-6.1-sol-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-10-02",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "gpt-6.1-sol-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "gpt-6-1-terra",
+   "nom": "GPT-6.1 Terra",
+   "prov": "openai",
+   "famille": "gpt",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1050,
+   "ctx_src": {
+    "src": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1,050,000 context window » (922 000 en entrée max)"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "economique",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 1,
+    "out": 5,
+    "cache": 0.05,
+    "src": "https://developers.openai.com/api/docs/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Au-delà de 272 k jetons en entrée, l'entrée et le cache doublent et la sortie est multipliée par 1,5 pour toute la requête : 2 $ en entrée, 7,50 $ en sortie. Date de sortie non publiée sur les pages officielles."
+   },
+   "acces_src": {
+    "src": "https://help.openai.com/en/articles/11909943-gpt-5-in-chatgpt",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "dans ChatGPT Work et Codex, « not available in Chat »"
+   },
+   "scores": {
+    "arena-elo": {
+     "v": 1426,
+     "rang_arena": 106,
+     "ic": 7.5,
+     "votes": 9100,
+     "variante": "gpt-6.1-terra-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1444,
+     "rang_arena": 102,
+     "ic": 34.6,
+     "votes": 319,
+     "variante": "gpt-6.1-terra-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-11-19",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "gpt-6.1-terra-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "gpt-6-astra",
+   "nom": "GPT-6 Astra",
+   "prov": "openai",
+   "famille": "gpt",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1050,
+   "ctx_src": {
+    "src": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1,050,000 context window » (922 000 en entrée max)"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "raisonnement",
+    "code"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 10,
+    "out": 50,
+    "cache": 1,
+    "src": "https://developers.openai.com/api/docs/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Au-delà de 272 k jetons en entrée, l'entrée et le cache doublent et la sortie est multipliée par 1,5 pour toute la requête : 20 $ en entrée, 75 $ en sortie. Date de sortie non publiée sur les pages officielles."
+   },
+   "acces_src": {
+    "src": "https://chatgpt.com/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "listé dans les modèles ChatGPT (Plus, Pro) ; moteur de « GPT-6 Pro »"
+   },
+   "statut_note": "Rangé dans « More models » : GPT-6.2 Astra est le modèle phare (moins cher : 8/40 $).",
+   "scores": {
+    "arena-elo": {
+     "v": 1441,
+     "rang_arena": 79,
+     "ic": 5.3,
+     "votes": 21568,
+     "variante": "gpt-6-astra-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1443,
+     "rang_arena": 104,
+     "ic": 24.0,
+     "votes": 692,
+     "variante": "gpt-6-astra-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-09-11",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "gpt-6-astra-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "gpt-6-sol",
+   "nom": "GPT-6 Sol",
+   "prov": "openai",
+   "famille": "gpt",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1050,
+   "ctx_src": {
+    "src": "https://developers.openai.com/api/docs/models/gpt-6-sol",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1,050,000 context window » (922 000 en entrée max)"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 2,
+    "out": 10,
+    "cache": 0.2,
+    "src": "https://developers.openai.com/api/docs/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Au-delà de 272 k jetons en entrée, l'entrée et le cache doublent et la sortie est multipliée par 1,5 pour toute la requête : 4 $ en entrée, 15 $ en sortie. Date de sortie non publiée sur les pages officielles."
+   },
+   "acces_src": {
+    "src": "https://chatgpt.com/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "listé dans les modèles ChatGPT (Plus, Pro)"
+   },
+   "statut_note": "La page officielle renvoie vers « GPT-6.1 Sol » comme « the newer Sol model ».",
+   "scores": {
+    "arena-elo": {
+     "v": 1398,
+     "rang_arena": 165,
+     "ic": 5.2,
+     "votes": 23792,
+     "variante": "gpt-6-sol-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1400,
+     "rang_arena": 160,
+     "ic": 22.8,
+     "votes": 781,
+     "variante": "gpt-6-sol-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-09-25",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "gpt-6-sol-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "gpt-6-luna",
+   "nom": "GPT-6 Luna",
+   "prov": "openai",
+   "famille": "gpt",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1050,
+   "ctx_src": {
+    "src": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1,050,000 context window » (922 000 en entrée max)"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "economique",
+    "volume"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 0.1,
+    "out": 0.5,
+    "cache": 0.01,
+    "src": "https://developers.openai.com/api/docs/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Au-delà de 272 k jetons en entrée, l'entrée et le cache doublent et la sortie est multipliée par 1,5 pour toute la requête : 0,20 $ en entrée, 0,75 $ en sortie. Date de sortie non publiée sur les pages officielles."
+   },
+   "acces_src": {
+    "src": "https://chatgpt.com/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "listé dans les modèles ChatGPT, y compris Free et Go"
+   },
+   "scores": {
+    "arena-elo": {
+     "v": 1391,
+     "rang_arena": 176,
+     "ic": 3.9,
+     "votes": 120692,
+     "variante": "gpt-6-luna-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1403,
+     "rang_arena": 157,
+     "ic": 11.5,
+     "votes": 4824,
+     "variante": "gpt-6-luna-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-09-25",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "gpt-6-luna-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "grok-4-7",
+   "nom": "Grok 4.7",
+   "prov": "xai",
+   "famille": "grok",
+   "sortie": "2026-09-21",
+   "sortie_src": {
+    "src": "https://x.ai/news/grok-4-7",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "date de l'annonce officielle « Sep 21, 2026 »"
+   },
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 500,
+   "ctx_src": {
+    "src": "https://docs.x.ai/developers/models/grok-4.7",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 500,000 tokens » ; « text, image → text »"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "raisonnement",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 2,
+    "out": 6,
+    "cache": 0.5,
+    "src": "https://docs.x.ai/docs/models",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "À partir de 200 k jetons de prompt, toute la requête passe au tarif haut : 4,00 $ en entrée, 1,00 $ en cache, 12,00 $ en sortie."
+   },
+   "acces_src": {
+    "src": "https://x.ai/news/grok-4-7",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« available today in Cursor and Grok Build […] through the Grok API » ; présence dans l'app Grok (chat) non affirmée explicitement"
+   },
+   "scores": {
+    "arena-elo": {
+     "v": 1401,
+     "rang_arena": 163,
+     "ic": 5.1,
+     "votes": 26362,
+     "variante": "grok-4.7-xhigh",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1428,
+     "rang_arena": 126,
+     "ic": 21.3,
+     "votes": 909,
+     "variante": "grok-4.7-xhigh",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-09-25",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "grok-4.7-xhigh",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "gemini-4-carbon",
+   "nom": "Gemini 4 Carbon",
+   "prov": "google",
+   "famille": "gemini",
+   "sortie": "2026-11-10",
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1024,
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "raisonnement",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us",
+    "ue"
+   ],
+   "prix": {
+    "in": 4,
+    "out": 20,
+    "cache": 0.2,
+    "src": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-carbon",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "palier Standard payant ; tarif unique, pas de palier >200k publié pour ce modèle ; cache implicite uniquement"
+   },
+   "ctx_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Context window (unified input and output token limit) 1,048,576 » ; sortie max 65 536 (jusqu'à 1 048 576 en long decode)"
+   },
+   "sortie_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "date de sortie au tableau des dépréciations de Google"
+   },
+   "heberg_note": "repris des autres modèles Gemini de la base ; non revérifié sur une page officielle le 09/12/2026",
+   "note": "Présenté par Google comme son modèle de raisonnement le plus capable. Pas de palier gratuit. Entrée : texte, image, vidéo, audio, documents. Niveaux de réflexion low/medium/high. Présence dans l'app Gemini non trouvée sur une page officielle : accès « chat » non retenu.",
+   "scores": {
+    "arena-elo": {
+     "v": 1539,
+     "rang_arena": 1,
+     "ic": 9.6,
+     "votes": 4255,
+     "variante": "gemini-4-carbon-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-10-28",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "gemini-4-carbon-high",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "gemini-4-neon",
+   "nom": "Gemini 4 Neon",
+   "prov": "google",
+   "famille": "gemini",
+   "sortie": "2026-11-18",
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1024,
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us",
+    "ue"
+   ],
+   "prix": {
+    "in": 3,
+    "out": 15,
+    "cache": 0.15,
+    "src": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-neon",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "palier Standard payant ; tarif unique, pas de palier >200k publié pour ce modèle ; cache implicite uniquement"
+   },
+   "ctx_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Context window (unified input and output token limit) 1,048,576 » ; sortie max 65 536 (jusqu'à 1 048 576 en long decode)"
+   },
+   "sortie_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "date de sortie au tableau des dépréciations de Google"
+   },
+   "heberg_note": "repris des autres modèles Gemini de la base ; non revérifié sur une page officielle le 09/12/2026",
+   "note": "Niveau frontière avec exécution rapide (code, travail de connaissance, science). Pas de palier gratuit. Niveaux de réflexion low à xhigh. Présence dans l'app Gemini non trouvée sur une page officielle : accès « chat » non retenu.",
+   "scores": {
+    "arena-elo": {
+     "v": 1523,
+     "rang_arena": 3,
+     "ic": 8.4,
+     "votes": 5611,
+     "variante": "gemini-4-neon-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1563,
+     "rang_arena": 1,
+     "ic": 45.2,
+     "votes": 184,
+     "variante": "gemini-4-neon-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-11-18",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "gemini-4-neon-high",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "gemini-4-hydrogen",
+   "nom": "Gemini 4 Hydrogen",
+   "prov": "google",
+   "famille": "gemini",
+   "sortie": "2026-11-12",
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1024,
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "economique",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us",
+    "ue"
+   ],
+   "prix": {
+    "in": 1.5,
+    "out": 7.5,
+    "cache": 0.075,
+    "src": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "palier Standard payant ; tarif unique, pas de palier >200k publié pour ce modèle ; cache implicite uniquement"
+   },
+   "ctx_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Context window (unified input and output token limit) 1,048,576 » ; sortie max 65 536 (jusqu'à 1 048 576 en long decode)"
+   },
+   "sortie_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "date de sortie au tableau des dépréciations de Google"
+   },
+   "heberg_note": "repris des autres modèles Gemini de la base ; non revérifié sur une page officielle le 09/12/2026",
+   "note": "Modèle rapide et économique de la génération 4 (code courant, flux agentiques). Palier gratuit disponible. Niveaux de réflexion low à xhigh. Accès chat : les notes de version de l'app Gemini (17/11/2026) indiquent que Tasks in Gemini tourne sur « Hydrogen 4 ».",
+   "acces_src": {
+    "src": "https://gemini.google/release-notes/",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "2026.11.17 : Tasks in Gemini « running on our new Hydrogen 4 model »"
+   },
+   "scores": {
+    "arena-elo": {
+     "v": 1502,
+     "rang_arena": 9,
+     "ic": 8.9,
+     "votes": 4737,
+     "variante": "gemini-4-hydrogen-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1503,
+     "rang_arena": 12,
+     "ic": 43.2,
+     "votes": 203,
+     "variante": "gemini-4-hydrogen-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-11-11",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "gemini-4-hydrogen-high",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "gemini-4-argon",
+   "nom": "Gemini 4 Argon",
+   "prov": "google",
+   "famille": "gemini",
+   "sortie": "2026-10-13",
+   "statut": "deprecie",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1024,
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "raisonnement"
+   ],
+   "heberg": [
+    "us",
+    "ue"
+   ],
+   "prix": {
+    "in": 4,
+    "out": 20,
+    "cache": 0.2,
+    "src": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "palier Standard payant ; tarif unique, pas de palier >200k publié pour ce modèle ; cache implicite uniquement"
+   },
+   "ctx_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Context window (unified input and output token limit) 1,048,576 » ; sortie max 65 536 (jusqu'à 1 048 576 en long decode)"
+   },
+   "sortie_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "date de sortie au tableau des dépréciations de Google"
+   },
+   "heberg_note": "repris des autres modèles Gemini de la base ; non revérifié sur une page officielle le 09/12/2026",
+   "note": "Premier modèle frontière Gemini 4, déjà déprécié : à partir du 15 décembre 2026, plus sélectionnable dans AI Studio et les appels API seront routés vers Gemini 4 Carbon au tarif Carbon (identique).",
+   "retrait": "2026-12-15",
+   "remplace_par": "gemini-4-carbon",
+   "acces_src": {
+    "src": "https://gemini.google/release-notes/",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "2026.10.13 : Gemini 4 Argon déployé pour les abonnés Google AI Pro et Ultra dans l'app Gemini"
+   },
+   "statut_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "gemini-4-argon : sortie 13 octobre 2026, arrêt 15 décembre 2026, remplacement gemini-4-carbon"
+   },
+   "scores": {
+    "arena-elo": {
+     "v": 1528,
+     "rang_arena": 2,
+     "ic": 5.0,
+     "votes": 28856,
+     "variante": "gemini-4-argon-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1552,
+     "rang_arena": 2,
+     "ic": 20.3,
+     "votes": 1055,
+     "variante": "gemini-4-argon-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-09-30",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "gemini-4-argon-high",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "gemini-3-8-flash",
+   "nom": "Gemini 3.8 Flash",
+   "prov": "google",
+   "famille": "gemini",
+   "sortie": "2026-09-02",
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1024,
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "economique",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us",
+    "ue"
+   ],
+   "prix": {
+    "in": 0.75,
+    "out": 3.75,
+    "cache": 0.075,
+    "src": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "palier Standard payant ; tarif promotionnel jusqu'au 31/12/2026, puis 1,50 $ / 7,50 $ / cache 0,15 $ dès le 1er janvier 2027 ; pas de palier >200k publié",
+    "jusqu_au": "2026-12-31",
+    "apres": {
+     "in": 1.5,
+     "out": 7.5,
+     "cache": 0.15
+    }
+   },
+   "ctx_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Input token limit 1 048 576 ; output 65 536"
+   },
+   "sortie_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "date de sortie au tableau des dépréciations de Google"
+   },
+   "heberg_note": "repris des autres modèles Gemini de la base ; non revérifié sur une page officielle le 09/12/2026",
+   "note": "« Notre modèle Flash le plus intelligent » selon Google. Cible de routage automatique de Gemini 2.5 Pro et Gemini 3.7 Flash. Présence dans l'app Gemini non trouvée sur une page officielle : accès « chat » non retenu.",
+   "scores": {
+    "arena-elo": {
+     "v": 1501,
+     "rang_arena": 11,
+     "ic": 4.0,
+     "votes": 76031,
+     "variante": "gemini-3.8-flash-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1499,
+     "rang_arena": 16,
+     "ic": 13.8,
+     "votes": 2620,
+     "variante": "gemini-3.8-flash-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-09-02",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "gemini-3.8-flash-high",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "muse-wonder",
+   "nom": "Muse Wonder",
+   "prov": "meta",
+   "famille": "muse",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1024,
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "raisonnement",
+    "code",
+    "agentique"
+   ],
+   "heberg": [],
+   "prix": {
+    "in": 4,
+    "out": 20,
+    "cache": 0.2,
+    "src": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "mode Standard uniquement (pas de mode Contributor pour Wonder) ; pas de surcoût long contexte"
+   },
+   "ctx_src": {
+    "src": "https://dev.meta.ai/docs/muse-wonder",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "muse-wonder-1.0 : 1 048 576 jetons"
+   },
+   "heberg_note": "non publié sur la page officielle : non vérifié",
+   "note": "Modèle le plus capable de Meta, marqué « in preview » par Meta mais public et facturé sur Meta Model API (muse-wonder-1.0) et dans Muse Code. La variante Muse Wonder Full n'existe que dans Muse Code sur abonnement. Indisponible en Corée du Sud. Accès chat grand public (app Meta AI) non vérifié sur page officielle.",
+   "scores": {
+    "arena-elo": {
+     "v": 1504,
+     "rang_arena": 7,
+     "ic": 5.7,
+     "votes": 17102,
+     "variante": "muse-wonder-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1516,
+     "rang_arena": 5,
+     "ic": 24.4,
+     "votes": 646,
+     "variante": "muse-wonder-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-10-13",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "muse-wonder-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "muse-spark-1-3",
+   "nom": "Muse Spark 1.3",
+   "prov": "meta",
+   "famille": "muse",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1024,
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "code",
+    "agentique",
+    "economique"
+   ],
+   "heberg": [],
+   "prix": {
+    "in": 1.25,
+    "out": 4.25,
+    "cache": 0.15,
+    "src": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "mode Standard. Variante muse-spark-1.3-contributor : 0,10 $ / 0,20 $ / cache 0,002 $, en échange de l'usage de vos contenus pour entraîner les modèles Meta. Pas de surcoût long contexte."
+   },
+   "ctx_src": {
+    "src": "https://dev.meta.ai/docs/muse-spark",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "1 048 576 jetons pour toutes les versions"
+   },
+   "heberg_note": "non publié sur la page officielle : non vérifié",
+   "note": "Version recommandée de Muse Spark (1.2 = précédente, 1.1 = originale, toujours facturées au même tarif). Meta signale que l'entrée audio n'est pas pleinement prise en charge sur 1.3. Accès chat grand public non vérifié sur page officielle.",
+   "scores": {
+    "arena-elo": {
+     "v": 1493,
+     "rang_arena": 13,
+     "ic": 4.8,
+     "votes": 31093,
+     "variante": "muse-spark-1.3-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1504,
+     "rang_arena": 11,
+     "ic": 19.8,
+     "votes": 1060,
+     "variante": "muse-spark-1.3-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-09-13",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "muse-spark-1.3-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "muse-glimmer-30b",
+   "nom": "Muse Glimmer 30B",
+   "prov": "meta",
+   "famille": "muse",
+   "sortie": "2026-08",
+   "statut": "actif",
+   "acces": [
+    "telechargement"
+   ],
+   "ouvert": true,
+   "licence": "apache-2.0",
+   "params_b": 29.8,
+   "ctx_k": 128,
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "ouvert",
+    "local",
+    "multimodal"
+   ],
+   "heberg": [],
+   "prix": null,
+   "prix_absent": "aucune API de première main : Meta indique que Glimmer ne s'appelle pas via Model API, il s'exécute sur votre machine",
+   "params_src": {
+    "src": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-30B",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total = 29 776 626 688 (dense ; Meta annonce « 30B »)"
+   },
+   "ctx_src": {
+    "src": "https://huggingface.co/meta-models/Muse-Glimmer-30B/blob/main/config.json",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "text_config.max_position_embeddings = 131 072 ; doc Meta : 128K par défaut, contextes plus longs pris en charge"
+   },
+   "sortie_src": {
+    "src": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "fiche : « Model Release Date: August 2026 » (mois seulement)"
+   },
+   "note": "Modèle ouvert multimodal de Meta, distillé de Muse Spark, sous Apache 2.0, sans accès sous autorisation (dev.meta.ai/docs/muse-glimmer).",
+   "scores": {
+    "arena-elo": {
+     "v": 1389,
+     "rang_arena": 177,
+     "ic": 9.8,
+     "votes": 3784,
+     "variante": "muse-glimmer",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-08-10",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "muse-glimmer",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "granite-4-2-3b",
+   "nom": "Granite 4.2 3B",
+   "prov": "ibm",
+   "famille": "granite",
+   "sortie": "2026-08-25",
+   "statut": "actif",
+   "acces": [
+    "telechargement"
+   ],
+   "ouvert": true,
+   "licence": "apache-2.0",
+   "params_b": 3.7,
+   "ctx_k": 128,
+   "modal": [
+    "texte"
+   ],
+   "tags": [
+    "ouvert",
+    "local",
+    "economique",
+    "raisonnement"
+   ],
+   "heberg": [],
+   "prix": null,
+   "prix_absent": "aucune API de première main tarifée vérifiée : ce modèle s'exécute sur votre machine, sans facture au jeton",
+   "params_src": {
+    "src": "https://huggingface.co/api/models/ibm-granite/granite-4.2-3b",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total = 3 659 737 600 (dense)"
+   },
+   "ctx_src": {
+    "src": "https://huggingface.co/ibm-granite/granite-4.2-3b/blob/main/config.json",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "max_position_embeddings = 131 072 ; la fiche annonce 128K natif, extensible à 512K"
+   },
+   "sortie_src": {
+    "src": "https://huggingface.co/ibm-granite/granite-4.2-3b",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "fiche : Release Date August 25, 2026"
+   },
+   "note": "Modèle de raisonnement (thinking) et appel d'outils, post-entraîné sur la base Granite 4.1 correspondante.",
+   "scores": {
+    "arena-elo": {
+     "v": 1293,
+     "rang_arena": 264,
+     "ic": 11.7,
+     "votes": 3169,
+     "variante": "granite-4.2-3b",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-09-01",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "granite-4.2-3b",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "granite-4-2-8b",
+   "nom": "Granite 4.2 8B",
+   "prov": "ibm",
+   "famille": "granite",
+   "sortie": "2026-08-25",
+   "statut": "actif",
+   "acces": [
+    "telechargement"
+   ],
+   "ouvert": true,
+   "licence": "apache-2.0",
+   "params_b": 8.8,
+   "ctx_k": 128,
+   "modal": [
+    "texte"
+   ],
+   "tags": [
+    "ouvert",
+    "local",
+    "economique",
+    "raisonnement"
+   ],
+   "heberg": [],
+   "prix": null,
+   "prix_absent": "aucune API de première main tarifée vérifiée : ce modèle s'exécute sur votre machine, sans facture au jeton",
+   "params_src": {
+    "src": "https://huggingface.co/api/models/ibm-granite/granite-4.2-8b",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total = 8 791 592 960 (dense)"
+   },
+   "ctx_src": {
+    "src": "https://huggingface.co/ibm-granite/granite-4.2-8b/blob/main/config.json",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "max_position_embeddings = 131 072 ; la fiche annonce 128K natif, extensible à 512K"
+   },
+   "sortie_src": {
+    "src": "https://huggingface.co/ibm-granite/granite-4.2-8b",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "fiche : Release Date August 25, 2026"
+   },
+   "note": "Modèle de raisonnement (thinking) et appel d'outils, post-entraîné sur la base Granite 4.1 correspondante.",
+   "scores": {
+    "arena-elo": {
+     "v": 1319,
+     "rang_arena": 248,
+     "ic": 11.2,
+     "votes": 3174,
+     "variante": "granite-4.2-8b",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-09-01",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "granite-4.2-8b",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "granite-4-2-30b",
+   "nom": "Granite 4.2 30B",
+   "prov": "ibm",
+   "famille": "granite",
+   "sortie": "2026-08-25",
+   "statut": "actif",
+   "acces": [
+    "telechargement"
+   ],
+   "ouvert": true,
+   "licence": "apache-2.0",
+   "params_b": 29.3,
+   "ctx_k": 128,
+   "modal": [
+    "texte"
+   ],
+   "tags": [
+    "ouvert",
+    "local",
+    "raisonnement"
+   ],
+   "heberg": [],
+   "prix": null,
+   "prix_absent": "aucune API de première main tarifée vérifiée : ce modèle s'exécute sur votre machine, sans facture au jeton",
+   "params_src": {
+    "src": "https://huggingface.co/api/models/ibm-granite/granite-4.2-30b",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total = 29 276 770 304 (dense)"
+   },
+   "ctx_src": {
+    "src": "https://huggingface.co/ibm-granite/granite-4.2-30b/blob/main/config.json",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "max_position_embeddings = 131 072 ; la fiche annonce 128K natif, extensible à 512K"
+   },
+   "sortie_src": {
+    "src": "https://huggingface.co/ibm-granite/granite-4.2-30b",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "fiche : Release Date August 25, 2026"
+   },
+   "note": "Modèle de raisonnement (thinking) et appel d'outils, post-entraîné sur la base Granite 4.1 correspondante.",
+   "scores": {
+    "arena-elo": {
+     "v": 1361,
+     "rang_arena": 207,
+     "ic": 10.6,
+     "votes": 3304,
+     "variante": "granite-4.2-30b",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-09-01",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "granite-4.2-30b",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "mistral-large-4",
+   "nom": "Mistral Large 4",
+   "prov": "mistral",
+   "famille": "mistral",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "api",
+    "telechargement"
+   ],
+   "ouvert": true,
+   "licence": "mistral-ecosystem-open-weight",
+   "params_b": 1050,
+   "ctx_k": 1024,
+   "ctx_src": {
+    "src": "https://docs.mistral.ai/models/mistral-large-4-0",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1M tokens » ; config.json max_position_embeddings = 1048576"
+   },
+   "params_src": {
+    "src": "https://docs.mistral.ai/models/mistral-large-4-0",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« 1,050B total, 52B active » ; fiche HF : ~1T total, 49 B actifs (52 B avec embeddings) ; safetensors.total non exposé par l'API HF"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "ouvert",
+    "souverain",
+    "frontiere",
+    "raisonnement",
+    "agentique",
+    "multimodal"
+   ],
+   "heberg": [
+    "ue"
+   ],
+   "prix": {
+    "in": 0.7,
+    "out": 2.1,
+    "cache": 0.07,
+    "src": "https://docs.mistral.ai/inference/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel"
+   },
+   "note": "Version v26.10, API mistral-large-4-0, GA. Licence « Mistral Ecosystem Open-Weight License » (MIT modifiée : usage commercial libre, mais un service Model-as-a-Service exige une licence commerciale Mistral) — ce n'est PLUS de l'Apache 2.0. Entraîné dans les datacenters européens de Mistral (fiche HF). 'chat' non ajouté : présence sur Le Chat non vérifiée sur page officielle.",
+   "scores": {
+    "arena-elo": {
+     "v": 1414,
+     "rang_arena": 140,
+     "ic": 7.1,
+     "votes": 10705,
+     "variante": "mistral-large-4",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1445,
+     "rang_arena": 99,
+     "ic": 31.2,
+     "votes": 367,
+     "variante": "mistral-large-4",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-10-08",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "mistral-large-4",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "deepseek-v4-1-flash",
+   "nom": "DeepSeek V4.1 Flash",
+   "prov": "deepseek",
+   "famille": "deepseek",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "api",
+    "telechargement"
+   ],
+   "ouvert": true,
+   "licence": "mit",
+   "params_b": 763.2,
+   "ctx_k": 1024,
+   "ctx_src": {
+    "src": "https://api-docs.deepseek.com/quick_start/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Context length 1M » ; config.json text_config.max_position_embeddings = 1048576"
+   },
+   "params_src": {
+    "src": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total = 763 205 315 794 (encodeur vision inclus), total et non actif"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "ouvert",
+    "economique",
+    "volume",
+    "multimodal"
+   ],
+   "heberg": [
+    "cn"
+   ],
+   "prix": {
+    "in": 0.15,
+    "out": 0.6,
+    "cache": 0.003,
+    "note": "Tarif heures creuses (convention des autres fiches DeepSeek). En heures pleines (01:00–04:00 et 06:00–10:00 UTC, lun–ven) : 0,30 $ en entrée, 1,20 $ en sortie, 0,006 $ en cache. Nom d'API : deepseek-flash ; version servie DeepSeek-V4.1-Flash-1017.",
+    "src": "https://api-docs.deepseek.com/quick_start/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel"
+   },
+   "note": "L'Arena note la révision du 10/09/2026 (dépôt HF DeepSeek-V4.1-Flash) ; l'API sert désormais la révision 1017 (même taille). Une seule fiche. Vision : « Yes » sur la page tarifs. 'chat' non ajouté faute de page officielle le confirmant.",
+   "scores": {
+    "arena-elo": {
+     "v": 1463,
+     "rang_arena": 42,
+     "ic": 6.1,
+     "votes": 13471,
+     "variante": "deepseek-v4.1-flash-20260910-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1469,
+     "rang_arena": 55,
+     "ic": 26.8,
+     "votes": 523,
+     "variante": "deepseek-v4.1-flash-20260910-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-10-20",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "deepseek-v4.1-flash-20260910-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "kimi-k3-1-pro",
+   "nom": "Kimi K3.1 Pro",
+   "prov": "moonshot",
+   "famille": "kimi",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "api",
+    "telechargement"
+   ],
+   "ouvert": true,
+   "licence": "kimi-k3.1-pro",
+   "params_b": 2780.1,
+   "ctx_k": 1024,
+   "ctx_src": {
+    "src": "https://platform.kimi.ai/docs/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« All K3 series models support a 1,048,576-token context window » ; config.json = 1048576"
+   },
+   "params_src": {
+    "src": "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total = 2 780 110 363 392"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "ouvert",
+    "frontiere",
+    "code",
+    "agentique",
+    "multimodal"
+   ],
+   "heberg": [],
+   "prix": {
+    "in": 2,
+    "out": 10,
+    "cache": 0.2,
+    "src": "https://platform.kimi.ai/docs/pricing/chat",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Écriture de cache : 2 $ (TTL 5 min) ou 4 $ (TTL 1 h). Variante kimi-k3.1-pro-highspeed : 4 $/20 $. Batch : 60 % du tarif."
+   },
+   "note": "Post-entraînement de Kimi K3, présenté comme le nouveau phare (guide officiel kimi-k3-1-pro-quickstart). Licence propriétaire « kimi-k3.1-pro » (license:other sur HF). Moins cher que K3. Hébergement non précisé sur page officielle.",
+   "scores": {
+    "arena-elo": {
+     "v": 1459,
+     "rang_arena": 45,
+     "ic": 7.8,
+     "votes": 7378,
+     "variante": "kimi-k3.1-pro-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1476,
+     "rang_arena": 41,
+     "ic": 33.3,
+     "votes": 326,
+     "variante": "kimi-k3.1-pro-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-11-09",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "kimi-k3.1-pro-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "glm-5-3",
+   "nom": "GLM-5.3",
+   "prov": "zhipu",
+   "famille": "glm",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "api",
+    "telechargement"
+   ],
+   "ouvert": true,
+   "licence": "glm-5.3",
+   "params_b": 753.3,
+   "ctx_k": 1024,
+   "ctx_src": {
+    "src": "https://docs.z.ai/guides/llm/glm-5.3",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« text-only inputs, with a 1M-token context window and a maximum output length of 128K » ; config.json = 1048576"
+   },
+   "params_src": {
+    "src": "https://huggingface.co/api/models/zai-org/GLM-5.3",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total = 753 329 940 480"
+   },
+   "modal": [
+    "texte"
+   ],
+   "tags": [
+    "ouvert",
+    "code",
+    "agentique"
+   ],
+   "heberg": [],
+   "prix": {
+    "in": 1.4,
+    "out": 4.4,
+    "cache": 0.26,
+    "src": "https://docs.z.ai/guides/overview/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel"
+   },
+   "note": "Licence propriétaire « glm-5.3 » (HF license:other), contrairement à GLM-5.2 (MIT). Même tarif que GLM-5.2 et GLM-5.4.",
+   "scores": {
+    "arena-elo": {
+     "v": 1475,
+     "rang_arena": 30,
+     "ic": 4.5,
+     "votes": 35486,
+     "variante": "glm-5.3-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1498,
+     "rang_arena": 18,
+     "ic": 18.3,
+     "votes": 1232,
+     "variante": "glm-5.3-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-08-19",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "glm-5.3-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "glm-5-3-flash",
+   "nom": "GLM-5.3 Flash",
+   "prov": "zhipu",
+   "famille": "glm",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "api",
+    "telechargement"
+   ],
+   "ouvert": true,
+   "licence": "mit",
+   "params_b": 321.3,
+   "ctx_k": 1024,
+   "ctx_src": {
+    "src": "https://docs.z.ai/guides/llm/glm-5.3-flash",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "« Context Length 1M », sortie max 128K ; config.json = 1048576"
+   },
+   "params_src": {
+    "src": "https://huggingface.co/api/models/zai-org/GLM-5.3-Flash",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total = 321 323 031 390 ; doc Z.ai : 320B total / 18B actifs"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "ouvert",
+    "economique",
+    "volume",
+    "multimodal"
+   ],
+   "heberg": [],
+   "prix": {
+    "in": 0.15,
+    "out": 0.5,
+    "cache": 0.03,
+    "src": "https://docs.z.ai/guides/overview/pricing",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Variante GLM-5.3-FlashX (plus rapide) : 0,37 $ / 1,25 $."
+   },
+   "note": "Premier GLM-5 nativement multimodal (images, vidéos, fichiers en entrée).",
+   "scores": {
+    "arena-elo": {
+     "v": 1472,
+     "rang_arena": 32,
+     "ic": 4.3,
+     "votes": 57426,
+     "variante": "glm-5.3-flash",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1488,
+     "rang_arena": 29,
+     "ic": 14.6,
+     "votes": 2170,
+     "variante": "glm-5.3-flash",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-08-27",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "glm-5.3-flash",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   }
+  },
+  {
+   "id": "mimo-v2-6-pro",
+   "nom": "MiMo-V2.6-Pro",
+   "prov": "xiaomi",
+   "famille": "mimo",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "api",
+    "telechargement"
+   ],
+   "ouvert": true,
+   "licence": "mit",
+   "params_b": 1024.2,
+   "ctx_k": 1024,
+   "ctx_src": {
+    "src": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/config.json",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "max_position_embeddings = 1048576 ; fiche : « 1M tokens »"
+   },
+   "params_src": {
+    "src": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "safetensors.total = 1 024 216 603 392 ; fiche : 1,02T total / 42B actifs"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "ouvert",
+    "economique",
+    "agentique",
+    "multimodal"
+   ],
+   "heberg": [],
+   "prix": {
+    "in": 0.435,
+    "out": 0.87,
+    "cache": 0.0036,
+    "src": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "Tarif « Overseas » en USD (Chine : 3 ¥ / 6 ¥). Batch : 0,2175 $ / 0,435 $. Variante ultraspeed : 4,35 $ / 8,70 $. Écriture de cache gratuite pour une durée limitée."
+   },
+   "note": "Condition remplie : API de première main (Xiaomi MiMo Open Platform) avec tarif public. arena_variante = « MiMo-V2.6-Pro » (libellé fourni). Deux dépôts de poids : -RL (point de contrôle phare) et -MOPD (mise à jour qui réduit les appels d'outils répétés) ; on ignore lequel sert l'API. Omnimodal selon la fiche (texte, image, vidéo, audio) ; seuls texte+image retenus dans l'enum.",
+   "scores": {
+    "arena-elo": {
+     "v": 1493,
+     "rang_arena": 14,
+     "ic": 9.4,
+     "votes": 4047,
+     "variante": "mimo-v2.6-pro",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-11-22",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-09-25",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-09",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "mimo-v2.6-pro",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
    }
