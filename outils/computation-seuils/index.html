@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computation des seuils : choisir la bonne procédure — Sébastien Rivière</title>
+<meta name="description" content="Comprendre la computation des seuils des marchés publics en 10 minutes : familles homogènes, nomenclature, seuils 2026 et exercices corrigés.">
+<link rel="canonical" href="https://sebastien-riviere.github.io/outils/computation-seuils/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sébastien Rivière">
+<meta property="og:title" content="Computation des seuils : le cours express">
+<meta property="og:description" content="Familles homogènes, nomenclature, seuils 2026 et exercices corrigés, pour choisir la bonne procédure.">
+<meta property="og:url" content="https://sebastien-riviere.github.io/outils/computation-seuils/">
+<meta property="og:image" content="https://sebastien-riviere.github.io/og.png">
+<meta name="theme-color" content="#e9eef4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=2026120902">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120903">
+<link rel="stylesheet" href="/assets/etude-de-cas.css?v=2026120904">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Computation des seuils : le cours express","description":"Familles homogènes, nomenclature, seuils 2026 et exercices corrigés, pour choisir la bonne procédure de marché public.","url":"https://sebastien-riviere.github.io/outils/computation-seuils/","inLanguage":"fr","learningResourceType":"Tutoriel interactif","author":{"@type":"Person","name":"Sébastien Rivière"}}</script>
+<style>
+.ed-wrap{--tint:var(--tl-ia);}
+/* 1. Flux en 3 temps */
+.cp-flow{list-style:none;counter-reset:f;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 24px;padding:0;}
+.cp-flow li{counter-increment:f;position:relative;padding:16px 18px;background:var(--card);border:1px solid var(--hair);border-radius:16px;}
+.cp-flow li::before{content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tint);color:#fff;font-weight:800;font-size:14px;margin-bottom:10px;}
+.cp-flow b{display:block;font-size:16px;margin-bottom:4px;}
+.cp-flow span{font-size:14.5px;line-height:1.5;color:var(--muted);}
+/* 2. Échelle des seuils */
+.cp-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;}
+.cp-ctl button{font:inherit;font-size:14px;padding:8px 14px;border-radius:99px;border:1px solid var(--hair);background:var(--card);color:var(--text);cursor:pointer;}
+.cp-ctl button[aria-pressed="true"]{background:var(--tint);border-color:var(--tint);color:#fff;font-weight:700;}
+.cp-scale{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:4px;margin:14px 0 6px;}
+.cp-band{padding:14px 14px 16px;border-radius:12px;min-height:118px;}
+.cp-band:first-child{border-radius:16px 6px 6px 16px;}
+.cp-band:last-child{border-radius:6px 16px 16px 6px;}
+.cp-band h3{font-size:15px;margin:0 0 4px;}
+.cp-band p{font-size:13.5px!important;line-height:1.45;margin:0!important;}
+.cp-band .amt{display:block;font-weight:800;font-size:14px;margin-bottom:6px;font-variant-numeric:tabular-nums;}
+.b1{background:color-mix(in srgb,var(--tl-prod) 16%,var(--card));}
+.b2{background:color-mix(in srgb,var(--tl-art) 18%,var(--card));}
+.b3{background:color-mix(in srgb,var(--tl-block) 18%,var(--card));}
+.cp-marks{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:4px;font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums;}
+.cp-marks span:nth-child(2),.cp-marks span:nth-child(3){border-left:2px solid var(--hair);padding-left:6px;}
+/* 3. Arbre */
+.cp-tree{margin:16px 0 8px;}
+.cp-tree details{background:var(--card);border:1px solid var(--hair);border-radius:12px;margin:0 0 8px;}
+.cp-tree summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:600;font-size:15px;}
+.cp-tree summary::-webkit-details-marker{display:none;}
+.cp-tree summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(45deg);transition:transform .2s;}
+.cp-tree details[open] summary::after{transform:rotate(225deg);}
+.cp-code{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--tint) 16%,transparent);color:var(--text);flex:none;}
+.cp-tree ul{margin:0;padding:0 14px 12px 14px;list-style:none;}
+.cp-tree li{padding:8px 0;border-top:1px solid var(--hair);font-size:14.5px;line-height:1.45;}
+.cp-tree li .cp-code{font-size:12px;margin-right:6px;}
+.cp-tree li small{display:block;color:var(--muted);font-size:13px;margin-top:2px;}
+.cp-tree .cp-note{font-size:13.5px;color:var(--muted);padding:0 14px 12px;margin:0;}
+/* 4. Exercices */
+.cp-q{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:18px 18px 14px;margin:0 0 14px;}
+.cp-q h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 8px;}
+.cp-q p{margin:0 0 10px!important;font-size:15.5px!important;}
+.cp-q ul.data{margin:0 0 10px;padding-left:20px;font-size:15px;}
+.cp-opts{display:grid;gap:8px;}
+.cp-opts button{font:inherit;font-size:15px;text-align:left;padding:11px 14px;border-radius:10px;border:1px solid var(--hair);background:transparent;color:var(--text);cursor:pointer;}
+.cp-opts button:hover:not(:disabled){border-color:var(--tint);}
+.cp-opts button:disabled{cursor:default;}
+.cp-opts button.ok{border-color:#1f9d55;background:color-mix(in srgb,#1f9d55 14%,transparent);font-weight:600;}
+.cp-opts button.ko{border-color:#d64545;background:color-mix(in srgb,#d64545 12%,transparent);}
+.cp-why{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--tint) 10%,transparent);font-size:14.5px;line-height:1.5;}
+.cp-q.done .cp-why{display:block;}
+.cp-score{font-weight:700;margin:6px 0 0;}
+/* 5. Mémo */
+.cp-gold{margin:22px 0;padding:20px;border-radius:16px;text-align:center;background:var(--tint);color:#fff;}
+.cp-gold p{margin:0!important;color:#fff!important;}
+.cp-gold .big{font-size:19px!important;font-weight:800;margin-bottom:4px!important;}
+.cp-src{font-size:13.5px;color:var(--muted);}
+@media(max-width:600px){
+  .cp-flow{grid-template-columns:1fr;}
+  .cp-scale,.cp-marks{grid-template-columns:1fr;}
+  .cp-marks{display:none;}
+  .cp-band,.cp-band:first-child,.cp-band:last-child{border-radius:12px;min-height:0;}
+}
+</style>
+</head>
+<body>
+<div id="sr-header" data-active="marches"></div>
+<main class="ed-main">
+<div class="ed-wrap cs">
+<p class="crumb"><a href="/marches-publics/">Marchés publics</a> · Apprendre</p>
+<header class="page-hero">
+<p class="kicker">Cours express · 10 minutes</p>
+<h1>Computation des seuils&nbsp;: choisir la bonne procédure</h1>
+<p class="lead">Avant d’acheter, on additionne ce qui se ressemble. Le total, et non le montant de chaque commande, décide de la procédure. Le principe, les seuils 2026, la nomenclature, puis cinq exercices corrigés.</p>
+</header>
+
+<div class="cs-body">
+
+<h2><span class="n">1.</span> Le principe en trois temps</h2>
+<ol class="cp-flow">
+<li><b>Classer</b><span>Chaque achat est rangé dans une famille de la nomenclature de l’acheteur.</span></li>
+<li><b>Additionner</b><span>On cumule, en HT, tous les achats de la même famille sur la période de référence (année civile ou 12 mois).</span></li>
+<li><b>Comparer</b><span>Le total est comparé aux seuils : il donne la procédure à appliquer à chaque achat de la famille.</span></li>
+</ol>
+<div class="cs-ba">
+<div><h3>Famille homogène</h3><ul><li>Des produits ou services de <b>même nature</b> (caractéristiques propres).</li><li>Exemple : tout le matériel informatique de l’année.</li></ul></div>
+<div><h3>Unité fonctionnelle</h3><ul><li>Des achats différents qui servent <b>un même projet</b>.</li><li>Exemple : l’équipement complet d’une nouvelle salle.</li></ul></div>
+</div>
+<p>Le code de la commande publique admet les deux approches pour les fournitures et services. Beaucoup d’acheteurs n’en retiennent qu’une, la famille homogène, et la fixent dans leur propre nomenclature. Pour les travaux, on raisonne par <b>opération</b>.</p>
+
+<h2><span class="n">2.</span> Les seuils 2026</h2>
+<p>Fournitures et services, en HT. Le seuil haut dépend du type d’acheteur :</p>
+<div class="cp-ctl" role="group" aria-label="Type d’acheteur">
+<button type="button" data-org="coll" aria-pressed="true">Collectivité, établissement public local</button>
+<button type="button" data-org="etat" aria-pressed="false">État</button>
+<button type="button" data-org="ea" aria-pressed="false">Entité adjudicatrice (réseaux)</button>
+</div>
+<div class="cp-scale" aria-live="polite">
+<div class="cp-band b1"><span class="amt">Moins de 60&nbsp;000&nbsp;€</span><h3>Sans publicité ni mise en concurrence</h3><p>Possible, en choisissant une offre pertinente et sans toujours retenir le même fournisseur.</p></div>
+<div class="cp-band b2"><span class="amt" id="amt2">60&nbsp;000 à 215&nbsp;999&nbsp;€</span><h3>Procédure adaptée</h3><p>Publicité et mise en concurrence dont l’acheteur fixe les modalités, proportionnées au besoin.</p></div>
+<div class="cp-band b3"><span class="amt" id="amt3">216&nbsp;000&nbsp;€ et plus</span><h3>Procédure formalisée</h3><p>Appel d’offres ou autre procédure du code, avec publication au BOAMP et au JOUE.</p></div>
+</div>
+<div class="cp-marks" aria-hidden="true"><span>0</span><span>60&nbsp;000</span><span id="mk3">216&nbsp;000</span></div>
+<div class="cs-box warn">
+<h3>Les seuils bougent</h3>
+<p>Le seuil de dispense était de 40&nbsp;000&nbsp;€ avant le 1<sup>er</sup> avril 2026. Les seuils européens sont révisés tous les deux ans (ceux-ci valent pour 2026-2027). Travaux : formalisé à partir de 5&nbsp;404&nbsp;000&nbsp;€, dispense sous 100&nbsp;000&nbsp;€ en 2026, avec un relèvement à 140&nbsp;000&nbsp;€ annoncé par la loi du 26 mai 2026. Vérifiez toujours la date d’effet avant d’appliquer.</p>
+</div>
+
+<h2><span class="n">3.</span> Classer&nbsp;: l’arbre de nomenclature</h2>
+<p>Les nomenclatures internes s’appuient souvent sur le <b>CPV</b>, le vocabulaire commun européen. Ouvrez une famille pour voir ce qu’elle contient.</p>
+<div class="cp-tree">
+<details><summary><span class="cp-code">30</span> Machines, matériel et fournitures de bureau et informatique</summary><ul>
+<li><span class="cp-code">30200000-1</span>Matériel et fournitures informatiques<small>Ordinateurs, écrans, imprimantes, matériel réseau</small></li>
+<li><span class="cp-code">30100000-0</span>Machines et fournitures de bureau (hors informatique et mobilier)<small>Photocopieurs, destructeurs, petites fournitures</small></li>
+</ul></details>
+<details><summary><span class="cp-code">34</span> Équipements de transport</summary><ul>
+<li><span class="cp-code">34100000-8</span>Véhicules à moteur<small>Citadines, véhicules utilitaires légers</small></li>
+<li><span class="cp-code">34134000-5</span>Camions à plateau et à benne<small>Poids lourds, véhicules de chantier</small></li>
+<li><span class="cp-code">34200000-9</span>Carrosseries, remorques et semi-remorques</li>
+</ul></details>
+<details><summary><span class="cp-code">39</span> Mobilier et produits de nettoyage</summary><ul>
+<li><span class="cp-code">39100000-3</span>Mobilier<small>Tables, chaises, armoires, mobilier urbain</small></li>
+<li><span class="cp-code">39830000-9</span>Produits de nettoyage<small>Détergents, produits d’entretien</small></li>
+</ul></details>
+<details><summary><span class="cp-code">50</span> Services de réparation et d’entretien</summary><ul>
+<li><span class="cp-code">50000000-5</span>Maintenance de véhicules, d’équipements, d’ascenseurs…<small>Souvent récurrents : ce sont eux qui dépassent les seuils sans qu’on s’en aperçoive.</small></li>
+</ul></details>
+<details><summary><span class="cp-code">72</span> Services informatiques</summary><ul>
+<li><span class="cp-code">72000000-5</span>Développement, hébergement, conseil, support<small>Abonnements logiciels et prestations au fil de l’eau : à cumuler aussi.</small></li>
+</ul></details>
+<details><summary><span class="cp-code">90</span> Services de nettoyage et environnementaux</summary><ul>
+<li><span class="cp-code">90910000-9</span>Services de nettoyage<small>Locaux, vitres, désinfection</small></li>
+</ul></details>
+<details><summary><span class="cp-code">45</span> Travaux de construction</summary><p class="cp-note">Les travaux ne se cumulent pas par famille mais par <b>opération</b> : l’ensemble des travaux d’un même projet, sur un même ouvrage ou dans un même délai.</p></details>
+</div>
+<p class="muted">Codes CPV à titre d’exemple. La nomenclature qui fait foi est celle que l’acheteur a adoptée.</p>
+
+<h2><span class="n">4.</span> Exercices</h2>
+<p>Seuils 2026, fournitures et services, acheteur local.</p>
+<div id="quiz"></div>
+<p class="cp-score" id="score" aria-live="polite"></p>
+
+<h2><span class="n">5.</span> À retenir</h2>
+<div class="cs-ba">
+<div><h3>Avant chaque achat</h3><ul><li>Trouver la famille dans la nomenclature.</li><li>Recenser les achats de la famille sur la période, y compris ceux prévus.</li><li>Additionner en HT.</li><li>En déduire la procédure.</li></ul></div>
+<div><h3>Points de vigilance</h3><ul><li>Ne jamais découper un besoin pour passer sous un seuil.</li><li>Garder une trace du calcul.</li><li>Refaire le point en cours d’année.</li><li>Vérifier les seuils en vigueur à la date de lancement.</li></ul></div>
+</div>
+<div class="cp-gold"><p class="big">Une famille, un calcul.</p><p>Le seuil s’apprécie sur le total de la famille, jamais commande par commande.</p></div>
+<p class="cp-src">Sources : <a href="https://www.collectivites-locales.gouv.fr/commande-publique/seuils-et-taux-applicables-aux-contrats-de-la-commande-publique" target="_blank" rel="noopener">seuils de la commande publique (collectivites-locales.gouv.fr)</a> ; décret n° 2025-1386 du 29 décembre 2025 (dispense à 60&nbsp;000&nbsp;€) ; loi n° 2026-403 du 26 mai 2026 (travaux). Mise à jour : décembre 2026.</p>
+</div>
+
+<div class="cs-end">
+<a class="main" href="/outils/achat-public/">Faire le calcul sur vos achats <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="/marches-publics/">Retour aux marchés publics</a>
+</div>
+</div>
+</main>
+<div id="sr-footer"></div>
+<script>
+(function(){
+  /* Seuils formalisés 2026-2027, fournitures et services */
+  var HAUT={coll:216000,etat:140000,ea:432000};
+  var nb=function(n){return n.toLocaleString('fr-FR').replace(/ |\s/g,' ');};
+  var btns=document.querySelectorAll('.cp-ctl button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    var h=HAUT[b.dataset.org];
+    document.getElementById('amt2').textContent='60 000 à '+nb(h-1)+' €';
+    document.getElementById('amt3').textContent=nb(h)+' € et plus';
+    document.getElementById('mk3').textContent=nb(h);
+  });});
+
+  var Q=[
+    {t:'Identifier la famille',p:'Un service veut acheter des ordinateurs portables. Dans quelle famille les ranger ?',
+     o:['34 · Équipements de transport','30 · Matériel de bureau et informatique','39 · Mobilier','72 · Services informatiques'],a:1,
+     w:'Ce sont des fournitures informatiques (30200000-1). La famille 72 regroupe les services : développement, hébergement, support.'},
+    {t:'Additionner',p:'Sur l’année, dans la même famille :',d:['Mars : imprimantes, 5 000 €','Juin : ordinateurs, 25 000 €','Octobre : matériel réseau, 12 000 €'],q:'Quel montant compte pour le seuil ?',
+     o:['25 000 €, la plus grosse commande','42 000 €, le total de la famille','37 000 €, les deux dernières','Chaque commande séparément'],a:1,
+     w:'On additionne toute la famille : 5 000 + 25 000 + 12 000 = 42 000 € HT. Sous 60 000 €, la dispense reste possible.'},
+    {t:'Choisir la procédure',p:'Une famille totalise 75 000 € HT sur l’année. Quelle procédure ?',
+     o:['Sans publicité ni mise en concurrence','Procédure adaptée','Procédure formalisée','Ça dépend de la commande'],a:1,
+     w:'75 000 € dépasse le seuil de dispense (60 000 €) sans atteindre le seuil formalisé (216 000 € pour une collectivité) : procédure adaptée.'},
+    {t:'Repérer le fractionnement',p:'Le mobilier est acheté en deux fois : 48 000 € en mars, 47 000 € en septembre. Le second bon de commande est passé sans mise en concurrence. Est-ce régulier ?',
+     o:['Oui, chaque commande est sous 60 000 €','Non, la famille totalise 95 000 € : procédure adaptée','Oui, si les fournisseurs sont différents','Non, il fallait un appel d’offres'],a:1,
+     w:'Le seuil s’apprécie sur 95 000 €. Découper le besoin pour rester sous le seuil est du fractionnement, interdit. Un appel d’offres n’était pas obligatoire : on reste sous 216 000 €.'},
+    {t:'Le type d’acheteur',p:'Un service de l’État achète des fournitures pour 180 000 € HT sur l’année, dans une même famille. Quelle procédure ?',
+     o:['Procédure adaptée','Procédure formalisée','Sans mise en concurrence','La même que pour une commune'],a:1,
+     w:'Pour l’État, le seuil formalisé est plus bas : 140 000 € HT. À 180 000 €, la procédure formalisée s’impose. Pour une commune, ce serait une procédure adaptée.'}
+  ];
+  var box=document.getElementById('quiz'),ok=0,done=0;
+  Q.forEach(function(q,i){
+    var d=document.createElement('div');d.className='cp-q';
+    var h='<h3>Exercice '+(i+1)+' · '+q.t+'</h3><p>'+q.p+'</p>';
+    if(q.d){h+='<ul class="data">'+q.d.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><p>'+q.q+'</p>';}
+    h+='<div class="cp-opts">'+q.o.map(function(o,j){return '<button type="button" data-j="'+j+'">'+o+'</button>';}).join('')+'</div><div class="cp-why" role="status"></div>';
+    d.innerHTML=h;box.appendChild(d);
+    d.querySelectorAll('.cp-opts button').forEach(function(b){b.addEventListener('click',function(){
+      var j=+b.dataset.j,all=d.querySelectorAll('.cp-opts button');
+      all.forEach(function(x){x.disabled=true;});
+      all[q.a].classList.add('ok');
+      if(j!==q.a)b.classList.add('ko');else ok++;
+      done++;d.classList.add('done');
+      d.querySelector('.cp-why').textContent=(j===q.a?'Exact. ':'Pas tout à fait. ')+q.w;
+      if(done===Q.length)document.getElementById('score').textContent='Score : '+ok+' sur '+Q.length+'.';
+    });});
+  });
+})();
+</script>
+<script src="/assets/site.js?v=2026120902" defer></script>
+</body>
+</html>
