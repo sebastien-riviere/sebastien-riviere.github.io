@@ -245,7 +245,8 @@ a.mpr:hover{background:var(--pill-hover);}
 <div id="sr-footer"></div>
 
 <script src="/assets/site.js?v=2026120902" defer></script>
-<script src="/assets/obs-dashboard.js?v=2026120805" defer></script>
+<script src="/assets/obs-rules.js?v=2026120902"></script>
+<script src="/assets/obs-dashboard.js?v=2026120902" defer></script>
 <script>
 /* Widget calendrier — marchés publics IA. Source : data.json de l'observatoire (même origine).
    Se met à jour tout seul dès que ce data.json est rafraîchi ET commité (= la validation du lundi). */
@@ -328,12 +329,14 @@ a.mpr:hover{background:var(--pill-hover);}
   }
   fetch('/outils/observatoire-ia/data.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){
     MAJ=d.maj||'';
-    var now=Date.now();
-    var open=(d.items||[]).filter(function(it){return it.dl && new Date(it.dl).getTime()>now;}).length;
+    var now=Date.now(), R=window.OBS_RULES;
+    /* Alertes e-mail hors sujet, téléphonie : écartées (règles partagées obs-rules.js). */
+    d.items=(d.items||[]).filter(function(it){return !(R&&R.noise(it));});
+    var open=d.items.filter(function(it){return it.dl && new Date(it.dl).getTime()>now;}).length;
     var GO=document.getElementById('mpGo');
     if(GO&&open) GO.firstChild.nodeValue='Les '+open+' consultations ouvertes ';
     var items=(d.items||[]).filter(function(it){
-      return (it.ia===1||it.th==='ia') && it.dl && new Date(it.dl).getTime()>now;
+      return (R?R.ia(it):(it.ia===1||it.th==='ia')) && it.dl && new Date(it.dl).getTime()>now;
     }).sort(function(a,b){return new Date(a.dl)-new Date(b.dl);}).slice(0,MAX);
     render(items);
   })['catch'](function(){ CAL.innerHTML='<div class="mpstate">Consultations momentanément indisponibles.</div>'; });

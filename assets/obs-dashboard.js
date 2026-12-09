@@ -60,7 +60,13 @@
     return Promise.all([
       fetch(HIST + "?v=" + Date.now()).then(function (r) { return r.json(); }),
       fetch(LIVE + "?v=" + Date.now()).then(function (r) { return r.json(); }).catch(function () { return { items: [] }; })
-    ]);
+    ]).then(function (r) {
+      // Lignes marquées hors-sujet / doublon : conservées dans le fichier, exclues des chiffres.
+      var keep = function (x) { return !(window.OBS_RULES ? OBS_RULES.noise(x) : x.x); };
+      r[0].items = (r[0].items || []).filter(keep);
+      r[1].items = (r[1].items || []).filter(keep);
+      return r;
+    });
   }
   function openCount(live) {
     var now = new Date();
@@ -209,7 +215,7 @@
       '<div class="obs-card"><div class="obs-ch"><h3>Avis publiés par mois</h3><ul class="obs-leg">' +
       TH.slice().reverse().map(function (t) { return '<li><i style="background:var(' + t.v + ')"></i>' + t.l + "</li>"; }).join("") +
       '<li class="pt"><i></i>Partiel</li></ul></div><div class="obs-m"></div>' +
-      '<p class="obs-src">Avant le 20 juin 2026, seuls les avis encore ouverts à cette date sont comptés (barres pâles). La hausse d’octobre 2026 vient de l’ajout d’alertes e-mail à la collecte, pas d’une hausse du marché.</p></div>' +
+      '<p class="obs-src">Avant le 20 juin 2026, seuls les avis encore ouverts à cette date sont comptés (barres pâles). Les alertes e-mail ne comptent que si leur objet relève de l’IA, des données ou du numérique ; téléphonie et doublons sont écartés.</p></div>' +
       '<div class="obs-grid"><div class="obs-card"><h3>Par région</h3><div class="obs-r"></div></div>' +
       '<div class="obs-card"><h3>Par procédure</h3><div class="obs-p"></div><h3 class="sp">Par type de marché</h3><div class="obs-t"></div></div></div>' +
       '<p class="obs-src obs-meth"><b>Méthode.</b> Avis « intelligence artificielle, données, numérique » publiés en France (BOAMP, PLACE, alertes), captés chaque jour, filtrés et dédoublonnés. Un avis = une consultation, quel que soit son nombre de lots. Mise à jour : ' + esc(h.maj || "—") + ".</p>";

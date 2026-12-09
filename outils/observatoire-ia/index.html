@@ -291,6 +291,7 @@ footer a{color:var(--faint);}footer a:hover{color:var(--accent);}
 
 <div id="sr-footer"></div>
 
+<script src="/assets/obs-rules.js?v=2026120902"></script>
 <script>
 // ── Gate pleine page ──
 
@@ -311,10 +312,10 @@ const ICO = {
 };
 let DATA = { items:[], maj:'', total:0 };
 let fTheme = 'ia', fSource = '', fQ = '', fStatut = 'encours', fSort = 'recent';   // IA mis en avant par défaut · « En cours » par défaut : un avis clôturé n'est plus actionnable (l'archive reste accessible via « Tous statuts » / « Clôturés »)
-// Un avis est « IA » si la classification sémantique le dit (ia===1), sinon repli mot-clé (theme='ia') tant que non classé.
+// Un avis est « IA » si la classification sémantique le dit (ia===1) ou si son objet le nomme (obs-rules.js).
 function themeMatch(it, f){
   if(!f) return true;
-  if(f === 'ia') return it.ia === 1 || ((it.ia === null || it.ia === undefined) && it.th === 'ia');
+  if(f === 'ia') return OBS_RULES.ia(it);
   return (it.th || 'numerique') === f;
 }
 
@@ -477,6 +478,8 @@ async function tryCode(code){
 }
 
 fetch('./data.json?v='+Date.now()).then(r => r.json()).then(d => {
+  // Alertes e-mail hors sujet, téléphonie : retirées du fil (règles partagées obs-rules.js).
+  d.items = (d.items || []).filter(it => !OBS_RULES.noise(it)); d.total = d.items.length;
   DATA = d; renderUnlock(); render();
   const urlCode = new URLSearchParams(location.search).get('code');
   const saved = urlCode || localStorage.getItem('obs_code');
