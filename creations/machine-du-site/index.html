@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La machine du site — Sébastien Rivière</title>
+<meta name="description" content="Comment ce site se tient à jour : une collecte quotidienne des marchés publics, des bases relues avant publication et des vérifications chaque semaine.">
+<link rel="canonical" href="https://sebastien-riviere.github.io/creations/machine-du-site/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sébastien Rivière">
+<meta property="og:title" content="La machine du site">
+<meta property="og:description" content="Comment ce site se tient à jour : une collecte quotidienne des marchés publics, des bases relues avant publication et des vérifications chaque semaine.">
+<meta property="og:url" content="https://sebastien-riviere.github.io/creations/machine-du-site/">
+<meta property="og:image" content="https://sebastien-riviere.github.io/og.png">
+<meta name="theme-color" content="#e9eef4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=2026120902">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120903">
+<link rel="stylesheet" href="/assets/etude-de-cas.css?v=2026120904">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "La machine du site", "description": "Comment ce site se tient à jour : une collecte quotidienne des marchés publics, des bases relues avant publication et des vérifications chaque semaine.", "url": "https://sebastien-riviere.github.io/creations/machine-du-site/", "inLanguage": "fr", "author": {"@type": "Person", "name": "Sébastien Rivière", "url": "https://sebastien-riviere.github.io/a-propos/"}}</script>
+<style>.ed-wrap{--tint:var(--tl-labo);}</style>
+</head>
+<body>
+<div id="sr-header" data-active="creations"></div>
+<main class="ed-main">
+<div class="ed-wrap cs">
+<p class="crumb"><a href="/creations/">Créations</a> · Automatisations en service</p>
+<header class="page-hero">
+<p class="kicker">Automatisation · Ce site</p>
+<h1>La machine du site</h1>
+<p class="lead">Un site de ressources vieillit vite&nbsp;: des liens meurent, des prix changent, des marchés paraissent chaque jour. Seul, impossible de tout revérifier à la main. Alors une partie du travail tourne toute seule, et l’autre attend un «&nbsp;oui&nbsp;».</p>
+</header>
+<dl class="cs-facts"><div><dt>Pour</dt><dd>Ce site, et ses lecteurs</dd></div><div><dt>Rôle</dt><dd>Conception, réglages et surveillance</dd></div><div><dt>Tourne sur</dt><dd>Des offres gratuites&nbsp;: Cloudflare, GitHub, un modèle d’IA en libre accès</dd></div></dl>
+<div class="cs-body">
+
+<h2><span class="n">1.</span> Le problème</h2>
+<div class="cs-ba">
+<div><h3>Sans machine</h3><ul><li>Les marchés publics relevés à la main, quand on y pense.</li><li>Des liens morts découverts par les lecteurs.</li><li>Chaque ajout de livre, d’outil ou de terme recopié page par page.</li><li>Aucune trace de ce qui a changé, ni quand.</li></ul></div>
+<div><h3>Avec</h3><ul><li>Une collecte chaque matin, sans intervention.</li><li>Les liens vérifiés chaque semaine, avant les lecteurs.</li><li>Une base unique par sujet, d’où sortent les pages.</li><li>Chaque changement daté et réversible.</li></ul></div>
+</div>
+
+<h2><span class="n">2.</span> Chaque matin&nbsp;: l’observatoire des marchés IA</h2>
+<p>À 10&nbsp;h, heure de La Réunion, un petit programme hébergé en ligne fait le tour des marchés publics parus en France.</p>
+<ol class="cs-flow" aria-label="La collecte quotidienne en quatre étapes">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><b>Collecter</b><span>Les avis du Bulletin officiel des annonces de marchés publics, et les alertes reçues par mail</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b>Trier</b><span>Ne garder que l’IA, les données et le numérique&nbsp;; écarter les doublons</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><b>Résumer</b><span>Un modèle d’IA reformule chaque avis en clair et signale s’il parle d’IA</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><b>Publier</b><span>La liste et les graphiques du site se mettent à jour seuls</span></li>
+</ol>
+<dl class="cs-stats"><div><dt>437</dt><dd>avis retenus depuis juin 2026</dd></div><div><dt>46</dt><dd>parlent explicitement d’IA</dd></div><div><dt>361</dt><dd>écartés, mais gardés en trace</dd></div><div><dt>1&nbsp;/&nbsp;jour</dt><dd>collecte, sans intervention</dd></div></dl>
+<p class="muted">Chiffres au 9 décembre 2026. Un mot-clé clair («&nbsp;intelligence artificielle&nbsp;», «&nbsp;chatbot&nbsp;»…) l’emporte toujours sur l’avis du modèle d’IA&nbsp;: la règle tranche, le modèle aide.</p>
+
+<h2><span class="n">3.</span> Ce qui attend un «&nbsp;oui&nbsp;»</h2>
+<p>Tout le reste du site sort de bases tenues à jour au fil de la veille&nbsp;: le glossaire, la médiathèque, le Who’s who, les annuaires, les certifications. Une fiche nouvelle n’est pas publiée d’office.</p>
+<ol class="cs-flow" aria-label="Du repérage à la publication">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>Repérer</b><span>Un livre, un outil, un terme croisé en veille entre dans sa base</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><b>Vérifier</b><span>Source, date, lien&nbsp;: ce qui manque reste «&nbsp;à confirmer&nbsp;»</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><b>Préparer</b><span>La page est régénérée et testée à part, sans toucher au site</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><b>Valider</b><span>Rien ne part en ligne sans un «&nbsp;publie&nbsp;» explicite</span></li>
+</ol>
+
+<h2><span class="n">4.</span> Chaque semaine&nbsp;: les contrôles</h2>
+<ul>
+<li><strong>Les liens.</strong> Toutes les adresses citées sont testées&nbsp;: mortes, déplacées, bloquées. Un lien mort est remplacé ou la fiche retirée.</li>
+<li><strong>Les bases.</strong> Une vérification de structure bloque toute publication si une ligne est mal formée.</li>
+<li><strong>Les faits datés.</strong> Seuils, tarifs, textes réglementaires&nbsp;: une tranche du site est relue chaque mois, à la source.</li>
+<li><strong>Rien n’est supprimé.</strong> Une fiche retirée est mise de côté, avec sa date et son motif, et peut revenir.</li>
+</ul>
+
+<h2><span class="n">5.</span> Quand la machine se trompe</h2>
+<div class="cs-box warn">
+<h3>Le bruit des alertes mail</h3>
+<p>En octobre, la collecte s’est élargie aux alertes reçues par mail. Le volume a bondi, mais un contrôle a montré que la quasi-totalité de ces avis n’avaient rien à voir avec le numérique&nbsp;: la boîte recevait aussi les alertes d’une autre veille. Correction en deux temps&nbsp;: un filtre à l’entrée, et les avis déjà collectés marqués «&nbsp;hors sujet&nbsp;» plutôt qu’effacés. Les graphiques se sont corrigés seuls.</p>
+</div>
+
+<h2><span class="n">6.</span> Ce qu’on en retient</h2>
+<ul>
+<li><strong>Automatiser la collecte, pas la décision.</strong> La machine ramasse et prépare&nbsp;; publier reste un geste humain.</li>
+<li><strong>Ce qui tourne seul doit être surveillé.</strong> Une automatisation ne prévient pas quand elle dérape&nbsp;: il faut un contrôle régulier, chiffres à l’appui.</li>
+<li><strong>Marquer plutôt qu’effacer.</strong> Une erreur corrigée sans laisser de trace ne s’explique plus.</li>
+<li><strong>Gratuit ne veut pas dire illimité.</strong> Les offres gratuites imposent leurs plafonds&nbsp;; la machine est dessinée pour tenir dedans.</li>
+</ul>
+</div>
+<div class="cs-end">
+<a class="main" href="/marches-publics/#chiffres">Voir l’observatoire en chiffres <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="/creations/">Retour aux créations</a>
+</div>
+</div>
+</main>
+<div id="sr-footer"></div>
+<script src="/assets/site.js?v=2026120902" defer></script>
+</body>
+</html>
