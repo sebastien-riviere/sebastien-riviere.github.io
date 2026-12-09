@@ -339,7 +339,14 @@
    },
    "arena_absent": "absent de l'Arena",
    "arena_variante": "Qwen3.8-27B",
-   "note": "CHANGEMENT : l'API hébergée annoncée « coming soon » est désormais ouverte (page Qwen Cloud mise à jour le 17/08/2026). heberg : le tarif relevé est celui de la région Singapour ; laisser 'cn' (siège) ou passer à une valeur 'sg' si le schéma l'admet — à trancher."
+   "note": "CHANGEMENT : l'API hébergée annoncée « coming soon » est désormais ouverte (page Qwen Cloud mise à jour le 17/08/2026). heberg : le tarif relevé est celui de la région Singapour ; laisser 'cn' (siège) ou passer à une valeur 'sg' si le schéma l'admet — à trancher.",
+   "cout_1000_mots": {
+    "eur_usd": 0.00201,
+    "ratio_tokens_par_mot": 1.435,
+    "melange": "1 000 mots en entrée et 300 mots en sortie",
+    "methode": "HF Qwen/Qwen3.8-2.4T-A95B",
+    "conf": "mesure"
+   }
   },
   {
    "id": "qwen-3-8",
@@ -432,7 +439,14 @@
     "conf": "officiel",
     "note": "« Context 1M » pour l'API ; les poids ouverts : 262 144 natifs, extensibles à 1 010 000 (config.json + fiche HF)"
    },
-   "arena_variante": "Qwen3.8-Max"
+   "arena_variante": "Qwen3.8-Max",
+   "cout_1000_mots": {
+    "eur_usd": 0.00545,
+    "ratio_tokens_par_mot": 1.435,
+    "melange": "1 000 mots en entrée et 300 mots en sortie",
+    "methode": "HF Qwen/Qwen3.8-2.4T-A95B",
+    "conf": "mesure"
+   }
   },
   {
    "id": "claude-fable-5",
@@ -802,7 +816,7 @@
     "arena-elo": {
      "v": 1442,
      "rang_arena": 78,
-     "ic": 4.0,
+     "ic": 4,
      "votes": 52744,
      "variante": "claude-sonnet-5-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -883,7 +897,7 @@
     "arena-elo": {
      "v": 1432,
      "rang_arena": 95,
-     "ic": 4.0,
+     "ic": 4,
      "votes": 51186,
      "variante": "deepseek-v4-flash",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -1455,7 +1469,7 @@
    ],
    "ouvert": true,
    "licence": "apache-2.0",
-   "params_b": 12.0,
+   "params_b": 12,
    "ctx_k": 256,
    "modal": [
     "texte",
@@ -1668,7 +1682,7 @@
     "arena-elo": {
      "v": 1291,
      "rang_arena": 266,
-     "ic": 10.0,
+     "ic": 10,
      "votes": 4120,
      "variante": "granite-4.1-8b",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -2123,7 +2137,7 @@
     "arena-elo-fr": {
      "v": 1455,
      "rang_arena": 75,
-     "ic": 13.0,
+     "ic": 13,
      "votes": 2587,
      "variante": "mistral-large-3",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -2349,7 +2363,7 @@
     "arena-elo-fr": {
      "v": 1483,
      "rang_arena": 34,
-     "ic": 16.0,
+     "ic": 16,
      "votes": 1720,
      "variante": "kimi-k3-max",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -2384,7 +2398,8 @@
     "conf": "officiel",
     "note": "« All K3 series models support a 1,048,576-token context window »"
    },
-   "remplace_par": "kimi-k3-1-pro"
+   "remplace_par": "kimi-k3-1-pro",
+   "cout_1000_mots": null
   },
   {
    "id": "gpt-5-4-mini",
@@ -2759,7 +2774,7 @@
     "arena-elo-fr": {
      "v": 1474,
      "rang_arena": 42,
-     "ic": 17.0,
+     "ic": 17,
      "votes": 1473,
      "variante": "gpt-5.6-sol-xhigh",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -2770,7 +2785,7 @@
     }
    },
    "cout_1000_mots": {
-    "eur_usd": 0.01385,
+    "eur_usd": 0.01939,
     "ratio_tokens_par_mot": 1.385,
     "melange": "1 000 mots en entrée et 300 mots en sortie",
     "methode": "tiktoken/o200k_base",
@@ -3270,7 +3285,8 @@
     "variante": "claude-opus-5.5-high",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "claude-sonnet-5-5",
@@ -3360,7 +3376,8 @@
     "variante": "claude-sonnet-5.5-xhigh",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "claude-haiku-5-5",
@@ -3449,7 +3466,8 @@
     "variante": "claude-haiku-5.5-high",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "claude-fable-5-2",
@@ -3539,7 +3557,8 @@
     "variante": "claude-fable-5.2-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "claude-fable-5-1",
@@ -3630,7 +3649,8 @@
     "variante": "claude-fable-5.1-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "gpt-6-2-astra",
@@ -3703,6 +3723,13 @@
     "variante": "gpt-6.2-astra-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
+   },
+   "cout_1000_mots": {
+    "eur_usd": 0.0277,
+    "ratio_tokens_par_mot": 1.385,
+    "melange": "1 000 mots en entrée et 300 mots en sortie",
+    "methode": "tiktoken/o200k_base",
+    "conf": "mesure"
    }
   },
   {
@@ -3787,6 +3814,13 @@
     "variante": "gpt-6.2-sol-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
+   },
+   "cout_1000_mots": {
+    "eur_usd": 0.00692,
+    "ratio_tokens_par_mot": 1.385,
+    "melange": "1 000 mots en entrée et 300 mots en sortie",
+    "methode": "tiktoken/o200k_base",
+    "conf": "mesure"
    }
   },
   {
@@ -3872,6 +3906,13 @@
     "variante": "gpt-6.1-sol-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
+   },
+   "cout_1000_mots": {
+    "eur_usd": 0.00692,
+    "ratio_tokens_par_mot": 1.385,
+    "melange": "1 000 mots en entrée et 300 mots en sortie",
+    "methode": "tiktoken/o200k_base",
+    "conf": "mesure"
    }
   },
   {
@@ -3955,6 +3996,13 @@
     "variante": "gpt-6.1-terra-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
+   },
+   "cout_1000_mots": {
+    "eur_usd": 0.00346,
+    "ratio_tokens_par_mot": 1.385,
+    "melange": "1 000 mots en entrée et 300 mots en sortie",
+    "methode": "tiktoken/o200k_base",
+    "conf": "mesure"
    }
   },
   {
@@ -4021,7 +4069,7 @@
     "arena-elo-fr": {
      "v": 1443,
      "rang_arena": 104,
-     "ic": 24.0,
+     "ic": 24,
      "votes": 692,
      "variante": "gpt-6-astra-max",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -4040,6 +4088,13 @@
     "variante": "gpt-6-astra-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
+   },
+   "cout_1000_mots": {
+    "eur_usd": 0.03463,
+    "ratio_tokens_par_mot": 1.385,
+    "melange": "1 000 mots en entrée et 300 mots en sortie",
+    "methode": "tiktoken/o200k_base",
+    "conf": "mesure"
    }
   },
   {
@@ -4125,6 +4180,13 @@
     "variante": "gpt-6-sol-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
+   },
+   "cout_1000_mots": {
+    "eur_usd": 0.00692,
+    "ratio_tokens_par_mot": 1.385,
+    "melange": "1 000 mots en entrée et 300 mots en sortie",
+    "methode": "tiktoken/o200k_base",
+    "conf": "mesure"
    }
   },
   {
@@ -4208,6 +4270,13 @@
     "variante": "gpt-6-luna-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
+   },
+   "cout_1000_mots": {
+    "eur_usd": 0.00035,
+    "ratio_tokens_par_mot": 1.385,
+    "melange": "1 000 mots en entrée et 300 mots en sortie",
+    "methode": "tiktoken/o200k_base",
+    "conf": "mesure"
    }
   },
   {
@@ -4298,7 +4367,8 @@
     "variante": "grok-4.7-xhigh",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "gemini-4-carbon",
@@ -4373,7 +4443,8 @@
     "variante": "gemini-4-carbon-high",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "gemini-4-neon",
@@ -4459,7 +4530,8 @@
     "variante": "gemini-4-neon-high",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "gemini-4-hydrogen",
@@ -4552,7 +4624,8 @@
     "variante": "gemini-4-hydrogen-high",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "gemini-4-argon",
@@ -4621,7 +4694,7 @@
     "arena-elo": {
      "v": 1528,
      "rang_arena": 2,
-     "ic": 5.0,
+     "ic": 5,
      "votes": 28856,
      "variante": "gemini-4-argon-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -4652,7 +4725,8 @@
     "variante": "gemini-4-argon-high",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "gemini-3-8-flash",
@@ -4713,7 +4787,7 @@
     "arena-elo": {
      "v": 1501,
      "rang_arena": 11,
-     "ic": 4.0,
+     "ic": 4,
      "votes": 76031,
      "variante": "gemini-3.8-flash-high",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -4744,7 +4818,8 @@
     "variante": "gemini-3.8-flash-high",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "muse-wonder",
@@ -4822,7 +4897,8 @@
     "variante": "muse-wonder-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "muse-spark-1-3",
@@ -4899,7 +4975,8 @@
     "variante": "muse-spark-1.3-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "muse-glimmer-30b",
@@ -5266,7 +5343,8 @@
     "variante": "mistral-large-4",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "deepseek-v4-1-flash",
@@ -5353,6 +5431,13 @@
     "variante": "deepseek-v4.1-flash-20260910-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
+   },
+   "cout_1000_mots": {
+    "eur_usd": 0.00053,
+    "ratio_tokens_par_mot": 1.597,
+    "melange": "1 000 mots en entrée et 300 mots en sortie",
+    "methode": "HF deepseek-ai/DeepSeek-V4-Pro",
+    "conf": "mesure"
    }
   },
   {
@@ -5439,7 +5524,8 @@
     "variante": "kimi-k3.1-pro-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   },
   {
    "id": "glm-5-3",
@@ -5521,6 +5607,13 @@
     "variante": "glm-5.3-max",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
+   },
+   "cout_1000_mots": {
+    "eur_usd": 0.00422,
+    "ratio_tokens_par_mot": 1.551,
+    "melange": "1 000 mots en entrée et 300 mots en sortie",
+    "methode": "HF zai-org/GLM-5.2",
+    "conf": "mesure"
    }
   },
   {
@@ -5606,6 +5699,13 @@
     "variante": "glm-5.3-flash",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
+   },
+   "cout_1000_mots": {
+    "eur_usd": 0.00047,
+    "ratio_tokens_par_mot": 1.551,
+    "melange": "1 000 mots en entrée et 300 mots en sortie",
+    "methode": "HF zai-org/GLM-5.2",
+    "conf": "mesure"
    }
   },
   {
@@ -5679,7 +5779,8 @@
     "variante": "mimo-v2.6-pro",
     "licence": "CC-BY-4.0",
     "attribution": "LMArena"
-   }
+   },
+   "cout_1000_mots": null
   }
  ],
  "tokenizers_mesures": {
