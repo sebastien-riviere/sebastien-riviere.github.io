@@ -22,7 +22,25 @@
 <link rel="stylesheet" href="/assets/etude-de-cas.css?v=2026120904">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PrudencIA : un projet agile, soutenu devant un jury", "description": "PrudencIA : pré-diagnostic de conformité IA pour les TPE-PME, conduit en mode agile. Projet de certification RS5487 « Gérer un projet en mobilisant les méthodes agiles » : admis, 4 compétences sur 4.", "inLanguage": "fr", "datePublished": "2026-12-09", "author": {"@type": "Person", "name": "Sébastien Rivière", "url": "https://sebastien-riviere.github.io/a-propos/"}, "isPartOf": {"@type": "CollectionPage", "name": "Créations", "url": "https://sebastien-riviere.github.io/creations/"}}</script>
-<style>.ed-wrap{--tint:var(--tl-ia);}</style>
+<style>.ed-wrap{--tint:var(--tl-ia);}
+.pr-pyr{list-style:none;padding:0;margin:14px 0 8px;display:grid;gap:6px;justify-items:center;}
+.pr-pyr li{box-sizing:border-box;padding:10px 14px;border-radius:10px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:14.5px;}
+.pr-pyr li b{font-size:15px;}
+.pr-pyr li span{font-size:13px;color:var(--muted);text-align:right;}
+.pr-pyr .l1{width:46%;background:color-mix(in srgb,#d64545 22%,var(--card));}
+.pr-pyr .l2{width:62%;background:color-mix(in srgb,var(--tl-block) 30%,var(--card));outline:2px solid var(--tl-block);}
+.pr-pyr .l3{width:80%;background:color-mix(in srgb,var(--tl-art) 22%,var(--card));}
+.pr-pyr .l4{width:100%;background:color-mix(in srgb,var(--tl-prod) 18%,var(--card));}
+.pr-pyr .l5{width:100%;background:transparent;border:1px dashed var(--hair);}
+.pr-tab{width:100%;border-collapse:collapse;margin:10px 0 8px;font-size:14.5px;font-variant-numeric:tabular-nums;}
+.pr-tab th,.pr-tab td{padding:9px 10px;border-bottom:1px solid var(--hair);text-align:left;}
+.pr-tab th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:700;}
+.pr-tab td:nth-child(n+2),.pr-tab th:nth-child(n+2){text-align:right;}
+.pr-tab .bar{display:inline-block;height:8px;border-radius:4px;background:var(--tint);vertical-align:middle;margin-right:8px;}
+.pr-tab tr.hr td{font-weight:700;}
+.pr-tab tr.hr .bar{background:var(--tl-block);}
+@media(max-width:600px){.pr-pyr li{width:100%!important;flex-direction:column;gap:2px}.pr-pyr li span{text-align:left}.pr-tab .bar{display:none}}
+</style>
 </head>
 <body>
 <div id="sr-header" data-active="creations"></div>
@@ -44,7 +62,53 @@
 <h2><span class="n">1.</span> Le produit</h2>
 <p>Une entreprise décrit en langage courant comment elle utilise l’IA. PrudencIA lui rend un niveau de risque au sens de l’AI Act, motivé article par article. Une limite posée dès le départ : c’est un pré-diagnostic, jamais un avis juridique.</p>
 
-<h2><span class="n">2.</span> Le projet</h2>
+<h2><span class="n">2.</span> Le cadre&nbsp;: l’AI Act</h2>
+<p>Le règlement européen sur l’IA classe chaque usage dans un niveau de risque fermé. Le haut risque est le niveau qui coûte : documentation, contrôle humain, marquage. Se tromper dans ce sens-là, c’est rassurer à tort une entreprise réellement soumise.</p>
+<ol class="pr-pyr" aria-label="Les niveaux de risque de l’AI Act">
+<li class="l1"><b>Interdit</b><span>article 5</span></li>
+<li class="l2"><b>Haut risque</b><span>article 6, annexes I et III</span></li>
+<li class="l3"><b>Risque limité</b><span>obligation de transparence, article 50</span></li>
+<li class="l4"><b>Risque minimal</b><span>pas d’obligation spécifique</span></li>
+<li class="l5"><b>Hors champ</b><span>cinquième classe de l’outil&nbsp;: un aiguillage, pas un niveau</span></li>
+</ol>
+<p class="muted">PrudencIA s’applique la règle à lui-même&nbsp;: un questionnaire et un rapport assemblé, pas un chatbot. Son interaction relève du risque limité.</p>
+
+<h2><span class="n">3.</span> Comment il qualifie</h2>
+<ol class="cs-flow" aria-label="La chaîne de qualification en quatre étapes">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M13.5 6.5l3 3"/></svg><b>Décrire</b><span>Questions fermées et description en langage courant</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg><b>Classer</b><span>Un modèle juridique français lit la description</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg><b>Trancher</b><span>Des règles fondées sur le texte rendent le verdict</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg><b>Citer</b><span>L’article applicable, tiré d’une base AI Act et RGPD</span></li>
+</ol>
+<p class="cs-flow-opt"><span>Le choix clé</span>Le modèle propose, la règle tranche. Le rapport est assemblé, jamais rédigé par une IA&nbsp;: il ne peut pas inventer un article.</p>
+
+<h2><span class="n">4.</span> Un jeu de données sur mesure</h2>
+<p>Aucun corpus public ne relie la description d’un usage à une qualification AI Act. Il a fallu le fabriquer.</p>
+<dl class="cs-stats">
+<div><dt>163</dt><dd>cas d’usage rédigés et annotés à la main</dd></div>
+<div><dt>5</dt><dd>classes&nbsp;: les quatre niveaux et le hors champ</dd></div>
+<div><dt>130&nbsp;/&nbsp;33</dt><dd>cas pour l’entraînement / pour la validation</dd></div>
+</dl>
+<p><b>L’entraînement.</b> Plutôt qu’une IA générative payante à la requête, un modèle juridique français ouvert (JuriBERT, licence MIT), spécialisé sur ce jeu. Entraîné sur un GPU gratuit, il tourne ensuite sans GPU. Au comparatif pondéré, cette option l’emporte avec 4,35 sur 5, contre 2,35 pour l’API d’un grand modèle et 2,40 pour un modèle construit de zéro.</p>
+
+<h2><span class="n">5.</span> Les résultats</h2>
+<p>Le chiffre qui pilote n’est pas l’exactitude globale (93,94&nbsp;%, 31 cas sur 33) mais le rappel par niveau&nbsp;: combien de cas réellement à risque l’outil retrouve.</p>
+<table class="pr-tab">
+<thead><tr><th>Niveau</th><th>Cas</th><th>Retrouvés</th></tr></thead>
+<tbody>
+<tr class="hr"><td>Haut risque</td><td>14</td><td><span class="bar" style="width:51px"></span>85,71&nbsp;%</td></tr>
+<tr><td>Interdit</td><td>6</td><td><span class="bar" style="width:60px"></span>100&nbsp;%</td></tr>
+<tr><td>Limité</td><td>6</td><td><span class="bar" style="width:60px"></span>100&nbsp;%</td></tr>
+<tr><td>Minimal</td><td>5</td><td><span class="bar" style="width:60px"></span>100&nbsp;%</td></tr>
+<tr><td>Hors champ</td><td>2</td><td><span class="bar" style="width:60px"></span>100&nbsp;%</td></tr>
+</tbody>
+</table>
+<div class="cs-box warn">
+<h3>Verdict&nbsp;: pas encore</h3>
+<p>Le seuil de mise en service avait été écrit avant le test&nbsp;: 90&nbsp;% sur le haut risque. Avec deux cas manqués sur quatorze, l’outil reste en «&nbsp;No-Go provisoire&nbsp;». Mesuré en validation, sans jeu de test indépendant&nbsp;: un signal, pas une preuve.</p>
+</div>
+
+<h2><span class="n">6.</span> Le projet</h2>
 <ul>
 <li><strong>Deux personnes, dix semaines, 34 jours-homme</strong>, et une date de fin connue dès le premier jour.</li>
 <li>Ni Scrum seul ni Kanban seul : le périmètre pouvait bouger, la date non.</li>
@@ -52,13 +116,13 @@
 <li>Une étude de marché : 36 outils comparés, des entretiens de terrain.</li>
 </ul>
 
-<h2><span class="n">3.</span> Ce que la soutenance a retenu</h2>
+<h2><span class="n">7.</span> Ce que la soutenance a retenu</h2>
 <ul>
 <li><strong>Tester avant le développeur.</strong> Le modèle a été éprouvé sans attendre le code.</li>
 <li><strong>Écrire le seuil avant le test.</strong> C’est ce qui a permis de dire non à une version qui ne le passait pas.</li>
 <li><strong>La définition de « fini » a un coût.</strong> La poser a pris deux sprints sans livrer de points, et c’est ce qui a rendu la suite lisible.</li>
 </ul>
-<h2><span class="n">4.</span> Les preuves</h2>
+<h2><span class="n">8.</span> Les preuves</h2>
 <a class="cs-badge" href="https://certificate.alyra.fr/check/D54077707B9A722F5B014F99DB86A935E911C33E6EDCC51898366D712B2608E9M3h5aUI5Y3lnbS9yOEpHb0hsVjA5TUNIWWNFNXN5NlhXbjVlRmxxemNsZHF3S3lJ" target="_blank" rel="noopener"><img src="/creations/prudencia/badge-alyra-consulting-ia.png" width="180" height="180" alt="Badge Alyra « Certified Consulting IA »"><span><b>Vérifier le badge Consulting IA</b><span>Délivré par Alyra le 23 septembre 2026. La page de vérification est hébergée par Alyra.</span></span></a>
 <p>La certification RS5487 est enregistrée au Répertoire spécifique de France Compétences et délivrée par Simplon.co. Elle validait le volet gestion de projet agile de la formation Consulting IA d’Alyra. La formation s’appelle aujourd’hui <a href="https://alyra.fr/formations/deploiement-ia-entreprise-session" target="_blank" rel="noopener">Expertise IA&nbsp;: Consulting et Chefferie de projet</a>&nbsp;: le contenu sur l’IA est le même ; seul le volet méthodes agiles (RS5487) a été remplacé.</p>
 </div>
