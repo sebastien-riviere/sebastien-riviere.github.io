@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css?v=2026120902">
 <link rel="stylesheet" href="/assets/editorial.css?v=2026120903">
-<link rel="stylesheet" href="/assets/etude-de-cas.css?v=2026120903">
+<link rel="stylesheet" href="/assets/etude-de-cas.css?v=2026120904">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "STNI : prouver une présence sans collecter de données", "description": "STNI, Système de Traçabilité Non Intrusif : une preuve de présence horodatée, sans donnée personnelle ni cloud. Présenté au Concours de Création d'Entreprises Innovantes 2025 de la Technopole de La Réunion.", "inLanguage": "fr", "datePublished": "2026-12-09", "author": {"@type": "Person", "name": "Sébastien Rivière", "url": "https://sebastien-riviere.github.io/a-propos/"}, "isPartOf": {"@type": "CollectionPage", "name": "Créations", "url": "https://sebastien-riviere.github.io/creations/"}}</script>
 <style>.ed-wrap{--tint:var(--tl-block);}</style>
@@ -34,40 +34,48 @@
 <h1>STNI&nbsp;: prouver une présence sans collecter de données</h1>
 <p class="lead">Système de Traçabilité Non Intrusif. Une preuve fiable, sans identifiant et sans cloud, pour remplacer la feuille d’émargement.</p>
 </header>
-<div class="cs-brand" aria-label="STNI, présenté au Concours de Création d’Entreprises Innovantes 2025 de la Technopole de La Réunion">
-<span class="stni-mark" aria-hidden="true">STNI</span>
-<span class="cs-brand-sep">présenté au</span>
-<span class="cs-logos"><a class="cs-logo dark" href="https://www.technopole-reunion.com/galerie-photos-soiree-de-remise-des-prix-cceir-2025/" target="_blank" rel="noopener"><img src="/creations/stni/logo-cceir-2025.png" width="149" height="65" alt="Concours de Création d’Entreprises Innovantes de La Réunion, 13e édition"></a>
-<a class="cs-logo" href="https://www.technopole-reunion.com/" target="_blank" rel="noopener"><img src="/creations/stni/logo-technopole.png" width="98" height="64" alt="Technopole de La Réunion"></a></span>
-</div>
+<p class="stni-mark" aria-hidden="true">STNI</p>
 <dl class="cs-facts"><div><dt>Concours</dt><dd>Création d’Entreprises Innovantes 2025, Technopole de La Réunion</dd></div><div><dt>Oral</dt><dd>Devant le jury, 17 juin 2025</dd></div><div><dt>Équipe</dt><dd>Sébastien Rivière, Johan Hoarau (développement)</dd></div><div><dt>Statut</dt><dd>Prototype testé sur le terrain</dd></div></dl>
 <div class="cs-body">
-<figure class="cs-fig"><img src="/creations/stni/stni-pitch-scene.jpg" width="1200" height="1020" alt="Sébastien Rivière présente STNI au micro sur scène, à côté de Johan Hoarau ; derrière eux, l'écran du concours affiche son nom et celui du projet." loading="lazy"><figcaption>Le pitch de STNI sur la scène du concours, juin 2025. Photo&nbsp;: Technopole de La Réunion.</figcaption></figure>
 
 <h2><span class="n">1.</span> Le problème</h2>
-<p>Pour prouver qu’une action a eu lieu, on fait signer une feuille : nom, mail, signature. Des données personnelles collectées pour un simple constat de présence, souvent mal conservées. L’autre option, ne rien collecter, ne laisse aucune preuve.</p>
+<p>Pour prouver une présence, on fait signer une feuille. On collecte des données personnelles pour un simple constat.</p>
+<div class="cs-ba">
+<div><h3>La feuille d’émargement</h3><ul><li>Nom, mail, signature collectés</li><li>Conservée sans règle claire</li><li>Modifiable, non horodatée</li></ul></div>
+<div><h3>STNI</h3><ul><li>Aucun nom demandé</li><li>Une empreinte horodatée</li><li>Vérifiable par un tiers</li></ul></div>
+</div>
 
-<h2><span class="n">2.</span> La réponse</h2>
-<figure class="cs-fig"><img src="/creations/stni/stni-cas-usage.jpg" width="1200" height="800" alt="À gauche, des personnes signent une feuille d'émargement papier. À droite, un participant scanne un QR code STNI avec son téléphone ; autour de lui, un bouclier, un rapport PDF et une coche de validation." loading="lazy"><figcaption>Le cas d’usage présenté au jury : la feuille papier remplacée par un code à scanner.</figcaption></figure>
-<ol class="cs-steps">
-<li><b>Créer l’événement</b><span>Depuis un poste local, sans compte en ligne.</span></li>
-<li><b>Scanner à l’entrée</b><span>Un QR code ou un code court. Aucun nom demandé.</span></li>
-<li><b>Récupérer la preuve</b><span>Une empreinte horodatée (identifiant unique et empreinte SHA-256) et un dossier PDF / ZIP prêt pour le financeur, vérifiable par un tiers.</span></li>
+<h2><span class="n">2.</span> Comment ça marche</h2>
+<ol class="cs-flow" aria-label="Fonctionnement de STNI en quatre étapes">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><b>Créer l’événement</b><span>Sur un poste local, sans compte en ligne</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-6M17 18v2"/></svg><b>Scanner à l’entrée</b><span>QR code ou code court, aucun nom</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M12 7v5l3 2"/></svg><b>Générer l’empreinte</b><span>Identifiant unique, SHA-256, horodatage</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg><b>Remettre la preuve</b><span>Dossier PDF / ZIP pour le financeur</span></li>
 </ol>
-<p>Le format suit les standards des attestations vérifiables (eIDAS 2.0), avec un ancrage blockchain possible mais pas obligatoire.</p>
+<p class="cs-flow-opt"><span>Option</span> Ancrage blockchain (WAX, Polygon). Format compatible avec les attestations vérifiables eIDAS 2.0.</p>
 
-<h2><span class="n">3.</span> Ce qui a été fait</h2>
-<ul>
-<li>Un test terrain avec une association locale : <strong>3 sessions, 25 preuves générées, zéro donnée personnelle collectée</strong>.</li>
-<li>Un dossier complet : étude de la concurrence, modèle économique (gratuit pour tester, abonnement, licence pour les réseaux de collectivités), plan de financement.</li>
-<li>L’idée déposée à l’INPI par enveloppe Soleau, le 17 mai 2025.</li>
-<li>Un pitch de 12 diapositives devant le jury du concours.</li>
-</ul>
+<h2><span class="n">3.</span> Testé sur le terrain</h2>
+<dl class="cs-stats">
+<div><dt>3</dt><dd>sessions avec une association locale</dd></div>
+<div><dt>25</dt><dd>preuves générées</dd></div>
+<div><dt>0</dt><dd>donnée personnelle collectée</dd></div>
+</dl>
+<p>Autour du prototype : étude de la concurrence, modèle économique, plan de financement, et l’idée déposée à l’INPI par enveloppe Soleau (17 mai 2025).</p>
+
 <h2><span class="n">4.</span> Le concours</h2>
-<p>La 13<sup>e</sup> édition du Concours de Création d’Entreprises Innovantes, organisée par la Technopole de La Réunion. Prix remis le 18 juin 2025.</p>
+<div class="cs-brand">
+<a class="cs-logo dark" href="https://www.technopole-reunion.com/galerie-photos-soiree-de-remise-des-prix-cceir-2025/" target="_blank" rel="noopener"><img src="/creations/stni/logo-cceir-2025.png" width="149" height="65" alt="Concours de Création d’Entreprises Innovantes de La Réunion, 13e édition"></a>
+<a class="cs-logo" href="https://www.technopole-reunion.com/" target="_blank" rel="noopener"><img src="/creations/stni/logo-technopole.png" width="98" height="64" alt="Technopole de La Réunion"></a>
+</div>
+<p>13<sup>e</sup> édition, organisée par la Technopole de La Réunion. Pitch de 12 diapositives devant le jury ; prix remis le 18 juin 2025.</p>
+<div class="cs-duo">
+<figure class="cs-fig"><img src="/creations/stni/cceir-2025-scene.jpg" width="1000" height="852" alt="La scène du concours, devant le grand visuel de la 13e édition, pendant la soirée de remise des prix." loading="lazy"><figcaption>La soirée de remise des prix.</figcaption></figure>
+<figure class="cs-fig"><img src="/creations/stni/stni-pitch-scene.jpg" width="1200" height="1020" alt="Sébastien Rivière présente STNI au micro, à côté de Johan Hoarau ; l’écran affiche son nom et celui du projet." loading="lazy"><figcaption>Le pitch de STNI.</figcaption></figure>
+</div>
+<p class="cs-credit">Photos&nbsp;: Technopole de La Réunion.</p>
 <ul class="cs-links">
 <li><a href="https://www.technopole-reunion.com/wp-content/uploads/2025/06/Technopole_CCEIR_DossierDePresse_juin25_HD.pdf" target="_blank" rel="noopener">Le dossier de presse du concours</a> <span>PDF, Technopole</span></li>
-<li><a href="https://www.technopole-reunion.com/galerie-photos-soiree-de-remise-des-prix-cceir-2025/" target="_blank" rel="noopener">Les photos de la soirée de remise des prix</a> <span>Technopole</span></li>
+<li><a href="https://www.technopole-reunion.com/galerie-photos-soiree-de-remise-des-prix-cceir-2025/" target="_blank" rel="noopener">Toutes les photos de la soirée</a> <span>Technopole</span></li>
 </ul>
 </div>
 <div class="cs-end">
