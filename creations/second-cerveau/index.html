@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un second cerveau qui sert — Sébastien Rivière</title>
+<meta name="description" content="Comment est construit mon second cerveau : trois portes d’entrée, un tri assisté par IA, une carte générée pour tout retrouver, et une sauvegarde à chaque geste.">
+<link rel="canonical" href="https://sebastien-riviere.github.io/creations/second-cerveau/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sébastien Rivière">
+<meta property="og:title" content="Un second cerveau qui sert">
+<meta property="og:description" content="Comment est construit mon second cerveau : trois portes d’entrée, un tri assisté par IA, une carte générée pour tout retrouver, et une sauvegarde à chaque geste.">
+<meta property="og:url" content="https://sebastien-riviere.github.io/creations/second-cerveau/">
+<meta property="og:image" content="https://sebastien-riviere.github.io/og.png">
+<meta name="theme-color" content="#e9eef4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=2026120902">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120903">
+<link rel="stylesheet" href="/assets/etude-de-cas.css?v=2026120905">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Un second cerveau qui sert", "description": "Comment est construit mon second cerveau : trois portes d’entrée, un tri assisté par IA, une carte générée pour tout retrouver, et une sauvegarde à chaque geste.", "url": "https://sebastien-riviere.github.io/creations/second-cerveau/", "inLanguage": "fr", "author": {"@type": "Person", "name": "Sébastien Rivière", "url": "https://sebastien-riviere.github.io/a-propos/"}}</script>
+<style>.ed-wrap{--tint:var(--tl-sea);}</style>
+</head>
+<body>
+<div id="sr-header" data-active="creations"></div>
+<main class="ed-main">
+<div class="ed-wrap cs">
+<p class="crumb"><a href="/creations/">Créations</a> · Automatisations en service</p>
+<header class="page-hero">
+<p class="kicker">Automatisation · Connaissances</p>
+<h1>Un second cerveau qui sert</h1>
+<p class="lead">Prendre des notes est facile. Les retrouver au bon moment, beaucoup moins. Ce système range ce que je lis, écoute et pense, et le ressort quand j’en ai besoin. On ne montre ici que sa construction&nbsp;: le contenu reste privé.</p>
+</header>
+<dl class="cs-facts"><div><dt>Pour</dt><dd>Mon travail quotidien</dd></div><div><dt>Rôle</dt><dd>Conception, méthode, entretien</dd></div><div><dt>Tourne sur</dt><dd>Obsidian, GitHub, Cloudflare, un abonnement Claude</dd></div></dl>
+<div class="cs-body">
+
+<h2><span class="n">1.</span> Le problème</h2>
+<div class="cs-ba">
+<div><h3>Un grenier</h3><ul><li>Des notes dispersées entre téléphone, mails et carnets.</li><li>Une idée notée une fois, jamais relue.</li><li>Un classement fait à la main, vite périmé.</li><li>La peur de perdre ce qui a été écrit.</li></ul></div>
+<div><h3>Un outil</h3><ul><li>Trois portes d’entrée, une seule boîte d’arrivée.</li><li>Chaque idée reliée à celles qui lui ressemblent.</li><li>Une carte qui se refait toute seule.</li><li>Une sauvegarde à chaque modification.</li></ul></div>
+</div>
+
+<h2><span class="n">2.</span> Le circuit</h2>
+<ol class="cs-flow" aria-label="Le circuit du second cerveau en quatre étapes">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>Capturer</b><span>Un message, une note vocale, une photo, un mail ou un article&nbsp;: tout arrive au même endroit</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b>Trier</b><span>Une IA transcrit, lit les images et propose un classement</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 6h8M7 8l4 8M17 8l-4 8"/></svg><b>Relier</b><span>Une idée par fiche, reliée aux autres par des liens</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><b>Retrouver</b><span>Une carte générée et un accès direct depuis l’assistant IA</span></li>
+</ol>
+<dl class="cs-stats"><div><dt>1&nbsp;600</dt><dd>notes, et ça grandit</dd></div><div><dt>482</dt><dd>fiches d’idée, une idée chacune</dd></div><div><dt>36</dt><dd>bases&nbsp;: livres, termes, études…</dd></div><div><dt>4&nbsp;400</dt><dd>sauvegardes depuis juin 2026</dd></div></dl>
+<p class="muted">Chiffres au 9 décembre 2026.</p>
+
+<h2><span class="n">3.</span> Le traitement&nbsp;: l’IA propose, je décide</h2>
+<p>Rien n’est classé définitivement sans passage humain. Le tri suit une méthode simple, en cinq gestes&nbsp;:</p>
+<ul>
+<li><strong>Identifier</strong> ce qui attend d’être traité.</li>
+<li><strong>Placer</strong> chaque note au bon endroit&nbsp;: un projet, un domaine, une ressource, ou une idée à garder.</li>
+<li><strong>Connecter</strong>&nbsp;: la relier aux notes voisines, dans les deux sens.</li>
+<li><strong>Raffiner</strong>&nbsp;: ajouter le contexte qui la rendra utile dans six mois.</li>
+<li><strong>Archiver</strong>&nbsp;: la sortir de la boîte d’arrivée.</li>
+</ul>
+<p>Les idées durables deviennent des fiches d’une seule idée, dont le titre est une affirmation («&nbsp;une règle co-construite s’applique mieux&nbsp;») plutôt qu’un sujet («&nbsp;management&nbsp;»). Une petite IA gratuite fait le tri de masse&nbsp;; un assistant plus puissant propose les liens et les fiches&nbsp;; la décision reste humaine. Un «&nbsp;tour de garde&nbsp;» régulier vide la boîte d’arrivée.</p>
+
+<h2><span class="n">4.</span> Retrouver&nbsp;: la base doit servir</h2>
+<ul>
+<li><strong>Consulter avant de réfléchir.</strong> Avant tout conseil, contenu ou décision, l’assistant cherche d’abord dans le second cerveau&nbsp;: jamais de raisonnement hors-sol quand la matière existe.</li>
+<li><strong>Une carte générée.</strong> Structure, thèmes, où écrire quoi&nbsp;: une page de synthèse est recalculée automatiquement, avec l’index complet des fiches.</li>
+<li><strong>Branché dans l’assistant.</strong> Depuis l’ordinateur ou le téléphone, l’assistant peut chercher, lire et capturer. Il ne peut ni supprimer ni publier.</li>
+<li><strong>Le validé à part.</strong> Ce que l’assistant apprend de son côté est rangé ailleurs, et cité «&nbsp;à recouper&nbsp;». Le savoir validé prime toujours.</li>
+</ul>
+
+<h2><span class="n">5.</span> Quand le système se trompe</h2>
+<div class="cs-box warn">
+<h3>79&nbsp;% des idées invisibles</h3>
+<p>L’index des fiches était tenu à la main. Un contrôle a montré qu’il en recensait 86 sur 411&nbsp;: il n’avait pas été mis à jour depuis trois mois, et l’essentiel des idées n’était plus jamais retrouvé. Correction&nbsp;: l’index et la carte sont désormais générés par un programme, à chaque tour de garde.</p>
+</div>
+<div class="cs-box">
+<h3>Des notes perdues</h3>
+<p>Fin juin, une synchronisation automatique a effacé des modifications qui n’avaient pas encore été enregistrées. Depuis, chaque écriture est suivie d’une sauvegarde immédiate, et l’envoi vers le dépôt en ligne se fait toutes les dix minutes. Les bases sont aussi copiées à part, régulièrement, avec un plan de reprise écrit.</p>
+</div>
+
+<h2><span class="n">6.</span> Ce qu’on en retient</h2>
+<ul>
+<li><strong>Un second cerveau qu’on ne consulte pas est un grenier.</strong> La valeur est dans le «&nbsp;retrouver&nbsp;», pas dans le «&nbsp;ranger&nbsp;».</li>
+<li><strong>Ce qui est écrit à la main se périme.</strong> Un index, une carte, un compteur&nbsp;: tout ce qui peut être généré doit l’être.</li>
+<li><strong>Séparer le validé du reste.</strong> Une IA qui apprend vite apprend aussi des erreurs&nbsp;; on garde la trace de qui a validé quoi.</li>
+<li><strong>Sauvegarder à chaque geste.</strong> La perte ne prévient pas&nbsp;; elle arrive toujours le jour où on ne l’attend pas.</li>
+</ul>
+<p class="muted">Le même système alimente <a href="/creations/veille-automatisee/">la veille automatisée</a> et une partie des rubriques de ce site.</p>
+</div>
+<div class="cs-end">
+<a class="main" href="/creations/veille-automatisee/">La veille qui le nourrit <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="/creations/">Retour aux créations</a>
+</div>
+</div>
+</main>
+<div id="sr-footer"></div>
+<script src="/assets/site.js?v=2026120902" defer></script>
+</body>
+</html>
