@@ -121,3 +121,7 @@ p.stni-mark{margin:-4px 0 20px;}
   .cs-ba{grid-template-columns:minmax(0,1fr);}
   .cs-body p,.cs-body li{font-size:16.5px;}
 }
+
+/* liens dans le texte des etudes de cas */
+.cs-body a{color:inherit;text-decoration:underline;text-decoration-color:var(--tint,currentColor);text-decoration-thickness:2px;text-underline-offset:3px}
+.cs-body a:hover{color:var(--tint,currentColor)}
