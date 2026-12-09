@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pièces de l’attributaire : le vérificateur — Sébastien Rivière</title>
+<meta name="description" content="Avant de signer un marché public : la liste des attestations à demander à l'attributaire selon votre cas, la vérification de leurs dates et le calendrier de renouvellement.">
+<link rel="canonical" href="https://sebastien-riviere.github.io/outils/pieces-attributaire/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sébastien Rivière">
+<meta property="og:title" content="Pièces de l’attributaire : le vérificateur">
+<meta property="og:description" content="Les attestations à demander avant de signer un marché public, leurs dates de validité et leur renouvellement.">
+<meta property="og:url" content="https://sebastien-riviere.github.io/outils/pieces-attributaire/">
+<meta property="og:image" content="https://sebastien-riviere.github.io/og.png">
+<meta name="theme-color" content="#e9eef4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=2026120902">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120903">
+<link rel="stylesheet" href="/assets/etude-de-cas.css?v=2026120904">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pièces de l’attributaire : le vérificateur","description":"Les attestations à demander avant de signer un marché public, leurs dates de validité et leur renouvellement.","url":"https://sebastien-riviere.github.io/outils/pieces-attributaire/","applicationCategory":"BusinessApplication","operatingSystem":"Navigateur","inLanguage":"fr","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sébastien Rivière"}}</script>
+<style>
+.ed-wrap{--tint:var(--tl-block);}
+.pa-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 8px;padding:16px;background:var(--card);border:1px solid var(--hair);border-radius:16px;}
+.pa-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--muted);}
+.pa-form select,.pa-form input[type=number],.pa-form input[type=date]{font:inherit;font-size:15px;font-weight:400;padding:9px 10px;border-radius:10px;border:1px solid var(--hair);background:var(--bg);color:var(--text);}
+.pa-form .chk{flex-direction:row;align-items:center;gap:8px;font-weight:600;color:var(--text);}
+.pa-form .chk input{width:18px;height:18px;flex:none;}
+.pa-list{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px;}
+.pa-list li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:14px 16px;background:var(--card);border:1px solid var(--hair);border-radius:14px;}
+.pa-list .st{grid-row:1/span 3;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--hair);color:var(--text);}
+.pa-list li.ok .st{background:#1f9d55;color:#fff;}
+.pa-list li.ko .st{background:#d64545;color:#fff;}
+.pa-list b{font-size:15.5px;}
+.pa-list p{margin:0!important;font-size:14px!important;line-height:1.45;color:var(--muted);}
+.pa-list .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:13.5px;}
+.pa-list .row input{font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--hair);background:var(--bg);color:var(--text);}
+.pa-list .msg{font-weight:700;}
+.pa-list li.ok .msg{color:#1f9d55;}
+.pa-list li.ko .msg{color:#d64545;}
+.pa-cal{margin:8px 0 16px;padding:14px 16px;border:1px dashed var(--hair);border-radius:14px;font-size:14.5px;}
+.pa-cal ol{margin:6px 0 0;padding-left:20px;}
+.pa-actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px;}
+.pa-actions button{font:inherit;font-size:14px;padding:9px 14px;border-radius:10px;border:1px solid var(--hair);background:var(--card);color:var(--text);cursor:pointer;}
+.pa-src{font-size:13.5px;color:var(--muted);}
+@media(max-width:600px){.pa-form{grid-template-columns:1fr;}}
+@media print{#sr-header,#sr-footer,.pa-form,.pa-actions,.cs-end,.crumb{display:none!important;}}
+</style>
+</head>
+<body>
+<div id="sr-header" data-active="marches"></div>
+<main class="ed-main">
+<div class="ed-wrap cs">
+<p class="crumb"><a href="/marches-publics/">Marchés publics</a> · Outils</p>
+<header class="page-hero">
+<p class="kicker">Outil · Avant de signer</p>
+<h1>Pièces de l’attributaire&nbsp;: le vérificateur</h1>
+<p class="lead">À la candidature, une déclaration sur l’honneur suffit. Avant de signer, seul le candidat retenu doit prouver qu’il est en règle. Décrivez le marché et l’entreprise&nbsp;: l’outil dresse la liste, contrôle les dates et prépare les renouvellements.</p>
+</header>
+
+<form class="pa-form" onsubmit="return false">
+<label>Montant du marché (€ HT)<input id="mt" type="number" min="0" step="500" value="30000" inputmode="numeric"></label>
+<label>Date de signature prévue<input id="sig" type="date"></label>
+<label>Durée d’exécution (mois)<input id="dur" type="number" min="1" max="120" value="12" inputmode="numeric"></label>
+<label>Entreprise<select id="pays"><option value="fr">Établie en France</option><option value="etr">Établie à l’étranger</option></select></label>
+<label class="chk"><input id="etrs" type="checkbox"> Elle emploie des salariés étrangers soumis à autorisation de travail</label>
+<label class="chk"><input id="grp" type="checkbox"> C’est la filiale d’un groupe (impôt sur les sociétés payé par la mère)</label>
+<label class="chk"><input id="new" type="checkbox"> Entreprise créée récemment ou en procédure collective</label>
+</form>
+
+<ul class="pa-list" id="list" aria-live="polite"></ul>
+<div class="pa-cal" id="cal"></div>
+<div class="pa-actions"><button type="button" onclick="window.print()">Imprimer la liste</button></div>
+
+<div class="cs-box warn">
+<h3>Si une pièce manque</h3>
+<p>Le candidat qui ne remet pas ses attestations dans le délai fixé par l’acheteur voit son offre rejetée. On sollicite alors le candidat classé second. Le contrôle se fait <b>avant</b> la signature&nbsp;: un marché signé sans ces pièces peut être annulé.</p>
+</div>
+<p class="muted">Le règlement de la consultation peut exiger d’autres pièces (assurance, certificats de qualification…). Ce vérificateur couvre les obligations fiscales et sociales générales ; ce n’est pas un avis juridique.</p>
+<p class="pa-src">Sources : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23384" target="_blank" rel="noopener">attestations de régularité fiscale et de vigilance (service-public.fr)</a> ; code de la commande publique, art. R2143-3 à R2143-16 et R2144-7 ; code du travail, art. D8222-5, D8222-7 et D8254-2. Mise à jour : décembre 2026.</p>
+</div>
+<div class="cs-end">
+<a class="main" href="/outils/demarche-achat/">Revoir toute la démarche achat <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="/marches-publics/">Retour aux marchés publics</a>
+</div>
+</div>
+</main>
+<div id="sr-footer"></div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var iso=function(d){return d.toISOString().slice(0,10);};
+  var fr=function(s){var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0];};
+  function addM(s,n){var d=new Date(s+'T12:00:00');d.setMonth(d.getMonth()+n);return iso(d);}
+  $('sig').value=iso(new Date());
+  var dates={};
+  function item(id,title,desc,check){
+    return {id:id,t:title,d:desc,c:check};
+  }
+  function render(){
+    var m=parseFloat($('mt').value)||0, sig=$('sig').value||iso(new Date()), dur=parseInt($('dur').value,10)||12;
+    var etr=$('pays').value==='etr', sal=$('etrs').checked, grp=$('grp').checked, nw=$('new').checked;
+    var L=[];
+    if(!etr){
+      L.push(item('fisc','Attestation de régularité fiscale',
+        (grp?'Deux attestations : celle de la filiale (TVA) et celle de la société mère (impôt sur les sociétés). ':'Impôt sur le revenu ou les sociétés, et TVA. ')+
+        (nw?'Entreprise nouvelle ou en procédure collective : formulaire 3666-SD auprès du service des impôts. ':'Téléchargeable par l’entreprise dans son espace professionnel impots.gouv.fr. ')+
+        'Elle reflète la situation au dernier jour du mois précédant sa délivrance.','fisc'));
+      L.push(item('vig','Attestation de vigilance (Urssaf ou MSA)',
+        'Prouve le paiement des cotisations sociales. Elle doit dater de moins de 6 mois à la signature.'+(nw?' Une attestation provisoire existe pour les entreprises qui démarrent.':''),'vig'));
+      if(m>=5000) L.push(item('kbis','Preuve d’immatriculation','Extrait Kbis, carte d’artisan, ou récépissé de dépôt de déclaration, selon la forme de l’entreprise.',null));
+    } else {
+      L.push(item('cert','Certificats du pays d’établissement','Délivrés par les administrations du pays d’origine, avec traduction en français si l’acheteur la demande. Si le pays n’en délivre pas, une déclaration sous serment les remplace. Le site européen e-Certis indique les équivalents par pays.',null));
+      if(m>=5000) L.push(item('det','Documents propres aux entreprises étrangères','Selon le code du travail : numéro d’identification à la TVA (à défaut, identité, adresse et représentant fiscal en France) et preuve d’immatriculation ou équivalent.',null));
+    }
+    if(sal && m>=5000) L.push(item('lst','Liste nominative des salariés étrangers','Salariés soumis à autorisation de travail : nom, date d’embauche, nationalité, type et numéro du titre de travail. À redemander tous les 6 mois pendant l’exécution.',null));
+    L.push(item('rc','Pièces propres au marché','Celles que le règlement de la consultation a annoncées : assurance de responsabilité, qualifications, pouvoir du signataire…',null));
+    $('list').innerHTML=L.map(function(x){
+      var row='';
+      if(x.c){var v=dates[x.c]||'';row='<div class="row"><label>Date de l’attestation <input type="date" data-k="'+x.c+'" value="'+v+'"></label><span class="msg" id="m-'+x.c+'"></span></div>';}
+      return '<li id="i-'+x.id+'" data-c="'+(x.c||'')+'"><span class="st">?</span><b>'+x.t+'</b><p>'+x.d+'</p>'+row+'</li>';
+    }).join('');
+    $('list').querySelectorAll('input[type=date]').forEach(function(inp){inp.addEventListener('change',function(){dates[inp.dataset.k]=inp.value;check(sig);});});
+    check(sig);
+    // calendrier
+    var cal='';
+    if(m>=5000 && !etr){
+      var fin=addM(sig,dur), n=[], d=addM(sig,6);
+      while(d<fin && n.length<20){n.push(d);d=addM(d,6);}
+      cal='<b>Pendant l’exécution (marché ≥ 5 000 € HT)</b> : redemander l’attestation de vigilance'+(sal?' et la liste des salariés étrangers':'')+' tous les 6 mois, jusqu’au '+fr(fin)+'.'+
+        (n.length?'<ol>'+n.map(function(x){return '<li>avant le '+fr(x)+'</li>';}).join('')+'</ol>':' Aucun renouvellement : le marché se termine avant 6 mois.');
+    } else if(m<5000){
+      cal='Marché de moins de 5 000 € HT : pas d’obligation de renouveler les attestations pendant l’exécution.';
+    } else {
+      cal='Pendant l’exécution : redemander les certificats équivalents tous les 6 mois jusqu’à la fin du marché.';
+    }
+    $('cal').innerHTML=cal;
+  }
+  function check(sig){
+    document.querySelectorAll('#list li').forEach(function(li){
+      var c=li.dataset.c, st=li.querySelector('.st');
+      if(!c){li.className='';st.textContent='•';return;}
+      var v=dates[c], msg=document.getElementById('m-'+c);
+      if(!v){li.className='';st.textContent='?';msg.textContent='';return;}
+      var ok;
+      if(c==='vig'){ok=addM(v,6)>sig && v<=sig; msg.textContent=v>sig?'Date postérieure à la signature':(ok?'Valable à la signature (jusqu’au '+fr(addM(v,6))+')':'Plus de 6 mois : à redemander');}
+      else {ok=v<=sig; msg.textContent=ok?'Reçue':'Date postérieure à la signature';}
+      li.className=ok?'ok':'ko'; st.textContent=ok?'✓':'!';
+    });
+  }
+  ['mt','sig','dur','pays','etrs','grp','new'].forEach(function(i){$(i).addEventListener('change',render);});
+  $('mt').addEventListener('input',render);
+  render();
+})();
+</script>
+<script src="/assets/site.js?v=2026120902" defer></script>
+</body>
+</html>
