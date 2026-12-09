@@ -1,0 +1,66 @@
+/* ============================================================
+   ÉTUDE DE CAS — gabarit partagé des pages /creations/<cas>/ (09/12/2026)
+   Chargé après site.css + editorial.css : réutilise leurs jetons
+   (--text, --muted, --card, --hair, --sh, --accent*, --tl-*). Aucune couleur en dur.
+   ============================================================ */
+.cs{max-width:760px;}
+.cs .crumb{font-size:13.5px;font-weight:600;color:var(--faint);padding-top:28px;}
+.cs .crumb a{color:var(--muted);}
+.cs .crumb a:hover{color:var(--accent-ink);}
+.cs .page-hero{padding:18px 0 30px;}
+
+/* Fiche d'identité du cas */
+.cs-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:0 0 8px;
+  background:var(--card);border:1px solid var(--hair);border-radius:20px;box-shadow:var(--sh);overflow:hidden;}
+.cs-facts div{padding:16px 18px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);}
+.cs-facts dt{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);}
+.cs-facts dd{margin:4px 0 0;font-size:15px;font-weight:600;color:var(--text);line-height:1.35;}
+
+/* Corps */
+.cs-body{padding-bottom:8px;}
+.cs-body h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;letter-spacing:-.025em;font-weight:750;color:var(--text);margin:46px 0 14px;}
+.cs-body h2 .n{color:var(--tint,var(--accent-ink));margin-right:2px;}
+.cs-body p{font-size:17px;line-height:1.65;color:var(--text);margin:0 0 16px;}
+.cs-body p.muted{color:var(--muted);font-size:15.5px;}
+.cs-body strong{font-weight:700;}
+.cs-body ul{margin:0 0 18px;padding-left:22px;}
+.cs-body li{font-size:17px;line-height:1.6;margin:0 0 8px;}
+.cs-body li::marker{color:var(--tint,var(--accent));}
+.cs-body blockquote{margin:22px 0;padding:16px 22px;border-left:3px solid var(--tint,var(--accent));
+  background:var(--card);border-radius:0 14px 14px 0;box-shadow:var(--sh-sm);font-size:18px;line-height:1.5;color:var(--text);}
+.cs-body blockquote cite{display:block;margin-top:8px;font-size:13.5px;font-style:normal;font-weight:600;color:var(--muted);}
+
+/* Étapes / chaîne */
+.cs-steps{list-style:none;padding:0!important;margin:20px 0 24px!important;counter-reset:s;display:grid;gap:10px;}
+.cs-steps li{counter-increment:s;position:relative;margin:0!important;padding:14px 18px 14px 58px;background:var(--card);
+  border:1px solid var(--hair);border-radius:16px;font-size:16px!important;line-height:1.5;}
+.cs-steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:50%;
+  background:var(--tint,var(--accent));color:var(--tl-ink,#fff);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;}
+.cs-steps b{display:block;font-weight:700;color:var(--text);}
+.cs-steps span{color:var(--muted);font-size:15px;}
+
+/* Encadré (limites, leçons) */
+.cs-box{margin:24px 0;padding:18px 22px;background:var(--card);border:1px solid var(--hair);border-left:4px solid var(--bc,var(--tint,var(--accent)));
+  border-radius:14px;box-shadow:var(--sh-sm);}
+.cs-box h3{font-size:15px;font-weight:700;letter-spacing:.02em;color:var(--text);margin:0 0 8px;}
+.cs-box p{font-size:15.5px!important;margin:0 0 8px!important;}
+.cs-box p:last-child{margin-bottom:0!important;}
+.cs-box.warn{--bc:var(--tl-block);}
+
+/* Avant / après */
+.cs-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 24px;}
+.cs-ba > div{padding:16px 18px;background:var(--card);border:1px solid var(--hair);border-radius:16px;}
+.cs-ba h3{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 8px;}
+.cs-ba ul{margin:0;padding-left:18px;}
+.cs-ba li{font-size:15px;line-height:1.5;margin:0 0 6px;}
+
+.cs-end{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:44px 0 8px;padding-top:24px;border-top:1px solid var(--hair);}
+.cs-end a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--hair);background:var(--card);font-weight:600;color:var(--text);}
+.cs-end a:hover{border-color:var(--accent);}
+.cs-end a.main{background:var(--text);color:var(--bg);border-color:var(--text);}
+
+@media(max-width:600px){
+  .cs-facts{grid-template-columns:1fr 1fr;}
+  .cs-ba{grid-template-columns:minmax(0,1fr);}
+  .cs-body p,.cs-body li{font-size:16.5px;}
+}
