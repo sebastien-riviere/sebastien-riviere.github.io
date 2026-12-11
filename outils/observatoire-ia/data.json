@@ -1,12 +1,29 @@
 {
-  "maj": "2026-12-10",
-  "total": 73,
+  "maj": "2026-12-11",
+  "total": 74,
   "byTheme": {
+    "data": 40,
     "numerique": 19,
-    "data": 39,
     "ia": 15
   },
   "items": [
+    {
+      "s": "boamp",
+      "src": "BOAMP",
+      "o": "Contrôle de cohérence et recalage des données suite au géoréférencement des réseaux",
+      "a": "Siel Territoire d'énergie Loire",
+      "dep": "42",
+      "fam": "Marchés entre 90 k€ et seuils européens",
+      "tm": "Services",
+      "proc": "Procédure Ouverte",
+      "dp": "2026-12-10",
+      "dl": "2027-01-15T10:00:00+00:00",
+      "m": "",
+      "th": "data",
+      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-119655",
+      "k": "siel territoire d energie loire|controle de coherence et recalage des donnees suite au georeferencement des reseaux",
+      "ia": 0
+    },
     {
       "s": "mail",
       "src": "BOAMP",
