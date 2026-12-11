@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://sebastien-riviere.github.io/guide/chatgpt-tpe/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT au quotidien&nbsp;: le guide des TPE et indépendants — Sébastien Rivière</title>
+<meta name="description" content="Un diagnostic en 5 questions, 26 fiches essentielles et un module par métier (artisan, hébergeur, profession libérale) pour faire de ChatGPT un vrai assistant, sans exposer les données de vos clients. Avec des demandes à copier.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sébastien Rivière">
+<meta property="og:title" content="ChatGPT au quotidien&nbsp;: le guide des TPE et indépendants">
+<meta property="og:description" content="Un diagnostic en 5 questions, 26 fiches essentielles et un module par métier. Avec des demandes à copier.">
+<meta property="og:url" content="https://sebastien-riviere.github.io/guide/chatgpt-tpe/">
+<meta property="og:image" content="https://sebastien-riviere.github.io/og.png">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../styles/ia-kit.css?v=2026120801">
+<link rel="stylesheet" href="/assets/site.css?v=2026120902">
+<link rel="stylesheet" href="/assets/editorial.css?v=2026120903">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+/* --- spécifique à cette page (le reste vient de ia-kit.css) --- */
+main{flex:1;padding:14px 24px 64px;max-width:var(--wrap-read);width:100%;margin:0 auto;}
+.toc{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin:24px 0 8px;box-shadow:var(--shadow-sm);}
+.toc-title{font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:10px;}
+.toc ol{margin:0;padding-left:20px;font-weight:600;font-size:14.5px;columns:2;column-gap:28px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+.toc a{color:var(--ia-ink);}
+
+section.block{margin-top:44px;scroll-margin-top:84px;}
+section.partmark{margin-top:56px;}
+.part-k{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ia-ink);margin:0 0 4px;}
+.partmark .part-k{display:flex;align-items:center;gap:12px;}
+.partmark .part-k::after{content:"";flex:1;border-top:2px dashed var(--border-soft);}
+.block h2{font-size:24px;margin:0 0 6px;}
+.block p{font-size:15.5px;line-height:1.7;color:var(--ink);margin:8px 0;max-width:680px;}
+.block ul{margin:8px 0;padding-left:22px;color:var(--ink);font-size:15.5px;line-height:1.65;max-width:680px;}
+.block li{margin:6px 0;}
+h3.lbl{font-size:16px;margin:22px 0 6px;color:var(--ink);}
+h3.sub{display:flex;align-items:center;gap:10px;font-size:18px;margin:34px 0 4px;scroll-margin-top:84px;color:var(--ink);}
+.stair{flex:none;width:30px;height:30px;border-radius:var(--radius-sm);background:var(--ia);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:var(--shadow-sm);}
+html[data-theme="dark"] .stair{color:#0f1722;}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .stair{color:#0f1722;}}
+.stair:empty{display:none;}
+
+/* tables : réutilise le style des tableaux du site */
+.ia-table-wrap table{width:100%;border-collapse:collapse;font-size:14.5px;}
+.ia-table-wrap th,.ia-table-wrap td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-soft);vertical-align:top;line-height:1.5;}
+.ia-table-wrap th{background:var(--bg-2);font-weight:700;font-size:13px;}
+.ia-table-wrap tr:last-child td{border-bottom:0;}
+.ia-table-wrap tr:target td{background:var(--pop-soft);}
+tr[id] td:first-child{white-space:nowrap;}
+
+/* fiches */
+.fiches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;}
+.fiche{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:6px;scroll-margin-top:84px;}
+.fiche:target{outline:3px solid var(--ia);outline-offset:2px;}
+.fiche-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.fiche h4{margin:2px 0 0;font-size:16px;line-height:1.3;color:var(--ink);}
+.fiche p{font-size:14.5px;line-height:1.6;margin:2px 0;}
+.fiche .todo{margin-top:auto;padding-top:8px;}
+.todo{background:var(--ia-soft);border-left:3px solid var(--ia);border-radius:var(--radius-xs);padding:9px 12px !important;font-size:14.5px !important;}
+.todo b:first-child{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ia-ink);margin-bottom:2px;}
+.chip{font-weight:700;font-size:11.5px;color:var(--pop-ink);background:var(--pop-soft);border-radius:99px;padding:3px 9px;text-decoration:none;}
+.chip:hover{text-decoration:underline;}
+a.ref{font-weight:700;color:var(--pop-ink);}
+
+/* demandes à copier */
+.prompt{margin:16px 0 4px;}
+.prompt-k{font-weight:800;font-size:12px !important;letter-spacing:.1em;text-transform:uppercase;color:var(--faint) !important;margin:0 0 6px !important;}
+.ia-code{white-space:pre-wrap;}
+
+/* diagnostic */
+.diag{padding:6px 18px 18px;margin-top:14px;}
+.dq-list{list-style:none;margin:0;padding:0;}
+.dq{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--border-soft);}
+.dq-q{margin:0 !important;display:flex;gap:10px;align-items:baseline;}
+.dq-n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bg-2);font-weight:800;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);}
+.dq-a{display:flex;gap:8px;flex:none;}
+.dq-a .ia-pill{min-height:44px;min-width:64px;justify-content:center;cursor:pointer;}
+.dq-a .ia-pill[data-v="non"].on{background:var(--warn-soft);border-color:var(--warn);color:var(--ink);}
+.diag-res{margin-top:16px;}
+.diag-wait{color:var(--muted) !important;margin:0 !important;}
+.res{display:flex;flex-direction:column;gap:10px;background:var(--ia-soft);border:2px solid var(--ia);border-radius:var(--radius);padding:16px 18px;}
+.res-k{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ia-ink);margin:0 !important;}
+.res-t{font-size:20px !important;font-weight:800;margin:0 !important;}
+.res .ia-btn{align-self:flex-start;min-height:44px;}
+.res-d{font-size:14px !important;margin:0 !important;}
+
+/* modules métiers */
+.mod-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px;}
+.mod-tabs .ia-pill{min-height:44px;cursor:pointer;}
+.mod-title{font-size:20px;margin:22px 0 4px;}
+.persona{font-style:italic;color:var(--muted) !important;border-left:3px solid var(--border-soft);padding-left:12px;}
+
+.sig{margin-top:56px;padding-top:18px;border-top:2px dashed var(--border-soft);font-size:13.5px;color:var(--muted);line-height:1.6;}
+
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px;}
+@media(max-width:700px){
+  main{padding:8px 18px 48px;}
+  .fiches{grid-template-columns:minmax(0,1fr);}
+  .toc ol{columns:1;}
+  .dq{flex-direction:column;align-items:flex-start;gap:10px;}
+  .ia-table-wrap table{font-size:13.5px;}
+  /* annexe R : une ligne = une carte, pas de défilement horizontal */
+  table:has(tr[id]) thead{display:none;}
+  tr[id]{display:block;padding:10px 0;border-bottom:1px solid var(--border-soft);}
+  tr[id] td{display:block;border:0 !important;padding:3px 12px !important;white-space:normal !important;}
+  tr[id] td:first-child{font-weight:800;color:var(--ia-ink);}
+  tr[id] td:nth-child(2){font-weight:700;}
+  tr[id] td:last-child{color:var(--muted);font-size:13px;}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<div id="sr-header" data-active="comprendre"></div>
+
+<div class="ia-band">
+  <header class="ia-head read">
+    <div class="ia-kicker"><a href="/comprendre/">Comprendre</a> · Guide</div>
+    <h1 class="ia-title">ChatGPT au quotidien&nbsp;: le guide des TPE et indépendants</h1>
+    <div class="ia-meta"><span>Artisans, hébergeurs, professions libérales</span><span>À jour décembre 2026</span><span>~20 min</span></div>
+    <p class="ia-lead">Un diagnostic en 5 questions pour savoir par où commencer, 26 fiches essentielles avec une action chacune, puis les cas concrets de votre métier. Avec des demandes prêtes à copier-coller.</p>
+  </header>
+</div>
+
+<main>
+  <nav class="toc" aria-label="Sommaire">
+    <div class="toc-title">Au programme</div>
+    <ol><li><a href="#diagnostic">Diagnostic : où en êtes-vous ?</a></li><li><a href="#a">A · Démarrer</a></li><li><a href="#b">B · Bien demander</a></li><li><a href="#c">C · Les 4 étages</a></li><li><a href="#d">D · Sécurité : protéger vos clients et vous-même</a></li><li><a href="#modules-metiers">Modules métiers</a></li><li><a href="#votre-premiere-semaine">Votre première semaine</a></li><li><a href="#pour-aller-plus-loin">Pour aller plus loin</a></li><li><a href="#annexe-r-ou-trouver-chaque-reglage">Annexe R · Où trouver chaque réglage</a></li></ol>
+  </nav>
+
+  <div class="ia-callout is-tip"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg><span><b>Vous utilisez plutôt Claude&nbsp;?</b> Le même parcours existe pour Claude&nbsp;: <a href="/guide/claude-tpe/">Claude au quotidien pour les TPE et indépendants</a>.</span></div>
+
+<h3 class="lbl">Un diagnostic, 26 fiches essentielles, un module pour votre métier.</h3>
+<p>Ce guide s'adresse à celles et ceux qui font tourner une petite structure : artisan, hébergeur, profession libérale, indépendant. Il ne se lit pas d'un bout à l'autre : vous faites le diagnostic, vous suivez votre parcours, puis vous piochez dans le module de votre métier.</p>
+<div class="ia-callout is-rule"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span><b>La règle d'or.</b> ChatGPT rédige vite et bien, mais il peut se tromper avec assurance et il n'engage pas sa responsabilité. <b>Il prépare, vous vérifiez, vous décidez.</b></span></div>
+<h3 class="lbl">Comment lire ce guide</h3>
+<div class="ia-table-wrap"><table><thead><tr><th>Partie</th><th>Pour quoi faire</th><th>Qui la lit</th></tr></thead><tbody><tr><td><b>Diagnostic</b></td><td>Savoir par où commencer</td><td>Tout le monde, en 2 minutes</td></tr><tr><td><b>A · Démarrer</b></td><td>S'installer et éviter les erreurs de débutant</td><td>Si vous débutez</td></tr><tr><td><b>B · Bien demander</b></td><td>Obtenir un bon résultat du premier coup</td><td>Tout le monde</td></tr><tr><td><b>C · Les 4 étages</b></td><td>Faire de ChatGPT un vrai assistant</td><td>À partir de votre étage</td></tr><tr><td><b>D · Sécurité</b></td><td>Protéger vos clients et vous-même</td><td><b>Tout le monde, obligatoirement</b></td></tr><tr><td><b>Modules métiers</b></td><td>Les cas concrets de votre activité</td><td>Le vôtre</td></tr><tr><td><b>Annexe R</b></td><td>Où se trouve chaque réglage</td><td>Quand une fiche renvoie à « R… »</td></tr></tbody></table></div>
+<p>ChatGPT change très souvent : nouveaux modèles, menus renommés, fonctions retirées. Pour que ce guide reste juste, les fiches ne citent aucun menu : elles renvoient à l'<b>annexe R</b>, datée, qui indique où trouver chaque réglage.</p>
+<div class="ia-callout is-rule"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span><b>Vous utilisiez des « GPT personnalisés » ?</b> OpenAI a programmé leur retrait au 11 décembre 2026 ; ils sont remplacés par les <b>plugins</b> et les <b>skills</b> (voir C5). Une migration guidée existe, GPT par GPT, mais le modèle choisi, les actions personnalisées et les anciennes conversations ne sont pas repris (<a class="ref" href="#r5">R5</a>).</span></div>
+<section class="block" id="diagnostic"><p class="part-k">Partie 1</p><h2>Diagnostic : où en êtes-vous ?</h2>
+<p>Répondez par oui ou non, dans l'ordre. <b>Commencez à la première question où vous répondez non.</b></p>
+<div class="diag ia-card"><ol class="dq-list"><li class="dq" data-target="a" data-label="A · Démarrer">
+  <p class="dq-q"><span class="dq-n">1</span>Utilisez-vous ChatGPT (ou un autre assistant IA) au moins une fois par semaine ?</p>
+  <div class="dq-a" role="group" aria-label="Réponse à la question 1">
+    <button type="button" class="ia-pill" data-v="oui" aria-pressed="false">Oui</button>
+    <button type="button" class="ia-pill" data-v="non" aria-pressed="false">Non</button>
+  </div></li><li class="dq" data-target="b" data-label="B · Bien demander">
+  <p class="dq-q"><span class="dq-n">2</span>Vos demandes donnent-elles, la plupart du temps, un résultat utilisable du premier coup ?</p>
+  <div class="dq-a" role="group" aria-label="Réponse à la question 2">
+    <button type="button" class="ia-pill" data-v="oui" aria-pressed="false">Oui</button>
+    <button type="button" class="ia-pill" data-v="non" aria-pressed="false">Non</button>
+  </div></li><li class="dq" data-target="etage-1" data-label="Étage 1 · Projets">
+  <p class="dq-q"><span class="dq-n">3</span>ChatGPT connaît-il votre entreprise (tarifs, modèles, façon d'écrire) sans que vous la réexpliquiez ?</p>
+  <div class="dq-a" role="group" aria-label="Réponse à la question 3">
+    <button type="button" class="ia-pill" data-v="oui" aria-pressed="false">Oui</button>
+    <button type="button" class="ia-pill" data-v="non" aria-pressed="false">Non</button>
+  </div></li><li class="dq" data-target="etage-2" data-label="Étage 2 · Méthodes">
+  <p class="dq-q"><span class="dq-n">4</span>Applique-t-il vos méthodes de travail (devis, compte rendu…) sans que vous les redécriviez ?</p>
+  <div class="dq-a" role="group" aria-label="Réponse à la question 4">
+    <button type="button" class="ia-pill" data-v="oui" aria-pressed="false">Oui</button>
+    <button type="button" class="ia-pill" data-v="non" aria-pressed="false">Non</button>
+  </div></li><li class="dq" data-target="etage-3" data-label="Étage 3 · Applications connectées, puis Étage 4 · Tâches planifiées">
+  <p class="dq-q"><span class="dq-n">5</span>A-t-il accès à vos outils (messagerie, agenda, stockage) et fait-il certaines tâches sans que vous le demandiez ?</p>
+  <div class="dq-a" role="group" aria-label="Réponse à la question 5">
+    <button type="button" class="ia-pill" data-v="oui" aria-pressed="false">Oui</button>
+    <button type="button" class="ia-pill" data-v="non" aria-pressed="false">Non</button>
+  </div></li></ol><div class="diag-res" aria-live="polite"><p class="diag-wait">Répondez aux questions : votre point de départ s'affiche ici.</p></div></div>
+<p>Cinq oui ? Allez directement à votre module métier.</p>
+<p>Dans tous les cas, lisez la <b>partie D</b> avant de confier à ChatGPT la moindre donnée client : sur les offres Free, Plus et Pro, vos conversations servent par défaut à entraîner les modèles. Et refaites ce diagnostic après votre première semaine.</p>
+</section><section class="block partmark" id="tronc-commun"><p class="part-k">Partie 2 · Tronc commun</p>
+</section><section class="block" id="a"><h2>A · Démarrer</h2>
+<div class="fiches">
+<article class="fiche" id="a1"><div class="fiche-h"><span class="ia-tag">A1</span><a class="chip" href="#r1">Réglage R1</a></div><h4>Installez l'application</h4>
+<p>Le site <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> suffit pour discuter. L'application pour ordinateur (Mac, Windows) donne en plus accès à <b>Work</b>, l'assistant qui mène des tâches longues et peut travailler sur un dossier de votre ordinateur.</p>
+<p class="todo"><b>À faire</b> Installez l'application et épinglez-la à côté de votre messagerie. Ajoutez l'application mobile pour dicter vos notes sur le terrain.</p>
+</article>
+<article class="fiche" id="a2"><div class="fiche-h"><span class="ia-tag">A2</span><a class="chip" href="#r2">Réglage R2</a></div><h4>Le modèle et le niveau de réflexion</h4>
+<p>ChatGPT propose plusieurs « modèles », comme plusieurs moteurs, et un niveau de réflexion réglable : plus il réfléchit, meilleure est la réponse sur un sujet difficile, mais plus elle est lente. Les options dépendent de votre offre.</p>
+<p class="todo"><b>À faire</b> Gardez le modèle proposé par défaut et un niveau de réflexion rapide pour le quotidien (mails, résumés). Montez le niveau pour un calcul, un arbitrage ou un document important. Sur les offres Free et Go, un simple bouton « Think » remplace les niveaux.</p>
+</article>
+<article class="fiche" id="a3"><div class="fiche-h"><span class="ia-tag">A3</span></div><h4>Une conversation = un sujet</h4>
+<p>Mélanger le devis de Mme Payet et la facture du fournisseur dans le même fil donne des réponses confuses.</p>
+<p class="todo"><b>À faire</b> Nouveau sujet, nouvelle conversation. Renommez-la pour la retrouver (« Devis Payet – cuisine »).</p>
+</article>
+<article class="fiche" id="a4"><div class="fiche-h"><span class="ia-tag">A4</span></div><h4>Il peut se tromper</h4>
+<p>Chiffres, dates, noms, articles de loi : ChatGPT les écrit avec le même aplomb, qu'ils soient justes ou faux.</p>
+<p class="todo"><b>À faire</b> Avant d'envoyer un document, vérifiez chaque montant, chaque date et chaque nom propre.</p>
+</article>
+</div>
+<div class="prompt"><p class="prompt-k">À copier-coller</p><pre class="ia-code" id="p1">Je suis [votre métier], je travaille [seul / avec X personnes] pour [type de clients].
+Mes tâches les plus répétitives sont : [3 tâches].
+Explique-moi simplement comment tu peux m&#x27;aider sur chacune,
+ce que je dois te donner, et ce que je dois vérifier ensuite.</pre><button type="button" class="ia-copy" data-copy="p1"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier</button></div>
+</section><section class="block" id="b"><h2>B · Bien demander</h2>
+<p>Une demande vague donne une réponse vague. Cinq réflexes suffisent.</p>
+<div class="fiches">
+<article class="fiche" id="b1"><div class="fiche-h"><span class="ia-tag">B1</span></div><h4>Le but, la situation, le destinataire</h4>
+<p>ChatGPT ne sait pas que le mail part à un client mécontent, ni que vous êtes électricien.</p>
+<p class="todo"><b>À faire</b> Commencez par trois lignes : « Je veux… / La situation… / C'est pour… »</p>
+</article>
+<article class="fiche" id="b2"><div class="fiche-h"><span class="ia-tag">B2</span></div><h4>Laissez-le vous poser des questions</h4>
+<p>Quand vous ne savez pas trop comment formuler, inversez les rôles.</p>
+<p class="todo"><b>À faire</b> Ajoutez « Pose-moi d'abord les questions dont tu as besoin, une par une. »</p>
+</article>
+<article class="fiche" id="b3"><div class="fiche-h"><span class="ia-tag">B3</span></div><h4>Décrivez le résultat attendu, et demandez plusieurs versions</h4>
+<p>Un mail de 5 lignes ? Un tableau ? S'il ne le sait pas, il choisit à votre place.</p>
+<p class="todo"><b>À faire</b> Précisez « Format : … Longueur : … Ton : … », puis « Propose 3 versions différentes. »</p>
+</article>
+<article class="fiche" id="b4"><div class="fiche-h"><span class="ia-tag">B4</span></div><h4>Montrez un exemple</h4>
+<p>Un mail que vous avez écrit et qui a bien marché vaut dix consignes de style.</p>
+<p class="todo"><b>À faire</b> Gardez un fichier « mes bons exemples » et collez-en un quand vous demandez un texte du même genre.</p>
+</article>
+<article class="fiche" id="b5"><div class="fiche-h"><span class="ia-tag">B5</span><a class="chip" href="#r12">Réglage R12</a></div><h4>Corrigez la demande, pas la réponse</h4>
+<p>Si la réponse tombe à côté, empiler les « non, plutôt… » embrouille la conversation.</p>
+<p class="todo"><b>À faire</b> Modifiez votre message d'origine, précisez-le et relancez. ChatGPT garde les deux versions, vous pouvez comparer.</p>
+</article>
+</div>
+<div class="prompt"><p class="prompt-k">À copier-coller</p><pre class="ia-code" id="p2">Je veux : [le résultat]
+La situation : [le contexte en 2-3 phrases]
+C&#x27;est pour : [destinataire]
+Exemple de ce que j&#x27;aime : [collez un exemple]
+Format : [mail / liste / tableau] · Longueur : [...] · Ton : [...]
+Pose-moi d&#x27;abord les questions qui te manquent, puis propose 3 versions.</pre><button type="button" class="ia-copy" data-copy="p2"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier</button></div>
+</section><section class="block" id="c"><h2>C · Les 4 étages</h2>
+<p>Imaginez un assistant que vous venez d'embaucher.</p>
+<div class="ia-table-wrap"><table><thead><tr><th>Étage</th><th>Pour un assistant humain</th><th>Dans ChatGPT</th></tr></thead><tbody><tr><td>1</td><td>Vous lui présentez l'entreprise</td><td><b>Projets</b></td></tr><tr><td>2</td><td>Il apprend vos façons de faire</td><td><b>Instructions personnalisées et skills</b></td></tr><tr><td>3</td><td>Vous lui donnez accès à vos outils</td><td><b>Applications connectées</b></td></tr><tr><td>4</td><td>Il fait certaines tâches sans qu'on lui demande</td><td><b>Tâches planifiées</b></td></tr></tbody></table></div>
+<p>On monte dans l'ordre : un assistant à qui l'on confie les clés le premier jour, sans lui avoir présenté la maison, fait des bêtises.</p>
+<h3 class="sub" id="etage-1"><span class="stair">1</span>Étage 1 · Les projets : il connaît votre entreprise</h3>
+<div class="fiches">
+<article class="fiche" id="c1"><div class="fiche-h"><span class="ia-tag">C1</span><a class="chip" href="#r3">Réglage R3</a></div><h4>Un projet par grand sujet</h4>
+<p>Un projet regroupe des conversations, des fichiers et des consignes. Vous ne réexpliquez plus votre entreprise à chaque fois. Les projets sont disponibles sur toutes les offres ; le nombre de fichiers par projet dépend de la vôtre.</p>
+<p class="todo"><b>À faire</b> Créez votre premier projet sur la tâche qui vous prend le plus de temps (« Devis et chantiers », « Communication clients »).</p>
+</article>
+<article class="fiche" id="c2"><div class="fiche-h"><span class="ia-tag">C2</span></div><h4>Le bon contenu</h4>
+<p>Mettez-y l'essentiel, à jour : présentation, tarifs, conditions générales, modèles, plus 2 ou 3 réalisations réelles anonymisées. Ajoutez une dizaine de lignes de consignes : elles priment sur vos instructions générales.</p>
+<p class="todo"><b>À faire</b> 3 à 5 documents, 2 exemples, 10 lignes de consignes. Pas plus pour commencer.</p>
+</article>
+<article class="fiche" id="c3"><div class="fiche-h"><span class="ia-tag">C3</span></div><h4>L'entretien et le cloisonnement</h4>
+<p>Un ancien tarif oublié dans le projet produit un devis faux. Et par défaut, ChatGPT peut se souvenir d'éléments d'un projet ailleurs : pour un client confidentiel, choisissez la mémoire limitée au projet.</p>
+<p class="todo"><b>À faire</b> Un projet par client important, en mémoire « propre au projet » ; chaque début de mois, remplacez les documents périmés.</p>
+</article>
+</div>
+<div class="prompt"><p class="prompt-k">À copier-coller</p><pre class="ia-code" id="p3">Aide-moi à écrire les consignes d&#x27;un projet ChatGPT pour [activité].
+Pose-moi 8 questions sur mon métier, mes clients, mon ton et ce que je refuse.
+Puis rédige des consignes de 10 lignes maximum, prêtes à coller.</pre><button type="button" class="ia-copy" data-copy="p3"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier</button></div>
+<h3 class="sub" id="etage-2"><span class="stair">2</span>Étage 2 · Vos méthodes : il travaille comme vous</h3>
+<div class="fiches">
+<article class="fiche" id="c4"><div class="fiche-h"><span class="ia-tag">C4</span><a class="chip" href="#r4">Réglage R4</a></div><h4>Les instructions personnalisées</h4>
+<p>Ce sont des consignes permanentes, valables dans toutes vos conversations : qui vous êtes, comment vous écrivez, ce que vous ne voulez jamais.</p>
+<p class="todo"><b>À faire</b> Remplissez-les en 10 lignes. Elles sont limitées à 1 500 caractères sur Free et Go (5 000 au-delà) : allez à l'essentiel.</p>
+</article>
+<article class="fiche" id="c5"><div class="fiche-h"><span class="ia-tag">C5</span><a class="chip" href="#r5">Réglage R5</a></div><h4>Les skills : une méthode apprise une fois</h4>
+<p>Une skill est une méthode que ChatGPT réapplique seul (« comment je chiffre un devis »). Elles remplacent les anciens GPT personnalisés et s'installent sous forme de <b>plugins</b>. Leur création est confirmée sur les offres professionnelles (Business, Enterprise) ; sur les offres individuelles, vérifiez dans votre application.</p>
+<p class="todo"><b>À faire</b> Si vous avez expliqué deux fois la même méthode, faites la tâche une fois avec ChatGPT puis demandez « Construis une skill à partir de ce qu'on vient de faire ». Sinon, enregistrez la méthode dans les consignes d'un projet (<a class="ref" href="#c2">C2</a>).</p>
+</article>
+<article class="fiche" id="c6"><div class="fiche-h"><span class="ia-tag">C6</span></div><h4>Testez, puis corrigez à chaque erreur</h4>
+<p>Une méthode qui marche sur l'exemple de départ peut rater sur un vrai dossier.</p>
+<p class="todo"><b>À faire</b> Dans une nouvelle conversation, donnez-lui un vrai cas sans rappeler la méthode. Quand le résultat ne va pas, corrigez la skill (ou la consigne) plutôt que le résultat.</p>
+</article>
+</div>
+<div class="prompt"><p class="prompt-k">À copier-coller</p><pre class="ia-code" id="p4">Je veux que tu apprennes ma façon de faire [tâche].
+Voici mes étapes : [étapes]. Mes pièges à éviter : [...].
+Voici un exemple réussi : [collez-le].
+Construis la skill (ou, si tu ne peux pas, des consignes de projet),
+puis propose 2 cas de test pour vérifier qu&#x27;elle fonctionne.</pre><button type="button" class="ia-copy" data-copy="p4"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier</button></div>
+<h3 class="sub" id="etage-3"><span class="stair">3</span>Étage 3 · Les applications connectées : il accède à vos outils</h3>
+<div class="fiches">
+<article class="fiche" id="c7"><div class="fiche-h"><span class="ia-tag">C7</span><a class="chip" href="#r6">Réglage R6</a></div><h4>Un seul outil pour commencer</h4>
+<p>Une application connectée autorise ChatGPT à consulter un de vos outils (messagerie, agenda, stockage en ligne…). C'est une clé : utile, mais à distribuer avec mesure.</p>
+<p class="todo"><b>À faire</b> Branchez l'outil où vous perdez le plus de temps, et lui seul pendant une semaine. Testez : « Quels mails non lus attendent une réponse de ma part ? »</p>
+</article>
+<article class="fiche" id="c8"><div class="fiche-h"><span class="ia-tag">C8</span></div><h4>Choisissez « toujours demander »</h4>
+<p>Pour chaque application, vous réglez ce que ChatGPT a le droit de faire : vous demander la permission à chaque fois, ou faire certaines actions sans confirmation. Sans confirmation, c'est risquer un mail parti au mauvais client.</p>
+<p class="todo"><b>À faire</b> Réglez chaque application sur <b>demander à chaque fois</b>. Faites préparer des brouillons, relisez-les, et envoyez vous-même.</p>
+</article>
+<article class="fiche" id="c9"><div class="fiche-h"><span class="ia-tag">C9</span></div><h4>Le bon accès, au bon moment</h4>
+<p>Pour une analyse ponctuelle, inutile d'ouvrir un accès permanent : un fichier exporté suffit. Et une application oubliée reste un accès ouvert.</p>
+<p class="todo"><b>À faire</b> Pour vos ventes du trimestre, glissez simplement l'export Excel. Tous les trois mois, déconnectez les applications inutilisées.</p>
+</article>
+</div>
+<div class="prompt"><p class="prompt-k">À copier-coller</p><pre class="ia-code" id="p5">Tu as maintenant accès à [outil]. Dis-moi ce que tu peux y lire et y faire.
+Propose 5 tâches de ma semaine que tu peux préparer avec cet accès,
+et ce que je dois vérifier avant de valider chacune.</pre><button type="button" class="ia-copy" data-copy="p5"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier</button></div>
+<h3 class="sub" id="etage-4"><span class="stair">4</span>Étage 4 · Les tâches planifiées : il travaille sans vous</h3>
+<div class="fiches">
+<article class="fiche" id="c10"><div class="fiche-h"><span class="ia-tag">C10</span><a class="chip" href="#r7">Réglage R7</a></div><h4>Commencez par le point du matin</h4>
+<p>Une tâche planifiée est un travail que ChatGPT lance tout seul, à heure fixe, et dont il vous envoie le résultat par notification ou par mail. Le nombre de tâches actives dépend de votre offre.</p>
+<p class="todo"><b>À faire</b> Faites ce point à la main pendant 3 jours pour régler le contenu, puis demandez « Programme ce point tous les jours à 7 h ». Sur l'offre gratuite, l'heure est approximative (matin, après-midi ou soir).</p>
+</article>
+<article class="fiche" id="c11"><div class="fiche-h"><span class="ia-tag">C11</span></div><h4>Le bon rythme</h4>
+<p>Une tâche trop fréquente produit du bruit que vous finissez par ne plus lire. Et le nombre de tâches est limité : gardez-les pour ce qui compte.</p>
+<p class="todo"><b>À faire</b> Quotidien pour l'agenda, hebdomadaire pour les chiffres et la veille, mensuel pour le ménage.</p>
+</article>
+<article class="fiche" id="c12"><div class="fiche-h"><span class="ia-tag">C12</span></div><h4>Relisez, puis arrêtez ce qui ne sert plus</h4>
+<p>Une tâche peut dériver sans bruit : source disparue, erreur répétée.</p>
+<p class="todo"><b>À faire</b> Lisez chaque résultat pendant deux semaines, puis un coup d'œil par semaine. Chaque mois, mettez en pause celles que vous ne lisez plus.</p>
+</article>
+</div>
+<div class="prompt"><p class="prompt-k">À copier-coller</p><pre class="ia-code" id="p6">Programme une tâche : chaque [jour / heure], [ce que tu dois faire],
+à partir de [agenda / messagerie / sources].
+Présente le résultat en [5 lignes / liste d&#x27;actions] et envoie-le-moi par notification.
+Fais-la une première fois maintenant pour que je valide le format.</pre><button type="button" class="ia-copy" data-copy="p6"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier</button></div>
+</section><section class="block" id="d"><h2>D · Sécurité : protéger vos clients et vous-même</h2>
+<p>Ce que vous tapez dans ChatGPT quitte votre ordinateur. Vos obligations envers vos clients (RGPD, secret professionnel) restent les mêmes.</p>
+<div class="ia-callout is-rule"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span><b>Publicité, applications, suppression.</b> Sur Free et Go, ChatGPT affiche de la publicité ; selon OpenAI, les annonceurs ne reçoivent pas vos conversations. Une application connectée, ou Work sur un dossier de votre ordinateur, donne un accès réel à vos données : n'ouvrez que le nécessaire. Supprimer une conversation l'efface des serveurs d'OpenAI sous 30 jours, mais pas les fichiers joints si vous ne cochez pas l'option prévue, ni ce que ChatGPT a mémorisé.</span></div>
+<div class="fiches">
+<article class="fiche" id="d1"><div class="fiche-h"><span class="ia-tag">D1</span><a class="chip" href="#r8">Réglage R8</a></div><h4>L'entraînement est activé par défaut</h4>
+<p>Sur les offres individuelles (Free, Plus, Pro), vos conversations servent par défaut à améliorer les modèles d'OpenAI. Sur les offres professionnelles (Business, Enterprise), elles ne servent pas à l'entraînement.</p>
+<p class="todo"><b>À faire</b> Désactivez l'option d'amélioration des modèles <b>dès le premier jour</b> (sur Go, OpenAI ne précise pas le réglage par défaut : vérifiez-le). Pour un usage régulier avec des données clients, envisagez une offre Business, sans oublier qu'elle ne règle pas à elle seule vos obligations RGPD.</p>
+</article>
+<article class="fiche" id="d2"><div class="fiche-h"><span class="ia-tag">D2</span></div><h4>Pas de pouce sur une conversation client</h4>
+<p>Sur les offres personnelles (Free, Go, Plus, Pro), un 👍 ou un 👎 autorise OpenAI à utiliser toute la conversation pour entraîner ses modèles, même si vous avez désactivé l'option.</p>
+<p class="todo"><b>À faire</b> Ne notez jamais une conversation qui contient des informations sur un client.</p>
+</article>
+<article class="fiche" id="d3"><div class="fiche-h"><span class="ia-tag">D3</span><a class="chip" href="#r9">Réglage R9</a></div><h4>La discussion temporaire</h4>
+<p>Une discussion temporaire n'apparaît pas dans votre historique, ne crée pas de nouveaux souvenirs et ne sert pas à l'entraînement. Elle est tout de même conservée jusqu'à 30 jours par OpenAI, pour la sécurité.</p>
+<p class="todo"><b>À faire</b> Pour un sujet sensible ponctuel, choisissez la version <b>non personnalisée</b> avant le premier message (sinon elle utilise vos souvenirs et instructions), et ne l'enregistrez pas : enregistrée, elle redevient une conversation normale. Ce n'est pas une protection absolue.</p>
+</article>
+<article class="fiche" id="d4"><div class="fiche-h"><span class="ia-tag">D4</span></div><h4>Jamais de codes, et anonymisez par réflexe</h4>
+<p>Mots de passe, codes d'accès, numéros de carte, IBAN, numéros de sécurité sociale, pièces d'identité : jamais.</p>
+<p class="todo"><b>À faire</b> Avant de coller un document, remplacez les noms par des initiales et ces données par [XXX].</p>
+</article>
+<article class="fiche" id="d5"><div class="fiche-h"><span class="ia-tag">D5</span><a class="chip" href="#r10">Réglage R10</a></div><h4>Relisez ce qu'il retient de vous</h4>
+<p>ChatGPT retient des informations d'une conversation à l'autre. Attention : supprimer une conversation ne supprime pas forcément ce qu'il en a mémorisé.</p>
+<p class="todo"><b>À faire</b> Une fois par mois, relisez sa mémoire et supprimez ce qui est sensible ou faux.</p>
+</article>
+</div>
+<div class="prompt"><p class="prompt-k">À copier-coller</p><pre class="ia-code" id="p7">Avant que je te transmette ce document, liste les informations sensibles
+qu&#x27;il pourrait contenir (noms, coordonnées, données bancaires, santé...)
+et propose une version anonymisée de chaque passage concerné.</pre><button type="button" class="ia-copy" data-copy="p7"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier</button></div>
+</section><section class="block part" id="modules-metiers"><p class="part-k">Partie 3</p><h2>Modules métiers</h2>
+<p>Chaque module reprend le tronc commun sur des cas concrets. Les renvois entre parenthèses indiquent la fiche qui explique la technique.</p>
+<div class="mod-tabs" role="tablist" aria-label="Choisir un métier"><button type="button" class="ia-pill" role="tab" aria-controls="module-1" aria-selected="false" data-tab="module-1">Artisan et bâtiment</button><button type="button" class="ia-pill" role="tab" aria-controls="module-2" aria-selected="false" data-tab="module-2">Hébergement et tourisme</button><button type="button" class="ia-pill" role="tab" aria-controls="module-3" aria-selected="false" data-tab="module-3">Profession libérale et conseil</button></div>
+<div class="mod-panels">
+<div class="mod-panel" id="module-1" role="tabpanel"><h3 class="mod-title">Module 1 · Artisan et bâtiment</h3>
+<p class="persona">Johan est électricien à son compte. Il passe ses soirées sur les devis et ses week-ends sur les factures.</p>
+<div class="fiches">
+<article class="fiche" id="m1-1"><div class="fiche-h"><span class="ia-tag">M1.1</span><a class="chip" href="#c2">Voir C2</a></div><h4>Le devis à partir des notes de visite</h4>
+<p class="todo"><b>À faire</b> Dictez vos notes de visite sur l'application mobile, puis dans votre projet « Devis » : « Établis le devis au format de mon modèle, poste par poste. » Vérifiez les quantités, les taux de TVA et les mentions obligatoires : c'est vous qui signez.</p>
+</article>
+<article class="fiche" id="m1-2"><div class="fiche-h"><span class="ia-tag">M1.2</span></div><h4>La relance de devis</h4>
+<p class="todo"><b>À faire</b> « Rédige une relance courte et aimable pour ce devis envoyé le [date], sans insister sur le prix. » Si vous relancez chaque semaine, programmez une tâche qui vous liste les devis à relancer <i>(<a class="ref" href="#c10">C10</a>)</i>.</p>
+</article>
+<article class="fiche" id="m1-3"><div class="fiche-h"><span class="ia-tag">M1.3</span></div><h4>Le message délicat</h4>
+<p>Retard de livraison, supplément imprévu, client mécontent : on écrit souvent trop vite.</p>
+<p class="todo"><b>À faire</b> Écrivez votre version brute, puis : « Reformule : ferme sur le fond, calme sur la forme, avec une solution proposée. »</p>
+</article>
+<article class="fiche" id="m1-4"><div class="fiche-h"><span class="ia-tag">M1.4</span><a class="chip" href="#r13">Réglage R13</a></div><h4>Les factures fournisseurs en tableau</h4>
+<p class="todo"><b>À faire</b> Envoyez les factures du mois : « Fais un tableau date, fournisseur, HT, TVA, TTC, téléchargeable en Excel. » Recontrôlez le total avec vos relevés.</p>
+</article>
+<article class="fiche" id="m1-5"><div class="fiche-h"><span class="ia-tag">M1.5</span></div><h4>Retrouver une garantie ou une notice</h4>
+<p class="todo"><b>À faire</b> Rangez vos notices dans un projet, puis : « Trouve la garantie du [matériel] posé chez [client] : document, page, extrait. »</p>
+</article>
+<article class="fiche" id="m1-6"><div class="fiche-h"><span class="ia-tag">M1.6</span></div><h4>La demande d'avis après chantier</h4>
+<p class="todo"><b>À faire</b> Un message court : remerciement, rappel du travail réalisé, lien pour laisser un avis. Envoyez-le dans les deux jours qui suivent la fin du chantier.</p>
+</article>
+</div>
+<div class="ia-callout is-warn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 6.5 7 9 4-2.5 7-5 7-9V6z"/><path d="M12 9v4M12 16h.01"/></svg><span><b>Les pièges du métier :</b> un devis non relu (quantités, TVA) ; des photos de chantier montrant l'adresse ou le visage du client ; une messagerie connectée réglée pour agir sans demander.</span></div>
+<div class="prompt"><p class="prompt-k">À copier-coller</p><pre class="ia-code" id="p8">Voici mes notes de visite chez [client, sans nom] : [notes].
+1. Établis le devis selon ma grille, poste par poste.
+2. Liste ce que je dois vérifier avant de l&#x27;envoyer.
+3. Rédige la relance à envoyer dans 7 jours sans réponse.</pre><button type="button" class="ia-copy" data-copy="p8"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier</button></div>
+</div>
+<div class="mod-panel" id="module-2" role="tabpanel"><h3 class="mod-title">Module 2 · Hébergement et tourisme</h3>
+<p class="persona">Nadia gère un gîte de quatre chambres. Ses journées : réservations, messages en trois langues, avis à traiter.</p>
+<div class="fiches">
+<article class="fiche" id="m2-1"><div class="fiche-h"><span class="ia-tag">M2.1</span></div><h4>Répondre aux avis</h4>
+<p class="todo"><b>À faire</b> « Rédige une réponse à cet avis : remercie, réponds au point soulevé, invite à revenir. 4 lignes. » Pour un avis négatif, ajoutez : « Reconnais le problème sans te justifier. »</p>
+</article>
+<article class="fiche" id="m2-2"><div class="fiche-h"><span class="ia-tag">M2.2</span></div><h4>Les messages en plusieurs langues</h4>
+<p class="todo"><b>À faire</b> « Traduis ma réponse en anglais et en allemand, ton chaleureux. » Faites relire la première fois par quelqu'un qui parle la langue, puis gardez les bonnes versions comme exemples <i>(<a class="ref" href="#b4">B4</a>)</i>.</p>
+</article>
+<article class="fiche" id="m2-3"><div class="fiche-h"><span class="ia-tag">M2.3</span></div><h4>Le livret d'accueil</h4>
+<p class="todo"><b>À faire</b> Dictez en vrac les infos pratiques (accès, wifi, horaires, adresses utiles), puis : « Organise-les en livret d'accueil clair, en français et en anglais. » Ne mettez pas les codes d'accès dans la conversation : ajoutez-les vous-même ensuite <i>(<a class="ref" href="#d4">D4</a>)</i>.</p>
+</article>
+<article class="fiche" id="m2-4"><div class="fiche-h"><span class="ia-tag">M2.4</span></div><h4>L'annonce de location</h4>
+<p class="todo"><b>À faire</b> « Réécris mon annonce : plus concrète, avec ce qui nous distingue ([liste]). Pas d'exagération. »</p>
+</article>
+<article class="fiche" id="m2-5"><div class="fiche-h"><span class="ia-tag">M2.5</span><a class="chip" href="#c10">Voir C10</a></div><h4>Le point du matin</h4>
+<p class="todo"><b>À faire</b> Avec l'agenda connecté : arrivées et départs du jour, messages en attente, avis à traiter. C'est la tâche planifiée idéale pour un hébergeur.</p>
+</article>
+<article class="fiche" id="m2-6"><div class="fiche-h"><span class="ia-tag">M2.6</span><a class="chip" href="#r11">Réglage R11</a></div><h4>Les idées de sorties pour vos clients</h4>
+<p class="todo"><b>À faire</b> Demandez « Quels événements ont lieu près de [commune] cette semaine ? Avec les liens. » Pour un vrai dossier (saison touristique, concurrence locale), utilisez la recherche approfondie. Vérifiez chaque date avant de la transmettre <i>(<a class="ref" href="#a4">A4</a>)</i>.</p>
+</article>
+</div>
+<div class="ia-callout is-warn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 6.5 7 9 4-2.5 7-5 7-9V6z"/><path d="M12 9v4M12 16h.01"/></svg><span><b>Les pièges du métier :</b> coller une pièce d'identité ou une fiche de réservation complète ; publier une réponse à un avis sans la relire ; inventer ou faire rédiger de faux avis, ce qui est interdit.</span></div>
+<div class="prompt"><p class="prompt-k">À copier-coller</p><pre class="ia-code" id="p9">Voici les messages clients reçus aujourd&#x27;hui : [messages, sans noms].
+Classe-les par urgence, propose une réponse pour chacun dans la langue du client,
+et signale ceux qui demandent une décision de ma part.</pre><button type="button" class="ia-copy" data-copy="p9"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier</button></div>
+</div>
+<div class="mod-panel" id="module-3" role="tabpanel"><h3 class="mod-title">Module 3 · Profession libérale et conseil</h3>
+<p class="persona">Claire est consultante RH indépendante. Elle jongle entre propositions, rendez-vous et veille réglementaire.</p>
+<div class="fiches">
+<article class="fiche" id="m3-1"><div class="fiche-h"><span class="ia-tag">M3.1</span><a class="chip" href="#c2">Voir C2</a></div><h4>La proposition commerciale à partir des notes</h4>
+<p class="todo"><b>À faire</b> Collez vos notes de premier rendez-vous : « Rédige une proposition : contexte, objectifs, démarche, calendrier, budget selon ma grille. »</p>
+</article>
+<article class="fiche" id="m3-2"><div class="fiche-h"><span class="ia-tag">M3.2</span></div><h4>Le compte rendu dans l'heure</h4>
+<p class="todo"><b>À faire</b> « À partir de ces notes : décisions, actions (qui, quoi, quand), questions en suspens. » Un compte rendu envoyé le jour même fixe les engagements de chacun.</p>
+</article>
+<article class="fiche" id="m3-3"><div class="fiche-h"><span class="ia-tag">M3.3</span></div><h4>Préparer un rendez-vous</h4>
+<p class="todo"><b>À faire</b> « Je rencontre [type de client] pour [sujet]. Prépare 5 questions et les 3 objections probables, avec mes réponses. »</p>
+</article>
+<article class="fiche" id="m3-4"><div class="fiche-h"><span class="ia-tag">M3.4</span><a class="chip" href="#r11">Réglage R11</a> <a class="chip" href="#c10">Voir C10</a></div><h4>La veille réglementaire</h4>
+<p class="todo"><b>À faire</b> Pour un sujet de fond, lancez une recherche approfondie en limitant les sources aux sites officiels (Légifrance, URSSAF, service-public), et désactivez l'option qui élargit la recherche au reste du web. Pour le suivi, programmez une tâche hebdomadaire. Ouvrez chaque source avant de la citer à un client.</p>
+</article>
+<article class="fiche" id="m3-5"><div class="fiche-h"><span class="ia-tag">M3.5</span></div><h4>Comprendre un contrat</h4>
+<p class="todo"><b>À faire</b> « Résume ce contrat : engagements, durée, résiliation, pénalités, clauses inhabituelles. » ChatGPT aide à repérer, il ne remplace pas un avocat : pour un enjeu réel, faites valider.</p>
+</article>
+<article class="fiche" id="m3-6"><div class="fiche-h"><span class="ia-tag">M3.6</span><a class="chip" href="#c3">Voir C3</a></div><h4>Un client, un projet</h4>
+<p class="todo"><b>À faire</b> Chaque client suivi a son projet, en mémoire propre au projet, avec ses documents anonymisés. Rien d'un client ne doit apparaître dans le travail d'un autre.</p>
+</article>
+</div>
+<div class="ia-callout is-warn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 6.5 7 9 4-2.5 7-5 7-9V6z"/><path d="M12 9v4M12 16h.01"/></svg><span><b>Les pièges du métier :</b> le secret professionnel (anonymisez, désactivez l'entraînement, envisagez une offre Business, voir D1) ; une référence juridique citée sans vérification à la source ; un même projet pour plusieurs clients.</span></div>
+<div class="prompt"><p class="prompt-k">À copier-coller</p><pre class="ia-code" id="p10">Voici mes notes du rendez-vous avec [client anonymisé] : [notes].
+1. Fais le compte rendu (décisions, actions qui/quoi/quand, questions en suspens).
+2. Rédige la proposition selon ma grille : [tarifs].
+3. Liste les points à vérifier avant envoi.</pre><button type="button" class="ia-copy" data-copy="p10"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier</button></div>
+</div>
+</div>
+</section><section class="block part" id="votre-premiere-semaine"><h2>Votre première semaine</h2>
+<p>Un étage par jour, 30 à 45 minutes.</p>
+<div class="ia-table-wrap"><table><thead><tr><th>Jour</th><th>Objectif</th><th>Fiches</th></tr></thead><tbody><tr><td><b>Lundi</b></td><td>Installer, désactiver l'entraînement, régler le modèle</td><td>A1 · D1 · A2</td></tr><tr><td><b>Mardi</b></td><td>Créer votre premier projet : 10 lignes de consignes, 3 documents, 2 exemples</td><td>C1 · C2</td></tr><tr><td><b>Mercredi</b></td><td>Remplir vos instructions personnalisées et fixer une méthode (skill ou consignes)</td><td>C4 · C5</td></tr><tr><td><b>Jeudi</b></td><td>Connecter un seul outil, en « demander à chaque fois »</td><td>C7 · C8</td></tr><tr><td><b>Vendredi</b></td><td>Programmer votre point du matin</td><td>C10</td></tr><tr><td><b>Samedi</b></td><td>Refaire le diagnostic ; noter le temps gagné et 3 déceptions = vos chantiers de la semaine 2</td><td>Diagnostic</td></tr></tbody></table></div>
+</section><section class="block part" id="pour-aller-plus-loin"><h2>Pour aller plus loin</h2>
+<ul>
+<li><b>Café IA</b> : des rencontres gratuites et ouvertes à tous pour comprendre l'IA et en débattre. Ressources libres et carte des événements sur <a href="https://cafeia.org" target="_blank" rel="noopener">cafeia.org</a>. À La Réunion, l'association Intelligence Artificielle Réunion en organise (<a href="https://intelligence-artificielle.re" target="_blank" rel="noopener">intelligence-artificielle.re</a>).</li>
+<li><b>Osez l'IA (Bpifrance)</b> : des cas d'usage d'entreprises françaises classés par secteur, avec témoignages (<a href="https://conseil.bpifrance.fr/accelerez-ia" target="_blank" rel="noopener">conseil.bpifrance.fr/accelerez-ia</a>).</li>
+<li><b>CNIL</b> : les règles du RGPD pour les données de vos clients, sur <a href="https://cnil.fr" target="_blank" rel="noopener">cnil.fr</a>.</li>
+<li><b>Centre d'aide officiel</b> : <a href="https://help.openai.com" target="_blank" rel="noopener">help.openai.com</a>, pour l'état à jour de chaque fonction.</li>
+</ul>
+</section><section class="block part" id="annexe-r-ou-trouver-chaque-reglage"><h2>Annexe R · Où trouver chaque réglage</h2>
+<p><b>État au 11 décembre 2026</b>, établi à partir du centre d'aide officiel d'OpenAI. Les libellés sont ceux de l'interface en anglais ; ils peuvent différer dans la version française et changent souvent. En cas d'écart, fiez-vous à votre application.</p>
+<div class="ia-table-wrap"><table><thead><tr><th>Code</th><th>Réglage</th><th>Où le trouver</th><th>Offre</th></tr></thead><tbody><tr id="r1"><td><b>R1</b></td><td>Applications</td><td>Ordinateur (Mac, Windows) : <a href="https://chatgpt.com/features/desktop." target="_blank" rel="noopener">chatgpt.com/features/desktop.</a> Mobile : App Store, Google Play</td><td>Toutes</td></tr><tr id="r2"><td><b>R2</b></td><td>Modèle et niveau de réflexion</td><td>Sélecteur de modèle en haut ; niveau de réflexion via l'étiquette dans la zone de saisie (Instant, Medium, High…). Offres gratuites : bouton « Think »</td><td>Niveaux selon l'offre</td></tr><tr id="r3"><td><b>R3</b></td><td>Projets</td><td>Barre latérale <b>Projects</b> → <b>+</b> → <b>Create project</b>. Consignes : <b>•••</b> → <b>Project settings</b> → <b>Instructions</b>. Mémoire : <b>Project settings</b> → <b>Memory</b> → <b>Project-only memory</b></td><td>Toutes (fichiers par projet : 5 en Free, 25 en Go/Plus, 40 au-delà)</td></tr><tr id="r4"><td><b>R4</b></td><td>Instructions personnalisées</td><td><b>Settings</b> → <b>Personalization</b> → <b>Custom instructions</b></td><td>Toutes (plus courtes en Free/Go)</td></tr><tr id="r5"><td><b>R5</b></td><td>Skills et plugins</td><td>Barre latérale <b>Plugins</b> (annuaire). Skill : <b>Plugins</b> → <b>Skills</b> → <b>Add</b> → <b>Create with chat</b>, ou le demander dans une conversation. Anciens GPT : <b>My GPTs</b> → <b>Migrate to plugin</b>, GPT par GPT (modèle, actions personnalisées et anciennes conversations non repris)</td><td>Annuaire : toutes ; installation selon l'offre. Skills personnelles : confirmées en Business, Enterprise, Edu</td></tr><tr id="r6"><td><b>R6</b></td><td>Applications connectées</td><td><b>Settings</b> → <b>Plugins</b> ou <b>Apps</b> selon la version → choisir l'application → autorisations (<b>Always ask</b> recommandé)</td><td>Selon l'application et l'offre</td></tr><tr id="r7"><td><b>R7</b></td><td>Tâches planifiées</td><td>Barre latérale <b>Scheduled</b> → <b>New task</b>, ou le demander dans une conversation. Notifications : <b>Settings</b> → <b>Notifications</b></td><td>Tâches actives : 3 en Free et Go (horaires approximatifs ; la page tarifs indique « aucune » pour Free), 5 en Plus, 10 en Business, 15 en Pro</td></tr><tr id="r8"><td><b>R8</b></td><td>Entraînement des modèles</td><td><b>Settings</b> → <b>Data controls</b> → <b>Improve the model for everyone</b></td><td>Activé par défaut en Free, Plus, Pro ; Go : non précisé, à vérifier ; jamais en Business/Enterprise</td></tr><tr id="r9"><td><b>R9</b></td><td>Discussion temporaire</td><td>Option <b>Temporary chat</b> dans une nouvelle conversation ; choisir <b>Unpersonalized</b> avant le premier message</td><td>Toutes</td></tr><tr id="r10"><td><b>R10</b></td><td>Mémoire</td><td><b>Settings</b> → <b>Personalization</b> → <b>Memory</b> → <b>Manage</b></td><td>Toutes (étendue selon l'offre)</td></tr><tr id="r11"><td><b>R11</b></td><td>Recherche approfondie</td><td><b>+</b> → <b>Deep research</b> dans la zone de saisie ; sources limitables via <b>Sites</b> → <b>Manage sites</b> (désactiver l'élargissement au web pour limiter vraiment)</td><td>Toutes, avec un quota affiché dans l'application</td></tr><tr id="r12"><td><b>R12</b></td><td>Modifier un message</td><td>Survoler son message → icône crayon ; versions via <b>See versions</b> (non décrit dans l'aide officielle à jour)</td><td>Toutes</td></tr><tr id="r13"><td><b>R13</b></td><td>Fichiers et Work</td><td>Glisser des fichiers dans la conversation (3 par jour en Free). <b>Work</b> (tâches longues, dossier local dans l'application ordinateur) : bouton <b>Work</b></td><td>Work : web et mobile sur les offres payantes hors Go ; application ordinateur sur toutes les offres (limité en Free)</td></tr><tr id="r14"><td><b>R14</b></td><td>Publicité</td><td>Affichée en Free et Go (France incluse) ; jamais en discussion temporaire. <b>Settings</b> → <b>Ad Controls</b></td><td>Free, Go</td></tr><tr id="r15"><td><b>R15</b></td><td>Offre Business</td><td>Siège Standard : 25 $ par mois (20 $ en annuel), environ 21 € / 17 € sur la page en euros ; taxes à vérifier. Minimum 1 ou 2 sièges selon les pages d'OpenAI. Région de stockage à choisir <b>à la création</b> de l'espace, selon disponibilité (Europe à confirmer) ; le traitement et les journaux de sécurité restent aux États-Unis. Ne remplace pas votre mise en conformité RGPD</td><td>Business</td></tr></tbody></table></div>
+</section>
+
+  <p class="sig">Rédigé par Sébastien Rivière, La Réunion · Apprendre, comprendre, transmettre.<br>Guide indépendant, non affilié à OpenAI. ChatGPT est une marque d'OpenAI. Mise à jour : décembre 2026.</p>
+</main>
+
+<div id="sr-footer"></div>
+
+<script>
+// copier une demande
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]'); if (!b) return;
+  var t = document.getElementById(b.dataset.copy).innerText;
+  navigator.clipboard.writeText(t).then(function () {
+    var o = b.innerHTML; b.textContent = 'Copié'; setTimeout(function () { b.innerHTML = o; }, 1200);
+  });
+});
+
+// diagnostic : le point de départ = la première question à laquelle on répond « non »
+(function () {
+  var qs = Array.prototype.slice.call(document.querySelectorAll('.dq'));
+  var res = document.querySelector('.diag-res');
+  if (!qs.length || !res) return;
+  var names = { 'a': 'A · Démarrer', 'b': 'B · Bien demander', 'etage-1': 'Étage 1 · Les projets',
+    'etage-2': 'Étage 2 · Vos méthodes', 'etage-3': 'Étage 3 · Les applications connectées', 'modules-metiers': 'Votre module métier' };
+  function render() {
+    var target = null, missing = 0;
+    for (var i = 0; i < qs.length; i++) {
+      var v = qs[i].dataset.v;
+      if (!v) { missing++; if (!target) break; continue; }
+      if (v === 'non') { target = qs[i].dataset.target; break; }
+    }
+    if (!target && missing === 0) target = 'modules-metiers';
+    if (!target) {
+      var next = qs.filter(function (q) { return !q.dataset.v; })[0];
+      var n = next ? next.querySelector('.dq-n').textContent : '';
+      res.innerHTML = '<p class="diag-wait">' + (qs.some(function (q) { return q.dataset.v; })
+        ? 'Répondez à la question ' + n + ' pour voir votre point de départ.'
+        : 'Répondez aux questions : votre point de départ s\'affiche ici.') + '</p>';
+      return;
+    }
+    res.innerHTML = '<div class="res"><p class="res-k">Votre point de départ</p>' +
+      '<p class="res-t">' + names[target] + '</p>' +
+      '<a class="ia-btn" href="#' + target + '">Commencer ici</a>' +
+      '<p class="res-d">Et dans tous les cas : lisez la <a href="#d">partie D · Sécurité</a> avant de confier la moindre donnée client.</p></div>';
+  }
+  qs.forEach(function (q) {
+    q.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        q.dataset.v = b.dataset.v;
+        q.querySelectorAll('button').forEach(function (x) {
+          var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        render();
+      });
+    });
+  });
+})();
+
+// onglets métiers (sans JS : tout reste visible)
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.mod-tabs [role="tab"]'));
+  if (!tabs.length) return;
+  function select(id, focus) {
+    tabs.forEach(function (t) {
+      var on = t.dataset.tab === id;
+      t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1; if (on && focus) t.focus();
+      document.getElementById(t.dataset.tab).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t.dataset.tab); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length].dataset.tab, true);
+    });
+  });
+  function fromHash() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    var panel = el && el.closest('.mod-panel');
+    if (panel) { select(panel.id); el.scrollIntoView(); }
+  }
+  select(tabs[0].dataset.tab);
+  window.addEventListener('load', function () { setTimeout(fromHash, 50); });
+  window.addEventListener('hashchange', fromHash);
+})();
+</script>
+<script src="/assets/site.js?v=2026120904" defer></script>
+<script data-goatcounter="https://sebastienriviere.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
