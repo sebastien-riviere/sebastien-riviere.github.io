@@ -1,12 +1,29 @@
 {
-  "maj": "2026-12-11",
-  "total": 74,
+  "maj": "2026-12-12",
+  "total": 75,
   "byTheme": {
-    "data": 40,
+    "data": 41,
     "numerique": 19,
     "ia": 15
   },
   "items": [
+    {
+      "s": "boamp",
+      "src": "BOAMP",
+      "o": "Opérations de maintenance pour le maintien en condition opérationnelle et de développement de notre système de supervision des automatismes composé du logiciel Panorama E²et des bases de données SQL.",
+      "a": "INRAE Centre Clermont Auvergne Rhône Alpes",
+      "dep": "3,15,63",
+      "fam": "Marchés entre 90 k€ et seuils européens",
+      "tm": "Services",
+      "proc": "Procédure Ouverte",
+      "dp": "2026-12-11",
+      "dl": "2027-01-08T12:00:00+00:00",
+      "m": "",
+      "th": "data",
+      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-119974",
+      "k": "inrae centre clermont auvergne rhone alp|operations de maintenance pour le maintien en condition operationnelle et de developpement",
+      "ia": 0
+    },
     {
       "s": "boamp",
       "src": "BOAMP",
