@@ -1,12 +1,46 @@
 {
-  "maj": "2026-12-12",
-  "total": 75,
+  "maj": "2026-12-13",
+  "total": 77,
   "byTheme": {
-    "data": 41,
-    "numerique": 19,
+    "numerique": 20,
+    "data": 42,
     "ia": 15
   },
   "items": [
+    {
+      "s": "boamp",
+      "src": "BOAMP",
+      "o": "Assistance à la maitrise d’ouvrage pour la conception / réalisation et le déploiement des systèmes d’information de transformation numérique de l’ANRU",
+      "a": "ANRU.",
+      "dep": "93",
+      "fam": "Marchés européens",
+      "tm": "Services",
+      "proc": "Procédure Ouverte",
+      "dp": "2026-12-12",
+      "dl": "2027-01-15T16:00:00+00:00",
+      "m": "estime",
+      "th": "numerique",
+      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-119782",
+      "k": "anru|assistance a la maitrise d ouvrage pour la conception realisation et le deploiement des sy",
+      "ia": 0
+    },
+    {
+      "s": "boamp",
+      "src": "BOAMP",
+      "o": "Prestations d’audit pour la certification « hébergement de données de santé » du CHU Amiens-Picardie.",
+      "a": "CHU AMIENS PICARDIE",
+      "dep": "80",
+      "fam": "Marchés européens",
+      "tm": "Services",
+      "proc": "Procédure Ouverte",
+      "dp": "2026-12-12",
+      "dl": "2027-01-18T11:00:00+00:00",
+      "m": "",
+      "th": "data",
+      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-119698",
+      "k": "chu amiens picardie|prestations d audit pour la certification hebergement de donnees de sante du chu amiens pi",
+      "ia": 0
+    },
     {
       "s": "boamp",
       "src": "BOAMP",
