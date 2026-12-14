@@ -544,6 +544,19 @@ const API = window.OZ_API || '';
 const VID = localStorage.getItem('oz-vid') || (() => { const v = crypto.randomUUID(); localStorage.setItem('oz-vid', v); return v; })();
 const apiPost = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
   .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erreur || 'erreur'); return j; });
+// Lieux proposés par les visiteurs et validés dans l'admin : ajoutés à la carte et à l'annuaire.
+if (API) fetch(API + '/api/lieux').then(r => r.json()).then(rows => {
+  if (!Array.isArray(rows) || !rows.length) return;
+  rows.forEach(r => {
+    const id = 'v' + r.id; if (LIEUX.some(l => String(l.id) === id)) return;
+    const l = { id, nom: r.nom, cat: r.categorie, commune: r.commune, statut: r.statut === 'cond' ? 'sous_conditions' : 'accepte',
+      cond: (r.conditions || []).filter(k => COND[k]), note: r.note || '', src: 'visiteur', srcLab: 'Proposé par un visiteur, vérifié par OK Zanimo',
+      srcUrl: '', date: (r.traite_le || '').slice(0, 10), tel: '', site: '', lat: r.lat, lon: r.lon, approx: !!r.approx, alerte: '', v: { up: 0, down: 0, last: null } };
+    l.com = (l.lat != null && comOfXY(...toXY(l.lat, l.lon))) || comOfName(l.commune);
+    LIEUX.push(l);
+  });
+  refresh(); if (st.sel) $('#fiche-in').innerHTML = ficheHtml(byId(st.sel));
+}).catch(() => {});
 if (API) fetch(API + '/api/votes').then(r => r.json()).then(rows => {
   rows.forEach(a => { const l = LIEUX.find(x => String(x.id) === String(a.lieu_id)); if (l) l.v = { up: a.up || 0, down: a.down || 0, last: a.last }; });
   renderList(); if (st.sel) $('#fiche-in').innerHTML = ficheHtml(byId(st.sel));
@@ -811,7 +824,7 @@ function ficheHtml(l) {
   const conds = l.cond.length ? `<div class="conds">${l.cond.map(k => `<span class="cond">${ic('c-' + k)}${COND[k]}</span>`).join('')}</div>` : '';
   const note = l.note ? `<p class="quote">« ${esc(l.note)} »</p>` : '';
   const rules = rulesBlock(l);
-  const when = l.src === 'communaute' ? 'Signalé par la communauté' : `${esc(l.srcLab)}${l.date ? ', relevé le ' + fmtD(l.date) : ''}`;
+  const when = l.src === 'communaute' ? 'Signalé par la communauté' : `${esc(l.srcLab)}${l.date ? (l.src === 'visiteur' ? ', le ' : ', relevé le ') + fmtD(l.date) : ''}`;
   return `<div class="fhead" style="--c:${c.c}"><span class="ic">${ic('i-' + l.cat)}</span><div><p>${esc(c.l)}</p><h2 id="f-t">${esc(l.nom)}</h2><p>${esc(l.com)}${l.approx ? ' · position approximative' : ''}${l.lat == null ? ' · position à préciser' : ''}</p></div><button class="x" type="button" data-close aria-label="Fermer">${ic('i-x')}</button></div>
   <div class="fbody">
     <div class="status${sc ? ' sc' : ''}"><span class="bigic">${ic('i-check')}</span><span>${l.src === 'communaute' ? 'Fréquenté avec des chiens' : sc ? 'Animaux acceptés, sous conditions' : 'Animaux acceptés'}<small>${l.cond.length || l.note ? 'Voir les conditions ci-dessous' : l.src === 'communaute' ? 'Témoignages de propriétaires de chiens' : 'Conditions non précisées : demandez au moment de réserver'}</small></span></div>
