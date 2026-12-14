@@ -700,6 +700,25 @@ dialog.side{border-width:0 0 0 1px}
 #stats .bar i{background:var(--ink2)!important;opacity:.85}
 /* filtres : pas de pastilles « bientôt » dans les panneaux */
 .filters .chip:disabled,#agenda .themes .chip:disabled,.filters .note-s{display:none!important}
+/* ===== Pages distinctes : Agenda (accueil) · Annuaire · Chiffres · Publier ===== */
+body[data-page] #public>section{display:none}
+body[data-page=agenda] #public>.herobg,body[data-page=agenda] #public>#agenda,body[data-page=agenda] #public>#une,body[data-page=agenda] #public>#lettre{display:block}
+body[data-page=annuaire] #public>#annuaire,body[data-page=annuaire] #public>#annuaire+.band{display:block}
+body[data-page=chiffres] #public>#chiffres,body[data-page=publier] #public>#publier{display:block}
+body[data-page=annuaire] #annuaire,body[data-page=chiffres] #chiffres,body[data-page=publier] #publier{border-top:0!important}
+body[data-page=chiffres] #chiffres,body[data-page=publier] #publier{padding-top:clamp(28px,3.5vw,44px)!important}
+.nav .cta[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+/* carte de l'annuaire : à la demande */
+.v3-tog{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.v3-tog:hover{background:var(--soft)}.v3-tog[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.v3-mapbox{display:none;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px 40px;align-items:start;padding:18px 0 24px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.lay.v3-map .v3-mapbox{display:grid}
+.v3-mapbox .map{max-width:640px}
+.v3-mapbox .v3-mnote{font-size:14px;color:var(--ink2);margin:0 0 10px}
+.v3-more{margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.v3-more a{font-weight:600}
+@media (max-width:860px){.v3-mapbox{grid-template-columns:minmax(0,1fr)}#annuaire+.band .rh2>div:first-child{flex-basis:100%}#annuaire+.band .rtools{width:100%;flex-wrap:nowrap}#annuaire+.band .rtools select{flex:1 1 0;min-width:0;max-width:none!important}#annuaire+.band .rtools .v3-tog,#annuaire+.band .rtools .v3-filt{padding:0 12px;flex:none}}
+html[data-theme=dark] #map .pin text:not(.n){fill:var(--ink);stroke:var(--bg)}
 
 </style>
 </head>
@@ -1699,6 +1718,44 @@ document.getElementById('q')?.setAttribute('placeholder', 'Rendez-vous, structur
   btn.addEventListener('click', () => { const o = !lay.classList.contains('v3-open'); lay.classList.toggle('v3-open', o); btn.setAttribute('aria-expanded', o); if (o) aside.querySelector('button,select')?.focus(); });
   const n = () => { const k = ['fam', 'ia', 'commune', 'lab'].filter(x => st[x]).length; badge.textContent = k || ''; };
   new MutationObserver(n).observe(document.getElementById('count'), { childList: true, characterData: true, subtree: true }); n();
+})();
+/* pages distinctes + carte à la demande */
+(() => {
+  const lay = document.querySelector('#annuaire + .band .lay'), tools = lay?.querySelector('.rh2 .rtools');
+  const mapWrap = document.querySelector('#annuaire .dir > div:last-child');
+  if (lay && tools && mapWrap) {
+    const box = document.createElement('div'); box.className = 'v3-mapbox'; box.id = 'v3-mapbox';
+    const note = document.createElement('p'); note.className = 'v3-mnote'; note.textContent = 'Choisissez une commune sur la carte pour filtrer la liste. Ces structures n’ont pas de commune précise :';
+    const left = document.createElement('div'); while (mapWrap.firstChild) left.appendChild(mapWrap.firstChild);
+    const off = left.querySelector('#offmap'); box.append(left); const r = document.createElement('div'); r.append(note); if (off) r.appendChild(off); box.append(r);
+    lay.querySelector('.rh2').after(box);
+    const t = document.createElement('button'); t.type = 'button'; t.className = 'v3-tog'; t.setAttribute('aria-pressed', 'false'); t.setAttribute('aria-controls', box.id);
+    t.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Carte';
+    tools.insertBefore(t, tools.querySelector('.v3-filt'));
+    t.addEventListener('click', () => { const o = !lay.classList.contains('v3-map'); lay.classList.toggle('v3-map', o); t.setAttribute('aria-pressed', o); });
+    const more = document.createElement('p'); more.className = 'v3-more'; more.innerHTML = '<a href="#chiffres">L’écosystème en chiffres</a> : familles, communes, rapport à l’IA, rendez-vous par mois.';
+    lay.querySelector('#more')?.after(more);
+  }
+  const PAGES = { '#annuaire': 'annuaire', '#chiffres': 'chiffres', '#publier': 'publier' };
+  const pageOf = h => { if (h.startsWith('#annuaire')) return 'annuaire'; if (PAGES[h]) return PAGES[h]; if (h.startsWith('#acteur/') || h.startsWith('#evenement/') || h === '#admin') return null; return 'agenda'; };
+  const setPage = (p, first) => {
+    const prev = document.body.dataset.page; document.body.dataset.page = p;
+    document.querySelectorAll('.nav a[data-sec]').forEach(a => { const on = a.dataset.sec === p; a.classList.toggle('cur', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    const cta = document.querySelector('.nav .cta'); if (cta) p === 'publier' ? cta.setAttribute('aria-current', 'page') : cta.removeAttribute('aria-current');
+    document.title = { agenda: 'Écosystème 974', annuaire: 'Annuaire · Écosystème 974', chiffres: 'Chiffres · Écosystème 974', publier: 'Publier · Écosystème 974' }[p];
+    return prev !== p || first;
+  };
+  const go = first => {
+    const h = decodeURIComponent(location.hash), p = pageOf(h);
+    if (!p) { if (first) setPage(h.startsWith('#acteur/') ? 'annuaire' : 'agenda', true); return; }
+    const changed = setPage(p, first);
+    requestAnimationFrame(() => {
+      const anchor = (h === '#lettre' || h === '#une') ? document.querySelector(h) : null;
+      const top = () => window.scrollTo({ top: 0, behavior: 'instant' });
+      if (anchor) anchor.scrollIntoView({ behavior: 'instant' }); else if (changed || h === '#agenda' || h === '#annuaire') { top(); setTimeout(top, 60); }
+    });
+  };
+  addEventListener('hashchange', () => go(false)); go(true);
 })();
 }
 </script>
