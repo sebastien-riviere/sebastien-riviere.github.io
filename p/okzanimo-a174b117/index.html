@@ -940,6 +940,7 @@ function rulesOf(l) {
   if (l.alerte) out.push(...ZONES.find(z => z.id === 'rnmr').regles.map(r => ({ ...r, ou: 'Lagon voisin', voisin: 1 })));
   if (l.cat === 'plages' && l.surv !== 'non' && !out.some(r => r.ref.startsWith('Arrêté préfectoral n° 2942'))) out.push({ niv: 'Préfecture', statut: 'interdit', cible: 'cat12', fiab: 'probable', type: 'texte', quand: { jours: [3, 6, 0], feries: 1 }, ou: 'Plages surveillées', lab: 'Chiens de 1re et 2e catégorie interdits les mercredis, samedis, dimanches et jours fériés, même en laisse et muselés', ref: 'Arrêté préfectoral n° 2942/2007/SG/DLP1' });
   if (l.cat === 'plages' && l.com === 'Saint-Paul') { const sp = SITES.find(s => s.nom.startsWith('Plages de Saint-Paul')); if (sp) out.push(...sp.regles.map(r => ({ ...r, ou: 'Plages de la commune' }))); }
+  ((window.REGLES_LIEU || {})[l.id] || []).forEach(r => out.push({ ...r, ou: l.nom }));
   (REGLES_COMMUNE[l.com] || []).forEach(r => out.push({ ...r, ou: l.com }));
   const seen = new Set();
   return out.filter(r => { const k = r.lab + r.ou; if (seen.has(k)) return false; seen.add(k); return true; })
@@ -1070,7 +1071,7 @@ function ficheHtml(l) {
     <section class="fans${pb ? (pk === 3 ? ' rf' : pk === 2 ? ' sc' : '') : rf ? ' rf' : sc ? ' sc' : ''}${cm ? ' cm' : ''}">
       <p class="fv">${ic(pb ? (pk === 3 ? 'i-x' : pk ? 'i-check' : 'i-info') : rf ? 'i-x' : cm ? 'i-info' : 'i-check')}<b>${verdict}</b></p>${sub ? `<p class="fsub">${sub}</p>` : ''}
       ${l.cond.length ? `<p class="fcond">${l.cond.map(k => esc(COND[k])).join(' · ')}</p>` : ''}
-      ${l.note ? `<p class="fq">« ${esc(l.note)} »</p>` : ''}
+      ${l.note && l.statut !== 'public' ? `<p class="fq">« ${esc(l.note)} »</p>` : ''}${l.note && l.statut === 'public' && !l.regNote && !(/libert|sans laisse|détach/i.test(l.note) && reglesOk() && rulesOf(l).some(r => r.cible === 'tous' && r.type === 'texte' && ['interdit', 'conditions'].includes(r.statut))) ? `<p class="fq">Témoignages relevés : « ${esc(l.note)} »</p>` : ''}
       ${t.lv === 'conteste' ? `<p class="fwarn">${ic('i-alert')}<span>Des visiteurs signalent un changement. Appelez avant de vous déplacer.</span></p>` : ''}
     </section>
     ${acts.length ? `<nav class="fact" aria-label="Contacter">${acts.join('')}</nav>` : ''}
