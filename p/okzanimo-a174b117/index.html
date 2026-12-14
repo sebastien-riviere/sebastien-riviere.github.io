@@ -410,6 +410,22 @@ html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-ba
 @media (max-width:760px){.pagelink,#theme{display:none!important}.more{display:block}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .thanks.err,.ferr{color:var(--alert)}
+/* statut : accepté / refusé */
+.stg{display:inline-flex;margin-right:4px;gap:0;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.sbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 8px;border:0;background:none;font-weight:750;font-size:14px;color:var(--ink2);white-space:nowrap}
+.sbtn+.sbtn{border-left:1.5px solid var(--line)}
+.sbtn[aria-pressed=false] .sb{background:none;color:var(--ink3);box-shadow:inset 0 0 0 1.5px var(--line)}
+.sbtn[aria-pressed=true]{color:var(--ink);background:var(--surface2)}
+.sb{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;flex:none;color:#fff;vertical-align:-4px;margin-right:7px}
+.sb svg{width:12px;height:12px;stroke-width:3}
+.sb.ok{background:var(--c-balade)}.sb.cond{background:var(--warn)}.sb.no{background:var(--alert)}
+html[data-theme=dark] .sb{color:#1c1a17}
+.sbtn .sb{margin-right:0}
+.bub.no{background:var(--alert);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--alert) 25%,transparent)}
+.pin.no{background:var(--surface);border-color:var(--alert)}
+.pin.no svg{color:var(--alert)}
+.fans.rf .fv svg{color:var(--alert)}
+.legend{display:none!important}
 /* fiche : sections séparées par des filets, couleur seulement dans le texte */
 .fh{display:flex;gap:12px;align-items:flex-start;padding:18px 18px 14px;border-bottom:2px solid var(--ink)}
 .fh>div{min-width:0;flex:1}
@@ -614,6 +630,8 @@ const COMNORM = Object.fromEntries(polys.map(p => [norm(p.n).replace(/^(l |les |
 const comOfName = n => COMNORM[norm(n).replace(/^(l |les |la |le )/, '')] || n;
 LIEUX.forEach(l => { l.com = (l.lat != null && comOfXY(...toXY(l.lat, l.lon))) || (l.commune ? comOfName(l.commune) : 'Commune à préciser'); });
 LIEUX.forEach(l => { l.v = l.v || { up: 0, down: 0, last: null }; });
+const REFL = window.REFUSL || [];
+REFL.forEach(l => { l.com = comOfXY(...toXY(l.lat, l.lon)) || comOfName(l.commune); l.v = { up: 0, down: 0, last: null }; });
 SERVICES.forEach(s => { s.com = comOfName(s.commune); s.id = 's' + norm(s.nom).slice(0, 30); });
 const bboxOf = p => { const pts = p.rings.flat(); const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]); return [toLL(Math.min(...xs), Math.max(...ys)), toLL(Math.max(...xs), Math.min(...ys))]; };
 
@@ -621,7 +639,8 @@ const bboxOf = p => { const pts = p.rings.flat(); const xs = pts.map(q => q[0]),
 const ZONE_OF = { Nord: ['Saint-Denis', 'Sainte-Marie', 'Sainte-Suzanne'], Est: ['Saint-André', 'Bras-Panon', 'Saint-Benoît', 'Sainte-Rose', 'La Plaine-des-Palmistes'],
   Ouest: ['Le Port', 'La Possession', 'Saint-Paul', 'Les Trois-Bassins', 'Saint-Leu', 'Les Avirons'], Sud: ["L'Étang-Salé", 'Saint-Louis', 'Entre-Deux', 'Saint-Pierre', 'Le Tampon', 'Petite-Île', 'Saint-Joseph', 'Saint-Philippe'], Cirques: ['Cilaos', 'Salazie'] };
 const ZONES_L = Object.keys(ZONE_OF), zoneOfCom = c => ZONES_L.find(z => ZONE_OF[z].includes(c)) || '';
-const st = { cat: '', com: '', zone: '', view: 'map', sel: null };
+const st = { cat: '', com: '', zone: '', view: 'map', sel: null, acc: true, refus: false };
+const ALL = () => (st.acc ? LIEUX : []).concat(st.refus ? REFL : []);
 const votes = JSON.parse(localStorage.getItem('pf974-votes') || '{}');
 const saveVotes = () => localStorage.setItem('pf974-votes', JSON.stringify(votes));
 /* ---------- API (votes, propositions) : vide = maquette hors ligne ---------- */
@@ -647,7 +666,7 @@ if (API) fetch(API + '/api/votes').then(r => r.json()).then(rows => {
   renderList(); if (st.sel) $('#fiche-in').innerHTML = ficheHtml(byId(st.sel));
 }).catch(() => {});
 const inZone = l => !st.zone || zoneOfCom(l.com) === st.zone;
-const pool = () => (st.cat === 'services' ? SERVICES : LIEUX.filter(l => !st.cat || l.cat === st.cat)).filter(inZone);
+const pool = () => (st.cat === 'services' ? SERVICES : ALL().filter(l => !st.cat || l.cat === st.cat)).filter(inZone);
 const visible = () => pool().filter(l => !st.com || l.com === st.com);
 
 /* ---------- theme ---------- */
@@ -661,9 +680,9 @@ document.addEventListener('click', e => { const m = $('.more'); if (m && m.open 
 
 /* ---------- category chips ---------- */
 function renderCats() {
-  const base = LIEUX.filter(l => (!st.com || l.com === st.com) && inZone(l)), n = k => k === 'services' ? SERVICES.filter(s => (!st.com || s.com === st.com) && inZone(s)).length : base.filter(l => l.cat === k).length;
-  const zc = z => LIEUX.filter(l => zoneOfCom(l.com) === z).length;
-  $('#cats').innerHTML = `<label class="zsel${st.zone ? ' on' : ''}"><span class="sr">Zone</span>${ic('i-map')}<select id="zone" aria-label="Zone"><option value="">Toute l'île</option>${ZONES_L.map(z => `<option value="${z}"${st.zone === z ? ' selected' : ''}>${z === 'Cirques' ? 'Cirques (Cilaos, Salazie)' : z} · ${zc(z)}</option>`).join('')}</select></label><button class="chip all" type="button" data-cat="" aria-pressed="${!st.cat}">Tout <i>${base.length}</i></button>` +
+  const base = ALL().filter(l => (!st.com || l.com === st.com) && inZone(l)), n = k => k === 'services' ? SERVICES.filter(s => (!st.com || s.com === st.com) && inZone(s)).length : base.filter(l => l.cat === k).length;
+  const zc = z => ALL().filter(l => zoneOfCom(l.com) === z).length;
+  $('#cats').innerHTML = `<label class="zsel${st.zone ? ' on' : ''}"><span class="sr">Zone</span>${ic('i-map')}<select id="zone" aria-label="Zone"><option value="">Toute l'île</option>${ZONES_L.map(z => `<option value="${z}"${st.zone === z ? ' selected' : ''}>${z === 'Cirques' ? 'Cirques (Cilaos, Salazie)' : z} · ${zc(z)}</option>`).join('')}</select></label><span class="stg" role="group" aria-label="Statut des lieux"><button class="sbtn ok" type="button" data-st="acc" aria-pressed="${st.acc}" title="Lieux qui acceptent les animaux"><span class="sb ok" aria-hidden="true">${ic('i-check')}</span>Acceptés</button><button class="sbtn no" type="button" data-st="refus" aria-pressed="${st.refus}" title="Lieux qui refusent les animaux"><span class="sb no" aria-hidden="true">${ic('i-x')}</span>Refusés</button></span><button class="chip all" type="button" data-cat="" aria-pressed="${!st.cat}">Tout <i>${base.length}</i></button>` +
     CATS.map(c => `<button class="chip${c.k === 'services' ? ' svc' : ''}" type="button" data-cat="${c.k}" aria-pressed="${st.cat === c.k}" style="--c:${c.c}"><span class="ic">${ic('i-' + c.k)}</span>${c.l} <i>${n(c.k)}</i></button>`).join('') +
     (st.com ? `<button class="fchip" type="button" id="clrcom" aria-label="Retirer le filtre ${esc(st.com)}">${esc(st.com)} ${ic('i-x')}</button>` : '');
 }
@@ -673,6 +692,7 @@ $('#cats').addEventListener('change', e => {
   if (st.zone) { const ps = polys.filter(p => ZONE_OF[st.zone].includes(p.n)); map.flyToBounds(L.latLngBounds(ps.flatMap(bboxOf)), { padding: [30, 30], duration: .6 }); } else resetView();
 });
 $('#cats').addEventListener('click', e => {
+  const sb = e.target.closest('[data-st]'); if (sb) { const k = sb.dataset.st, o = k === 'acc' ? 'refus' : 'acc'; st[k] = !st[k]; if (!st[k] && !st[o]) st[o] = true; refresh(); return; }
   const b = e.target.closest('[data-cat]'); if (b) { st.cat = st.cat === b.dataset.cat ? '' : b.dataset.cat; refresh(); return; }
   if (e.target.closest('#clrcom')) { st.com = ''; refresh(); resetView(); }
 });
@@ -710,22 +730,21 @@ function renderMap() {
   const L0 = pool();
   if (!detail) {
     polys.filter(p => !st.zone || ZONE_OF[st.zone].includes(p.n)).forEach(p => {
-      const n = L0.filter(l => l.com === p.n && l.lat != null).length, [la, lo] = toLL(...p.c), sz = Math.round((n ? 30 + Math.min(n, 40) * .55 : 26) * (innerWidth < 600 ? .78 : 1));
-      const m = L.marker([la, lo], { icon: L.divIcon({ className: 'bubw', html: `<div class="bub${n ? '' : ' zero'}" style="width:${sz}px;height:${sz}px">${n || '+'}</div>`, iconSize: [sz, sz] }), keyboard: true, title: `${p.n} : ${n ? n + ' lieu' + (n > 1 ? 'x' : '') : 'aucun lieu confirmé'}`, riseOnHover: true });
+      const n = L0.filter(l => l.com === p.n && l.lat != null && (st.acc ? l.statut !== 'refuse' : true)).length, [la, lo] = toLL(...p.c), sz = Math.round((n ? 30 + Math.min(n, 40) * .55 : 26) * (innerWidth < 600 ? .78 : 1));
+      const m = L.marker([la, lo], { icon: L.divIcon({ className: 'bubw', html: `<div class="bub${n ? (st.acc ? '' : ' no') : ' zero'}" style="width:${sz}px;height:${sz}px">${n || '+'}</div>`, iconSize: [sz, sz] }), keyboard: true, title: `${p.n} : ${n ? n + ' lieu' + (n > 1 ? 'x' : '') : 'aucun lieu confirmé'}`, riseOnHover: true });
       m.on('click', () => n ? zoomCom(p.n) : sparsePopup(p.n, [la, lo]));
       markers.addLayer(m);
     });
   } else {
     L0.filter(l => l.lat != null).forEach(l => {
       const c = CAT[l.cat];
-      const m = L.marker([l.lat, l.lon], { icon: L.divIcon({ className: 'pinw', html: `<div class="pin${l.src === 'communaute' ? ' com' : ''}${st.sel === l.id ? ' sel' : ''}" style="--c:${c.c}">${ic('i-' + l.cat)}</div>`, iconSize: [34, 34], iconAnchor: [17, 40] }), title: l.nom, riseOnHover: true, zIndexOffset: st.sel === l.id ? 1000 : 0 });
+      const m = L.marker([l.lat, l.lon], { icon: L.divIcon({ className: 'pinw', html: `<div class="pin${l.statut === 'refuse' ? ' no' : l.src === 'communaute' ? ' com' : ''}${st.sel === l.id ? ' sel' : ''}" style="--c:${c.c}">${ic(l.statut === 'refuse' ? 'i-x' : 'i-' + l.cat)}</div>`, iconSize: [34, 34], iconAnchor: [17, 40] }), title: l.nom, riseOnHover: true, zIndexOffset: st.sel === l.id ? 1000 : 0 });
       m.on('click', () => openFiche(l.id, false));
       markers.addLayer(m);
     });
   }
   const nMap = L0.filter(l => l.lat != null).length, nOff = L0.length - nMap;
-  $('#legend').innerHTML = detail ? `<b>${nMap} lieux</b> sur la carte${nOff ? ` · ${nOff} sans position précise, <a href="#" data-goto="list">dans l'annuaire</a>` : ''}<br>Contour plein : confirmé par l'établissement ou l'office de tourisme · contour seul : signalé par la communauté`
-    : `<b>Touchez une commune</b> pour voir ses lieux.<br>« + » : aucun lieu confirmé pour l'instant.`;
+  $('#legend').hidden = true;
 }
 map.on('zoomend', renderMap);
 function zoomCom(n) { const p = polys.find(q => q.n === n); map.flyToBounds(bboxOf(p), { padding: [40, 40], maxZoom: 13.5, duration: .6 }); }
@@ -855,6 +874,8 @@ function rulesBlock(l) {
 }
 
 /* ---------- list ---------- */
+const SB = { refuse: ['no', 'i-x', 'Animaux refusés'], sous_conditions: ['cond', 'i-check', 'Animaux acceptés sous conditions'] };
+const badge = l => { const [k, i, t] = SB[l.statut] || ['ok', 'i-check', 'Animaux acceptés']; return `<span class="sb ${k}" role="img" aria-label="${t}" title="${t}">${ic(i)}</span>`; };
 function cardHtml(l) {
   const c = CAT[l.cat], svc = l.cat === 'services';
   const tl = svc ? null : trustOf(l);
@@ -862,14 +883,15 @@ function cardHtml(l) {
   if (svc) bits.push(esc(l.type));
   else {
     if (!st.cat) bits.push(`<span class="k">${esc(c.l)}</span>`);
-    if (l.cond.length) bits.push(l.cond.map(k => esc(COND[k])).join(' · '));
+    if (l.statut === 'refuse') bits.push(`Refus indiqué par ${l.src === 'irt' ? "l'office de tourisme" : "l'établissement"}`);
+    else if (l.cond.length) bits.push(l.cond.map(k => esc(COND[k])).join(' · '));
     else if (l.statut === 'sous_conditions') bits.push('<span class="w">Sous conditions</span>');
     if (l.src === 'communaute') bits.push('<em>signalé par la communauté</em>');
     if (l.alerte || l.cat === 'plages') bits.push('<span class="a">règle à connaître</span>');
     if (l.lat == null) bits.push('<em>position à préciser</em>');
   }
   const trust = tl && tl.lv !== 'nouveau' ? `<span class="t ${tl.lv}" title="Indice de confiance">${tl.lab}</span>` : '';
-  return `<li><button class="row" type="button" data-id="${esc(l.id)}" style="--c:${c.c}" aria-current="${st.sel === l.id}"><span class="g">${ic('i-' + l.cat)}</span><span><span class="n">${esc(l.nom)}</span>${bits.length ? `<span class="d">${bits.join('<span class="sep"> · </span>')}</span>` : ''}</span>${trust}</button></li>`;
+  return `<li><button class="row" type="button" data-id="${esc(l.id)}" style="--c:${c.c}" aria-current="${st.sel === l.id}"><span class="g">${ic('i-' + l.cat)}</span><span><span class="n">${svc ? '' : badge(l)}${esc(l.nom)}</span>${bits.length ? `<span class="d">${bits.join('<span class="sep"> · </span>')}</span>` : ''}</span>${trust}</button></li>`;
 }
 function renderList() {
   const L0 = visible(), svc = st.cat === 'services';
@@ -878,16 +900,16 @@ function renderList() {
   const title = svc ? 'Services utiles' : (st.cat ? CAT[st.cat].l : 'Tous les lieux');
   let h = `<div class="lhead"><h1>${esc(title)}${st.com ? ' · ' + esc(st.com) : st.zone ? ' · ' + esc(st.zone) : ''}</h1><p>${L0.length} ${svc ? 'contact' : 'lieu'}${L0.length > 1 ? (svc ? 's' : 'x') : ''}</p></div>`;
   h += svc ? `<p class="lnote">Vétos de garde, fourrières et refuges : les numéros à avoir le jour où un animal se blesse ou se perd. Chaque fourrière dessert plusieurs communes.</p>`
-    : `<p class="lnote">Seuls les lieux dont l'accueil des animaux est confirmé par l'établissement ou l'office de tourisme. Plages et sentiers : signalés par la communauté.</p>`;
+    : `<p class="lnote">${st.refus && !st.acc ? "Lieux qui refusent les animaux, d'après l'office de tourisme ou l'établissement lui-même." : "Seuls les lieux dont l'accueil des animaux est confirmé par l'établissement ou l'office de tourisme. Plages et sentiers : signalés par la communauté."}${st.refus && st.acc ? ' Les lieux qui refusent sont marqués d’une croix.' : ''}</p>`;
   if (st.com && L0.length < 3) h += `<div class="sparse">${ic('paw', 'i')}<span>Peu de lieux confirmés à ${esc(st.com)} pour l'instant. Vous en connaissez un ?</span><button class="btn ghost" type="button" data-propose data-com="${esc(st.com)}">Proposer</button></div>`;
   if (!L0.length) h += `<p class="empty">Aucun lieu ne correspond à ces filtres.</p>`;
-  h += keys.map(k => `<div class="grp"><h2>${esc(k)}</h2><span>${groups[k].length}</span></div><ul class="rows">${groups[k].sort((a, b) => a.nom.localeCompare(b.nom, 'fr')).map(cardHtml).join('')}</ul>`).join('');
+  h += keys.map(k => `<div class="grp"><h2>${esc(k)}</h2><span>${groups[k].length}</span></div><ul class="rows">${groups[k].sort((a, b) => (a.statut === 'refuse') - (b.statut === 'refuse') || a.nom.localeCompare(b.nom, 'fr')).map(cardHtml).join('')}</ul>`).join('');
   $('#lwrap').innerHTML = h;
 }
 $('#lwrap').addEventListener('click', e => { const b = e.target.closest('.row'); if (b) openFiche(b.dataset.id, true); });
 
 /* ---------- fiche ---------- */
-const byId = id => LIEUX.find(l => String(l.id) === String(id)) || SERVICES.find(s => s.id === id);
+const byId = id => LIEUX.find(l => String(l.id) === String(id)) || REFL.find(l => l.id === id) || SERVICES.find(s => s.id === id);
 /* Trust index (spec § 3): votes of the last 12 months; never auto-removal. */
 function trustOf(l) {
   const v = API ? null : votes[l.id], up = l.v.up + (v === 'up' ? 1 : 0), down = l.v.down + (v === 'down' ? 1 : 0);
@@ -916,7 +938,8 @@ function ficheHtml(l) {
     ${l.adresse ? `<div class="sect"><h3>Adresse</h3><p style="margin:0">${esc(l.adresse)}</p></div>` : ''}
     <div class="acts">${l.tel ? `<a href="tel:${esc(l.tel.replace(/[^\d+]/g, '').slice(0, 14))}">${ic('i-phone')}Appeler</a>` : ''}${l.site ? `<a href="${esc(l.site.split(' ')[0])}" target="_blank" rel="noopener">${ic('i-globe')}Site</a>` : ''}</div></div>`;
   const t = trustOf(l), v = votes[l.id], sc = l.statut === 'sous_conditions' || l.cond.length, cm = l.src === 'communaute';
-  const verdict = cm ? 'Fréquenté avec des chiens' : sc ? 'Animaux acceptés, sous conditions' : 'Animaux acceptés';
+  const rf = l.statut === 'refuse';
+  const verdict = rf ? 'Animaux refusés' : cm ? 'Fréquenté avec des chiens' : sc ? 'Animaux acceptés, sous conditions' : 'Animaux acceptés';
   const sub = cm ? 'Témoignages de propriétaires, pas une confirmation du lieu.' : '';
   const when = cm ? 'Signalé par la communauté' : `${esc(l.srcLab)}${l.date ? (l.src === 'visiteur' ? ', le ' : ', relevé le ') + fmtD(l.date) : ''}`;
   const site = l.site ? (/^http/.test(l.site) ? l.site : 'https://' + l.site) : '';
@@ -925,14 +948,14 @@ function ficheHtml(l) {
   const tot = (t.up || 0) + (t.down || 0);
   return `<header class="fh" style="--c:${c.c}"><div><p class="fcat">${ic('i-' + l.cat)}${esc(c.l)}</p><h2 id="f-t">${esc(l.nom)}</h2><p class="fcom">${esc(l.com)}${l.approx ? ' · position approximative' : ''}${l.lat == null ? ' · position à préciser' : ''}</p></div><button class="x" type="button" data-close aria-label="Fermer">${ic('i-x')}</button></header>
   <div class="fbody">
-    <section class="fans${sc ? ' sc' : ''}${cm ? ' cm' : ''}">
-      <p class="fv">${ic(cm ? 'i-info' : 'i-check')}<b>${verdict}</b></p>${sub ? `<p class="fsub">${sub}</p>` : ''}
+    <section class="fans${rf ? ' rf' : sc ? ' sc' : ''}${cm ? ' cm' : ''}">
+      <p class="fv">${ic(rf ? 'i-x' : cm ? 'i-info' : 'i-check')}<b>${verdict}</b></p>${sub ? `<p class="fsub">${sub}</p>` : ''}
       ${l.cond.length ? `<p class="fcond">${l.cond.map(k => esc(COND[k])).join(' · ')}</p>` : ''}
       ${l.note ? `<p class="fq">« ${esc(l.note)} »</p>` : ''}
       ${t.lv === 'conteste' ? `<p class="fwarn">${ic('i-alert')}<span>Des visiteurs signalent un changement. Appelez avant de vous déplacer.</span></p>` : ''}
     </section>
     ${acts.length ? `<nav class="fact" aria-label="Contacter">${acts.join('')}</nav>` : ''}
-    ${rulesBlock(l)}
+    ${rf ? '' : rulesBlock(l)}
     <section class="fs trust" aria-live="polite"><h3>Vous y êtes allé avec votre animal ?</h3>
       <div class="votes"><button class="vote up" type="button" data-vote="up" aria-pressed="${v === 'up'}">${ic('i-check')}Toujours vrai</button><button class="vote down" type="button" data-vote="down" aria-pressed="${v === 'down'}">${ic('i-x')}Plus à jour</button></div>
       ${v === 'down' ? `<form class="chg" id="chg"><label class="sr" for="chg-i">Qu'est-ce qui a changé ?</label><input id="chg-i" maxlength="140" placeholder="Qu'est-ce qui a changé ? (facultatif)"><button class="btn pri" type="submit">Envoyer</button></form>` : ''}
@@ -975,7 +998,7 @@ let sIdx = -1, sItems = [];
 function suggest(v) {
   const q = norm(v), box = $('#sugg');
   if (q.length < 2) { box.hidden = true; $('#q').setAttribute('aria-expanded', 'false'); return; }
-  const lieux = LIEUX.filter(l => norm(l.nom).includes(q)).slice(0, 6), coms = COMS.filter(c => norm(c).includes(q)).slice(0, 3);
+  const lieux = ALL().filter(l => norm(l.nom).includes(q)).slice(0, 6), coms = COMS.filter(c => norm(c).includes(q)).slice(0, 3);
   const refus = !lieux.length ? REFUS.filter(([n]) => norm(n).includes(q)).slice(0, 3) : [];
   sItems = [...coms.map(c => ({ t: 'com', v: c })), ...lieux.map(l => ({ t: 'lieu', v: l.id }))];
   let h = '';
