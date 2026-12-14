@@ -1,8 +1,8 @@
 // OK Zanimo service worker: app shell available offline, refreshed in the background.
-const V = 'oz-v1';
+const V = 'oz-v3';
 const SHELL = ['./', 'index.html', 'voyager.html', 'regles.html', 'a-propos.html', 'pages.css', 'app.js',
   'vendor/leaflet.js', 'vendor/leaflet.css', 'data/lieux.js', 'data/regles.js', 'data/carte-reunion.js', 'data/relief-reunion.js',
-  'logo/icon-color.svg', 'icons/icon-192.png', 'manifest.webmanifest',
+  'logo/logo-620.png', 'logo/medaillon-144.png', 'icons/icon-192.png', 'manifest.webmanifest',
   'fonts/nunito-700-normal-latin.woff2', 'fonts/nunito-800-normal-latin.woff2', 'fonts/nunito-900-normal-latin.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

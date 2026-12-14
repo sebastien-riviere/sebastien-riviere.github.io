@@ -29,7 +29,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .pill{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:800 14.5px var(--font);text-decoration:none;cursor:pointer}
 .pill[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pill.icon{width:40px;padding:0;justify-content:center}
-.pill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:560px){.top nav .txt{display:none}.logo{font-size:17px}}
 @media (max-width:420px){.top{gap:6px;padding-left:12px;padding-right:12px}.top nav{gap:4px}.top .pill{width:40px;padding:0;justify-content:center}.logo{font-size:15px}.top nav a[href="./"]{display:none}}
 
@@ -127,7 +127,7 @@ ul.plain li{margin:0 0 10px;line-height:1.55}
 .card{min-width:0}.card a,ul.plain a{overflow-wrap:anywhere}
 
 /* logo vectoriel */
-.lg{display:block;height:40px;width:auto;flex:none}.lg text{font-family:var(--head,'Nunito'),system-ui,sans-serif}.lgcomp{display:none}@media (max-width:620px){.lgfull{display:none}.lgcomp{display:block;height:36px}}
+.lg{display:block;height:40px;width:auto;flex:none}.lgcomp{display:none;align-items:center;gap:3px}.lgcomp img{width:36px;height:36px}.lgcomp svg{height:28px;width:auto}.lgcomp text{font-family:var(--head,'Nunito'),system-ui,sans-serif}@media (max-width:620px){.lgfull{display:none}.lgcomp{display:flex;height:36px}}
 .logo{display:flex;align-items:center}
 
 /* ---------- comportement d'application (navigateur et appli installée) ---------- */
@@ -139,7 +139,7 @@ button,.chip,.tabbar,.seg,.logo{-webkit-user-select:none;user-select:none;-webki
 @media (max-width:899.98px){
   .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
   .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:none;color:var(--ink3);font:800 11px/1.1 var(--body,'Nunito'),system-ui,sans-serif;text-decoration:none;border-radius:14px;padding:4px 0}
-  .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
   .tabbar [aria-pressed=true],.tabbar [aria-current=page]{color:var(--brand)}
   .tabbar [aria-pressed=true] svg,.tabbar [aria-current=page] svg{transform:translateY(-1px) scale(1.08)}
   .tabbar a:active,.tabbar button:active{background:var(--surface2)}
@@ -151,3 +151,6 @@ button,.chip,.tabbar,.seg,.logo{-webkit-user-select:none;user-select:none;-webki
 .ihelp button{margin-top:6px;height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--brand);color:var(--brandink);font:800 15px var(--body,'Nunito'),sans-serif}
 
 @media (max-width:899.98px){main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.top nav .pill:not(#theme):not([data-install]){display:none}}
+
+/* pied de page minimaliste */
+.sitefoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 8px;padding:14px 2px 6px;border-top:1px solid var(--line);font-size:13px}.sitefoot .legal{color:var(--ink3);text-decoration:none;font-weight:700}.sitefoot .legal:hover{color:var(--ink)}.sitefoot .soc{display:flex;gap:6px}.sitefoot .soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--surface2);color:var(--ink2)}.sitefoot .soc a:hover{color:var(--brand)}.sitefoot svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.sitefoot .soc a[aria-disabled=true]{opacity:.45;pointer-events:none}
