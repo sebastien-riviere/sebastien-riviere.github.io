@@ -115,7 +115,6 @@ h += acc('Parc national et forêts', 'cœur du Parc, ONF', Z('coeur').regles.map
 const parcs = site(s => !/plage/i.test(s.nom) && commRules(s).length);
 const byCom = {};
 parcs.forEach(s => commRules(s).forEach(r => (byCom[s.com] = byCom[s.com] || []).push(rule(r, s.nom))));
-(byCom['Le Port'] = byCom['Le Port'] || []).push(rule({ niv: 'Commune', statut: 'conditions', cible: 'tous', fiab: 'confirme', type: 'texte', lab: 'Chiens en laisse de 1,50 m maximum, sur les allées seulement. Interdits sur les pelouses, aires de jeux et points d\'eau.', ref: 'Arrêté n° 2022-752/AM, art. 6-3', url: 'https://www.ville-port.re/affichage-legal/' }, 'Parc Boisé'));
 Object.entries(REGLES_COMMUNE).forEach(([c, rs]) => rs.forEach(r => (byCom[c] = byCom[c] || []).push(rule(r, c))));
 h += acc('Parcs, sites et lieux publics', 'commune par commune', Object.keys(byCom).sort((a, b) => a.localeCompare(b, 'fr')).map(c => `<h3 style="margin:14px 0 2px">${esc(c)}</h3>` + byCom[c].join('')).join(''));
 const sites2007 = {};
