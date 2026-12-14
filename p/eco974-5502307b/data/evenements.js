@@ -1,5 +1,5 @@
 // Généré par tools/build_data.py depuis evenements-ia-reunion.csv — ne pas éditer à la main.
-window.EVENEMENTS_MAJ = '2026-12-08';
+window.EVENEMENTS_MAJ = '2026-12-14';
 window.EVENEMENTS = [
 {
 "titre": "Webinaire AI Act",
@@ -103,6 +103,32 @@ window.EVENEMENTS = [
 "fin": "",
 "heure": "15:15",
 "format": "Webinaire",
+"prix": "Gratuit"
+},
+{
+"titre": "IA Apéro Sud",
+"orga": "Intelligence Artificielle Réunion",
+"lieu": "3 Brasseurs, 4 Cité Canabady, Saint-Pierre",
+"url": "https://intelligence-artificielle.re/evenements/ia-apero-sud-15-decembre-2026",
+"categorie": "Rencontre",
+"theme": "IA",
+"date": "2026-12-15",
+"fin": "2026-12-15",
+"heure": "18:00",
+"format": "Rencontre",
+"prix": "Gratuit"
+},
+{
+"titre": "IA Apéro Nord",
+"orga": "Intelligence Artificielle Réunion",
+"lieu": "Vapiano, 10 place Sarda Garriga, Saint-Denis",
+"url": "https://intelligence-artificielle.re/evenements/ia-apero-nord-17-decembre-2026",
+"categorie": "Rencontre",
+"theme": "IA",
+"date": "2026-12-17",
+"fin": "2026-12-17",
+"heure": "18:00",
+"format": "Rencontre",
 "prix": "Gratuit"
 }
 ];

@@ -14,12 +14,32 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2026-12-14ia-et-artisans-les-outils-utiles-en-2026-les-pieges-a-eviter-et-les-tendances-2027@ecosysteme974
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;TZID=Indian/Reunion:20261214T151500
 DTEND;TZID=Indian/Reunion:20261214T171500
 SUMMARY:IA et artisans : les outils utiles en 2026\, les pièges à éviter et les tendances 2027
 LOCATION:En ligne
 DESCRIPTION:Chambre de Métiers et de l'Artisanat
 URL:https://www.artisanat974.re/agendas/categorie/numerique/ia/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-15ia-apero-sud@ecosysteme974
+DTSTAMP:20261214T000000Z
+DTSTART;TZID=Indian/Reunion:20261215T180000
+DTEND;TZID=Indian/Reunion:20261215T200000
+SUMMARY:IA Apéro Sud
+LOCATION:3 Brasseurs\, 4 Cité Canabady\, Saint-Pierre
+DESCRIPTION:Intelligence Artificielle Réunion
+URL:https://intelligence-artificielle.re/evenements/ia-apero-sud-15-decembre-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-17ia-apero-nord@ecosysteme974
+DTSTAMP:20261214T000000Z
+DTSTART;TZID=Indian/Reunion:20261217T180000
+DTEND;TZID=Indian/Reunion:20261217T200000
+SUMMARY:IA Apéro Nord
+LOCATION:Vapiano\, 10 place Sarda Garriga\, Saint-Denis
+DESCRIPTION:Intelligence Artificielle Réunion
+URL:https://intelligence-artificielle.re/evenements/ia-apero-nord-17-decembre-2026
 END:VEVENT
 END:VCALENDAR
