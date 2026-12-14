@@ -167,5 +167,6 @@ const t=document.getElementById('theme');
 const draw=()=>{t.innerHTML='<svg aria-hidden="true"><use href="#'+(document.documentElement.dataset.theme==='dark'?'i-sun':'i-moon')+'"/></svg>'};
 draw();t.onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('pf974-theme',n)}catch(e){}draw()};
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fb255cf80fb0482b92349068e9998b27"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
