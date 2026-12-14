@@ -31,6 +31,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .pill.icon{width:40px;padding:0;justify-content:center}
 .pill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:560px){.top nav .txt{display:none}.logo{font-size:17px}}
+@media (max-width:420px){.top{gap:6px;padding-left:12px;padding-right:12px}.top nav{gap:4px}.top .pill{width:40px;padding:0;justify-content:center}.logo{font-size:15px}.top nav a[href="./"]{display:none}}
 
 /* contenu */
 main{max-width:1000px;margin:0 auto;padding:22px 16px 80px}
@@ -118,3 +119,9 @@ details.acc summary .st small{font-weight:700;color:var(--ink3);font-size:14px}
 .foot{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:14px}
 .foot p{margin:6px 0}
 @media print{.top,.toc{display:none}body{background:#fff}.card,.cmp,details.acc{box-shadow:none}}
+
+ul.plain{padding-left:1.1em;margin:0 0 8px;max-width:68ch}
+ul.plain li{margin:0 0 10px;line-height:1.55}
+.todo{background:var(--warnsoft,#fbecc8);color:var(--ink);padding:1px 6px;border-radius:6px;font-weight:700}
+
+.card{min-width:0}.card a,ul.plain a{overflow-wrap:anywhere}

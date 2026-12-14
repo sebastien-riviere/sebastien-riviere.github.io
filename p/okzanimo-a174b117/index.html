@@ -7,6 +7,13 @@
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer">
 <meta name="description" content="Les lieux de La Réunion qui acceptent vraiment les animaux : hébergements, restaurants, plages, balades. Chaque fiche est sourcée et datée.">
 <meta name="theme-color" content="#f4f0e9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8402a'/%3E%3Cg fill='%23fff' transform='translate(8 8)'%3E%3Cellipse cx='12' cy='19' rx='4.4' ry='5.6'/%3E%3Cellipse cx='20' cy='11' rx='4.4' ry='5.6'/%3E%3Cellipse cx='29' cy='11' rx='4.4' ry='5.6'/%3E%3Cellipse cx='36.6' cy='19' rx='4.4' ry='5.6'/%3E%3Cpath d='M24.4 22c-6 0-13 8.4-13 13.8 0 4 3.2 5.6 6.4 5.6 2.8 0 4.4-1.6 6.6-1.6s3.8 1.6 6.6 1.6c3.2 0 6.4-1.6 6.4-5.6C37.4 30.4 30.4 22 24.4 22Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OK Zanimo · les lieux de La Réunion qui acceptent les animaux">
+<meta property="og:description" content="Hébergements, restaurants, plages et balades où ton chien est le bienvenu. Chaque fiche est sourcée et datée.">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{
@@ -344,6 +351,10 @@ html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-ba
 @media (max-width:760px){.pagelink,#theme{display:none!important}.more{display:block}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .thanks.err,.ferr{color:var(--alert)}
+/* téléphone : marque visible, cibles tactiles, mention des sources au-dessus de la barre */
+@media (max-width:620px){.logo .mk{display:none}.logo span.t{display:block!important;font-size:16px;white-space:nowrap}.logo span.t small{display:none}.top .search{min-width:0}.top .search input{width:100%;min-width:0}}
+.lnk{display:inline-block;padding:6px 0;min-height:32px}
+@media (max-width:899.98px){.leaflet-bottom.leaflet-right{bottom:68px}.leaflet-control-attribution{max-width:62vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:8px 0 0 8px}}
 /* téléphone : statut en pastilles, autour de moi, partage */
 @media (max-width:620px){.sbtn{padding:0 9px}.sbtn .sl{display:none}.stg{margin-right:2px}.zsel{padding:0 8px 0 10px}.zsel>svg{display:none}.zsel select{width:88px;font-size:14px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}}
 .mapbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -418,6 +429,8 @@ html[data-theme=dark] .sb{color:#1c1a17}
 .rr dd small{display:block;margin-top:3px;font-size:12px;color:var(--ink3)}
 .rr dd small a{color:inherit}
 .rw{font-weight:850}
+.corr{margin:6px 0 0!important;padding:0!important;border:0!important;font-size:13.5px}
+.corr .lnk{min-height:40px;font-weight:700}
 .rnone{margin:10px 0 0;font-size:13.5px;color:var(--ink3)}
 .rall{margin:10px 0 0;font-size:13px}
 .rall a{color:var(--ink2);text-underline-offset:2px}
@@ -459,8 +472,8 @@ html[data-theme=dark] .sb{color:#1c1a17}
 .intro svg.isl .fill{fill:var(--surface2);stroke:none;opacity:0;animation:fadein .6s 1.4s forwards}
 .intro svg.isl circle{fill:var(--brand);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);animation:pop .35s forwards}
 @keyframes draw{to{stroke-dashoffset:0}} @keyframes fadein{to{opacity:1}} @keyframes pop{to{opacity:.85;transform:scale(1)}}
-.intro h1{font:900 clamp(36px,8vw,54px)/1 var(--head);margin:22px 0 10px;color:var(--ink);letter-spacing:-.02em}
-.intro h1 b{background:var(--sun);color:var(--sunink);padding:0 12px;border-radius:14px;margin-right:8px}
+.intro .ih{font:900 clamp(36px,8vw,54px)/1 var(--head);margin:22px 0 10px;color:var(--ink);letter-spacing:-.02em}
+.intro .ih b{background:var(--sun);color:var(--sunink);padding:0 12px;border-radius:14px;margin-right:8px}
 .intro p{color:var(--ink2);font-size:17px;margin:0 0 22px;line-height:1.45}
 @media (prefers-reduced-motion:reduce){.intro svg.isl path,.intro svg.isl .fill,.intro svg.isl circle{animation:none;stroke-dashoffset:0;opacity:1;transform:none}.intro{transition:none}}
 .rz.cond{stroke:var(--r-cond);fill:var(--r-cond)}
@@ -506,7 +519,7 @@ html[data-theme=dark] .sb{color:#1c1a17}
   <symbol id="c-horaires" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.6 2.2"/></symbol>
 </svg>
 
-<div class="intro out" id="intro" role="dialog" aria-modal="true" aria-label="Bienvenue sur OK Zanimo"><div class="intro-in"><svg class="isl" id="isl" aria-hidden="true"></svg><h1><b>OK</b>Zanimo</h1><p id="introtxt">Les lieux qui acceptent vraiment ton chien à La Réunion. Chaque fiche dit d’où vient l’info.</p><button class="btn pri" id="introgo">Voir la carte</button></div></div>
+<div class="intro out" id="intro" role="dialog" aria-modal="true" aria-label="Bienvenue sur OK Zanimo"><div class="intro-in"><svg class="isl" id="isl" aria-hidden="true"></svg><p class="ih"><b>OK</b>Zanimo</p><p id="introtxt">Les lieux qui acceptent vraiment ton chien à La Réunion. Chaque fiche dit d’où vient l’info.</p><button class="btn pri" id="introgo">Voir la carte</button></div></div>
 <div class="app">
   <header class="top">
     <a class="logo" href="#" aria-label="OK Zanimo, accueil">
@@ -526,8 +539,9 @@ html[data-theme=dark] .sb{color:#1c1a17}
       <button class="btn pri pro-l" type="button" data-propose><svg class="i"><use href="#i-plus"/></svg><span class="lbl">Proposer un lieu</span></button>
       <a class="btn ghost icon pagelink" href="voyager.html" aria-label="Voyager avec son animal" title="Voyager avec son animal"><svg class="i"><use href="#i-plane"/></svg></a>
       <a class="btn ghost icon pagelink" href="regles.html" aria-label="Les règles à connaître" title="Les règles à connaître"><svg class="i"><use href="#i-shield"/></svg></a>
+      <a class="btn ghost icon pagelink" href="a-propos.html" aria-label="À propos, sources et confidentialité" title="À propos, sources et confidentialité"><svg class="i"><use href="#i-info"/></svg></a>
       <details class="more"><summary class="btn ghost icon" aria-label="Plus d'options"><svg class="i"><use href="#i-dots"/></svg></summary>
-        <div class="more-in"><a href="voyager.html"><svg class="i"><use href="#i-plane"/></svg>Voyager avec son animal</a><a href="regles.html"><svg class="i"><use href="#i-shield"/></svg>Les règles à connaître</a><button type="button" id="theme2"><svg class="i"><use href="#i-moon"/></svg>Thème clair ou sombre</button></div></details>
+        <div class="more-in"><a href="voyager.html"><svg class="i"><use href="#i-plane"/></svg>Voyager avec son animal</a><a href="regles.html"><svg class="i"><use href="#i-shield"/></svg>Les règles à connaître</a><a href="a-propos.html"><svg class="i"><use href="#i-info"/></svg>À propos et sources</a><button type="button" id="theme2"><svg class="i"><use href="#i-moon"/></svg>Thème clair ou sombre</button></div></details>
       <button class="btn ghost icon" type="button" id="theme" aria-label="Basculer le thème sombre"><svg class="i"><use href="#i-moon"/></svg></button>
     </div>
   </header>
@@ -688,7 +702,7 @@ const syncTiles = () => { const z = map.getZoom(), on = map.hasLayer(tiles); if 
 })();
 const markers = L.layerGroup().addTo(map);
 const DETAIL = 11.75;
-function fitIsland(anim = true) { const flo = innerWidth >= 900 && document.body.dataset.layout === 'C' && st.view === 'list'; map.fitBounds(IB, flo ? { paddingTopLeft: [440, 30], paddingBottomRight: [30, 30], animate: anim } : { padding: innerWidth < 900 ? [10, 10] : [30, 30], animate: anim }); }
+function fitIsland(anim = true) { const flo = innerWidth >= 900 && document.body.dataset.layout === 'C' && st.view === 'list'; map.fitBounds(IB, flo ? { paddingTopLeft: [440, 30], paddingBottomRight: [30, 30], animate: anim } : { padding: innerWidth < 900 ? [0, 0] : [30, 30], animate: anim }); if (innerWidth < 620) map.setZoom(map.getZoom() + .25, { animate: false }); }
 fitIsland(false);
 
 function renderMap() {
@@ -922,7 +936,7 @@ function ficheHtml(l) {
   const rf = l.statut === 'refuse';
   const verdict = rf ? 'Animaux refusés' : cm ? 'Fréquenté avec des chiens' : sc ? 'Animaux acceptés, sous conditions' : 'Animaux acceptés';
   const sub = cm ? 'Témoignages de propriétaires, pas une confirmation du lieu.' : '';
-  const when = cm ? 'Signalé par la communauté' : `${esc(l.srcLab)}${l.date ? (l.src === 'visiteur' ? ', le ' : ', relevé le ') + fmtD(l.date) : ''}`;
+  const when = cm ? 'Signalé par la communauté' : l.src === 'irt' ? `fiche reunion.fr${l.date ? ', lue le ' + fmtD(l.date) : ''}` : l.src === 'site' ? `site de l'établissement${l.date ? ', lu le ' + fmtD(l.date) : ''}` : `${esc(l.srcLab)}${l.date ? ', le ' + fmtD(l.date) : ''}`;
   const site = l.site ? (/^http/.test(l.site) ? l.site : 'https://' + l.site) : '';
   const acts = [l.tel ? `<a href="tel:${esc(l.tel.replace(/[^\d+]/g, ''))}">${ic('i-phone')}Appeler</a>` : '', site ? `<a href="${esc(site)}" target="_blank" rel="noopener">${ic('i-globe')}Site web</a>` : '',
     l.lat != null ? `<a href="https://www.openstreetmap.org/directions?to=${l.lat}%2C${l.lon}" target="_blank" rel="noopener">${ic('i-route')}Itinéraire</a>` : '',
@@ -945,6 +959,7 @@ function ficheHtml(l) {
       ${v ? `<p class="ftrust">${v === 'up' ? 'Vous avez confirmé cette information.' : 'Vous avez signalé un changement.'}</p>` : ''}
       <div id="vthx"></div></section>
     <p class="src">${l.srcUrl ? `Source : <a href="${esc(l.srcUrl)}" target="_blank" rel="noopener">${when}</a>` : `Source : ${when}`}. Une règle peut changer : vérifiez les panneaux sur place.</p>
+    ${['dormir', 'manger'].includes(l.cat) ? `<p class="corr"><button class="lnk" type="button" data-corr>Vous êtes l'établissement ? Corrigez cette fiche</button></p>` : ''}
   </div>`;
 }
 let lastFocus = null;
@@ -962,6 +977,7 @@ $('#fiche').addEventListener('click', e => {
   if (e.target.closest('[data-c12]')) { RG.cat12 = !RG.cat12; rulesChanged(); return; }
   if (e.target.closest('[data-close]')) return closeFiche();
   if (e.target.closest('[data-share]')) return shareLieu(e.target.closest('[data-share]'));
+  if (e.target.closest('[data-corr]')) { const l = byId(st.sel); if (l) openPropose(l.com, l); return; }
   const b = e.target.closest('[data-vote]'); if (b) { const id = st.sel, prev = votes[id]; votes[id] = votes[id] === b.dataset.vote ? undefined : b.dataset.vote; saveVotes();
     const show = () => { $('#fiche-in').innerHTML = ficheHtml(byId(id)); renderList(); if (votes[id] === 'up') $('#vthx').innerHTML = '<p class="thanks">Merci ! Votre confirmation renforce la fiche.</p>'; if (votes[id] === 'down') $('#chg-i')?.focus(); };
     if (!API) return show();
@@ -1020,13 +1036,13 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- propose a place ---------- */
-function openPropose(com) {
-  $('#dlg-in').innerHTML = `<header><div><h2>Proposer un lieu</h2><p>Un endroit qui accueille les animaux ? On le vérifie, puis on l'ajoute.</p></div><button class="btn ghost icon x" type="button" data-dclose aria-label="Fermer">${ic('i-x')}</button></header>
+function openPropose(com, lc) {
+  $('#dlg-in').innerHTML = `<header><div><h2>${lc ? 'Corriger cette fiche' : 'Proposer un lieu'}</h2><p>${lc ? "Vous gérez cet établissement ou l'info a changé ? Dites-nous ce qui est vrai aujourd'hui : on vérifie, puis on corrige." : "Un endroit qui accueille les animaux ? On le vérifie, puis on l'ajoute."}</p></div><button class="btn ghost icon x" type="button" data-dclose aria-label="Fermer">${ic('i-x')}</button></header>
   <form id="pform">
-    <label class="fld"><span>Nom du lieu</span><input type="text" name="nom" required maxlength="120" placeholder="Ex. : Snack de la plage, gîte, sentier…"></label>
-    <label class="fld"><span>Commune</span><select name="com" required><option value="">Choisir…</option>${COMS.slice().sort((a, b) => a.localeCompare(b, 'fr')).map(c => `<option${c === com ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
-    <fieldset class="fld"><legend>Type de lieu</legend><div class="opts">${CATS.filter(c => c.k !== 'services').map((c, i) => `<label class="opt"><input type="radio" name="cat" value="${c.k}"${i ? '' : ' required'}><span>${ic('i-' + c.k)}${c.l}</span></label>`).join('')}</div></fieldset>
-    <fieldset class="fld"><legend>Ce que vous avez constaté</legend><div class="opts"><label class="opt"><input type="radio" name="st" value="ok" required><span>${ic('i-check')}Animaux acceptés</span></label><label class="opt"><input type="radio" name="st" value="cond"><span>Sous conditions</span></label></div></fieldset>
+    <label class="fld"><span>Nom du lieu</span><input type="text" name="nom" required maxlength="120" placeholder="Ex. : Snack de la plage, gîte, sentier…"${lc ? ` value="${esc(lc.nom)}" readonly` : ''}>${lc ? `<input type="hidden" name="corrige" value="${esc(lc.id)}">` : ''}</label>
+    <label class="fld"><span>Commune</span><select name="com" required><option value="">Choisir…</option>${COMS.slice().sort((a, b) => a.localeCompare(b, 'fr')).map(c => `<option${c === (lc ? lc.com : com) ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+    <fieldset class="fld"><legend>Type de lieu</legend><div class="opts">${CATS.filter(c => c.k !== 'services').map((c, i) => `<label class="opt"><input type="radio" name="cat" value="${c.k}"${i ? '' : ' required'}${lc && lc.cat === c.k ? ' checked' : ''}><span>${ic('i-' + c.k)}${c.l}</span></label>`).join('')}</div></fieldset>
+    <fieldset class="fld"><legend>${lc ? 'La situation aujourd\'hui' : 'Ce que vous avez constaté'}</legend><div class="opts"><label class="opt"><input type="radio" name="st" value="ok" required><span>${ic('i-check')}Animaux acceptés</span></label><label class="opt"><input type="radio" name="st" value="cond"><span>Sous conditions</span></label>${lc ? `<label class="opt"><input type="radio" name="st" value="non"><span>${ic('i-x')}Animaux refusés</span></label>` : ''}</div></fieldset>
     <fieldset class="fld"><legend>Conditions <small>(facultatif)</small></legend><div class="opts">${Object.entries(COND).map(([k, t]) => `<label class="opt"><input type="checkbox" name="cond" value="${k}"><span>${ic('c-' + k)}${t}</span></label>`).join('')}</div></fieldset>
     <label class="fld"><span>Quand y êtes-vous allé ?</span><input type="month" name="quand" required value="${new Date().toISOString().slice(0, 7)}"></label>
     <label class="fld"><span>Précisions <small>(facultatif)</small></span><textarea name="note" maxlength="300" placeholder="Ex. : chiens acceptés en terrasse, gamelle d'eau proposée."></textarea></label>
@@ -1042,7 +1058,7 @@ $('#dlg').addEventListener('submit', e => { e.preventDefault();
   const f = new FormData(e.target), sent = extra => { $('#dlg-in').innerHTML = `<div class="sent"><span class="logo"><span class="mk" style="margin:auto"><svg><use href="#paw"/></svg></span></span><h3>Merci !</h3><p>Votre proposition sera vérifiée avant d'apparaître sur la carte.${extra}</p><button class="btn pri" type="button" data-dclose>Fermer</button></div>`; };
   if (!API) return sent('<br><small>(Maquette : rien n\'est envoyé.)</small>');
   const btn = e.target.querySelector('[type=submit]'); if (btn) btn.disabled = true;
-  apiPost('/api/proposition', { nom: f.get('nom'), commune: f.get('com'), categorie: f.get('cat'), statut: f.get('st'), conditions: f.getAll('cond'), quand: f.get('quand'), note: f.get('note'), email: f.get('mail'), site: f.get('site'), t: f.get('t') })
+  apiPost('/api/proposition', { nom: f.get('nom'), commune: f.get('com'), categorie: f.get('cat'), statut: f.get('st'), conditions: f.getAll('cond'), quand: f.get('quand'), note: f.get('note'), email: f.get('mail'), site: f.get('site'), t: f.get('t'), corrige: f.get('corrige') || undefined })
     .then(() => sent('')).catch(err => { if (btn) btn.disabled = false; let m = e.target.querySelector('.ferr'); if (!m) { m = document.createElement('p'); m.className = 'ferr'; m.setAttribute('role', 'alert'); btn?.before(m); } m.textContent = 'Non envoyé : ' + err.message + '. Réessayez dans un moment.'; }); });
 
 /* ---------- demo of the trust index states (#demo-indice) — fictitious examples ---------- */
