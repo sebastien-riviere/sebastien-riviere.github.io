@@ -1,5 +1,5 @@
 // Généré par tools/build_data.py depuis acteurs-ia-reunion.csv — ne pas éditer à la main.
-window.ACTEURS_MAJ = '2026-12-09';
+window.ACTEURS_MAJ = '2026-12-14';
 window.ACTEURS = [
 {
 "nom": "Académie des Savoirs",
@@ -22,6 +22,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "academie-des-savoirs"
 },
 {
@@ -36,6 +38,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -50,6 +54,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "adrien-frederic"
 },
 {
@@ -64,6 +70,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -87,6 +95,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "agence-digitale-iroko"
 },
 {
@@ -106,6 +116,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "agentvox-voxsatisfy"
 },
 {
@@ -120,6 +132,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -134,6 +148,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -148,6 +164,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -167,6 +185,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -181,6 +201,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "aissociate"
 },
 {
@@ -195,6 +217,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -209,6 +233,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -223,6 +249,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -239,6 +267,8 @@ window.ACTEURS = [
 "etiq": [
 "Membre IA Réunion"
 ],
+"avenir": false,
+"vsrc": "",
 "logo": "anais-sery-manai-conseil-marketing"
 },
 {
@@ -262,6 +292,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "arkeup-reunion"
 },
 {
@@ -276,7 +308,38 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
+},
+{
+"nom": "Association RÉSO",
+"type": "Association",
+"ia": "Offre IA",
+"commune": "Saint-Joseph",
+"activite": "Média local en ligne (info, RÉSO TV, podcasts, revue de presse) porté par une association ; propose aussi « RÉSO IA », des services d'automatisation et de formation à l'IA pour les structures.",
+"site": "https://www.reso.re",
+"pappers": "",
+"reseaux": [
+{
+"t": "Facebook",
+"u": "https://www.facebook.com/640003529957482"
+},
+{
+"t": "Instagram",
+"u": "https://www.instagram.com/reso_media_974/"
+},
+{
+"t": "YouTube",
+"u": "https://www.youtube.com/channel/UCCbCgGoZp1RU1jDwHafAM-w"
+}
+],
+"verif": "2026-12-14",
+"ajout": "2026-12-14",
+"etiq": [],
+"avenir": true,
+"vsrc": "jo",
+"logo": "association-reso"
 },
 {
 "nom": "ATRIA",
@@ -303,6 +366,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "atria"
 },
 {
@@ -317,6 +382,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -331,6 +398,8 @@ window.ACTEURS = [
 "verif": "",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -358,6 +427,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "axiom-marketing"
 },
 {
@@ -372,6 +443,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -397,6 +470,8 @@ window.ACTEURS = [
 "etiq": [
 "Membre IA Réunion"
 ],
+"avenir": false,
+"vsrc": "",
 "logo": "azurvision"
 },
 {
@@ -411,6 +486,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "be4ai"
 },
 {
@@ -438,6 +515,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "beforma"
 },
 {
@@ -457,6 +536,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "bima-re"
 },
 {
@@ -484,6 +565,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "blue-room"
 },
 {
@@ -507,6 +590,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "bnb-solutions-digitales"
 },
 {
@@ -530,6 +615,8 @@ window.ACTEURS = [
 "verif": "2026-12-08",
 "ajout": "2026-12-08",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "bni-la-reunion"
 },
 {
@@ -544,6 +631,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -563,6 +652,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "bourbon-digital"
 },
 {
@@ -577,6 +668,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -604,6 +697,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "cci-reunion"
 },
 {
@@ -618,6 +713,8 @@ window.ACTEURS = [
 "verif": "",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -632,6 +729,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -648,6 +747,8 @@ window.ACTEURS = [
 "etiq": [
 "Membre IA Réunion"
 ],
+"avenir": false,
+"vsrc": "",
 "logo": "christophe-bolac"
 },
 {
@@ -662,6 +763,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "cite-des-metiers"
 },
 {
@@ -693,6 +796,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "cma-reunion"
 },
 {
@@ -707,6 +812,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -721,6 +828,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -748,6 +857,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "core-2"
 },
 {
@@ -771,6 +882,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "corto-concept"
 },
 {
@@ -785,6 +898,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -799,6 +914,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -830,6 +947,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "crealise-digital-college"
 },
 {
@@ -849,6 +968,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "data-prisme"
 },
 {
@@ -863,6 +984,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "data12-reunion"
 },
 {
@@ -882,6 +1005,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "datanalysis"
 },
 {
@@ -896,6 +1021,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -910,6 +1037,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -941,6 +1070,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "digital-reunion"
 },
 {
@@ -968,6 +1099,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "digital-study"
 },
 {
@@ -987,6 +1120,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "dimdapp"
 },
 {
@@ -1010,6 +1145,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "dodoia"
 },
 {
@@ -1041,6 +1178,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-08-11",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "duke-ex-datanalysis"
 },
 {
@@ -1068,6 +1207,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "dx-consulting"
 },
 {
@@ -1082,6 +1223,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1096,6 +1239,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1115,6 +1260,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1138,6 +1285,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "emergence-o-i"
 },
 {
@@ -1165,6 +1314,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "epitech-la-reunion"
 },
 {
@@ -1179,6 +1330,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1193,6 +1346,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1224,6 +1379,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "esiroi"
 },
 {
@@ -1238,6 +1395,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1252,6 +1411,8 @@ window.ACTEURS = [
 "verif": "",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1283,6 +1444,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "exodata"
 },
 {
@@ -1302,6 +1465,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "expernet"
 },
 {
@@ -1316,6 +1481,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1337,6 +1504,8 @@ window.ACTEURS = [
 "etiq": [
 "Membre IA Réunion"
 ],
+"avenir": false,
+"vsrc": "",
 "logo": "fabrice-payet"
 },
 {
@@ -1351,6 +1520,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1365,6 +1536,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "feelbat"
 },
 {
@@ -1384,6 +1557,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "fit-ai"
 },
 {
@@ -1403,6 +1578,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "flaxib"
 },
 {
@@ -1426,6 +1603,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1445,6 +1624,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1459,6 +1640,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1473,6 +1656,8 @@ window.ACTEURS = [
 "verif": "",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1492,6 +1677,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "gao-shan-pictures"
 },
 {
@@ -1515,6 +1702,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "gaspach-io"
 },
 {
@@ -1529,6 +1718,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1543,6 +1734,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1557,6 +1750,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "gip-fcip-reunion"
 },
 {
@@ -1580,6 +1775,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "gonnected"
 },
 {
@@ -1607,6 +1804,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "guillaume-payet"
 },
 {
@@ -1621,6 +1820,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1635,6 +1836,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1649,6 +1852,8 @@ window.ACTEURS = [
 "verif": "2026-12-09",
 "ajout": "2026-12-09",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1663,6 +1868,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "ifr-institut-de-formation-de-la-reunion"
 },
 {
@@ -1677,6 +1884,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "inoa-informatique"
 },
 {
@@ -1693,6 +1902,8 @@ window.ACTEURS = [
 "etiq": [
 "Partenaire"
 ],
+"avenir": false,
+"vsrc": "",
 "logo": "intelligence-artificielle-reunion"
 },
 {
@@ -1707,6 +1918,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1721,6 +1934,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "iscl-linar"
 },
 {
@@ -1740,6 +1955,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "isodom"
 },
 {
@@ -1754,6 +1971,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1768,6 +1987,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "iutlab-univ-de-la-reunion"
 },
 {
@@ -1782,6 +2003,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "jbcois"
 },
 {
@@ -1796,6 +2019,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "jd-rochetaing-jd-formations"
 },
 {
@@ -1810,6 +2035,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1824,6 +2051,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1838,6 +2067,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "julien-talbot"
 },
 {
@@ -1852,6 +2083,8 @@ window.ACTEURS = [
 "verif": "",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1866,6 +2099,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1880,6 +2115,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1894,6 +2131,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1908,6 +2147,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1922,6 +2163,8 @@ window.ACTEURS = [
 "verif": "",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -1949,6 +2192,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "koann"
 },
 {
@@ -1976,7 +2221,25 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "kodetis"
+},
+{
+"nom": "Krearun",
+"type": "Association",
+"ia": "Écosystème",
+"commune": "Le Port",
+"activite": "Académie associative des talents créatifs et numériques : faire découvrir aux jeunes les métiers du numérique, de l'audiovisuel, des médias et de l'IA, accès aux usages numériques.",
+"site": "",
+"pappers": "",
+"reseaux": [],
+"verif": "2026-12-14",
+"ajout": "2026-12-14",
+"etiq": [],
+"avenir": true,
+"vsrc": "jo",
+"logo": ""
 },
 {
 "nom": "Kyndryl",
@@ -1990,6 +2253,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2021,6 +2286,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "la-french-tech-la-reunion"
 },
 {
@@ -2035,6 +2302,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2049,6 +2318,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "lari-la-reunion-innovation"
 },
 {
@@ -2063,6 +2334,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "lavastudio"
 },
 {
@@ -2077,6 +2350,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "ldesign"
 },
 {
@@ -2091,6 +2366,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2105,6 +2382,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "le-mercato-de-l-emploi"
 },
 {
@@ -2132,6 +2411,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "le-village-by-ca-reunion"
 },
 {
@@ -2146,6 +2427,8 @@ window.ACTEURS = [
 "verif": "",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2173,6 +2456,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "les-sales-gosses"
 },
 {
@@ -2196,6 +2481,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "lmp-company"
 },
 {
@@ -2210,6 +2497,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2224,6 +2513,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "lucidia"
 },
 {
@@ -2238,6 +2529,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2252,6 +2545,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2266,6 +2561,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-08-11",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2285,6 +2582,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "maloia"
 },
 {
@@ -2299,6 +2598,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "manocorp"
 },
 {
@@ -2326,6 +2627,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "marketing-management-io"
 },
 {
@@ -2340,6 +2643,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "maya-consulting"
 },
 {
@@ -2363,6 +2668,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2386,6 +2693,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "mediaby"
 },
 {
@@ -2409,6 +2718,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "mls-web-net"
 },
 {
@@ -2423,6 +2734,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2437,6 +2750,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2464,6 +2779,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "my-data-solution"
 },
 {
@@ -2487,6 +2804,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "nec974-numerique-en-communs"
 },
 {
@@ -2501,6 +2820,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "nemetis"
 },
 {
@@ -2520,6 +2841,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "newlions"
 },
 {
@@ -2534,6 +2857,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2553,6 +2878,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2567,6 +2894,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "nm-labs-oi"
 },
 {
@@ -2581,6 +2910,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2595,6 +2926,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2614,6 +2947,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "novatech-reunion"
 },
 {
@@ -2637,6 +2972,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "numeria-ex-irfex"
 },
 {
@@ -2660,6 +2997,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "numeum-reunion"
 },
 {
@@ -2683,6 +3022,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "odiarun-odiana"
 },
 {
@@ -2697,6 +3038,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2711,6 +3054,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2725,6 +3070,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2744,6 +3091,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "orange-reunion"
 },
 {
@@ -2758,6 +3107,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2772,6 +3123,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2795,6 +3148,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2809,6 +3164,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2823,6 +3180,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2837,6 +3196,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "qantai"
 },
 {
@@ -2851,7 +3212,25 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "queen-minds"
+},
+{
+"nom": "Radar ArtisansPéi",
+"type": "Association",
+"ia": "IA en complément",
+"commune": "Saint-Paul",
+"activite": "Aide les artisans, créateurs et commerçants ambulants à accéder aux marchés, foires, salons et appels à candidature (service « radar des marchés »), avec des outils numériques, y compris d'IA sous contrôle humain.",
+"site": "",
+"pappers": "https://www.pappers.fr/entreprise/131402075",
+"reseaux": [],
+"verif": "2026-12-14",
+"ajout": "2026-12-14",
+"etiq": [],
+"avenir": true,
+"vsrc": "jo",
+"logo": ""
 },
 {
 "nom": "RANKING",
@@ -2865,6 +3244,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "ranking"
 },
 {
@@ -2879,6 +3260,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2902,6 +3285,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-08-11",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "reuniwatt"
 },
 {
@@ -2916,6 +3301,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2943,6 +3330,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "run-the-com"
 },
 {
@@ -2966,6 +3355,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -2980,6 +3371,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "seyes"
 },
 {
@@ -3011,6 +3404,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "simplon-reunion"
 },
 {
@@ -3038,6 +3433,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "smartisia"
 },
 {
@@ -3057,6 +3454,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "stor-systemes"
 },
 {
@@ -3084,6 +3483,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3098,6 +3499,8 @@ window.ACTEURS = [
 "verif": "",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3112,6 +3515,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "success-lab"
 },
 {
@@ -3126,6 +3531,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3140,6 +3547,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "sysdevrun"
 },
 {
@@ -3163,6 +3572,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "technopole-de-la-reunion"
 },
 {
@@ -3177,6 +3588,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "terraqu-oi"
 },
 {
@@ -3191,6 +3604,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "the-boring-agency"
 },
 {
@@ -3205,6 +3620,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "theo-dijoux-formateur-ia-re"
 },
 {
@@ -3219,6 +3636,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "thera-inov"
 },
 {
@@ -3233,6 +3652,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3247,6 +3668,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3270,6 +3693,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "tonton"
 },
 {
@@ -3284,6 +3709,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "tote-medical"
 },
 {
@@ -3298,6 +3725,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "universite-de-la-reunion-lim"
 },
 {
@@ -3312,6 +3741,8 @@ window.ACTEURS = [
 "verif": "2026-12-07",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3326,6 +3757,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3340,6 +3773,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3354,6 +3789,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3368,6 +3805,8 @@ window.ACTEURS = [
 "verif": "",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3382,6 +3821,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3405,6 +3846,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "webdesign-oi"
 },
 {
@@ -3419,6 +3862,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3442,6 +3887,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": "youtell"
 },
 {
@@ -3456,6 +3903,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3470,6 +3919,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3484,6 +3935,8 @@ window.ACTEURS = [
 "verif": "",
 "ajout": "2026-12-04",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 },
 {
@@ -3498,6 +3951,8 @@ window.ACTEURS = [
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [],
+"avenir": false,
+"vsrc": "",
 "logo": ""
 }
 ];
