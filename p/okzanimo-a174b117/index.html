@@ -530,7 +530,7 @@ html[data-theme=dark] .sb{color:#1c1a17}
 .rz.cond{stroke:var(--r-cond);fill:var(--r-cond)}
 .rz.h.cond{fill:url(#h-cond);fill-opacity:1}
 .rsite.cond{fill:var(--r-cond)}
-.sb.cond{background:var(--warn)}
+.sb.cond{background:var(--warn)}.sb.pub{background:var(--ink3)}
 </style>
 </head>
 <body data-layout="B">
@@ -739,7 +739,7 @@ $('#cats').addEventListener('click', e => {
 });
 
 /* ---------- map ---------- */
-const map = L.map('map', { zoomControl: false, zoomSnap: .25, minZoom: 9.25, maxZoom: 17, attributionControl: true, maxBoundsViscosity: .8 });
+const map = L.map('map', { zoomControl: false, bounceAtZoomLimits: false, inertiaDeceleration: 4000, zoomSnap: .25, minZoom: 9.25, maxZoom: 17, attributionControl: true, maxBoundsViscosity: .8 });
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 const IB = [toLL(0, CARTE.h), toLL(CARTE.w, 0)];
 map.setMaxBounds(L.latLngBounds(IB).pad(.35));
@@ -784,7 +784,7 @@ function renderMap() {
   } else {
     L0.filter(l => l.lat != null).forEach(l => {
       const c = CAT[l.cat];
-      const m = L.marker([l.lat, l.lon], { icon: L.divIcon({ className: 'pinw', html: `<div class="pin${l.statut === 'refuse' ? ' no' : l.src === 'communaute' ? ' com' : ''}${st.sel === l.id ? ' sel' : ''}" style="--c:${c.c}">${ic(l.statut === 'refuse' ? 'i-x' : 'i-' + l.cat)}</div>`, iconSize: [34, 34], iconAnchor: [17, 40] }), title: l.nom, riseOnHover: true, zIndexOffset: st.sel === l.id ? 1000 : 0 });
+      const m = L.marker([l.lat, l.lon], { icon: L.divIcon({ className: 'pinw', html: `<div class="pin${l.statut === 'refuse' || (l.statut === 'public' && pubK(l) === 3) ? ' no' : l.src === 'communaute' ? ' com' : ''}${st.sel === l.id ? ' sel' : ''}" style="--c:${c.c}">${ic(l.statut === 'refuse' ? 'i-x' : 'i-' + l.cat)}</div>`, iconSize: [34, 34], iconAnchor: [17, 40] }), title: l.nom, riseOnHover: true, zIndexOffset: st.sel === l.id ? 1000 : 0 });
       m.on('click', () => openFiche(l.id, false));
       markers.addLayer(m);
     });
@@ -882,7 +882,7 @@ $('#rpanel').addEventListener('click', e => {
   if (e.target.closest('#rclose')) $('#rbtn').click();
 });
 $('#rpanel').addEventListener('change', e => { if (e.target.id === 'rwhen' && e.target.value) { RG.when = new Date(e.target.value); rulesChanged(); } });
-function rulesChanged() { renderRPanel(); renderRegles(); if (st.sel && !$('#fiche').hidden) { const l = byId(st.sel); if (l) $('#fiche-in').innerHTML = ficheHtml(l); } }
+function rulesChanged() { renderRPanel(); renderRegles(); if (LIEUX.some(l => l.statut === 'public')) { renderMap(); renderList(); } if (st.sel && !$('#fiche').hidden) { const l = byId(st.sel); if (l) $('#fiche-in').innerHTML = ficheHtml(l); } }
 map.on('zoomend', () => RG.on && renderRegles());
 
 // règles empilées d'un lieu : générales → zones → sites proches → catégorie → commune
@@ -897,7 +897,7 @@ function rulesOf(l) {
     SITES.forEach(s => { if (distM(l.lat, l.lon, s.lat, s.lon) < 700) out.push(...s.regles.map(r => ({ ...r, ou: s.nom }))); });
   }
   if (l.alerte) out.push(...ZONES.find(z => z.id === 'rnmr').regles.map(r => ({ ...r, ou: 'Lagon voisin', voisin: 1 })));
-  if (l.cat === 'plages' && !out.some(r => r.ref.startsWith('Arrêté préfectoral n° 2942'))) out.push({ niv: 'Préfecture', statut: 'interdit', cible: 'cat12', fiab: 'probable', type: 'texte', quand: { jours: [3, 6, 0], feries: 1 }, ou: 'Plages surveillées', lab: 'Chiens de 1re et 2e catégorie interdits les mercredis, samedis, dimanches et jours fériés, même en laisse et muselés', ref: 'Arrêté préfectoral n° 2942/2007/SG/DLP1' });
+  if (l.cat === 'plages' && l.surv !== 'non' && !out.some(r => r.ref.startsWith('Arrêté préfectoral n° 2942'))) out.push({ niv: 'Préfecture', statut: 'interdit', cible: 'cat12', fiab: 'probable', type: 'texte', quand: { jours: [3, 6, 0], feries: 1 }, ou: 'Plages surveillées', lab: 'Chiens de 1re et 2e catégorie interdits les mercredis, samedis, dimanches et jours fériés, même en laisse et muselés', ref: 'Arrêté préfectoral n° 2942/2007/SG/DLP1' });
   if (l.cat === 'plages' && l.com === 'Saint-Paul') { const sp = SITES.find(s => s.nom.startsWith('Plages de Saint-Paul')); if (sp) out.push(...sp.regles.map(r => ({ ...r, ou: 'Plages de la commune' }))); }
   (REGLES_COMMUNE[l.com] || []).forEach(r => out.push({ ...r, ou: l.com }));
   const seen = new Set();
@@ -909,7 +909,7 @@ let reglesP = null;
 const reglesOk = () => typeof window.SITES !== 'undefined';
 const loadRegles = () => reglesP || (reglesP = new Promise((ok, ko) => { if (reglesOk()) return ok();
   const s = document.createElement('script'); s.src = 'data/regles.js'; s.onload = ok; s.onerror = () => { reglesP = null; ko(); }; document.head.appendChild(s); }));
-window.addEventListener('load', () => setTimeout(() => loadRegles().catch(() => {}), 300));
+window.addEventListener('load', () => setTimeout(() => loadRegles().then(() => { if (LIEUX.some(l => l.statut === 'public')) refresh(); }).catch(() => {}), 300));
 function rulesBlock(l) {
   if (!reglesOk()) { loadRegles().then(() => { if (st.sel === l.id) $('#fiche-in').innerHTML = ficheHtml(l); }).catch(() => {}); return '<section class="fs"><h3>Règles sur place</h3><p class="rnone">Chargement des règles…</p></section>'; }
   const rs = rulesOf(l), v = verdictOf(rs), d = nowD();
@@ -930,7 +930,10 @@ function rulesBlock(l) {
 
 /* ---------- list ---------- */
 const SB = { refuse: ['no', 'i-x', 'Animaux refusés'], sous_conditions: ['cond', 'i-check', 'Animaux acceptés sous conditions'] };
-const badge = l => { const [k, i, t] = SB[l.statut] || ['ok', 'i-check', 'Animaux acceptés']; return `<span class="sb ${k}" role="img" aria-label="${t}" title="${t}">${ic(i)}</span>`; };
+const pubK = l => { if (!reglesOk()) return 0; const v = verdictOf(rulesOf(l)); return v ? v.k : 1; };
+const PB = { 0: ['pub', 'i-info', 'Lieu public : règles en cours de chargement'], 1: ['ok', 'i-check', "Lieu public : pas d'interdiction connue"], 2: ['cond', 'i-check', 'Lieu public : chiens autorisés sous conditions'], 3: ['no', 'i-x', 'Lieu public : chiens interdits en ce moment'] };
+const PUBL = { 0: 'Vérification des règles…', 1: "Pas d'interdiction connue", 2: 'Autorisé sous conditions', 3: 'Interdit en ce moment' };
+const badge = l => { const [k, i, t] = l.statut === 'public' ? PB[pubK(l)] : SB[l.statut] || ['ok', 'i-check', 'Animaux acceptés']; return `<span class="sb ${k}" role="img" aria-label="${t}" title="${t}">${ic(i)}</span>`; };
 function cardHtml(l) {
   const c = CAT[l.cat], svc = l.cat === 'services';
   const tl = svc ? null : trustOf(l);
@@ -938,11 +941,12 @@ function cardHtml(l) {
   if (svc) bits.push(esc(l.type));
   else {
     if (!st.cat) bits.push(`<span class="k">${esc(c.l)}</span>`);
-    if (l.statut === 'refuse') bits.push(`Refus indiqué par ${l.src === 'irt' ? "l'office de tourisme" : "l'établissement"}`);
+    if (l.statut === 'public') { const k = pubK(l); bits.push(k === 3 ? '<span class="a">interdit en ce moment</span>' : k === 2 ? '<span class="w">sous conditions</span>' : 'lieu public'); }
+    else if (l.statut === 'refuse') bits.push(`Refus indiqué par ${l.src === 'irt' ? "l'office de tourisme" : "l'établissement"}`);
     else if (l.cond.length) bits.push(l.cond.map(k => esc(COND[k])).join(' · '));
     else if (l.statut === 'sous_conditions') bits.push('<span class="w">Sous conditions</span>');
     if (l.src === 'communaute') bits.push('<em>signalé par la communauté</em>');
-    if (l.alerte || l.cat === 'plages') bits.push('<span class="a">règle à connaître</span>');
+    if ((l.alerte || l.cat === 'plages') && l.statut !== 'public') bits.push('<span class="a">règle à connaître</span>');
     if (l.lat == null) bits.push('<em>position à préciser</em>');
     if (st.near && l.lat != null) bits.unshift(`<b class="km">${fmtKm(distKm(st.near, l))}</b>${st.cat ? '' : ''}`);
   }
@@ -957,7 +961,7 @@ function renderList() {
   const title = svc ? 'Services utiles' : (st.cat ? CAT[st.cat].l : st.near ? 'Autour de moi' : 'Tous les lieux');
   let h = `<div class="lhead"><h1>${esc(title)}${st.com ? ' · ' + esc(st.com) : st.zone ? ' · ' + esc(st.zone) : ''}</h1><p>${L0.length} ${svc ? 'contact' : 'lieu'}${L0.length > 1 ? (svc ? 's' : 'x') : ''}</p></div>`;
   h += svc ? `<p class="lnote">Vétos de garde, fourrières et refuges : les numéros à avoir le jour où un animal se blesse ou se perd. Chaque fourrière dessert plusieurs communes.</p>`
-    : `<p class="lnote">${st.refus && !st.acc ? "Lieux qui refusent les animaux, d'après l'office de tourisme ou l'établissement lui-même." : "Seuls les lieux dont l'accueil des animaux est confirmé par l'établissement ou l'office de tourisme. Plages et sentiers : signalés par la communauté."}${st.refus && st.acc ? ' Les lieux qui refusent sont marqués d’une croix.' : ''}</p>`;
+    : `<p class="lnote">${st.refus && !st.acc ? "Lieux qui refusent les animaux, d'après l'office de tourisme ou l'établissement lui-même." : "Seuls les lieux dont l'accueil des animaux est confirmé par l'établissement ou l'office de tourisme. Plages et balades : lieux publics, couleur selon la réglementation du moment (vert : pas d'interdiction connue, orange : sous conditions, rouge : interdit)."}${st.refus && st.acc ? ' Les lieux qui refusent sont marqués d’une croix.' : ''}</p>`;
   if (st.com && L0.length < 3) h += `<div class="sparse">${ic('paw', 'i')}<span>Peu de lieux confirmés à ${esc(st.com)} pour l'instant. Vous en connaissez un ?</span><button class="btn ghost" type="button" data-propose data-com="${esc(st.com)}">Proposer</button></div>`;
   h += st.near ? `<p class="nearbar">${ic('i-loc')}<span>Classés du plus proche au plus loin de vous. Votre position reste sur votre appareil.</span><button class="lnk" type="button" data-near>Retirer</button></p>`
     : svc ? '' : `<p class="nearbar off"><button class="btn ghost" type="button" data-near>${ic('i-loc')}Autour de moi</button></p>`;
@@ -992,8 +996,10 @@ function ficheHtml(l) {
     <div class="acts">${l.tel ? `<a href="tel:${esc(l.tel.replace(/[^\d+]/g, '').slice(0, 14))}">${ic('i-phone')}Appeler</a>` : ''}${l.site ? `<a href="${esc(l.site.split(' ')[0])}" target="_blank" rel="noopener">${ic('i-globe')}Site</a>` : ''}</div></div>`;
   const t = trustOf(l), v = votes[l.id], sc = l.statut === 'sous_conditions' || l.cond.length, cm = l.src === 'communaute';
   const rf = l.statut === 'refuse';
-  const verdict = rf ? 'Animaux refusés' : cm ? 'Fréquenté avec des chiens' : sc ? 'Animaux acceptés, sous conditions' : 'Animaux acceptés';
-  const sub = cm ? 'Témoignages de propriétaires, pas une confirmation du lieu.' : '';
+  const pb = l.statut === 'public', pk = pb ? pubK(l) : 0;
+  const pv = pb && pk > 1 ? verdictOf(rulesOf(l)) : null;
+  const verdict = pb ? PUBL[pk] + (pv && !pv.sure ? ' (à vérifier)' : '') : rf ? 'Animaux refusés' : cm ? 'Fréquenté avec des chiens' : sc ? 'Animaux acceptés, sous conditions' : 'Animaux acceptés';
+  const sub = pb ? "Lieu public : personne n'y « accepte » les chiens, c'est la réglementation qui décide. Le verdict vaut pour le moment choisi, détail ci-dessous." : cm ? 'Témoignages de propriétaires, pas une confirmation du lieu.' : '';
   const when = cm ? 'Signalé par la communauté' : l.src === 'irt' ? `fiche reunion.fr${l.date ? ', lue le ' + fmtD(l.date) : ''}` : l.src === 'site' ? `site de l'établissement${l.date ? ', lu le ' + fmtD(l.date) : ''}` : `${esc(l.srcLab)}${l.date ? ', le ' + fmtD(l.date) : ''}`;
   const site = l.site ? (/^http/.test(l.site) ? l.site : 'https://' + l.site) : '';
   const acts = [l.tel ? `<a href="tel:${esc(l.tel.replace(/[^\d+]/g, ''))}">${ic('i-phone')}Appeler</a>` : '', site ? `<a href="${esc(site)}" target="_blank" rel="noopener">${ic('i-globe')}Site web</a>` : '',
@@ -1002,8 +1008,8 @@ function ficheHtml(l) {
   const tot = (t.up || 0) + (t.down || 0);
   return `<header class="fh" style="--c:${c.c}"><div><p class="fcat">${ic('i-' + l.cat)}${esc(c.l)}</p><h2 id="f-t">${esc(l.nom)}</h2><p class="fcom">${esc(l.com)}${l.approx ? ' · position approximative' : ''}${l.lat == null ? ' · position à préciser' : ''}</p></div><button class="x" type="button" data-close aria-label="Fermer">${ic('i-x')}</button></header>
   <div class="fbody">
-    <section class="fans${rf ? ' rf' : sc ? ' sc' : ''}${cm ? ' cm' : ''}">
-      <p class="fv">${ic(rf ? 'i-x' : cm ? 'i-info' : 'i-check')}<b>${verdict}</b></p>${sub ? `<p class="fsub">${sub}</p>` : ''}
+    <section class="fans${pb ? (pk === 3 ? ' rf' : pk === 2 ? ' sc' : '') : rf ? ' rf' : sc ? ' sc' : ''}${cm ? ' cm' : ''}">
+      <p class="fv">${ic(pb ? (pk === 3 ? 'i-x' : pk ? 'i-check' : 'i-info') : rf ? 'i-x' : cm ? 'i-info' : 'i-check')}<b>${verdict}</b></p>${sub ? `<p class="fsub">${sub}</p>` : ''}
       ${l.cond.length ? `<p class="fcond">${l.cond.map(k => esc(COND[k])).join(' · ')}</p>` : ''}
       ${l.note ? `<p class="fq">« ${esc(l.note)} »</p>` : ''}
       ${t.lv === 'conteste' ? `<p class="fwarn">${ic('i-alert')}<span>Des visiteurs signalent un changement. Appelez avant de vous déplacer.</span></p>` : ''}
@@ -1167,7 +1173,10 @@ async function shareLieu(btn) {
   catch (e) { prompt('Copiez ce lien :', url); }
 }
 refresh();
-addEventListener('resize', () => map.invalidateSize());
+// Téléphone : la barre d'adresse et le clavier changent la hauteur sans arrêt. On garde la carte immobile
+// et on recadre l'île seulement si l'utilisateur n'a pas zoomé lui-même.
+let fitZ = map.getZoom(), rsT;
+addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { const atIsland = map.getZoom() <= fitZ + .3; map.invalidateSize({ pan: false, animate: false }); if (atIsland && !st.sel) fitIsland(false); fitZ = map.getZoom(); }, 250); });
 
 /* ---------- ouverture (couche immersive) ---------- */
 (function(){
@@ -1179,7 +1188,7 @@ addEventListener('resize', () => map.invalidateSize());
     +pts.map(([x,y],i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(CARTE.w/150).toFixed(1)}" style="animation-delay:${(1.6+i*0.012).toFixed(2)}s"/>`).join('');
   isl.querySelectorAll('path:not(.fill)').forEach(p=>p.style.setProperty('--len',Math.ceil(p.getTotalLength())));
   document.getElementById('introtxt').textContent=`${pts.length} lieux qui acceptent vraiment ton chien à La Réunion. Chaque fiche dit d’où vient l’info.`;
-  const close=()=>{intro.classList.add('out');localStorage.setItem('oz-intro','1');document.getElementById('q')?.focus?.();};
+  const close=()=>{intro.classList.add('out');localStorage.setItem('oz-intro','1');if(!matchMedia('(pointer:coarse)').matches)document.getElementById('q')?.focus?.();};
   document.getElementById('introgo').onclick=close;
   intro.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   if(q.has('intro')||!localStorage.getItem('oz-intro')){intro.classList.remove('out');setTimeout(()=>document.getElementById('introgo').focus(),reduce?0:50);}
