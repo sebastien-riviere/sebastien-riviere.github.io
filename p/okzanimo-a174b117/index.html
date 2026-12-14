@@ -946,6 +946,13 @@ function rulesBlock(l) {
     return `<div class="rr${on ? '' : ' off'}"><dt>${esc(r.niv)}${r.ou ? `<small>${esc(r.ou)}</small>` : ''}</dt><dd><b class="rw k${kk}">${word}</b> ${esc(r.lab)}${on ? '' : ` <i>(ne s'applique pas ${RG.when ? 'à ce moment' : "aujourd'hui"})</i>`}
       <small>${meta}${r.ref ? ' · ' + (r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.ref)}</a>` : esc(r.ref)) : ''}</small></dd></div>`;
   };
+  if (['dormir', 'manger', 'visiter'].includes(l.cat)) {
+    const near = shown.filter(r => r.ou);
+    if (!near.length) return '';
+    return `<section class="fs"><h3>Autour de l'établissement</h3><p class="rnone">Ces règles concernent l'espace public voisin (plage, sentier, parc), pas l'établissement.</p>
+    <dl class="rl">${near.sort((a, b) => applies(b) - applies(a)).map(row).join('')}</dl>
+    <p class="rall"><a href="regles.html">Les règles valables partout (laisse, divagation, chiens guides…)</a></p></section>`;
+  }
   return `<section class="fs"><h3>Règles sur place</h3>
     <p class="fv2"><b class="k${k}">${lab}${v && !v.sure ? ' (à vérifier)' : ''}</b><span>${RG.cat12 ? 'Chien de 1re ou 2e catégorie' : 'Chien ordinaire'} · ${quandTxt(d)} · <button class="lnk" type="button" data-c12>${RG.cat12 ? 'voir pour un chien ordinaire' : 'mon chien est de catégorie 1-2'}</button></span></p>
     ${shown.length ? `<dl class="rl">${shown.sort((a, b) => applies(b) - applies(a)).map(row).join('')}</dl>` : '<p class="rnone">Aucune règle locale connue à cet endroit.</p>'}
@@ -1058,7 +1065,7 @@ function ficheHtml(l) {
       ${v ? `<p class="ftrust">${v === 'up' ? 'Vous avez confirmé cette information.' : 'Vous avez signalé un changement.'}</p>` : ''}
       <div id="vthx"></div></section>
     <p class="src">${l.srcUrl ? `Source : <a href="${esc(l.srcUrl)}" target="_blank" rel="noopener">${when}</a>` : `Source : ${when}`}. Une règle peut changer : vérifiez les panneaux sur place.</p>
-    ${['dormir', 'manger'].includes(l.cat) ? `<p class="corr"><button class="lnk" type="button" data-corr>Vous êtes l'établissement ? Corrigez cette fiche</button></p>` : ''}
+    ${['dormir', 'manger'].includes(l.cat) ? `<p class="corr"><button class="lnk" type="button" data-corr>Vous êtes l'établissement ? Complétez ou corrigez la fiche</button></p>` : ''}
   </div>`;
 }
 let lastFocus = null;
@@ -1136,7 +1143,7 @@ document.addEventListener('click', e => {
 
 /* ---------- propose a place ---------- */
 function openPropose(com, lc) {
-  $('#dlg-in').innerHTML = `<header><div><h2>${lc ? 'Corriger cette fiche' : 'Proposer un lieu'}</h2><p>${lc ? "Vous gérez cet établissement ou l'info a changé ? Dites-nous ce qui est vrai aujourd'hui : on vérifie, puis on corrige." : "Un endroit qui accueille les animaux ? On le vérifie, puis on l'ajoute."}</p></div><button class="btn ghost icon x" type="button" data-dclose aria-label="Fermer">${ic('i-x')}</button></header>
+  $('#dlg-in').innerHTML = `<header><div><h2>${lc ? 'Corriger cette fiche' : 'Proposer un lieu'}</h2><p>${lc ? "Vous gérez cet établissement ou l'info a changé ? Donnez vos conditions exactes et, si vous le souhaitez, votre adresse pour apparaître sur la carte : on vérifie, puis on met à jour." : "Un endroit qui accueille les animaux ? On le vérifie, puis on l'ajoute."}</p></div><button class="btn ghost icon x" type="button" data-dclose aria-label="Fermer">${ic('i-x')}</button></header>
   <form id="pform">
     <label class="fld"><span>Nom du lieu</span><input type="text" name="nom" required maxlength="120" placeholder="Ex. : Snack de la plage, gîte, sentier…"${lc ? ` value="${esc(lc.nom)}" readonly` : ''}>${lc ? `<input type="hidden" name="corrige" value="${esc(lc.id)}">` : ''}</label>
     <label class="fld"><span>Commune</span><select name="com" required><option value="">Choisir…</option>${COMS.slice().sort((a, b) => a.localeCompare(b, 'fr')).map(c => `<option${c === (lc ? lc.com : com) ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
@@ -1144,7 +1151,7 @@ function openPropose(com, lc) {
     <fieldset class="fld"><legend>${lc ? 'La situation aujourd\'hui' : 'Ce que vous avez constaté'}</legend><div class="opts"><label class="opt"><input type="radio" name="st" value="ok" required><span>${ic('i-check')}Animaux acceptés</span></label><label class="opt"><input type="radio" name="st" value="cond"><span>Sous conditions</span></label>${lc ? `<label class="opt"><input type="radio" name="st" value="non"><span>${ic('i-x')}Animaux refusés</span></label>` : ''}</div></fieldset>
     <fieldset class="fld"><legend>Conditions <small>(facultatif)</small></legend><div class="opts">${Object.entries(COND).map(([k, t]) => `<label class="opt"><input type="checkbox" name="cond" value="${k}"><span>${ic('c-' + k)}${t}</span></label>`).join('')}</div></fieldset>
     <label class="fld"><span>Quand y êtes-vous allé ?</span><input type="month" name="quand" required value="${new Date().toISOString().slice(0, 7)}"></label>
-    <label class="fld"><span>Précisions <small>(facultatif)</small></span><textarea name="note" maxlength="300" placeholder="Ex. : chiens acceptés en terrasse, gamelle d'eau proposée."></textarea></label>
+    <label class="fld"><span>Précisions <small>(facultatif)</small></span><textarea name="note" maxlength="300" placeholder="${lc ? 'Ex. : 2 animaux max, 10 €/nuit, chats acceptés. Adresse (facultatif) : 12 rue…' : "Ex. : chiens acceptés en terrasse, gamelle d'eau proposée."}"></textarea></label>
     <label class="fld"><span>Votre e-mail <small>(facultatif, seulement si vous voulez une réponse)</small></span><input type="email" name="mail" autocomplete="email"></label>
     <label class="hp" aria-hidden="true">Site web <input type="text" name="site" tabindex="-1" autocomplete="off"></label><input type="hidden" name="t" value="${Date.now()}">
     <p class="privacy">${ic('i-shield')}<span>Aucun compte, aucune donnée obligatoire sur vous. Si vous laissez un e-mail, il sert uniquement à vous répondre et il est effacé après traitement.</span></p>
