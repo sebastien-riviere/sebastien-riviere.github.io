@@ -400,6 +400,12 @@ html[data-style=C][data-theme=dark] .leaflet-tile{filter:invert(.88) grayscale(1
 /* couleurs de catégories accordées au style (terre, lagon, fougère, prune) */
 html[data-style=C]{--c-dormir:#3d5a80;--c-manger:#a85a22;--c-balade:#4a7536;--c-plages:#24778a;--c-visiter:#8b4a62;--c-services:#68625a}
 html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-balade:#a3c98a;--c-plages:#7cc8d3;--c-visiter:#dc9bb2;--c-services:#bdb4a5}
+.more{position:relative;display:none}
+.more summary{list-style:none;cursor:pointer}.more summary::-webkit-details-marker{display:none}
+.more-in{position:absolute;right:0;top:calc(100% + 8px);z-index:900;min-width:250px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow2);padding:6px;display:grid}
+.more-in a,.more-in button{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;color:var(--ink);text-decoration:none;font:inherit;font-weight:800;background:none;border:0;text-align:left;cursor:pointer}
+.more-in a:hover,.more-in button:hover{background:var(--surface2)}
+@media (max-width:760px){.pagelink,#theme{display:none!important}.more{display:block}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .thanks.err,.ferr{color:var(--alert)}
 /* Ouverture : l'île se dessine, puis les vrais lieux apparaissent */
@@ -437,6 +443,8 @@ html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-ba
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1.5-1.5 7.5 1L16 6.5a2.1 2.1 0 0 1 3 3L15 13.5l1 7.5-1.5 1.5-2.5-7.5-3 3V20l-1.5 1.5L6 18l-2.5-1.5L5 15h2l3.5-1.5Z"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5"/></symbol>
@@ -468,6 +476,10 @@ html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-ba
         <button type="button" data-view="list" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg>Annuaire</button>
       </div>
       <button class="btn pri pro-l" type="button" data-propose><svg class="i"><use href="#i-plus"/></svg><span class="lbl">Proposer un lieu</span></button>
+      <a class="btn ghost icon pagelink" href="voyager.html" aria-label="Voyager avec son animal" title="Voyager avec son animal"><svg class="i"><use href="#i-plane"/></svg></a>
+      <a class="btn ghost icon pagelink" href="regles.html" aria-label="Les règles à connaître" title="Les règles à connaître"><svg class="i"><use href="#i-shield"/></svg></a>
+      <details class="more"><summary class="btn ghost icon" aria-label="Plus d'options"><svg class="i"><use href="#i-dots"/></svg></summary>
+        <div class="more-in"><a href="voyager.html"><svg class="i"><use href="#i-plane"/></svg>Voyager avec son animal</a><a href="regles.html"><svg class="i"><use href="#i-shield"/></svg>Les règles à connaître</a><button type="button" id="theme2"><svg class="i"><use href="#i-moon"/></svg>Thème clair ou sombre</button></div></details>
       <button class="btn ghost icon" type="button" id="theme" aria-label="Basculer le thème sombre"><svg class="i"><use href="#i-moon"/></svg></button>
     </div>
   </header>
@@ -571,6 +583,8 @@ const tileUrl = () => 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&V
 document.documentElement.dataset.theme = localStorage.getItem('pf974-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 $('#theme').innerHTML = ic(document.documentElement.dataset.theme === 'dark' ? 'i-sun' : 'i-moon');
 $('#theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+if ($('#theme2')) $('#theme2').onclick = () => { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); $('.more').open = false; };
+document.addEventListener('click', e => { const m = $('.more'); if (m && m.open && !m.contains(e.target)) m.open = false; });
 
 /* ---------- category chips ---------- */
 function renderCats() {
