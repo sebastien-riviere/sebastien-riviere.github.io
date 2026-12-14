@@ -52,4 +52,14 @@ LOCATION:La Case Coworking\, Saint-Gilles-les-Bains
 DESCRIPTION:La Case Coworking et Ergonomia
 URL:https://luma.com/6zudx43p
 END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-18appel-a-candidatures-vivatech-2027-pavillon-la-reunion-cloture@ecosysteme974
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Appel à candidatures VivaTech 2027 (Pavillon La Réunion) : clôture
+LOCATION:En ligne
+DESCRIPTION:Région Réunion
+URL:https://www.regionreunion.com/appel-a-projets/appel-a-candidature-vivatech-2027/
+END:VEVENT
 END:VCALENDAR

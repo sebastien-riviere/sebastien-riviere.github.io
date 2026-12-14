@@ -143,6 +143,19 @@ window.EVENEMENTS = [
 "heure": "08:00",
 "format": "Rencontre",
 "prix": "Gratuit"
+},
+{
+"titre": "Appel à candidatures VivaTech 2027 (Pavillon La Réunion) : clôture",
+"orga": "Région Réunion",
+"lieu": "En ligne",
+"url": "https://www.regionreunion.com/appel-a-projets/appel-a-candidature-vivatech-2027/",
+"categorie": "Événement",
+"theme": "Innovation & recherche",
+"date": "2027-01-18",
+"fin": "2027-01-18",
+"heure": "",
+"format": "Événement",
+"prix": ""
 }
 ];
 window.EVENEMENTS_REGULIERS = [
