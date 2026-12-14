@@ -410,6 +410,55 @@ html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-ba
 @media (max-width:760px){.pagelink,#theme{display:none!important}.more{display:block}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .thanks.err,.ferr{color:var(--alert)}
+/* fiche : sections séparées par des filets, couleur seulement dans le texte */
+.fh{display:flex;gap:12px;align-items:flex-start;padding:18px 18px 14px;border-bottom:2px solid var(--ink)}
+.fh>div{min-width:0;flex:1}
+.fh .fcat{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:13px;font-weight:800;color:var(--c)}
+.fh .fcat svg{width:17px;height:17px}
+.fh h2{font:850 21px/1.15 var(--head);margin:0 0 4px;letter-spacing:-.015em;overflow-wrap:anywhere}
+.fh .fcom{margin:0;font-size:14px;color:var(--ink2)}
+.fh .x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;color:var(--ink)}
+.fh .x:hover{background:var(--surface2)}
+.fbody{gap:0!important;padding:0 18px 22px!important}
+.fbody>*{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.fbody>.src{border-bottom:0;padding-bottom:0}
+.fs h3{font:800 12px/1.2 var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin:0 0 10px}
+.fans p{margin:0}
+.fv{display:flex;align-items:center;gap:9px;font-size:18px;color:var(--ink)}
+.fv svg{width:22px;height:22px;flex:none;color:var(--c-balade);stroke-width:2.4}
+.fans.sc .fv svg{color:var(--warn)}.fans.cm .fv svg{color:var(--ink3)}
+.fv b{font-weight:850}
+.fsub{margin-top:4px!important;font-size:13.5px;color:var(--ink3)}
+.fcond{margin-top:8px!important;font-size:15px;font-weight:700;color:var(--ink)}
+.fq{margin-top:8px!important;font-size:14px;line-height:1.5;color:var(--ink2)}
+.fwarn{display:flex;gap:8px;margin-top:10px!important;font-size:14px;font-weight:700;color:var(--alert)}
+.fwarn svg{flex:none;margin-top:2px}
+.fact{display:flex;padding:0!important}
+.fact a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;text-decoration:none;color:var(--ink);font-weight:750;font-size:14.5px}
+.fact a+a{border-left:1px solid var(--line)}
+.fact a:hover{background:var(--surface2)}
+.fact a svg{width:18px;height:18px;color:var(--ink2)}
+.fv2{margin:0 0 4px}
+.fv2 b{display:block;font-size:16px;font-weight:850}
+.fv2 span{display:block;margin-top:3px;font-size:13px;color:var(--ink3)}
+.k3{color:var(--alert)}.k2{color:var(--warn)}.k1,.k0{color:var(--ink)}
+.lnk{border:0;background:none;padding:0;color:var(--ink2);font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.rl{margin:10px 0 0}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+.rr.off{opacity:.5}
+.rr dt{font-size:12px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;line-height:1.35}
+.rr dt small{display:block;text-transform:none;letter-spacing:0;font-weight:600;margin-top:2px}
+.rr dd{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
+.rr dd small{display:block;margin-top:3px;font-size:12px;color:var(--ink3)}
+.rr dd small a{color:inherit}
+.rw{font-weight:850}
+.trust{border:0!important;border-radius:0!important}
+.ftrust{margin:10px 0 0!important;font-size:13px;color:var(--ink3)}
+.ftrust .tl{font-weight:850}.tl.fiable{color:var(--c-balade)}.tl.aconf{color:var(--warn)}.tl.conteste{color:var(--alert)}
+.vote{border-radius:12px}
+.vote.up:hover,.vote.up[aria-pressed=true]{border-color:var(--c-balade);background:none;color:var(--c-balade)}
+.vote.down:hover,.vote.down[aria-pressed=true]{background:none}
+.thanks{color:var(--c-balade)}
 /* annuaire : lignes, pas de cartes */
 .lnote{margin:2px 0 4px;color:var(--ink3);font-size:13.5px;line-height:1.45;max-width:62ch}
 .grp{position:sticky;top:0;z-index:2;background:var(--bg);margin:22px 0 0;padding:12px 0 7px;border-bottom:2px solid var(--ink);display:flex;align-items:baseline;gap:9px}
@@ -793,14 +842,16 @@ function rulesBlock(l) {
   const rs = rulesOf(l), v = verdictOf(rs), d = nowD();
   const k = v ? v.k : 1, lab = { 3: 'Interdit', 2: 'Autorisé sous conditions', 1: "Pas d'interdiction connue" }[k];
   const shown = rs.filter(r => !(r.cible === 'cat12' && !RG.cat12));
-  const li = r => {
+  const row = r => {
     const on = applies(r), kk = r.type === 'texte' && RANK[r.statut] ? RANK[r.statut] : 0;
-    return `<li class="${on ? '' : 'off'}" style="--k:${kk ? KCOL[kk] : 'var(--line)'}"><span class="lv">${esc(r.niv)}${r.ou ? ' · ' + esc(r.ou) : ''} <span class="pill ${r.type === 'texte' ? 't' : ''}">${r.type === 'texte' ? (r.statut === 'info' ? 'Règle' : 'Texte') : 'Consigne'}</span>${r.fiab !== 'confirme' ? '<span class="pill v">À vérifier</span>' : ''}${r.voisin ? '<span class="pill">Dans l\'eau</span>' : ''}</span>
-      <span class="tx">${esc(r.lab)}${on ? '' : ` <i>(ne s'applique pas ${RG.when ? 'à ce moment' : "aujourd'hui"})</i>`}</span><small>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.ref)}</a>` : esc(r.ref)}</small></li>`;
+    const word = r.type !== 'texte' ? 'Conseil' : kk === 3 ? 'Interdit' : kk === 2 ? 'Conditions' : 'Règle';
+    const meta = [r.type === 'texte' ? 'texte officiel' : 'consigne du gestionnaire', r.fiab !== 'confirme' ? 'à vérifier' : '', r.voisin ? "dans l'eau" : ''].filter(Boolean).join(' · ');
+    return `<div class="rr${on ? '' : ' off'}"><dt>${esc(r.niv)}${r.ou ? `<small>${esc(r.ou)}</small>` : ''}</dt><dd><b class="rw k${kk}">${word}</b> ${esc(r.lab)}${on ? '' : ` <i>(ne s'applique pas ${RG.when ? 'à ce moment' : "aujourd'hui"})</i>`}
+      <small>${meta}${r.ref ? ' · ' + (r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.ref)}</a>` : esc(r.ref)) : ''}</small></dd></div>`;
   };
-  return `<div class="sect"><h3>Règles qui s'appliquent ici</h3></div>
-    <div class="verdict" style="--k:${KCOL[k]}"><i></i><span>${lab}${v && !v.sure ? ' (à vérifier)' : ''}<small>${RG.cat12 ? 'Chien de 1re ou 2e catégorie' : 'Chien ordinaire'} · ${quandTxt(d)}</small></span><button type="button" data-c12>${RG.cat12 ? 'Chien ordinaire' : 'Catégorie 1-2 ?'}</button></div>
-    <ul class="rstack">${shown.sort((a, b) => applies(b) - applies(a)).map(li).join('')}</ul>`;
+  return `<section class="fs"><h3>Règles sur place</h3>
+    <p class="fv2"><b class="k${k}">${lab}${v && !v.sure ? ' (à vérifier)' : ''}</b><span>${RG.cat12 ? 'Chien de 1re ou 2e catégorie' : 'Chien ordinaire'} · ${quandTxt(d)} · <button class="lnk" type="button" data-c12>${RG.cat12 ? 'voir pour un chien ordinaire' : 'mon chien est de catégorie 1-2'}</button></span></p>
+    ${shown.length ? `<dl class="rl">${shown.sort((a, b) => applies(b) - applies(a)).map(row).join('')}</dl>` : ''}</section>`;
 }
 
 /* ---------- list ---------- */
@@ -859,28 +910,36 @@ function trustBlock(t, srcLine) {
 }
 function ficheHtml(l) {
   const c = CAT[l.cat];
-  if (l.cat === 'services') return `<div class="fhead" style="--c:${c.c}"><span class="ic">${ic('i-services')}</span><div><p>${esc(l.type)}</p><h2 id="f-t">${esc(l.nom)}</h2><p>${esc(l.com)}</p></div><button class="x" type="button" data-close aria-label="Fermer">${ic('i-x')}</button></div>
+  if (l.cat === 'services') return `<header class="fh" style="--c:${c.c}"><div><p class="fcat">${ic('i-services')}${esc(l.type)}</p><h2 id="f-t">${esc(l.nom)}</h2><p class="fcom">${esc(l.com)}</p></div><button class="x" type="button" data-close aria-label="Fermer">${ic('i-x')}</button></header>
     <div class="fbody">${l.communes ? `<div class="rule w">${ic('i-info')}<span><b>Communes desservies</b>${esc(l.communes)}</span></div>` : ''}
     ${l.horaires ? `<div class="sect"><h3>Horaires</h3><p class="quote">${esc(l.horaires)}</p></div>` : ''}
     ${l.adresse ? `<div class="sect"><h3>Adresse</h3><p style="margin:0">${esc(l.adresse)}</p></div>` : ''}
     <div class="acts">${l.tel ? `<a href="tel:${esc(l.tel.replace(/[^\d+]/g, '').slice(0, 14))}">${ic('i-phone')}Appeler</a>` : ''}${l.site ? `<a href="${esc(l.site.split(' ')[0])}" target="_blank" rel="noopener">${ic('i-globe')}Site</a>` : ''}</div></div>`;
-  const t = trustOf(l), v = votes[l.id], sc = l.statut === 'sous_conditions' || l.cond.length;
-  const conds = l.cond.length ? `<div class="conds">${l.cond.map(k => `<span class="cond">${ic('c-' + k)}${COND[k]}</span>`).join('')}</div>` : '';
-  const note = l.note ? `<p class="quote">« ${esc(l.note)} »</p>` : '';
-  const rules = rulesBlock(l);
-  const when = l.src === 'communaute' ? 'Signalé par la communauté' : `${esc(l.srcLab)}${l.date ? (l.src === 'visiteur' ? ', le ' : ', relevé le ') + fmtD(l.date) : ''}`;
-  return `<div class="fhead" style="--c:${c.c}"><span class="ic">${ic('i-' + l.cat)}</span><div><p>${esc(c.l)}</p><h2 id="f-t">${esc(l.nom)}</h2><p>${esc(l.com)}${l.approx ? ' · position approximative' : ''}${l.lat == null ? ' · position à préciser' : ''}</p></div><button class="x" type="button" data-close aria-label="Fermer">${ic('i-x')}</button></div>
+  const t = trustOf(l), v = votes[l.id], sc = l.statut === 'sous_conditions' || l.cond.length, cm = l.src === 'communaute';
+  const verdict = cm ? 'Fréquenté avec des chiens' : sc ? 'Animaux acceptés, sous conditions' : 'Animaux acceptés';
+  const sub = cm ? 'Témoignages de propriétaires, pas une confirmation du lieu.' : '';
+  const when = cm ? 'Signalé par la communauté' : `${esc(l.srcLab)}${l.date ? (l.src === 'visiteur' ? ', le ' : ', relevé le ') + fmtD(l.date) : ''}`;
+  const site = l.site ? (/^http/.test(l.site) ? l.site : 'https://' + l.site) : '';
+  const acts = [l.tel ? `<a href="tel:${esc(l.tel.replace(/[^\d+]/g, ''))}">${ic('i-phone')}Appeler</a>` : '', site ? `<a href="${esc(site)}" target="_blank" rel="noopener">${ic('i-globe')}Site web</a>` : '',
+    l.lat != null ? `<a href="https://www.openstreetmap.org/directions?to=${l.lat}%2C${l.lon}" target="_blank" rel="noopener">${ic('i-route')}Itinéraire</a>` : ''].filter(Boolean);
+  const tot = (t.up || 0) + (t.down || 0);
+  return `<header class="fh" style="--c:${c.c}"><div><p class="fcat">${ic('i-' + l.cat)}${esc(c.l)}</p><h2 id="f-t">${esc(l.nom)}</h2><p class="fcom">${esc(l.com)}${l.approx ? ' · position approximative' : ''}${l.lat == null ? ' · position à préciser' : ''}</p></div><button class="x" type="button" data-close aria-label="Fermer">${ic('i-x')}</button></header>
   <div class="fbody">
-    <div class="status${sc ? ' sc' : ''}"><span class="bigic">${ic('i-check')}</span><span>${l.src === 'communaute' ? 'Fréquenté avec des chiens' : sc ? 'Animaux acceptés, sous conditions' : 'Animaux acceptés'}<small>${l.cond.length || l.note ? 'Voir les conditions ci-dessous' : l.src === 'communaute' ? 'Témoignages de propriétaires de chiens' : 'Conditions non précisées : demandez au moment de réserver'}</small></span></div>
-    ${t.lv === 'conteste' ? `<div class="rule a">${ic('i-alert')}<span><b>Des visiteurs signalent un changement</b>Cette information est en cours de vérification. Appelez avant de vous déplacer.</span></div>` : ''}${conds}${note}${rules}
-    <div class="trust" aria-live="polite">
-      ${trustBlock(t, when)}${v ? `<p>${v === 'up' ? 'Vous avez confirmé cette information.' : 'Vous avez signalé un changement.'}</p>` : ''}
-      <p style="margin-top:8px;color:var(--ink)">Vous y êtes allé avec votre animal ?</p>
+    <section class="fans${sc ? ' sc' : ''}${cm ? ' cm' : ''}">
+      <p class="fv">${ic(cm ? 'i-info' : 'i-check')}<b>${verdict}</b></p>${sub ? `<p class="fsub">${sub}</p>` : ''}
+      ${l.cond.length ? `<p class="fcond">${l.cond.map(k => esc(COND[k])).join(' · ')}</p>` : ''}
+      ${l.note ? `<p class="fq">« ${esc(l.note)} »</p>` : ''}
+      ${t.lv === 'conteste' ? `<p class="fwarn">${ic('i-alert')}<span>Des visiteurs signalent un changement. Appelez avant de vous déplacer.</span></p>` : ''}
+    </section>
+    ${acts.length ? `<nav class="fact" aria-label="Contacter">${acts.join('')}</nav>` : ''}
+    ${rulesBlock(l)}
+    <section class="fs trust" aria-live="polite"><h3>Vous y êtes allé avec votre animal ?</h3>
       <div class="votes"><button class="vote up" type="button" data-vote="up" aria-pressed="${v === 'up'}">${ic('i-check')}Toujours vrai</button><button class="vote down" type="button" data-vote="down" aria-pressed="${v === 'down'}">${ic('i-x')}Plus à jour</button></div>
       ${v === 'down' ? `<form class="chg" id="chg"><label class="sr" for="chg-i">Qu'est-ce qui a changé ?</label><input id="chg-i" maxlength="140" placeholder="Qu'est-ce qui a changé ? (facultatif)"><button class="btn pri" type="submit">Envoyer</button></form>` : ''}
-      <div id="vthx"></div></div>
-    <div class="acts">${l.tel ? `<a href="tel:${esc(l.tel.replace(/[^\d+]/g, ''))}">${ic('i-phone')}Appeler</a>` : ''}${l.site ? `<a href="${esc(/^http/.test(l.site) ? l.site : 'https://' + l.site)}" target="_blank" rel="noopener">${ic('i-globe')}Site web</a>` : ''}${l.lat != null ? `<a href="https://www.openstreetmap.org/directions?to=${l.lat}%2C${l.lon}" target="_blank" rel="noopener">${ic('i-route')}Itinéraire</a>` : ''}</div>
-    <p class="src">${l.srcUrl ? `Source : <a href="${esc(l.srcUrl)}" target="_blank" rel="noopener">${esc(l.srcLab)}</a>. ` : ''}Une règle peut changer : vérifiez les panneaux sur place.</p>
+      <p class="ftrust">${t.lv !== 'nouveau' && t.lab ? `<b class="tl ${t.lv}">${t.lab}</b> · ` : ''}${tot ? `${t.up || 0} confirmation${(t.up || 0) > 1 ? 's' : ''} · ${t.down || 0} signalement${(t.down || 0) > 1 ? 's' : ''}${t.last ? ' · dernier avis le ' + fmtD(t.last) : ''}` : 'Personne ne s’est encore prononcé.'}</p>
+      ${v ? `<p class="ftrust">${v === 'up' ? 'Vous avez confirmé cette information.' : 'Vous avez signalé un changement.'}</p>` : ''}
+      <div id="vthx"></div></section>
+    <p class="src">${l.srcUrl ? `Source : <a href="${esc(l.srcUrl)}" target="_blank" rel="noopener">${when}</a>` : `Source : ${when}`}. Une règle peut changer : vérifiez les panneaux sur place.</p>
   </div>`;
 }
 let lastFocus = null;
