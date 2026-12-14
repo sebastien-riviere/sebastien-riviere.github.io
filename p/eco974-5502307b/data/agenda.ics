@@ -33,6 +33,16 @@ DESCRIPTION:Intelligence Artificielle Réunion
 URL:https://intelligence-artificielle.re/evenements/ia-apero-sud-15-decembre-2026
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-15webinaire-d-introduction-a-l-ia-et-aux-formations-ia-d-isodom@ecosysteme974
+DTSTAMP:20261214T000000Z
+DTSTART;TZID=Indian/Reunion:20261215T110000
+DTEND;TZID=Indian/Reunion:20261215T130000
+SUMMARY:Webinaire d'introduction à l'IA et aux formations IA d'Isodom
+LOCATION:En ligne
+DESCRIPTION:Isodom Réunion\, avec FRCI
+URL:https://bit.ly/4Bizgjc
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-17ia-apero-nord@ecosysteme974
 DTSTAMP:20261214T000000Z
 DTSTART;TZID=Indian/Reunion:20261217T180000

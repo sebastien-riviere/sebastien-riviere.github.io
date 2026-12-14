@@ -119,6 +119,19 @@ window.EVENEMENTS = [
 "prix": "Gratuit"
 },
 {
+"titre": "Webinaire d'introduction à l'IA et aux formations IA d'Isodom",
+"orga": "Isodom Réunion, avec FRCI",
+"lieu": "En ligne",
+"url": "https://bit.ly/4Bizgjc",
+"categorie": "Webinaire",
+"theme": "IA",
+"date": "2026-12-15",
+"fin": "2026-12-15",
+"heure": "11:00",
+"format": "Webinaire",
+"prix": ""
+},
+{
 "titre": "IA Apéro Nord",
 "orga": "Intelligence Artificielle Réunion",
 "lieu": "Vapiano, 10 place Sarda Garriga, Saint-Denis",
