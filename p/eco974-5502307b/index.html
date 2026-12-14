@@ -601,7 +601,7 @@ dialog.side{border-width:0 0 0 1px}
 .theme-btn .i-sun{display:none}html[data-theme=dark] .theme-btn .i-sun{display:block}html[data-theme=dark] .theme-btn .i-moon{display:none}
 /* ===== v3 : par soustraction. Premier écran = les prochains rendez-vous. ===== */
 .banner{display:none!important}
-.nav [data-sec=chiffres],.nav .alert-btn,.nav [data-admin-link]{display:none!important}
+.nav [data-sec=chiffres],.nav .alert-btn{display:none!important}
 #public{display:flex;flex-direction:column}
 #public>.herobg{order:0}#public>#agenda{order:1}#public>#annuaire{order:2}#public>#annuaire+.band{order:3}
 #public>#une{order:4}#public>#lettre{order:5}#public>#publier{order:6}#public>#chiffres{order:7}
@@ -885,6 +885,11 @@ footer{border-top:1px solid var(--line)!important}
 .rtools select{border-radius:999px!important;border-color:var(--line)!important;background-color:var(--card2)!important}
 #annuaire+.band .rh2{border-bottom:0!important}
 html body #annuaire input#q2,html body #public input#q2{border:0!important;border-bottom:0!important}
+
+/* Accès Admin : visible pour la démo à l'équipe. ⚠️ À MASQUER dans la version publique (remettre .nav [data-admin-link]{display:none}). */
+.nav [data-admin-link]{display:inline-flex!important;align-items:center;gap:6px;color:var(--ink2);font-size:14.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);text-decoration:none!important}
+.nav [data-admin-link]:hover,.nav [data-admin-link][aria-current=page]{color:var(--ink);border-color:var(--ink2)}
+@media (max-width:760px){.nav [data-admin-link]{width:40px;height:40px;padding:0;justify-content:center}.nav [data-admin-link] .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 
 </style>
 </head>
@@ -1982,6 +1987,14 @@ document.getElementById('q')?.setAttribute('placeholder', 'Rendez-vous, structur
   const box = document.createElement('div'); box.className = 'side-box v3-une'; box.innerHTML = '<h3>À la une</h3>';
   box.appendChild(feat); if (sp) { sp.querySelector('span:not(.slot)')?.remove(); box.appendChild(sp); }
   aside.prepend(box); document.getElementById('une')?.setAttribute('hidden', '');
+})();
+/* menu : l'onglet Admin devient l'onglet courant dans l'administration */
+(() => {
+  const adm = document.querySelector('.nav [data-admin-link]'); if (!adm) return;
+  const sync = () => { const on = location.hash.startsWith('#admin');
+    if (on) { document.querySelectorAll('.nav a[data-sec]').forEach(a => { a.classList.remove('cur'); a.removeAttribute('aria-current'); }); adm.setAttribute('aria-current', 'page'); }
+    else adm.removeAttribute('aria-current'); };
+  addEventListener('hashchange', () => setTimeout(sync, 0)); sync();
 })();
 }
 </script>
