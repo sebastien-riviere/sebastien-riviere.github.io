@@ -410,6 +410,21 @@ html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-ba
 @media (max-width:760px){.pagelink,#theme{display:none!important}.more{display:block}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .thanks.err,.ferr{color:var(--alert)}
+/* téléphone : statut en pastilles, autour de moi, partage */
+@media (max-width:620px){.sbtn{padding:0 9px}.sbtn .sl{display:none}.stg{margin-right:2px}.zsel{padding:0 8px 0 10px}.zsel>svg{display:none}.zsel select{width:88px;font-size:14px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}}
+.mapbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mapbtn[aria-busy=true],[data-near][aria-busy=true]{opacity:.6;cursor:progress}
+.nearbar{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:13.5px;color:var(--ink2)}
+.nearbar svg{flex:none;color:#2f6fd6}
+.nearbar.off{margin:8px 0 4px}
+.nearbar .btn{height:38px;gap:7px}
+.nearbar .lnk{margin-left:auto;font-weight:700}
+.row .km{font-weight:850;color:var(--ink)}
+.fact button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;border:0;border-left:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:750;font-size:14.5px;cursor:pointer}
+.fact button:first-child{border-left:0}
+.fact button:hover{background:var(--surface2)}
+.fact button svg{width:18px;height:18px;color:var(--ink2)}
+@media (max-width:620px){.fact a,.fact button{flex-direction:column;gap:4px;font-size:12.5px;min-height:60px;padding:6px 2px}}
 /* statut : accepté / refusé */
 .stg{display:inline-flex;margin-right:4px;gap:0;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
 .sbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 8px;border:0;background:none;font-weight:750;font-size:14px;color:var(--ink2);white-space:nowrap}
@@ -529,6 +544,8 @@ html[data-theme=dark] .sb{color:#1c1a17}
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
   <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></symbol>
@@ -579,7 +596,7 @@ html[data-theme=dark] .sb{color:#1c1a17}
   <main class="stage" id="stage" data-view="map" data-layout="B">
     <section id="mapv" aria-label="Carte des lieux">
       <div id="map"></div>
-      <div class="maptools"><button class="mapbtn" type="button" id="rbtn" aria-pressed="false" aria-controls="rpanel"><svg class="i"><use href="#i-shield"/></svg>Règles</button><div class="rpanel" id="rpanel" hidden></div><button class="mapbtn" type="button" id="zoomout" hidden><svg class="i"><use href="#i-zoomout"/></svg>Toute l'île</button></div>
+      <div class="maptools"><button class="mapbtn" type="button" id="nearbtn" title="Votre position reste sur votre appareil"><svg class="i"><use href="#i-loc"/></svg>Autour de moi</button><button class="mapbtn" type="button" id="rbtn" aria-pressed="false" aria-controls="rpanel"><svg class="i"><use href="#i-shield"/></svg>Règles</button><div class="rpanel" id="rpanel" hidden></div><button class="mapbtn" type="button" id="zoomout" hidden><svg class="i"><use href="#i-zoomout"/></svg>Toute l'île</button></div>
       <div class="maphint" id="maphint" hidden></div>
       <div class="legend" id="legend"></div>
     </section>
@@ -646,7 +663,7 @@ const bboxOf = p => { const pts = p.rings.flat(); const xs = pts.map(q => q[0]),
 const ZONE_OF = { Nord: ['Saint-Denis', 'Sainte-Marie', 'Sainte-Suzanne'], Est: ['Saint-André', 'Bras-Panon', 'Saint-Benoît', 'Sainte-Rose', 'La Plaine-des-Palmistes'],
   Ouest: ['Le Port', 'La Possession', 'Saint-Paul', 'Les Trois-Bassins', 'Saint-Leu', 'Les Avirons'], Sud: ["L'Étang-Salé", 'Saint-Louis', 'Entre-Deux', 'Saint-Pierre', 'Le Tampon', 'Petite-Île', 'Saint-Joseph', 'Saint-Philippe'], Cirques: ['Cilaos', 'Salazie'] };
 const ZONES_L = Object.keys(ZONE_OF), zoneOfCom = c => ZONES_L.find(z => ZONE_OF[z].includes(c)) || '';
-const st = { cat: '', com: '', zone: '', view: 'map', sel: null, acc: true, refus: false };
+const st = { cat: '', com: '', zone: '', view: 'map', sel: null, acc: true, refus: false, near: null };
 const ALL = () => (st.acc ? LIEUX : []).concat(st.refus ? REFL : []);
 const votes = JSON.parse(localStorage.getItem('pf974-votes') || '{}');
 const saveVotes = () => localStorage.setItem('pf974-votes', JSON.stringify(votes));
@@ -667,6 +684,7 @@ if (API) fetch(API + '/api/lieux').then(r => r.json()).then(rows => {
     LIEUX.push(l);
   });
   refresh(); if (st.sel) $('#fiche-in').innerHTML = ficheHtml(byId(st.sel));
+  if (pendingId && byId(pendingId)) { openFiche(pendingId, true); pendingId = null; }
 }).catch(() => {});
 if (API) fetch(API + '/api/votes').then(r => r.json()).then(rows => {
   rows.forEach(a => { const l = LIEUX.find(x => String(x.id) === String(a.lieu_id)); if (l) l.v = { up: a.up || 0, down: a.down || 0, last: a.last }; });
@@ -689,7 +707,7 @@ document.addEventListener('click', e => { const m = $('.more'); if (m && m.open 
 function renderCats() {
   const base = ALL().filter(l => (!st.com || l.com === st.com) && inZone(l)), n = k => k === 'services' ? SERVICES.filter(s => (!st.com || s.com === st.com) && inZone(s)).length : base.filter(l => l.cat === k).length;
   const zc = z => ALL().filter(l => zoneOfCom(l.com) === z).length;
-  $('#cats').innerHTML = `<label class="zsel${st.zone ? ' on' : ''}"><span class="sr">Zone</span>${ic('i-map')}<select id="zone" aria-label="Zone"><option value="">Toute l'île</option>${ZONES_L.map(z => `<option value="${z}"${st.zone === z ? ' selected' : ''}>${z === 'Cirques' ? 'Cirques (Cilaos, Salazie)' : z} · ${zc(z)}</option>`).join('')}</select></label><span class="stg" role="group" aria-label="Statut des lieux"><button class="sbtn ok" type="button" data-st="acc" aria-pressed="${st.acc}" title="Lieux qui acceptent les animaux"><span class="sb ok" aria-hidden="true">${ic('i-check')}</span>Acceptés</button><button class="sbtn no" type="button" data-st="refus" aria-pressed="${st.refus}" title="Lieux qui refusent les animaux"><span class="sb no" aria-hidden="true">${ic('i-x')}</span>Refusés</button></span><button class="chip all" type="button" data-cat="" aria-pressed="${!st.cat}">Tout <i>${base.length}</i></button>` +
+  $('#cats').innerHTML = `<label class="zsel${st.zone ? ' on' : ''}"><span class="sr">Zone</span>${ic('i-map')}<select id="zone" aria-label="Zone"><option value="">Toute l'île</option>${ZONES_L.map(z => `<option value="${z}"${st.zone === z ? ' selected' : ''}>${z === 'Cirques' ? 'Cirques (Cilaos, Salazie)' : z} · ${zc(z)}</option>`).join('')}</select></label><span class="stg" role="group" aria-label="Statut des lieux"><button class="sbtn ok" type="button" data-st="acc" aria-pressed="${st.acc}" title="Lieux qui acceptent les animaux" aria-label="Lieux qui acceptent les animaux"><span class="sb ok" aria-hidden="true">${ic('i-check')}</span><span class="sl">Acceptés</span></button><button class="sbtn no" type="button" data-st="refus" aria-pressed="${st.refus}" title="Lieux qui refusent les animaux" aria-label="Lieux qui refusent les animaux"><span class="sb no" aria-hidden="true">${ic('i-x')}</span><span class="sl">Refusés</span></button></span><button class="chip all" type="button" data-cat="" aria-pressed="${!st.cat}">Tout <i>${base.length}</i></button>` +
     CATS.map(c => `<button class="chip${c.k === 'services' ? ' svc' : ''}" type="button" data-cat="${c.k}" aria-pressed="${st.cat === c.k}" style="--c:${c.c}"><span class="ic">${ic('i-' + c.k)}</span>${c.l} <i>${n(c.k)}</i></button>`).join('') +
     (st.com ? `<button class="fchip" type="button" id="clrcom" aria-label="Retirer le filtre ${esc(st.com)}">${esc(st.com)} ${ic('i-x')}</button>` : '');
 }
@@ -732,6 +750,7 @@ fitIsland(false);
 
 function renderMap() {
   markers.clearLayers();
+  if (st.near) markers.addLayer(L.circleMarker([st.near.lat, st.near.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2f6fd6', fillOpacity: 1, interactive: false }));
   const z = map.getZoom(), detail = z >= DETAIL;
   $('#map').classList.toggle('detail', detail);
   $('#zoomout').hidden = z <= map.getBoundsZoom(IB) + .3;
@@ -901,20 +920,25 @@ function cardHtml(l) {
     if (l.src === 'communaute') bits.push('<em>signalé par la communauté</em>');
     if (l.alerte || l.cat === 'plages') bits.push('<span class="a">règle à connaître</span>');
     if (l.lat == null) bits.push('<em>position à préciser</em>');
+    if (st.near && l.lat != null) bits.unshift(`<b class="km">${fmtKm(distKm(st.near, l))}</b>${st.cat ? '' : ''}`);
   }
   const trust = tl && tl.lv !== 'nouveau' ? `<span class="t ${tl.lv}" title="Indice de confiance">${tl.lab}</span>` : '';
   return `<li><button class="row" type="button" data-id="${esc(l.id)}" style="--c:${c.c}" aria-current="${st.sel === l.id}"><span class="g">${ic('i-' + l.cat)}</span><span><span class="n">${svc ? '' : badge(l)}${esc(l.nom)}</span>${bits.length ? `<span class="d">${bits.join('<span class="sep"> · </span>')}</span>` : ''}</span>${trust}</button></li>`;
 }
 function renderList() {
   const L0 = visible(), svc = st.cat === 'services';
-  const groups = {}; L0.forEach(l => (groups[l.com] = groups[l.com] || []).push(l));
+  if (st.near) L0.forEach(l => { l._d = l.lat != null ? distKm(st.near, l) : Infinity; });
+  const groups = {}; if (!st.near) L0.forEach(l => (groups[l.com] = groups[l.com] || []).push(l));
   const keys = Object.keys(groups).sort((a, b) => (a === 'Commune à préciser') - (b === 'Commune à préciser') || a.localeCompare(b, 'fr'));
-  const title = svc ? 'Services utiles' : (st.cat ? CAT[st.cat].l : 'Tous les lieux');
+  const title = svc ? 'Services utiles' : (st.cat ? CAT[st.cat].l : st.near ? 'Autour de moi' : 'Tous les lieux');
   let h = `<div class="lhead"><h1>${esc(title)}${st.com ? ' · ' + esc(st.com) : st.zone ? ' · ' + esc(st.zone) : ''}</h1><p>${L0.length} ${svc ? 'contact' : 'lieu'}${L0.length > 1 ? (svc ? 's' : 'x') : ''}</p></div>`;
   h += svc ? `<p class="lnote">Vétos de garde, fourrières et refuges : les numéros à avoir le jour où un animal se blesse ou se perd. Chaque fourrière dessert plusieurs communes.</p>`
     : `<p class="lnote">${st.refus && !st.acc ? "Lieux qui refusent les animaux, d'après l'office de tourisme ou l'établissement lui-même." : "Seuls les lieux dont l'accueil des animaux est confirmé par l'établissement ou l'office de tourisme. Plages et sentiers : signalés par la communauté."}${st.refus && st.acc ? ' Les lieux qui refusent sont marqués d’une croix.' : ''}</p>`;
   if (st.com && L0.length < 3) h += `<div class="sparse">${ic('paw', 'i')}<span>Peu de lieux confirmés à ${esc(st.com)} pour l'instant. Vous en connaissez un ?</span><button class="btn ghost" type="button" data-propose data-com="${esc(st.com)}">Proposer</button></div>`;
+  h += st.near ? `<p class="nearbar">${ic('i-loc')}<span>Classés du plus proche au plus loin de vous. Votre position reste sur votre appareil.</span><button class="lnk" type="button" data-near>Retirer</button></p>`
+    : svc ? '' : `<p class="nearbar off"><button class="btn ghost" type="button" data-near>${ic('i-loc')}Autour de moi</button></p>`;
   if (!L0.length) h += `<p class="empty">Aucun lieu ne correspond à ces filtres.</p>`;
+  if (st.near) { $('#lwrap').innerHTML = h + `<ul class="rows">${L0.slice().sort((a, b) => (a.statut === 'refuse') - (b.statut === 'refuse') || a._d - b._d).map(cardHtml).join('')}</ul>`; return; }
   h += keys.map(k => `<div class="grp"><h2>${esc(k)}</h2><span>${groups[k].length}</span></div><ul class="rows">${groups[k].sort((a, b) => (a.statut === 'refuse') - (b.statut === 'refuse') || a.nom.localeCompare(b.nom, 'fr')).map(cardHtml).join('')}</ul>`).join('');
   $('#lwrap').innerHTML = h;
 }
@@ -956,7 +980,8 @@ function ficheHtml(l) {
   const when = cm ? 'Signalé par la communauté' : `${esc(l.srcLab)}${l.date ? (l.src === 'visiteur' ? ', le ' : ', relevé le ') + fmtD(l.date) : ''}`;
   const site = l.site ? (/^http/.test(l.site) ? l.site : 'https://' + l.site) : '';
   const acts = [l.tel ? `<a href="tel:${esc(l.tel.replace(/[^\d+]/g, ''))}">${ic('i-phone')}Appeler</a>` : '', site ? `<a href="${esc(site)}" target="_blank" rel="noopener">${ic('i-globe')}Site web</a>` : '',
-    l.lat != null ? `<a href="https://www.openstreetmap.org/directions?to=${l.lat}%2C${l.lon}" target="_blank" rel="noopener">${ic('i-route')}Itinéraire</a>` : ''].filter(Boolean);
+    l.lat != null ? `<a href="https://www.openstreetmap.org/directions?to=${l.lat}%2C${l.lon}" target="_blank" rel="noopener">${ic('i-route')}Itinéraire</a>` : '',
+    `<button type="button" data-share>${ic('i-share')}Partager</button>`].filter(Boolean);
   const tot = (t.up || 0) + (t.down || 0);
   return `<header class="fh" style="--c:${c.c}"><div><p class="fcat">${ic('i-' + l.cat)}${esc(c.l)}</p><h2 id="f-t">${esc(l.nom)}</h2><p class="fcom">${esc(l.com)}${l.approx ? ' · position approximative' : ''}${l.lat == null ? ' · position à préciser' : ''}</p></div><button class="x" type="button" data-close aria-label="Fermer">${ic('i-x')}</button></header>
   <div class="fbody">
@@ -982,14 +1007,16 @@ function openFiche(id, fly) {
   const l = byId(id); if (!l) return;
   lastFocus = document.activeElement;
   st.sel = l.id; $('#fiche-in').innerHTML = ficheHtml(l); $('#fiche').hidden = false;
+  if (l.cat !== 'services') history.replaceState(null, '', location.pathname + location.search + hashOf(l));
   $$('.row').forEach(c => c.setAttribute('aria-current', c.dataset.id === String(l.id)));
   if (l.lat != null && (fly || st.view === 'map')) { if (fly && st.view === 'map') map.flyTo([l.lat, l.lon], Math.max(map.getZoom(), 14), { duration: .6 }); else renderMap(); }
   setTimeout(() => $('#fiche .x')?.focus(), 30);
 }
-function closeFiche() { $('#fiche').hidden = true; st.sel = null; renderMap(); $$('.row[aria-current=true]').forEach(c => c.setAttribute('aria-current', 'false')); lastFocus?.focus?.(); }
+function closeFiche() { $('#fiche').hidden = true; st.sel = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); renderMap(); $$('.row[aria-current=true]').forEach(c => c.setAttribute('aria-current', 'false')); lastFocus?.focus?.(); }
 $('#fiche').addEventListener('click', e => {
   if (e.target.closest('[data-c12]')) { RG.cat12 = !RG.cat12; rulesChanged(); return; }
   if (e.target.closest('[data-close]')) return closeFiche();
+  if (e.target.closest('[data-share]')) return shareLieu(e.target.closest('[data-share]'));
   const b = e.target.closest('[data-vote]'); if (b) { const id = st.sel, prev = votes[id]; votes[id] = votes[id] === b.dataset.vote ? undefined : b.dataset.vote; saveVotes();
     const show = () => { $('#fiche-in').innerHTML = ficheHtml(byId(id)); renderList(); if (votes[id] === 'up') $('#vthx').innerHTML = '<p class="thanks">Merci ! Votre confirmation renforce la fiche.</p>'; if (votes[id] === 'down') $('#chg-i')?.focus(); };
     if (!API) return show();
@@ -1094,7 +1121,47 @@ function demoPictos() {
 if (location.hash === '#pictos') demoPictos();
 
 /* ---------- boot ---------- */
-function refresh() { renderCats(); renderMap(); renderList(); }
+function refresh() { renderCats(); renderMap(); renderList(); const nb = $('#nearbtn'); if (nb) nb.setAttribute('aria-pressed', !!st.near); }
+
+/* ---------- autour de moi : la position ne quitte jamais l'appareil ---------- */
+const distKm = (a, b) => { const R = 6371, r = x => x * Math.PI / 180, dLa = r(b.lat - a.lat), dLo = r(b.lon - a.lon);
+  const s = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(s)); };
+const fmtKm = d => d < 1 ? `${Math.max(100, Math.round(d * 10) * 100)} m` : `${d < 10 ? d.toFixed(1).replace('.', ',') : Math.round(d)} km`;
+function nearMe(btn) {
+  if (st.near) { st.near = null; refresh(); return; }
+  if (!navigator.geolocation) { alert("Votre navigateur ne permet pas de vous localiser."); return; }
+  btn?.setAttribute('aria-busy', 'true');
+  navigator.geolocation.getCurrentPosition(pos => {
+    btn?.removeAttribute('aria-busy');
+    const p = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+    if (p.lat < -21.42 || p.lat > -20.84 || p.lon < 55.19 || p.lon > 55.86) { alert("Vous semblez être hors de La Réunion : la recherche autour de vous ne fonctionne que sur l'île."); return; }
+    st.near = p; st.com = ''; st.zone = ''; refresh(); map.flyTo([p.lat, p.lon], 13, { duration: .6 });
+  }, err => { btn?.removeAttribute('aria-busy'); alert(err.code === 1 ? "Vous avez refusé la localisation. Vous pouvez l'autoriser dans les réglages de votre navigateur." : "Impossible de vous localiser pour l'instant. Réessayez dans un endroit dégagé."); },
+  { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+}
+$('#nearbtn').onclick = e => nearMe(e.currentTarget);
+document.addEventListener('click', e => { if (e.target.closest('[data-near]')) nearMe(e.target.closest('[data-near]')); });
+
+/* ---------- lien par lieu : #nom-du-lieu~id ---------- */
+const slug = s => norm(s).replace(/[^a-z0-9 ]/g, '').trim().replace(/ +/g, '-').slice(0, 48);
+const hashOf = l => '#' + slug(l.nom) + '~' + encodeURIComponent(l.id);
+let pendingId = null;
+function openFromHash() {
+  const m = decodeURIComponent(location.hash).match(/~(.+)$/); if (!m) return;
+  const id = m[1];
+  document.getElementById('intro')?.classList.add('out');
+  if (byId(id)) return openFiche(id, true);
+  if (id[0] === 'r') return loadRefus().then(() => { st.refus = true; refresh(); openFiche(id, true); }).catch(() => {});
+  pendingId = id; // lieu proposé par un visiteur : ouvert dès que l'API a répondu
+}
+window.addEventListener('hashchange', () => { if (!st.sel || hashOf(byId(st.sel) || {}) !== location.hash) openFromHash(); });
+async function shareLieu(btn) {
+  const l = byId(st.sel); if (!l) return;
+  const url = location.href.split('#')[0] + hashOf(l), title = `${l.nom} · OK Zanimo`;
+  if (navigator.share) { try { await navigator.share({ title, text: `${l.nom} (${l.com}) sur OK Zanimo`, url }); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(url); btn.innerHTML = ic('i-check') + 'Lien copié'; setTimeout(() => { if (btn.isConnected) btn.innerHTML = ic('i-share') + 'Partager'; }, 2000); }
+  catch (e) { prompt('Copiez ce lien :', url); }
+}
 refresh();
 addEventListener('resize', () => map.invalidateSize());
 
@@ -1113,6 +1180,7 @@ addEventListener('resize', () => map.invalidateSize());
   intro.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   if(q.has('intro')||!localStorage.getItem('oz-intro')){intro.classList.remove('out');setTimeout(()=>document.getElementById('introgo').focus(),reduce?0:50);}
 })();
+openFromHash();
 </script>
 </body>
 </html>
