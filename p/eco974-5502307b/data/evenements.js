@@ -130,6 +130,19 @@ window.EVENEMENTS = [
 "heure": "18:00",
 "format": "Rencontre",
 "prix": "Gratuit"
+},
+{
+"titre": "Café IA pour dirigeants de TPE et PME",
+"orga": "La Case Coworking et Ergonomia",
+"lieu": "La Case Coworking, Saint-Gilles-les-Bains",
+"url": "https://luma.com/6zudx43p",
+"categorie": "Rencontre",
+"theme": "IA",
+"date": "2026-12-17",
+"fin": "2026-12-17",
+"heure": "08:00",
+"format": "Rencontre",
+"prix": "Gratuit"
 }
 ];
 window.EVENEMENTS_REGULIERS = [

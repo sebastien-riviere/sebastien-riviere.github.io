@@ -42,4 +42,14 @@ LOCATION:Vapiano\, 10 place Sarda Garriga\, Saint-Denis
 DESCRIPTION:Intelligence Artificielle Réunion
 URL:https://intelligence-artificielle.re/evenements/ia-apero-nord-17-decembre-2026
 END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-17cafe-ia-pour-dirigeants-de-tpe-et-pme@ecosysteme974
+DTSTAMP:20261214T000000Z
+DTSTART;TZID=Indian/Reunion:20261217T080000
+DTEND;TZID=Indian/Reunion:20261217T100000
+SUMMARY:Café IA pour dirigeants de TPE et PME
+LOCATION:La Case Coworking\, Saint-Gilles-les-Bains
+DESCRIPTION:La Case Coworking et Ergonomia
+URL:https://luma.com/6zudx43p
+END:VEVENT
 END:VCALENDAR
