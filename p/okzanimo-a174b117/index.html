@@ -970,6 +970,7 @@ function cardHtml(l) {
     else if (l.cond.length) bits.push(l.cond.map(k => esc(COND[k])).join(' · '));
     else if (l.statut === 'sous_conditions') bits.push('<span class="w">Sous conditions</span>');
     if (l.src === 'communaute') bits.push('<em>signalé par la communauté</em>');
+    if (l.src === 'plateforme') bits.push(`<em>${esc(l.srcLab)}</em>`);
     if ((l.alerte || l.cat === 'plages') && l.statut !== 'public') bits.push('<span class="a">règle à connaître</span>');
     if (l.lat == null) bits.push('<em>position à préciser</em>');
     if (st.near && l.lat != null) bits.unshift(`<b class="km">${fmtKm(distKm(st.near, l))}</b>${st.cat ? '' : ''}`);
