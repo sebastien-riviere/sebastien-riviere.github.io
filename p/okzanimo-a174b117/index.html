@@ -422,6 +422,12 @@ button,.chip,.tabbar,.seg,.logo{-webkit-user-select:none;user-select:none;-webki
 }
 @media (max-width:380px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:900px){.tiles{display:none}}
+/* infos du terrain */
+.terrain .coms{list-style:none;margin:6px 0 10px;padding:0}
+.terrain .coms li{padding:10px 0;border-bottom:1px solid var(--line)}.terrain .coms li:last-child{border-bottom:0}
+.terrain .coms p{margin:0 0 3px;color:var(--ink);line-height:1.45}.terrain .coms small{color:var(--ink3);font-size:12.5px}.terrain .coms b{color:var(--ink2)}
+.terrain .addcom{height:42px;gap:7px;margin-top:4px}
+#cform{display:grid;gap:14px;padding:4px 2px 2px}
 /* logo vectoriel (planche validée 14/12/2026) */
 .lg{display:block;height:40px;width:auto;flex:none}.lgcomp{display:none;align-items:center;gap:3px}.lgcomp img{width:36px;height:36px}.lgcomp svg{height:28px;width:auto}.lgcomp text{font-family:var(--head,'Nunito'),system-ui,sans-serif}@media (max-width:620px){.lgfull{display:none}.lgcomp{display:flex;height:36px}}
 .intro .ih .lg{height:clamp(56px,13vw,84px);margin:0 auto}
@@ -1064,15 +1070,43 @@ function ficheHtml(l) {
       <p class="ftrust">${t.lv !== 'nouveau' && t.lab ? `<b class="tl ${t.lv}">${t.lab}</b> · ` : ''}${tot ? `${t.up || 0} confirmation${(t.up || 0) > 1 ? 's' : ''} · ${t.down || 0} signalement${(t.down || 0) > 1 ? 's' : ''}${t.last ? ' · dernier avis le ' + fmtD(t.last) : ''}` : 'Personne ne s’est encore prononcé.'}</p>
       ${v ? `<p class="ftrust">${v === 'up' ? 'Vous avez confirmé cette information.' : 'Vous avez signalé un changement.'}</p>` : ''}
       <div id="vthx"></div></section>
+    ${l.cat === 'services' ? '' : `<section class="fs terrain"><h3>Infos du terrain</h3><div id="coms">${comsHtml(l.id)}</div><button class="btn ghost addcom" type="button" data-addcom>${ic('i-plus')}Ajouter une info du terrain</button></section>`}
     <p class="src">${l.srcUrl ? `Source : <a href="${esc(l.srcUrl)}" target="_blank" rel="noopener">${when}</a>` : `Source : ${when}`}. Une règle peut changer : vérifiez les panneaux sur place.</p>
     ${['dormir', 'manger'].includes(l.cat) ? `<p class="corr"><button class="lnk" type="button" data-corr>Vous êtes l'établissement ? Complétez ou corrigez la fiche</button></p>` : ''}
   </div>`;
+}
+/* Commentaires de terrain : publiés après modération (spec 14/12/2026). Pas de note, pas d'étoiles : un constat daté. */
+const TCOM = {};
+const moisTxt = m => { const [y, mo] = String(m).split('-').map(Number); return mo ? `${MO[mo - 1]} ${y}` : ''; };
+function comsHtml(id) {
+  const c = TCOM[id];
+  if (c === undefined) return `<p class="rnone">${API ? 'Chargement…' : "Aucune info du terrain pour l'instant."}</p>`;
+  if (!c.length) return `<p class="rnone">Aucune info du terrain pour l'instant. Vous y êtes allé ? Racontez ce que vous avez constaté.</p>`;
+  return `<ul class="coms">${c.map(x => `<li><p>${esc(x.texte)}</p><small><b>${esc(x.pseudo)}</b> · ${x.visite ? 'visite en ' + moisTxt(x.visite) : 'publié le ' + fmtD(String(x.traite_le || '').slice(0, 10))}</small></li>`).join('')}</ul>`;
+}
+function loadComs(id) {
+  if (!API) { TCOM[id] = TCOM[id] || []; return; }
+  fetch(API + '/api/commentaires?lieu=' + encodeURIComponent(id)).then(r => r.ok ? r.json() : []).then(rows => { TCOM[id] = rows; if (String(st.sel) === String(id)) { const b = $('#coms'); if (b) b.innerHTML = comsHtml(id); } }).catch(() => { TCOM[id] = []; });
+}
+function openCom(l) {
+  $('#dlg-in').innerHTML = `<header><div><h2>Info du terrain</h2><p>${esc(l.nom)} · ${esc(l.com)}</p></div><button class="btn ghost icon x" type="button" data-dclose aria-label="Fermer">${ic('i-x')}</button></header>
+  <form id="cform">
+    <p class="privacy">${ic('i-info')}<span>Racontez ce que vous avez constaté avec votre animal : accueil, conditions, ce qui a changé. Pas de note ni d'étoiles. Votre message est relu avant d'être publié sous votre pseudo.</span></p>
+    <label class="fld"><span>Votre pseudo</span><input type="text" name="pseudo" required minlength="2" maxlength="30" autocomplete="nickname" placeholder="Ex. : Max974"></label>
+    <label class="fld"><span>Quand y êtes-vous allé ?</span><input type="month" name="visite" required value="${new Date().toISOString().slice(0, 7)}"></label>
+    <label class="fld"><span>Ce que vous avez constaté</span><textarea name="texte" required minlength="10" maxlength="280" placeholder="Ex. : chien accepté en terrasse, gamelle d'eau proposée, 5 € la nuit."></textarea></label>
+    <label class="fld"><span>Votre e-mail <small>(facultatif, seulement si vous voulez une réponse)</small></span><input type="email" name="mail" autocomplete="email"></label>
+    <label class="hp" aria-hidden="true">Site web <input type="text" name="site" tabindex="-1" autocomplete="off"></label><input type="hidden" name="t" value="${Date.now()}"><input type="hidden" name="lieu" value="${esc(l.id)}">
+    <p class="privacy">${ic('i-shield')}<span>Aucun compte. Votre pseudo et votre texte seront visibles. L'e-mail n'est jamais publié et il est effacé après relecture. Pas de nom de famille, de téléphone ni d'attaque personnelle : ces messages sont refusés.</span></p>
+    <button class="btn pri" type="submit">${ic('i-check')}Envoyer</button>
+  </form>`;
+  $('#dlg').showModal();
 }
 let lastFocus = null;
 function openFiche(id, fly) {
   const l = byId(id); if (!l) return;
   lastFocus = document.activeElement;
-  st.sel = l.id; $('#fiche-in').innerHTML = ficheHtml(l); $('#fiche').hidden = false;
+  st.sel = l.id; if (l.cat !== 'services' && TCOM[l.id] === undefined) loadComs(l.id); $('#fiche-in').innerHTML = ficheHtml(l); $('#fiche').hidden = false;
   if (l.cat !== 'services') history.replaceState(null, '', location.pathname + location.search + hashOf(l));
   $$('.row').forEach(c => c.setAttribute('aria-current', c.dataset.id === String(l.id)));
   if (l.lat != null && (fly || st.view === 'map')) { if (fly && st.view === 'map') map.flyTo([l.lat, l.lon], Math.max(map.getZoom(), 14), { duration: .6 }); else renderMap(); }
@@ -1081,6 +1115,7 @@ function openFiche(id, fly) {
 function closeFiche() { $('#fiche').hidden = true; st.sel = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); renderMap(); $$('.row[aria-current=true]').forEach(c => c.setAttribute('aria-current', 'false')); lastFocus?.focus?.(); }
 $('#fiche').addEventListener('click', e => {
   if (e.target.closest('[data-c12]')) { RG.cat12 = !RG.cat12; rulesChanged(); return; }
+  if (e.target.closest('[data-addcom]')) { const l = byId(st.sel); if (l) openCom(l); return; }
   if (e.target.closest('[data-close]')) return closeFiche();
   if (e.target.closest('[data-share]')) return shareLieu(e.target.closest('[data-share]'));
   if (e.target.closest('[data-corr]')) { const l = byId(st.sel); if (l) openPropose(l.com, l); return; }
@@ -1161,6 +1196,14 @@ function openPropose(com, lc) {
 }
 $('#dlg').addEventListener('click', e => { if (e.target.closest('[data-dclose]') || e.target === $('#dlg')) $('#dlg').close(); });
 $('#dlg').addEventListener('submit', e => { e.preventDefault();
+  if (e.target.id === 'cform') {
+    const f = new FormData(e.target), done = extra => { $('#dlg-in').innerHTML = `<div class="sent"><h3>Merci !</h3><p>Votre info sera relue avant d'être publiée sur la fiche.${extra}</p><button class="btn pri" type="button" data-dclose>Fermer</button></div>`; };
+    if (!API) return done('<br><small>(Maquette : rien n\'est envoyé.)</small>');
+    const btn = e.target.querySelector('[type=submit]'); if (btn) btn.disabled = true;
+    apiPost('/api/commentaire', { lieu: f.get('lieu'), pseudo: f.get('pseudo'), visite: f.get('visite'), texte: f.get('texte'), email: f.get('mail'), site: f.get('site'), t: f.get('t'), votant: VID })
+      .then(() => done('')).catch(err => { if (btn) btn.disabled = false; let m = e.target.querySelector('.ferr'); if (!m) { m = document.createElement('p'); m.className = 'ferr'; m.setAttribute('role', 'alert'); btn?.before(m); } m.textContent = 'Non envoyé : ' + err.message + '. Réessayez dans un instant.'; });
+    return;
+  }
   const f = new FormData(e.target), sent = extra => { $('#dlg-in').innerHTML = `<div class="sent"><span class="logo"><span class="mk" style="margin:auto"><svg><use href="#paw"/></svg></span></span><h3>Merci !</h3><p>Votre proposition sera vérifiée avant d'apparaître sur la carte.${extra}</p><button class="btn pri" type="button" data-dclose>Fermer</button></div>`; };
   if (!API) return sent('<br><small>(Maquette : rien n\'est envoyé.)</small>');
   const btn = e.target.querySelector('[type=submit]'); if (btn) btn.disabled = true;
