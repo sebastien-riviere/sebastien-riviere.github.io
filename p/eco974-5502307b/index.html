@@ -825,6 +825,66 @@ body[data-page] #public>#une{display:none!important}
 .v3-une .spons .slot{display:none}
 .v3-une .spons::before{content:"3 emplacements partenaires disponibles";font-size:13px;color:var(--ink2)}
 @media (max-width:760px){footer .v3-subs{margin-left:-8px!important;flex-basis:100%}}
+/* ===================== Passe « chaleur » : police ronde, coins arrondis, teintes douces ===================== */
+@font-face{font-family:"Figtree";src:url(fonts/figtree-var.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--serif:"Figtree","Source Sans 3",system-ui,sans-serif;--disp:"Figtree","Source Sans 3",system-ui,sans-serif;--card2:#fbf8f2;--tint:#f6e4dc;--r:18px}
+html[data-theme=dark]{--card2:#212935;--tint:#3a2427}
+body{font-size:16.5px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.bt,.fbrand,#bigs b,.dlg h2,#fiche h2,#evd h2{font-weight:750!important;letter-spacing:-.022em!important}
+.herobg h1{font-weight:800!important;letter-spacing:-.03em!important}
+/* traits durs → traits doux */
+header.top,footer,.herobg,#public>section,#agenda .shead,#ev-count,#count,.rh2,#agenda .side-box,footer .v3-foot{border-color:var(--line)!important}
+header.top{border-bottom:1px solid var(--line)!important}
+/* recherche en champ arrondi */
+.herobg .search,.dir .search{border:1px solid var(--line)!important;border-radius:999px!important;background:var(--card2)!important;padding-inline:16px 10px!important;transition:border-color .15s}
+.herobg .search:focus-within,.dir .search:focus-within{border-color:var(--ink2)!important}
+.herobg .search input,.dir .search input{border:0!important;background:transparent!important;box-shadow:none!important}
+/* boutons et champs */
+.btn,button.btn,a.btn,.v3-filt,.v3-tog,#subf button{border-radius:999px!important}
+input[type=email],input[type=text],select,textarea{border-radius:12px!important}
+.v3-feeds .v3-ico,footer .v3-subs .v3-ico{border-radius:999px}
+/* rendez-vous en cartes douces */
+#agenda .ev{background:var(--card2)!important;border:0!important;border-radius:var(--r)!important;padding:18px 18px 16px!important;margin-bottom:10px!important;box-shadow:0 1px 0 rgb(80 60 30/.04),0 8px 24px -18px rgb(80 60 30/.35)!important;transition:transform .2s ease,box-shadow .2s ease}
+@media (hover:hover){#agenda .ev:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgb(80 60 30/.05),0 14px 30px -18px rgb(80 60 30/.45)!important}}
+#agenda .ev time{display:grid!important;place-items:center;align-content:center;width:58px;height:62px;border-radius:14px;background:var(--tint);color:var(--red);text-align:center}
+#agenda .ev time b{font-family:var(--disp)!important;font-weight:800!important;font-size:24px!important;line-height:1;color:var(--red)}
+#agenda .ev time small{font-size:10.5px!important;letter-spacing:.02em;text-transform:lowercase;color:var(--red);opacity:.85;margin-top:2px}
+#agenda .ev h3{font-weight:700!important;letter-spacing:-.015em!important}
+/* étiquettes en pastilles */
+#agenda .ev .tags,#list .tag{gap:6px!important;flex-wrap:wrap}
+#agenda .ev .tg,#list .tg{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;font-weight:600!important;padding:3px 10px!important;border-radius:999px!important;background:color-mix(in srgb,var(--c,var(--ink2)) 12%,transparent)!important;color:var(--c,var(--ink2))!important}
+#agenda .ev .tg::before,#agenda .ev .tg::after,#list .tg::before,#list .tg::after{content:none!important}
+#agenda .ev .tg .dot,#list .tg .dot{display:none!important}
+#agenda .ev .tg.soon{background:var(--tint)!important;color:var(--red)!important}
+#list .tg.lbl-p,#list .tg.lbl-m{background:var(--tint)!important;color:var(--red)!important}
+/* icônes d'action : boutons ronds doux */
+#agenda .ev .side button,#agenda .ev .side a{border-radius:999px!important;width:38px;height:38px;display:inline-grid;place-items:center}
+@media (hover:hover){#agenda .ev .side button:hover,#agenda .ev .side a:hover{background:var(--soft)!important;opacity:1!important}}
+/* colonne : blocs arrondis */
+#agenda .agrid>aside .side-box{background:var(--card2);border:0!important;border-radius:var(--r);padding:18px!important;margin-bottom:12px}
+#agenda .agrid>aside .side-box h3{text-transform:none!important;letter-spacing:-.01em!important;font-size:16px!important;font-weight:700!important}
+.v3-une .fc .mono{border-radius:10px}
+/* annuaire : cartes douces */
+#list>li.row{background:var(--card2)!important;border:0!important;border-radius:var(--r)!important;margin-bottom:10px!important;padding:16px 18px!important}
+#list>li.row .lg,#list>li.row .lg img{border-radius:12px!important}
+.filters .chip,#agenda .themes .chip{border-radius:999px!important}
+#agenda .v3-open .fbar,.lay.v3-open .filters{border-radius:var(--r)}
+/* lettre et pied de page plus doux */
+#lettre{background:var(--card2)!important;border-radius:28px;margin:28px auto!important;max-width:calc(100% - 32px)}
+footer{border-top:1px solid var(--line)!important}
+/* barre d'onglets : pastille active */
+@media (max-width:760px){.v3-tabs{border-top:1px solid var(--line)!important;border-radius:20px 20px 0 0;box-shadow:0 -8px 24px -18px rgb(80 60 30/.4)}.v3-tabs a::before{display:none!important}.v3-tabs a svg{padding:4px 14px;border-radius:999px;box-sizing:content-box}.v3-tabs a[aria-current=page] svg{background:var(--tint)}#agenda .ev{padding:14px 14px 12px!important}#agenda .ev time{width:50px;height:56px}}
+#agenda .rhead{border-bottom-color:var(--line)!important}
+.v3-filt,.v3-tog{border-color:var(--line)!important;background:var(--card2)!important}
+#agenda .ev time{background:var(--tint)!important}
+#agenda .agrid>aside .side-box{background:var(--card2)!important}
+#q2{border:0!important;box-shadow:none!important;background:transparent!important}
+#annuaire .rh2{border-bottom:0!important;box-shadow:none!important}
+#list{border-top:0!important;box-shadow:none!important}
+#list::before,#annuaire .rh2::after{display:none!important}
+.rtools select{border-radius:999px!important;border-color:var(--line)!important;background-color:var(--card2)!important}
+#annuaire+.band .rh2{border-bottom:0!important}
+html body #annuaire input#q2,html body #public input#q2{border:0!important;border-bottom:0!important}
 
 </style>
 </head>

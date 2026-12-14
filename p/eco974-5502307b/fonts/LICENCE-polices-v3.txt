@@ -3,3 +3,5 @@ Polices ajoutées pour la v3 (comparaison), toutes sous SIL Open Font License 1.
 - Source Sans 3 (variable) : © Adobe, OFL 1.1
 - Schibsted Grotesk (variable) : © Schibsted Media Group / Bakken & Bæck, OFL 1.1
 Copiées depuis d'autres projets locaux, sans téléchargement.
+
+Figtree (fonts/figtree-var.woff2) — Copyright The Figtree Project Authors, SIL Open Font License 1.1. Copiée depuis un autre projet local (gym-eveil-sante), sans téléchargement.
