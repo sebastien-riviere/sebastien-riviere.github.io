@@ -8,12 +8,20 @@
 <meta name="description" content="Comment OK Zanimo vérifie ses fiches, d'où viennent les données, qui édite le site et ce qui est enregistré quand vous l'utilisez.">
 <meta name="theme-color" content="#f4f0e9">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pf974-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8402a'/%3E%3Cg fill='%23fff' transform='translate(8 8)'%3E%3Cellipse cx='12' cy='19' rx='4.4' ry='5.6'/%3E%3Cellipse cx='20' cy='11' rx='4.4' ry='5.6'/%3E%3Cellipse cx='29' cy='11' rx='4.4' ry='5.6'/%3E%3Cellipse cx='36.6' cy='19' rx='4.4' ry='5.6'/%3E%3Cpath d='M24.4 22c-6 0-13 8.4-13 13.8 0 4 3.2 5.6 6.4 5.6 2.8 0 4.4-1.6 6.6-1.6s3.8 1.6 6.6 1.6c3.2 0 6.4-1.6 6.4-5.6C37.4 30.4 30.4 22 24.4 22Z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="logo/icon-color.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OK Zanimo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="app.js" defer></script>
 <link rel="stylesheet" href="pages.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg-dog" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#fff" stroke="#000" stroke-width="5"/> <path d="M31 27 17.5 22.5c-3.5-1-6 1.5-5 5L16 38c1 3 4 3.5 6 1.5L30 33Z" fill="#a7a7a7" stroke="#000" stroke-width="3.2" stroke-linejoin="round"/> <path d="M69 27l13.5-4.5c3.5-1 6 1.5 5 5L84 38c-1 3-4 3.5-6 1.5L70 33Z" fill="#a7a7a7" stroke="#000" stroke-width="3.2" stroke-linejoin="round"/> <path d="M20 27.5l5 8M80 27.5l-5 8" stroke="#000" stroke-width="2.4" stroke-linecap="round"/> <path d="M50 23c13 0 25 4 28 14 3 9 2 18-1 25-4 9-14 15-27 15s-23-6-27-15c-3-7-4-16-1-25 3-10 15-14 28-14Z" fill="#a7a7a7" stroke="#000" stroke-width="3.2"/> <path d="M45 24.5c.5 7-2 12-5 17-3 4-9 8-10 15-1 9 6 18.5 20 18.5s21-9.5 20-18.5c-1-7-7-11-10-15-3-5-5.5-10-5-17-3.3-.6-6.7-.6-10 0Z" fill="#fff"/> <path d="M30 44q5.5-6 11 0M59 44q5.5-6 11 0" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round"/> <path d="M42.5 50q7.5-4.5 15 0-1 7-7.5 8-6.5-1-7.5-8Z"/> <path d="M33 58.5q17 7 34 0-3 15-17 16.5-14-1.5-17-16.5Z" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/> <path d="M42.5 66.5q7.5-3.5 15 0 0 10-7.5 11-7.5-1-7.5-11Z" fill="#f4878a" stroke="#000" stroke-width="2"/> <path d="M61 79l9 9 20-24" fill="none" stroke="#000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/> <path d="M61 79l9 9 20-24" fill="none" stroke="#187f21" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-install" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 7.5v6.5m-3-3 3 3 3-3M10.5 18h3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></symbol>
   <symbol id="i-rules" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1.5-1.5 7.5 1L16 6.5a2.1 2.1 0 0 1 3 3L15 13.5l1 7.5-1.5 1.5-2.5-7.5-3 3V20l-1.5 1.5L6 18l-2.5-1.5L5 15h2l3.5-1.5Z"/></symbol>
@@ -25,12 +33,13 @@
 </svg>
 
 <header class="top">
-  <a class="logo" href="./" aria-label="OK Zanimo, retour à la carte"><b>OK</b> Zanimo</a>
+  <a class="logo" href="./" aria-label="OK Zanimo, retour à la carte"><svg class="lg lgfull" viewBox="0 0 394 100" aria-hidden="true"><use href="#lg-dog" width="100" height="100"/><g transform="translate(104 13)"><rect x="2.5" y="2.5" width="285" height="69" rx="34.5" fill="#187f21" stroke="#000" stroke-width="5"/><rect x="8" y="8" width="104" height="58" rx="29" fill="#fff"/><text x="60" y="55" text-anchor="middle" font-size="47" textLength="74" lengthAdjust="spacingAndGlyphs" fill="#187f21" font-family="Nunito, 'Arial Rounded MT Bold', system-ui, sans-serif" font-weight="900">OK</text><text x="200" y="55" text-anchor="middle" font-size="47" textLength="150" lengthAdjust="spacingAndGlyphs" fill="#fff" font-family="Nunito, 'Arial Rounded MT Bold', system-ui, sans-serif" font-weight="900">Zanimo</text></g></svg><svg class="lg lgcomp" viewBox="0 0 224 100" aria-hidden="true"><use href="#lg-dog" width="100" height="100"/><g transform="translate(104 13)"><rect x="2.5" y="2.5" width="115" height="69" rx="34.5" fill="#fff" stroke="#000" stroke-width="5"/><text x="60" y="55" text-anchor="middle" font-size="47" textLength="74" lengthAdjust="spacingAndGlyphs" fill="#187f21" font-family="Nunito, 'Arial Rounded MT Bold', system-ui, sans-serif" font-weight="900">OK</text></g></svg></a>
   <nav aria-label="Pages">
     <a class="pill" href="./"><svg aria-hidden="true"><use href="#i-map"/></svg><span class="txt">Carte</span></a>
     <a class="pill" href="voyager.html"><svg aria-hidden="true"><use href="#i-plane"/></svg><span class="txt">Voyager</span></a>
     <a class="pill" href="regles.html"><svg aria-hidden="true"><use href="#i-rules"/></svg><span class="txt">Règles</span></a>
     <a class="pill" href="a-propos.html" aria-current="page"><svg aria-hidden="true"><use href="#i-info"/></svg><span class="txt">À propos</span></a>
+    <button class="pill icon" type="button" data-install hidden aria-label="Installer l'application" title="Installer l'application"><svg aria-hidden="true"><use href="#i-install"/></svg></button>
     <button class="pill icon" id="theme" type="button" aria-label="Basculer le thème sombre"></button>
   </nav>
 </header>
@@ -91,6 +100,8 @@
     <p><a href="./">Retour à la carte</a></p>
   </footer>
 </main>
+<nav class="tabbar" aria-label="Navigation de l'application"><a href="./"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Carte</span></a><a href="./?vue=annuaire"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>Annuaire</span></a><a href="voyager.html"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg><span>Voyager</span></a><a href="regles.html"><svg class="i" aria-hidden="true"><use href="#i-rules"/></svg><span>Règles</span></a><a href="a-propos.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Infos</span></a></nav>
+<dialog class="ihelp" id="installhelp" aria-labelledby="ih-t"><img src="logo/icon-color.svg" alt="" width="64" height="64"><h2 id="ih-t">Installer OK Zanimo</h2><p>Sur iPhone : touchez <b>Partager</b> <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>, puis <b>Sur l'écran d'accueil</b>.</p><p>Sur Android et ordinateur : menu du navigateur, puis <b>Installer l'application</b>.</p><button type="button" data-ihclose>Compris</button></dialog>
 <script>
 const t=document.getElementById('theme');
 const draw=()=>{t.innerHTML='<svg aria-hidden="true"><use href="#'+(document.documentElement.dataset.theme==='dark'?'i-sun':'i-moon')+'"/></svg>'};

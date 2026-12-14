@@ -7,12 +7,12 @@
 @font-face{font-family:'Nunito';font-weight:900;font-display:swap;src:url(fonts/nunito-900-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
 
 :root{--bg:#f4f0e9;--surface:#fcfaf6;--surface2:#f0ebe2;--ink:#1d1b18;--ink2:#58534b;--ink3:#857e72;--line:#e0d8ca;
-  --brand:#c8402a;--brandink:#fff;--brandsoft:#f7e4de;--sun:#f2c230;--sunink:#1d1b18;
+  --brand:#187f21;--brandink:#fff;--brandsoft:#e2f0e3;--sun:#187f21;--sunink:#fff;
   --ok:#2f6b3f;--oksoft:#e3efe2;--warn:#8a5a00;--warnsoft:#f8ecd0;--alert:#b3321d;--alertsoft:#f7e1dc;
   --r:18px;--r2:26px;--shadow:0 1px 2px rgb(29 27 24/.05),0 6px 18px -10px rgb(29 27 24/.18);
   --font:'Nunito',ui-rounded,system-ui,sans-serif}
 html[data-theme=dark]{--bg:#26241f;--surface:#302d28;--surface2:#38352f;--ink:#f7f2e8;--ink2:#ddd5c7;--ink3:#b3aa9a;--line:#4a453d;
-  --brand:#ff7a5f;--brandink:#22100b;--brandsoft:#4a2a22;--sun:#f5c93f;--sunink:#26241f;
+  --brand:#6cc477;--brandink:#0d2410;--brandsoft:#213a24;--sun:#6cc477;--sunink:#0d2410;
   --ok:#9fd8a9;--oksoft:#2c3a2c;--warn:#f3cf6a;--warnsoft:#463c22;--alert:#ff9b85;--alertsoft:#4a2a22;
   --shadow:0 1px 2px rgb(0 0 0/.25),0 8px 22px -12px rgb(0 0 0/.5)}
 *{box-sizing:border-box}
@@ -125,3 +125,29 @@ ul.plain li{margin:0 0 10px;line-height:1.55}
 .todo{background:var(--warnsoft,#fbecc8);color:var(--ink);padding:1px 6px;border-radius:6px;font-weight:700}
 
 .card{min-width:0}.card a,ul.plain a{overflow-wrap:anywhere}
+
+/* logo vectoriel */
+.lg{display:block;height:40px;width:auto;flex:none}.lg text{font-family:var(--head,'Nunito'),system-ui,sans-serif}.lgcomp{display:none}@media (max-width:620px){.lgfull{display:none}.lgcomp{display:block;height:36px}}
+.logo{display:flex;align-items:center}
+
+/* ---------- comportement d'application (navigateur et appli installée) ---------- */
+html,body{overscroll-behavior:none}
+button,a,summary,label,.chip{-webkit-tap-highlight-color:transparent}
+button,.chip,.tabbar,.seg,.logo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[data-install][hidden]{display:none!important}
+.tabbar{display:none}
+@media (max-width:899.98px){
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:none;color:var(--ink3);font:800 11px/1.1 var(--body,'Nunito'),system-ui,sans-serif;text-decoration:none;border-radius:14px;padding:4px 0}
+  .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .tabbar [aria-pressed=true],.tabbar [aria-current=page]{color:var(--brand)}
+  .tabbar [aria-pressed=true] svg,.tabbar [aria-current=page] svg{transform:translateY(-1px) scale(1.08)}
+  .tabbar a:active,.tabbar button:active{background:var(--surface2)}
+}
+.ihelp{border:0;border-radius:24px;padding:24px;max-width:340px;text-align:center;background:var(--surface);color:var(--ink);box-shadow:0 30px 60px -20px rgb(0 0 0/.45)}
+.ihelp::backdrop{background:rgb(20 18 15/.45)}
+.ihelp h2{font:900 20px/1.2 var(--head,'Nunito'),sans-serif;margin:10px 0}
+.ihelp p{margin:0 0 10px;font-size:15px;line-height:1.5}.ihelp .i{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ihelp button{margin-top:6px;height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--brand);color:var(--brandink);font:800 15px var(--body,'Nunito'),sans-serif}
+
+@media (max-width:899.98px){main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.top nav .pill:not(#theme):not([data-install]){display:none}}

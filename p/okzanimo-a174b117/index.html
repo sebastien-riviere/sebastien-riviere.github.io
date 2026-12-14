@@ -7,8 +7,13 @@
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer">
 <meta name="description" content="Les lieux de La Réunion qui acceptent vraiment les animaux : hébergements, restaurants, plages, balades. Chaque fiche est sourcée et datée.">
 <meta name="theme-color" content="#f4f0e9">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8402a'/%3E%3Cg fill='%23fff' transform='translate(8 8)'%3E%3Cellipse cx='12' cy='19' rx='4.4' ry='5.6'/%3E%3Cellipse cx='20' cy='11' rx='4.4' ry='5.6'/%3E%3Cellipse cx='29' cy='11' rx='4.4' ry='5.6'/%3E%3Cellipse cx='36.6' cy='19' rx='4.4' ry='5.6'/%3E%3Cpath d='M24.4 22c-6 0-13 8.4-13 13.8 0 4 3.2 5.6 6.4 5.6 2.8 0 4.4-1.6 6.6-1.6s3.8 1.6 6.6 1.6c3.2 0 6.4-1.6 6.4-5.6C37.4 30.4 30.4 22 24.4 22Z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="logo/icon-color.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OK Zanimo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="app.js" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="OK Zanimo · les lieux de La Réunion qui acceptent les animaux">
 <meta property="og:description" content="Hébergements, restaurants, plages et balades où ton chien est le bienvenu. Chaque fiche est sourcée et datée.">
@@ -320,15 +325,15 @@ fieldset.fld{border:0;padding:0;margin:0}
 
 /* =========================================================
    STYLE RETENU : « Basalte » arrondi (SR, 14/12/2026)
-   crème + encre basalte, rouge flamboyant, jaune du OK, Nunito
+   crème + encre basalte, vert signature du logo (#187F21), Nunito
    ========================================================= */
 html[data-style=C]{--bg:#f4f0e9;--surface:#fcfaf6;--surface2:#f0ebe2;--ink:#1d1b18;--ink2:#58534b;--ink3:#857e72;--line:#e0d8ca;
-  --brand:#c8402a;--brand2:#a9341f;--brandink:#fff;--brandsoft:#f7e4de;--sun:#f2c230;--sunink:#1d1b18;--sea:#e7e3db;--seadeep:#d8d2c7;
+  --brand:#187f21;--brand2:#12661a;--brandink:#fff;--brandsoft:#e2f0e3;--sun:#187f21;--sunink:#fff;--okc:#187f21;--sea:#e7e3db;--seadeep:#d8d2c7;
   --head:'Nunito',ui-rounded,system-ui,sans-serif;--body:'Nunito',ui-rounded,system-ui,sans-serif;--r:18px;--r2:26px;
   --shadow:0 1px 2px rgb(29 27 24/.05),0 6px 18px -10px rgb(29 27 24/.18);--shadow2:0 2px 6px rgb(29 27 24/.06),0 22px 44px -20px rgb(29 27 24/.30);
   --l0:#ece7de;--l1:#e2ddd3;--l2:#d7d2c8;--l3:#cdc8be;--l4:#c3bdb3;--l5:#b8b3a8;--l6:#aea89d;--l7:#a49e93;--l8:#999388;--l9:#8f897d}
 html[data-style=C][data-theme=dark]{--bg:#26241f;--surface:#302d28;--surface2:#38352f;--ink:#f7f2e8;--ink2:#ddd5c7;--ink3:#b3aa9a;--line:#4a453d;
-  --brand:#ff7a5f;--brand2:#ff9881;--brandink:#22100b;--brandsoft:#4a2a22;--sun:#f5c93f;--sunink:#26241f;--sea:#434343;--seadeep:#4f4e4b;
+  --brand:#6cc477;--brand2:#8ad493;--brandink:#0d2410;--brandsoft:#213a24;--sun:#6cc477;--sunink:#0d2410;--okc:#6cc477;--sea:#434343;--seadeep:#4f4e4b;
   --alert:#ff9b85;--alertsoft:#4a2a22;--warn:#f3cf6a;--warnsoft:#463c22;
   --shadow:0 1px 2px rgb(0 0 0/.25),0 8px 22px -12px rgb(0 0 0/.5);--shadow2:0 24px 48px -18px rgb(0 0 0/.6);
   --l0:#57534b;--l1:#5f5b53;--l2:#67625a;--l3:#6f6a62;--l4:#77726a;--l5:#7f7a71;--l6:#878279;--l7:#8f8a80;--l8:#979188;--l9:#9f998f}
@@ -341,8 +346,8 @@ html[data-style=C][data-theme=dark] .leaflet-tile{filter:invert(.86) grayscale(1
 
 
 /* couleurs de catégories accordées au style (terre, lagon, fougère, prune) */
-html[data-style=C]{--c-dormir:#3d5a80;--c-manger:#a85a22;--c-balade:#4a7536;--c-plages:#24778a;--c-visiter:#8b4a62;--c-services:#68625a}
-html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-balade:#a3c98a;--c-plages:#7cc8d3;--c-visiter:#dc9bb2;--c-services:#bdb4a5}
+html[data-style=C]{--c-dormir:#3d5a80;--c-manger:#a85a22;--c-balade:#6f5a2e;--c-plages:#24778a;--c-visiter:#8b4a62;--c-services:#68625a}
+html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-balade:#d6bf84;--c-plages:#7cc8d3;--c-visiter:#dc9bb2;--c-services:#bdb4a5}
 .more{position:relative;display:none}
 .more summary{list-style:none;cursor:pointer}.more summary::-webkit-details-marker{display:none}
 .more-in{position:absolute;right:0;top:calc(100% + 8px);z-index:900;min-width:250px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow2);padding:6px;display:grid}
@@ -351,6 +356,39 @@ html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-ba
 @media (max-width:760px){.pagelink,#theme{display:none!important}.more{display:block}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .thanks.err,.ferr{color:var(--alert)}
+
+/* ---------- comportement d'application (navigateur et appli installée) ---------- */
+html,body{overscroll-behavior:none}
+button,a,summary,label,.chip{-webkit-tap-highlight-color:transparent}
+button,.chip,.tabbar,.seg,.logo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[data-install][hidden]{display:none!important}
+.tabbar{display:none}
+@media (max-width:899.98px){
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:none;color:var(--ink3);font:800 11px/1.1 var(--body,'Nunito'),system-ui,sans-serif;text-decoration:none;border-radius:14px;padding:4px 0}
+  .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+  .tabbar [aria-pressed=true],.tabbar [aria-current=page]{color:var(--brand)}
+  .tabbar [aria-pressed=true] svg,.tabbar [aria-current=page] svg{transform:translateY(-1px) scale(1.08)}
+  .tabbar a:active,.tabbar button:active{background:var(--surface2)}
+}
+.ihelp{border:0;border-radius:24px;padding:24px;max-width:340px;text-align:center;background:var(--surface);color:var(--ink);box-shadow:0 30px 60px -20px rgb(0 0 0/.45)}
+.ihelp::backdrop{background:rgb(20 18 15/.45)}
+.ihelp h2{font:900 20px/1.2 var(--head,'Nunito'),sans-serif;margin:10px 0}
+.ihelp p{margin:0 0 10px;font-size:15px;line-height:1.5}.ihelp .i{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ihelp button{margin-top:6px;height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--brand);color:var(--brandink);font:800 15px var(--body,'Nunito'),sans-serif}
+
+@media (max-width:899.98px){
+  .mtoggle{display:none!important}
+  .fab{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .leaflet-bottom.leaflet-right{bottom:calc(62px + env(safe-area-inset-bottom))!important}
+  .fiche{bottom:calc(60px + env(safe-area-inset-bottom))!important;max-height:calc(82dvh - 60px)}
+  #listv{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .more-in a{display:none}
+}
+@media (max-width:760px){#theme{display:inline-flex!important}.more{display:none!important}}
+/* logo vectoriel (planche validée 14/12/2026) */
+.lg{display:block;height:40px;width:auto;flex:none}.lg text{font-family:var(--head,'Nunito'),system-ui,sans-serif}.lgcomp{display:none}@media (max-width:620px){.lgfull{display:none}.lgcomp{display:block;height:36px}}
+.intro .ih .lg{height:clamp(56px,13vw,84px);margin:0 auto}
 /* téléphone : marque visible, cibles tactiles, mention des sources au-dessus de la barre */
 @media (max-width:620px){.logo .mk{display:none}.logo span.t{display:block!important;font-size:16px;white-space:nowrap}.logo span.t small{display:none}.top .search{min-width:0}.top .search input{width:100%;min-width:0}}
 .lnk{display:inline-block;padding:6px 0;min-height:32px}
@@ -379,7 +417,7 @@ html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-ba
 .sbtn[aria-pressed=true]{color:var(--ink);background:var(--surface2)}
 .sb{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;flex:none;color:#fff;vertical-align:-4px;margin-right:7px}
 .sb svg{width:12px;height:12px;stroke-width:3}
-.sb.ok{background:var(--c-balade)}.sb.no{background:var(--alert)}
+.sb.ok{background:var(--okc)}.sb.no{background:var(--alert)}
 html[data-theme=dark] .sb{color:#1c1a17}
 .sbtn .sb{margin-right:0}
 .bub.no{background:var(--alert);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--alert) 25%,transparent)}
@@ -402,7 +440,7 @@ html[data-theme=dark] .sb{color:#1c1a17}
 .fs h3{font:800 12px/1.2 var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin:0 0 10px}
 .fans p{margin:0}
 .fv{display:flex;align-items:center;gap:9px;font-size:18px;color:var(--ink)}
-.fv svg{width:22px;height:22px;flex:none;color:var(--c-balade);stroke-width:2.4}
+.fv svg{width:22px;height:22px;flex:none;color:var(--okc);stroke-width:2.4}
 .fans.sc .fv svg{color:var(--warn)}.fans.cm .fv svg{color:var(--ink3)}
 .fv b{font-weight:850}
 .fsub{margin-top:4px!important;font-size:13.5px;color:var(--ink3)}
@@ -436,11 +474,11 @@ html[data-theme=dark] .sb{color:#1c1a17}
 .rall a{color:var(--ink2);text-underline-offset:2px}
 .trust{border:0!important;border-radius:0!important}
 .ftrust{margin:10px 0 0!important;font-size:13px;color:var(--ink3)}
-.ftrust .tl{font-weight:850}.tl.fiable{color:var(--c-balade)}.tl.aconf{color:var(--warn)}.tl.conteste{color:var(--alert)}
+.ftrust .tl{font-weight:850}.tl.fiable{color:var(--okc)}.tl.aconf{color:var(--warn)}.tl.conteste{color:var(--alert)}
 .vote{border-radius:12px}
-.vote.up:hover,.vote.up[aria-pressed=true]{border-color:var(--c-balade);background:none;color:var(--c-balade)}
+.vote.up:hover,.vote.up[aria-pressed=true]{border-color:var(--okc);background:none;color:var(--okc)}
 .vote.down:hover,.vote.down[aria-pressed=true]{background:none}
-.thanks{color:var(--c-balade)}
+.thanks{color:var(--okc)}
 /* annuaire : lignes, pas de cartes */
 .lnote{margin:2px 0 4px;color:var(--ink3);font-size:13.5px;line-height:1.45;max-width:62ch}
 .grp{position:sticky;top:0;z-index:2;background:var(--bg);margin:22px 0 0;padding:12px 0 7px;border-bottom:2px solid var(--ink);display:flex;align-items:baseline;gap:9px}
@@ -460,7 +498,7 @@ html[data-theme=dark] .sb{color:#1c1a17}
 .row .d em{font-style:normal;color:var(--ink3)}.row .d .sep{color:var(--ink3)}
 .row .t{--t:var(--ink3);display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--t);white-space:nowrap}
 .row .t::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t)}
-.row .t.fiable{--t:var(--c-balade)}.row .t.conteste{--t:var(--alert)}.row .t.aconf{--t:var(--warn)}
+.row .t.fiable{--t:var(--okc)}.row .t.conteste{--t:var(--alert)}.row .t.aconf{--t:var(--warn)}
 .chip .ic{background:none;width:20px;height:20px}
 .chip[aria-pressed=true] .ic,html[data-theme=dark] .chip[aria-pressed=true] .ic{background:none}
 /* Ouverture : l'île se dessine, puis les vrais lieux apparaissent */
@@ -483,6 +521,7 @@ html[data-theme=dark] .sb{color:#1c1a17}
 </style>
 </head>
 <body data-layout="B">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg-dog" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#fff" stroke="#000" stroke-width="5"/> <path d="M31 27 17.5 22.5c-3.5-1-6 1.5-5 5L16 38c1 3 4 3.5 6 1.5L30 33Z" fill="#a7a7a7" stroke="#000" stroke-width="3.2" stroke-linejoin="round"/> <path d="M69 27l13.5-4.5c3.5-1 6 1.5 5 5L84 38c-1 3-4 3.5-6 1.5L70 33Z" fill="#a7a7a7" stroke="#000" stroke-width="3.2" stroke-linejoin="round"/> <path d="M20 27.5l5 8M80 27.5l-5 8" stroke="#000" stroke-width="2.4" stroke-linecap="round"/> <path d="M50 23c13 0 25 4 28 14 3 9 2 18-1 25-4 9-14 15-27 15s-23-6-27-15c-3-7-4-16-1-25 3-10 15-14 28-14Z" fill="#a7a7a7" stroke="#000" stroke-width="3.2"/> <path d="M45 24.5c.5 7-2 12-5 17-3 4-9 8-10 15-1 9 6 18.5 20 18.5s21-9.5 20-18.5c-1-7-7-11-10-15-3-5-5.5-10-5-17-3.3-.6-6.7-.6-10 0Z" fill="#fff"/> <path d="M30 44q5.5-6 11 0M59 44q5.5-6 11 0" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round"/> <path d="M42.5 50q7.5-4.5 15 0-1 7-7.5 8-6.5-1-7.5-8Z"/> <path d="M33 58.5q17 7 34 0-3 15-17 16.5-14-1.5-17-16.5Z" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/> <path d="M42.5 66.5q7.5-3.5 15 0 0 10-7.5 11-7.5-1-7.5-11Z" fill="#f4878a" stroke="#000" stroke-width="2"/> <path d="M61 79l9 9 20-24" fill="none" stroke="#000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/> <path d="M61 79l9 9 20-24" fill="none" stroke="#187f21" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="6" cy="9.5" rx="2.2" ry="2.8"/><ellipse cx="10" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="18.3" cy="9.5" rx="2.2" ry="2.8"/><path d="M12.2 11c-3 0-6.5 4.2-6.5 6.9 0 2 1.6 2.8 3.2 2.8 1.4 0 2.2-.8 3.3-.8s1.9.8 3.3.8c1.6 0 3.2-.8 3.2-2.8 0-2.7-3.5-6.9-6.5-6.9z"/></symbol>
   <symbol id="i-dormir" viewBox="0 0 24 24"><path d="M3 5.5v14M3 15.5h18v4M21 15.5V13a2.5 2.5 0 0 0-2.5-2.5H11v5"/><rect x="5.5" y="11" width="4" height="2.6" rx="1.3"/></symbol>
@@ -492,6 +531,7 @@ html[data-theme=dark] .sb{color:#1c1a17}
   <symbol id="i-visiter" viewBox="0 0 24 24"><path d="M2.5 10.5 12 4l9.5 6.5"/><path d="M5 10v10.5h14V10"/><path d="M5.2 11.6l1.2 1 1.2-1 1.2 1 1.2-1 1.2 1 1.2-1 1.2 1 1.2-1 1.2 1 1.2-1 1.2 1"/><path d="M10 20.5v-4.5h4v4.5M2.5 20.5h19"/></symbol>
   <symbol id="i-services" viewBox="0 0 24 24"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 7.5v6.5m-3-3 3 3 3-3M10.5 18h3"/></symbol>
   <symbol id="i-map" viewBox="0 0 24 24"><path d="m9 4-6 2.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
@@ -519,12 +559,11 @@ html[data-theme=dark] .sb{color:#1c1a17}
   <symbol id="c-horaires" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.6 2.2"/></symbol>
 </svg>
 
-<div class="intro out" id="intro" role="dialog" aria-modal="true" aria-label="Bienvenue sur OK Zanimo"><div class="intro-in"><svg class="isl" id="isl" aria-hidden="true"></svg><p class="ih"><b>OK</b>Zanimo</p><p id="introtxt">Les lieux qui acceptent vraiment ton chien à La Réunion. Chaque fiche dit d’où vient l’info.</p><button class="btn pri" id="introgo">Voir la carte</button></div></div>
+<div class="intro out" id="intro" role="dialog" aria-modal="true" aria-label="Bienvenue sur OK Zanimo"><div class="intro-in"><svg class="isl" id="isl" aria-hidden="true"></svg><p class="ih"><svg class="lg" viewBox="0 0 394 100" role="img" aria-label="OK Zanimo"><use href="#lg-dog" width="100" height="100"/><g transform="translate(104 13)"><rect x="2.5" y="2.5" width="285" height="69" rx="34.5" fill="#187f21" stroke="#000" stroke-width="5"/><rect x="8" y="8" width="104" height="58" rx="29" fill="#fff"/><text x="60" y="55" text-anchor="middle" font-size="47" textLength="74" lengthAdjust="spacingAndGlyphs" fill="#187f21" font-family="Nunito, 'Arial Rounded MT Bold', system-ui, sans-serif" font-weight="900">OK</text><text x="200" y="55" text-anchor="middle" font-size="47" textLength="150" lengthAdjust="spacingAndGlyphs" fill="#fff" font-family="Nunito, 'Arial Rounded MT Bold', system-ui, sans-serif" font-weight="900">Zanimo</text></g></svg></p><p id="introtxt">Les lieux qui acceptent vraiment ton chien à La Réunion. Chaque fiche dit d’où vient l’info.</p><button class="btn pri" id="introgo">Voir la carte</button></div></div>
 <div class="app">
   <header class="top">
-    <a class="logo" href="#" aria-label="OK Zanimo, accueil">
-      <span class="mk"><svg><use href="#paw"/></svg></span>
-      <span class="t"><b class="ok">OK</b> Zanimo<small>Les lieux qui acceptent vraiment les animaux</small></span>
+    <a class="logo" href="#" aria-label="OK Zanimo, les lieux qui acceptent vraiment les animaux. Accueil">
+      <svg class="lg lgfull" viewBox="0 0 394 100" aria-hidden="true"><use href="#lg-dog" width="100" height="100"/><g transform="translate(104 13)"><rect x="2.5" y="2.5" width="285" height="69" rx="34.5" fill="#187f21" stroke="#000" stroke-width="5"/><rect x="8" y="8" width="104" height="58" rx="29" fill="#fff"/><text x="60" y="55" text-anchor="middle" font-size="47" textLength="74" lengthAdjust="spacingAndGlyphs" fill="#187f21" font-family="Nunito, 'Arial Rounded MT Bold', system-ui, sans-serif" font-weight="900">OK</text><text x="200" y="55" text-anchor="middle" font-size="47" textLength="150" lengthAdjust="spacingAndGlyphs" fill="#fff" font-family="Nunito, 'Arial Rounded MT Bold', system-ui, sans-serif" font-weight="900">Zanimo</text></g></svg><svg class="lg lgcomp" viewBox="0 0 224 100" aria-hidden="true"><use href="#lg-dog" width="100" height="100"/><g transform="translate(104 13)"><rect x="2.5" y="2.5" width="115" height="69" rx="34.5" fill="#fff" stroke="#000" stroke-width="5"/><text x="60" y="55" text-anchor="middle" font-size="47" textLength="74" lengthAdjust="spacingAndGlyphs" fill="#187f21" font-family="Nunito, 'Arial Rounded MT Bold', system-ui, sans-serif" font-weight="900">OK</text></g></svg>
     </a>
     <div class="search" role="search">
       <label><svg class="i"><use href="#i-search"/></svg><span class="sr">Rechercher un lieu ou une commune</span>
@@ -542,6 +581,7 @@ html[data-theme=dark] .sb{color:#1c1a17}
       <a class="btn ghost icon pagelink" href="a-propos.html" aria-label="À propos, sources et confidentialité" title="À propos, sources et confidentialité"><svg class="i"><use href="#i-info"/></svg></a>
       <details class="more"><summary class="btn ghost icon" aria-label="Plus d'options"><svg class="i"><use href="#i-dots"/></svg></summary>
         <div class="more-in"><a href="voyager.html"><svg class="i"><use href="#i-plane"/></svg>Voyager avec son animal</a><a href="regles.html"><svg class="i"><use href="#i-shield"/></svg>Les règles à connaître</a><a href="a-propos.html"><svg class="i"><use href="#i-info"/></svg>À propos et sources</a><button type="button" id="theme2"><svg class="i"><use href="#i-moon"/></svg>Thème clair ou sombre</button></div></details>
+      <button class="btn ghost icon" type="button" data-install hidden aria-label="Installer l'application" title="Installer l'application"><svg class="i"><use href="#i-install"/></svg></button>
       <button class="btn ghost icon" type="button" id="theme" aria-label="Basculer le thème sombre"><svg class="i"><use href="#i-moon"/></svg></button>
     </div>
   </header>
@@ -562,6 +602,8 @@ html[data-theme=dark] .sb{color:#1c1a17}
     <button type="button" data-view="map" aria-pressed="true"><svg class="i"><use href="#i-map"/></svg>Carte</button>
     <button type="button" data-view="list" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg>Annuaire</button>
   </div></div>
+  <nav class="tabbar" aria-label="Navigation de l'application"><button type="button" data-view="map" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Carte</span></button><button type="button" data-view="list" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>Annuaire</span></button><a href="voyager.html"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg><span>Voyager</span></a><a href="regles.html"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span>Règles</span></a><a href="a-propos.html"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Infos</span></a></nav>
+  <dialog class="ihelp" id="installhelp" aria-labelledby="ih-t"><img src="logo/icon-color.svg" alt="" width="64" height="64"><h2 id="ih-t">Installer OK Zanimo</h2><p>Sur iPhone : touchez <b>Partager</b> <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>, puis <b>Sur l'écran d'accueil</b>.</p><p>Sur Android et ordinateur : menu du navigateur, puis <b>Installer l'application</b>.</p><button type="button" data-ihclose>Compris</button></dialog>
   <button class="fab" type="button" data-propose aria-label="Proposer un lieu"><svg class="i"><use href="#i-plus"/></svg></button>
 </div>
 
@@ -1066,6 +1108,7 @@ $('#dlg').addEventListener('submit', e => { e.preventDefault();
 
 
 /* ---------- boot ---------- */
+if (new URLSearchParams(location.search).get('vue') === 'annuaire') setTimeout(() => { if (typeof setView === 'function') setView('list'); }, 0);
 function refresh() { renderCats(); renderMap(); renderList(); const nb = $('#nearbtn'); if (nb) nb.setAttribute('aria-pressed', !!st.near); }
 
 /* ---------- autour de moi : la position ne quitte jamais l'appareil ---------- */
