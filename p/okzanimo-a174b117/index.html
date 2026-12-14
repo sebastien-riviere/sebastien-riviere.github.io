@@ -142,7 +142,6 @@ html[data-theme=dark] .leaflet-tile{filter:invert(.92) hue-rotate(180deg) satura
 html[data-theme=dark] .island .pk text{font-size:17px;font-weight:800;fill:var(--ink);stroke:#26241f;stroke-width:4px}
 @media (max-width:620px){html[data-theme=dark] .island .pk text{font-size:15px}}
 .island .pk text{font:600 12px var(--body);fill:var(--ink2);paint-order:stroke;stroke:color-mix(in srgb,var(--l9) 0%,var(--surface));stroke-width:3px;stroke-linejoin:round}
-.island .cname{font:600 10.5px var(--body);fill:color-mix(in srgb,var(--ink) 60%,transparent);text-anchor:middle;pointer-events:none}
 .leaflet-control-attribution{font-size:10.5px;background:color-mix(in srgb,var(--surface) 80%,transparent)!important;color:var(--ink3)}
 .leaflet-control-attribution a{color:var(--ink2)}
 .leaflet-bar{border:0!important;box-shadow:var(--shadow)!important;border-radius:14px!important;overflow:hidden}
@@ -180,20 +179,10 @@ html[data-theme=dark] .pin svg{color:#0e1916}
 .lhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .lhead h1{font:800 22px/1.2 var(--head);margin:0;letter-spacing:-.01em}
 .lhead p{margin:0;color:var(--ink2);font-size:14px}
-.trustnote{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink2);background:var(--brandsoft);border-radius:14px;padding:10px 12px;margin:10px 0 16px}
-.trustnote svg{color:var(--brand);margin-top:1px}
 .grp{margin:22px 0 8px;display:flex;align-items:center;gap:10px}
 .grp h2{font:750 15px/1 var(--head);margin:0}
 .grp span{font-size:12.5px;color:var(--ink3)}
 .grp::after{content:"";flex:1;height:1px;background:var(--line)}
-.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-.card{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:var(--shadow)}
-.card[aria-current=true]{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
-.card .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
-.card h3{font:700 15.5px/1.25 var(--head);margin:1px 0 3px;color:var(--ink)}
-.card .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--ink2)}
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:3px 9px 3px 7px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2)}
 .tag svg{width:14px;height:14px}
 .tag.ok{background:var(--brandsoft);border-color:transparent;color:var(--brand)}
@@ -210,21 +199,7 @@ html[data-theme=dark] .pin svg{color:#0e1916}
 @media (min-width:900px){.fiche{top:136px;right:16px;bottom:16px;width:410px;border-radius:var(--r2);border:1px solid var(--line)}.fiche[hidden]{transform:translateX(calc(100% + 30px))}}
 @media (max-width:899.98px){.fiche{left:0;right:0;bottom:0;max-height:82dvh;border-radius:24px 24px 0 0}.fiche[hidden]{transform:translateY(105%)}.fiche .grab{display:block}}
 .grab{display:none;width:44px;height:5px;border-radius:9px;background:var(--line);margin:9px auto 0}
-.fhead{display:flex;gap:12px;align-items:flex-start;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
-.fhead .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);flex:none}
-.fhead .ic svg{width:24px;height:24px}
-.fhead h2{font:800 19px/1.2 var(--head);margin:2px 0 4px;letter-spacing:-.01em}
-.fhead p{margin:0;font-size:13.5px;color:var(--ink2)}
-.fhead .x{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface2);display:grid;place-items:center}
 .fbody{overflow:auto;padding:14px 18px 22px;display:flex;flex-direction:column;gap:14px}
-.status{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:var(--r);background:var(--brandsoft);color:var(--brand);font-weight:700}
-.status.sc{background:var(--warnsoft);color:var(--warn)}
-.status .bigic{width:36px;height:36px;border-radius:50%;background:var(--brand);color:var(--brandink);display:grid;place-items:center;flex:none}
-.status.sc .bigic{background:var(--warn);color:var(--surface)}
-.status small{display:block;font-weight:500;color:var(--ink2);font-size:13px;margin-top:1px}
-.conds{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
-.cond{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);font-size:13.5px;font-weight:600}
-.cond svg{color:var(--brand)}
 .quote{margin:0;font-size:14px;color:var(--ink2);border-left:3px solid var(--line);padding:2px 0 2px 12px}
 .rule{display:flex;gap:10px;padding:11px 12px;border-radius:14px;font-size:13.5px;line-height:1.45}
 .rule svg{margin-top:1px}
@@ -234,24 +209,6 @@ html[data-theme=dark] .pin svg{color:#0e1916}
 .rule small{display:block;color:var(--ink2);margin-top:3px}
 .sect h3{font:700 12px/1 var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin:0 0 9px}
 .trust{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
-.tlev{--t:var(--ink3);display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--t);background:color-mix(in srgb,var(--t) 13%,transparent);padding:3px 10px 3px 8px;border-radius:999px;white-space:nowrap}
-.tlev::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--t)}
-.tlev.aconf{--t:var(--warn)}.tlev.fiable{--t:var(--c-balade)}.tlev.conteste{--t:var(--alert)}
-.thead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.thead h3{margin:0}
-.tbar{display:flex;height:10px;border-radius:9px;overflow:hidden;background:var(--line);gap:2px;margin:0 0 6px}
-.tbar i{display:block;height:100%}
-.tbar i.u{background:var(--brand)}.tbar i.d{background:var(--alert)}
-.tcount{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);margin-bottom:8px}
-.tcount b{color:var(--ink)}
-.demo-ix{position:fixed;inset:0;z-index:80;background:var(--bg);overflow:auto;padding:24px 16px 60px}
-.demo-ix .in{max-width:900px;margin:0 auto}
-.demo-ix h1{font:800 24px/1.2 var(--head);margin:0 0 6px}
-.demo-ix>.in>p{color:var(--ink2);margin:0 0 18px}
-.demo-ix .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.demo-ix .cell{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:14px}
-.demo-ix .cell h2{font:750 15px/1.3 var(--head);margin:0 0 4px}
-.demo-ix .cell>p{font-size:13px;color:var(--ink2);margin:0 0 10px}
 .trust p{margin:0 0 4px;font-size:13.5px;color:var(--ink2)}
 .trust p b{color:var(--ink)}
 .votes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -313,9 +270,8 @@ fieldset.fld{border:0;padding:0;margin:0}
 .demo .x{border:0;padding:0 4px;opacity:.7}
 @media (max-width:899.98px){.demo{display:none}}
 @media (min-width:900px){.legend{bottom:74px}}
-@media (max-width:1180px){.logo small{display:none}.top .pro-l .t2{display:none}}
+@media (max-width:1180px){.logo small{display:none}}
 @media (max-width:1040px){.top .pro-l{width:44px;padding:0}.top .pro-l .lbl{display:none}}
-.toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:var(--shadow2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ---------- couche Règles ---------- */
@@ -339,29 +295,14 @@ fieldset.fld{border:0;padding:0;margin:0}
 .sq.h{background:repeating-linear-gradient(135deg,var(--k) 0 2px,transparent 2px 5px)}
 .rpanel small{display:block;color:var(--ink3);line-height:1.4}
 .rz{stroke-width:1.5;fill-opacity:.32;stroke-opacity:.9}
-.rz.no{stroke:var(--r-no);fill:var(--r-no)}.rz.cond{stroke:var(--r-cond);fill:var(--r-cond)}.rz.ok{stroke:var(--r-ok);fill:var(--r-ok);fill-opacity:.16}
-.rz.h.no{fill:url(#h-no);fill-opacity:1}.rz.h.cond{fill:url(#h-cond);fill-opacity:1}.rz.h.ok{fill:url(#h-ok);fill-opacity:1}
+.rz.no{stroke:var(--r-no);fill:var(--r-no)}.rz.ok{stroke:var(--r-ok);fill:var(--r-ok);fill-opacity:.16}
+.rz.h.no{fill:url(#h-no);fill-opacity:1}.rz.h.ok{fill:url(#h-ok);fill-opacity:1}
 .rsite{stroke:var(--surface);stroke-width:2;fill-opacity:1}
-.rsite.no{fill:var(--r-no)}.rsite.cond{fill:var(--r-cond)}
+.rsite.no{fill:var(--r-no)}
 .rsite.h{stroke-dasharray:3 2;stroke:var(--ink)}
 .rules-on .bub{opacity:.55}
 .rpop h4{margin:0 0 6px;font:750 14px/1.3 var(--head)}
 .rpop p{margin:0 0 6px;font-size:13px}
-/* bloc règles dans la fiche */
-.verdict{display:flex;gap:10px;align-items:center;border-radius:14px;padding:10px 12px;margin:0 0 10px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--k) 14%,var(--surface))}
-.verdict i{width:12px;height:12px;border-radius:50%;background:var(--k);flex:none}
-.verdict small{display:block;font-weight:500;color:var(--ink2);font-size:12.5px}
-.verdict button{margin-left:auto;border:0;background:none;color:var(--brand);font-weight:700;font-size:12.5px;padding:0;white-space:nowrap}
-.rstack{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
-.rstack li{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;border:1px solid var(--line);border-left:4px solid var(--k);border-radius:12px;padding:9px 11px;font-size:13.5px;color:var(--ink)}
-.rstack li.off{opacity:.55}
-.rstack .lv{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}
-.rstack .pill{text-transform:none;letter-spacing:0;font-weight:650;border-radius:99px;padding:1px 8px;background:var(--line);color:var(--ink2)}
-.rstack .pill.t{background:var(--ink);color:var(--bg)}
-.rstack .pill.v{background:var(--warnsoft);color:var(--warn)}
-.rstack .tx{grid-column:1/-1}
-.rstack small{grid-column:1/-1;color:var(--ink3);font-size:12px}
-.rstack small a{color:inherit}
 @media (max-width:620px){.rpanel{width:260px;max-height:calc(100dvh - 260px);overflow:auto}.rpanel small{display:none}.rleg{grid-template-columns:1fr 1fr;font-size:12px}}
 @font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(fonts/nunito-700-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(fonts/nunito-700-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F}
@@ -369,10 +310,6 @@ fieldset.fld{border:0;padding:0;margin:0}
 @font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(fonts/nunito-800-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F}
 @font-face{font-family:'Nunito';font-weight:900;font-display:swap;src:url(fonts/nunito-900-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Nunito';font-weight:900;font-display:swap;src:url(fonts/nunito-900-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F}
-@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(fonts/inter-400-normal-latin.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(fonts/inter-600-normal-latin.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(fonts/inter-700-normal-latin.woff2) format('woff2')}
-@font-face{font-family:'Schibsted Grotesk';font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-var.woff2) format('woff2')}
 
 /* =========================================================
    STYLE RETENU : « Basalte » arrondi (SR, 14/12/2026)
@@ -392,9 +329,6 @@ html[data-style=C] body{font-weight:600}
 html[data-style=C] .logo{font-weight:900;letter-spacing:-.015em}
 html[data-style=C] .logo .mk{border-radius:14px}
 html[data-style=C] .logo .t b.ok{background:var(--sun);color:var(--sunink);border-radius:9px;padding:1px 7px}
-html[data-style=C] .card{border-radius:var(--r)}
-html[data-style=C] .card:hover{border-color:var(--ink3)}
-html[data-style=C] .card .ic{border-radius:50%}
 html[data-style=C] .leaflet-tile{filter:grayscale(.85) sepia(.12) contrast(.92) brightness(1.05)}
 html[data-style=C][data-theme=dark] .leaflet-tile{filter:invert(.86) grayscale(1) brightness(1.45) contrast(.8)}
 
@@ -434,7 +368,7 @@ html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-ba
 .sbtn[aria-pressed=true]{color:var(--ink);background:var(--surface2)}
 .sb{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;flex:none;color:#fff;vertical-align:-4px;margin-right:7px}
 .sb svg{width:12px;height:12px;stroke-width:3}
-.sb.ok{background:var(--c-balade)}.sb.cond{background:var(--warn)}.sb.no{background:var(--alert)}
+.sb.ok{background:var(--c-balade)}.sb.no{background:var(--alert)}
 html[data-theme=dark] .sb{color:#1c1a17}
 .sbtn .sb{margin-right:0}
 .bub.no{background:var(--alert);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--alert) 25%,transparent)}
@@ -484,6 +418,9 @@ html[data-theme=dark] .sb{color:#1c1a17}
 .rr dd small{display:block;margin-top:3px;font-size:12px;color:var(--ink3)}
 .rr dd small a{color:inherit}
 .rw{font-weight:850}
+.rnone{margin:10px 0 0;font-size:13.5px;color:var(--ink3)}
+.rall{margin:10px 0 0;font-size:13px}
+.rall a{color:var(--ink2);text-underline-offset:2px}
 .trust{border:0!important;border-radius:0!important}
 .ftrust{margin:10px 0 0!important;font-size:13px;color:var(--ink3)}
 .ftrust .tl{font-weight:850}.tl.fiable{color:var(--c-balade)}.tl.aconf{color:var(--warn)}.tl.conteste{color:var(--alert)}
@@ -526,6 +463,10 @@ html[data-theme=dark] .sb{color:#1c1a17}
 .intro h1 b{background:var(--sun);color:var(--sunink);padding:0 12px;border-radius:14px;margin-right:8px}
 .intro p{color:var(--ink2);font-size:17px;margin:0 0 22px;line-height:1.45}
 @media (prefers-reduced-motion:reduce){.intro svg.isl path,.intro svg.isl .fill,.intro svg.isl circle{animation:none;stroke-dashoffset:0;opacity:1;transform:none}.intro{transition:none}}
+.rz.cond{stroke:var(--r-cond);fill:var(--r-cond)}
+.rz.h.cond{fill:url(#h-cond);fill-opacity:1}
+.rsite.cond{fill:var(--r-cond)}
+.sb.cond{background:var(--warn)}
 </style>
 </head>
 <body data-layout="B">
@@ -619,7 +560,6 @@ html[data-theme=dark] .sb{color:#1c1a17}
 <script src="data/carte-reunion.js"></script>
 <script src="data/relief-reunion.js"></script>
 <script src="data/lieux.js"></script>
-<script src="data/regles.js"></script>
 <script src="config.js"></script>
 <script>
 'use strict';
@@ -732,7 +672,10 @@ const map = L.map('map', { zoomControl: false, zoomSnap: .25, minZoom: 9.25, max
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 const IB = [toLL(0, CARTE.h), toLL(CARTE.w, 0)];
 map.setMaxBounds(L.latLngBounds(IB).pad(.35));
-window.tiles = L.tileLayer(tileUrl(), { maxZoom: 18, attribution: 'Fond de carte et communes © <a href="https://www.ign.fr/">IGN</a> (Géoplateforme, Licence Ouverte)' }).addTo(map);
+window.tiles = L.tileLayer(tileUrl(), { maxZoom: 18 });
+map.attributionControl.addAttribution('Fond de carte et communes © <a href="https://www.ign.fr/">IGN</a> (Géoplateforme, Licence Ouverte)');
+// Le plan IGN n'est visible qu'en vue rapprochée : on ne le télécharge qu'à partir de ce zoom (économise ~24 requêtes à l'ouverture).
+const syncTiles = () => { const z = map.getZoom(), on = map.hasLayer(tiles); if (z >= 11 && !on) tiles.addTo(map); else if (z < 10.75 && on) map.removeLayer(tiles); };
 (function island() {
   const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('viewBox', `0 0 ${CARTE.w} ${CARTE.h}`); svg.setAttribute('class', 'island');
@@ -749,6 +692,7 @@ function fitIsland(anim = true) { const flo = innerWidth >= 900 && document.body
 fitIsland(false);
 
 function renderMap() {
+  syncTiles();
   markers.clearLayers();
   if (st.near) markers.addLayer(L.circleMarker([st.near.lat, st.near.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2f6fd6', fillOpacity: 1, interactive: false }));
   const z = map.getZoom(), detail = z >= DETAIL;
@@ -859,7 +803,7 @@ function renderRPanel() {
     <div class="rleg"><span><i class="sq" style="--k:var(--r-no)"></i>Interdit</span><span><i class="sq" style="--k:var(--r-cond)"></i>Autorisé sous conditions</span><span><i class="sq" style="--k:var(--r-ok)"></i>Pas d'interdiction connue</span><span><i class="sq h" style="--k:var(--ink3)"></i>Hachuré : texte non confirmé, à vérifier</span></div>
     <small>Seules les règles écrites colorent la carte ; les consignes (« laisse recommandée ») sont dans les fiches. Ailleurs, la règle générale s'applique : chien sous contrôle, à portée de voix. Vérifiez toujours les panneaux sur place.</small>`;
 }
-$('#rbtn').onclick = () => { RG.on = !RG.on; $('#map').classList.toggle('rules-on', RG.on); $('#rbtn').setAttribute('aria-pressed', RG.on); $('#rpanel').hidden = !RG.on; if (RG.on) renderRPanel(); renderRegles(); };
+$('#rbtn').onclick = async () => { if (!reglesOk()) { $('#rbtn').setAttribute('aria-busy', 'true'); try { await loadRegles(); } catch (e) { $('#rbtn').removeAttribute('aria-busy'); return alert('Impossible de charger les règles. Réessayez.'); } $('#rbtn').removeAttribute('aria-busy'); } RG.on = !RG.on; $('#map').classList.toggle('rules-on', RG.on); $('#rbtn').setAttribute('aria-pressed', RG.on); $('#rpanel').hidden = !RG.on; if (RG.on) renderRPanel(); renderRegles(); };
 $('#rpanel').addEventListener('click', e => {
   if (e.target.closest('#c12')) { RG.cat12 = !RG.cat12; rulesChanged(); }
   if (e.target.closest('#rnow')) { RG.when = null; rulesChanged(); }
@@ -888,10 +832,17 @@ function rulesOf(l) {
   return out.filter(r => { const k = r.lab + r.ou; if (seen.has(k)) return false; seen.add(k); return true; })
     .sort((a, b) => NIV_ORDER.indexOf(a.niv) - NIV_ORDER.indexOf(b.niv));
 }
+// Les règles (~160 Ko) se chargent juste après l'affichage, ou plus tôt si une fiche ou la couche Règles en a besoin.
+let reglesP = null;
+const reglesOk = () => typeof window.SITES !== 'undefined';
+const loadRegles = () => reglesP || (reglesP = new Promise((ok, ko) => { if (reglesOk()) return ok();
+  const s = document.createElement('script'); s.src = 'data/regles.js'; s.onload = ok; s.onerror = () => { reglesP = null; ko(); }; document.head.appendChild(s); }));
+window.addEventListener('load', () => setTimeout(() => loadRegles().catch(() => {}), 300));
 function rulesBlock(l) {
+  if (!reglesOk()) { loadRegles().then(() => { if (st.sel === l.id) $('#fiche-in').innerHTML = ficheHtml(l); }).catch(() => {}); return '<section class="fs"><h3>Règles sur place</h3><p class="rnone">Chargement des règles…</p></section>'; }
   const rs = rulesOf(l), v = verdictOf(rs), d = nowD();
   const k = v ? v.k : 1, lab = { 3: 'Interdit', 2: 'Autorisé sous conditions', 1: "Pas d'interdiction connue" }[k];
-  const shown = rs.filter(r => !(r.cible === 'cat12' && !RG.cat12));
+  const shown = rs.filter(r => r.niv !== 'National' && !(r.cible === 'cat12' && !RG.cat12));
   const row = r => {
     const on = applies(r), kk = r.type === 'texte' && RANK[r.statut] ? RANK[r.statut] : 0;
     const word = r.type !== 'texte' ? 'Conseil' : kk === 3 ? 'Interdit' : kk === 2 ? 'Conditions' : 'Règle';
@@ -901,7 +852,8 @@ function rulesBlock(l) {
   };
   return `<section class="fs"><h3>Règles sur place</h3>
     <p class="fv2"><b class="k${k}">${lab}${v && !v.sure ? ' (à vérifier)' : ''}</b><span>${RG.cat12 ? 'Chien de 1re ou 2e catégorie' : 'Chien ordinaire'} · ${quandTxt(d)} · <button class="lnk" type="button" data-c12>${RG.cat12 ? 'voir pour un chien ordinaire' : 'mon chien est de catégorie 1-2'}</button></span></p>
-    ${shown.length ? `<dl class="rl">${shown.sort((a, b) => applies(b) - applies(a)).map(row).join('')}</dl>` : ''}</section>`;
+    ${shown.length ? `<dl class="rl">${shown.sort((a, b) => applies(b) - applies(a)).map(row).join('')}</dl>` : '<p class="rnone">Aucune règle locale connue à cet endroit.</p>'}
+    <p class="rall"><a href="regles.html">Les règles valables partout (laisse, divagation, chiens guides…)</a></p></section>`;
 }
 
 /* ---------- list ---------- */
@@ -959,13 +911,6 @@ function trustLevel(up, down) {
   return { lv: 'aconf', lab: 'À confirmer' };
 }
 const plural = (n, s, p) => `${n} ${n > 1 ? p : s}`;
-function trustBlock(t, srcLine) {
-  const tot = t.up + t.down;
-  return `<div class="thead"><h3 class="sect" style="font:700 12px/1 var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)">Indice de confiance</h3><span class="tlev ${t.lv}">${t.lab}</span></div>
-    <div class="tbar" role="img" aria-label="${plural(t.up, 'confirmation', 'confirmations')}, ${plural(t.down, 'signalement', 'signalements')}">${tot ? `<i class="u" style="width:${t.up / tot * 100}%"></i><i class="d" style="width:${t.down / tot * 100}%"></i>` : ''}</div>
-    <div class="tcount"><span><b>${t.up}</b> toujours vrai</span><span><b>${t.down}</b> plus à jour</span></div>
-    <p>${tot ? `Dernier avis le ${fmtD(t.last)}` : 'Aucun visiteur ne s\'est encore prononcé.'}</p>${srcLine ? `<p><b>${srcLine}</b></p>` : ''}`;
-}
 function ficheHtml(l) {
   const c = CAT[l.cat];
   if (l.cat === 'services') return `<header class="fh" style="--c:${c.c}"><div><p class="fcat">${ic('i-services')}${esc(l.type)}</p><h2 id="f-t">${esc(l.nom)}</h2><p class="fcom">${esc(l.com)}</p></div><button class="x" type="button" data-close aria-label="Fermer">${ic('i-x')}</button></header>
@@ -1101,24 +1046,8 @@ $('#dlg').addEventListener('submit', e => { e.preventDefault();
     .then(() => sent('')).catch(err => { if (btn) btn.disabled = false; let m = e.target.querySelector('.ferr'); if (!m) { m = document.createElement('p'); m.className = 'ferr'; m.setAttribute('role', 'alert'); btn?.before(m); } m.textContent = 'Non envoyé : ' + err.message + '. Réessayez dans un moment.'; }); });
 
 /* ---------- demo of the trust index states (#demo-indice) — fictitious examples ---------- */
-function demoIndice() {
-  const ex = [[0, 0, null, 'Nouveau', "Fiche publiée, personne n'a encore voté."], [2, 0, '2026-11-28', 'À confirmer', 'Moins de 3 confirmations.'],
-    [8, 1, '2026-12-02', 'Fiable', 'Au moins 3 confirmations et au plus 1 signalement sur 5.'], [1, 3, '2026-12-10', 'Contesté', 'Au moins 2 signalements, autant ou plus que de confirmations : bandeau sur la fiche et alerte dans ta file.']];
-  const d = document.createElement('div'); d.className = 'demo-ix';
-  d.innerHTML = `<div class="in"><h1>Indice de confiance : les 4 états</h1><p>Exemples fictifs, pour visualiser le calcul. Sur la liste et la carte, seule la pastille apparaît ; le détail est sur la fiche. <a href="#" id="ix-close">Revenir à la maquette</a></p>
-    <div class="grid">${ex.map(([u, dn, last, , rule]) => { const t = { up: u, down: dn, last, ...trustLevel(u, dn) }; return `<div class="cell"><h2>${t.lab}</h2><p>${rule}</p><div class="trust">${trustBlock(t, '')}</div><p style="margin:10px 0 0">Sur la liste : <span class="tlev ${t.lv}">${t.lab}</span></p></div>`; }).join('')}</div></div>`;
-  document.body.appendChild(d); d.querySelector('#ix-close').onclick = e => { e.preventDefault(); d.remove(); history.replaceState(null, '', location.pathname); };
-}
-if (location.hash === '#demo-indice') demoIndice();
-function demoPictos() {
-  const G = [['Catégories', CATS.map(c => ['i-' + c.k, c.l, c.c])], ["Conditions d'accueil", Object.entries(COND).map(([k, l]) => ['c-' + k, l, 'var(--ink)'])],
-    ['Interface', [['i-search', 'Rechercher'], ['i-map', 'Carte'], ['i-list', 'Annuaire'], ['i-plus', 'Proposer'], ['i-check', 'Toujours vrai'], ['i-x', 'Plus à jour'], ['i-phone', 'Appeler'], ['i-globe', 'Site web'], ['i-route', 'Itinéraire'], ['i-shield', 'Règles'], ['i-alert', 'Alerte'], ['i-info', 'Info']].map(([i, l]) => [i, l, 'var(--ink)'])]];
-  const d = document.createElement('div'); d.className = 'demo-ix';
-  d.innerHTML = `<div class="in"><h1>Pictos</h1><p>Trait fin et régulier, extrémités arrondies, formes géométriques ouvertes, une seule couleur : l'esprit des pictos de reunion.fr, dessinés pour l'annuaire. <a href="#" id="ix-close">Revenir à la maquette</a></p>` +
-    G.map(([t, items]) => `<h2 style="font:750 16px/1.3 var(--head);margin:22px 0 10px">${t}</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${items.map(([i, l, c]) => `<div class="cell" style="text-align:center;color:${c}"><svg class="i" style="width:48px;height:48px;stroke-width:1.4"><use href="#${i}"/></svg><div style="display:flex;justify-content:center;gap:10px;margin:8px 0 6px"><svg class="i" style="width:24px;height:24px"><use href="#${i}"/></svg><svg class="i" style="width:17px;height:17px;stroke-width:1.75"><use href="#${i}"/></svg></div><p style="margin:0;color:var(--ink2)">${l}</p></div>`).join('')}</div>`).join('') + `</div>`;
-  document.body.appendChild(d); d.querySelector('#ix-close').onclick = e => { e.preventDefault(); d.remove(); history.replaceState(null, '', location.pathname); };
-}
-if (location.hash === '#pictos') demoPictos();
+
+
 
 /* ---------- boot ---------- */
 function refresh() { renderCats(); renderMap(); renderList(); const nb = $('#nearbtn'); if (nb) nb.setAttribute('aria-pressed', !!st.near); }
