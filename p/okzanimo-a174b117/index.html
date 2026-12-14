@@ -236,7 +236,7 @@ html[data-theme=dark] .pin svg{color:#0e1916}
 .trust{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
 .tlev{--t:var(--ink3);display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--t);background:color-mix(in srgb,var(--t) 13%,transparent);padding:3px 10px 3px 8px;border-radius:999px;white-space:nowrap}
 .tlev::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--t)}
-.tlev.aconf{--t:var(--warn)}.tlev.fiable{--t:var(--brand)}.tlev.conteste{--t:var(--alert)}
+.tlev.aconf{--t:var(--warn)}.tlev.fiable{--t:var(--c-balade)}.tlev.conteste{--t:var(--alert)}
 .thead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .thead h3{margin:0}
 .tbar{display:flex;height:10px;border-radius:9px;overflow:hidden;background:var(--line);gap:2px;margin:0 0 6px}
@@ -410,6 +410,28 @@ html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-ba
 @media (max-width:760px){.pagelink,#theme{display:none!important}.more{display:block}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .thanks.err,.ferr{color:var(--alert)}
+/* annuaire : lignes, pas de cartes */
+.lnote{margin:2px 0 4px;color:var(--ink3);font-size:13.5px;line-height:1.45;max-width:62ch}
+.grp{position:sticky;top:0;z-index:2;background:var(--bg);margin:22px 0 0;padding:12px 0 7px;border-bottom:2px solid var(--ink);display:flex;align-items:baseline;gap:9px}
+.grp h2{font:800 19px/1.1 var(--head);letter-spacing:-.01em;margin:0}
+.grp span{font:700 13px var(--body);color:var(--ink3)}
+.grp::after{display:none}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:start;width:100%;text-align:left;background:none;border:0;border-radius:0;padding:12px 8px 12px 4px;color:inherit;cursor:pointer;font:inherit}
+.row:hover{background:var(--surface2)}
+.row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.row[aria-current=true]{background:color-mix(in srgb,var(--c) 11%,transparent);box-shadow:inset 3px 0 0 var(--c)}
+.row .g{color:var(--c);padding-top:2px}.row .g svg{width:20px;height:20px;display:block}
+.row .n{display:block;font:750 16px/1.3 var(--head);color:var(--ink)}
+.row .d{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--ink2)}
+.row .d .k{color:var(--c);font-weight:700}.row .d .w{color:var(--warn);font-weight:700}.row .d .a{color:var(--alert);font-weight:700}
+.row .d em{font-style:normal;color:var(--ink3)}.row .d .sep{color:var(--ink3)}
+.row .t{--t:var(--ink3);display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--t);white-space:nowrap}
+.row .t::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t)}
+.row .t.fiable{--t:var(--c-balade)}.row .t.conteste{--t:var(--alert)}.row .t.aconf{--t:var(--warn)}
+.chip .ic{background:none;width:20px;height:20px}
+.chip[aria-pressed=true] .ic,html[data-theme=dark] .chip[aria-pressed=true] .ic{background:none}
 /* Ouverture : l'île se dessine, puis les vrais lieux apparaissent */
 .intro{position:fixed;inset:0;z-index:950;display:grid;place-items:center;background:var(--bg);transition:opacity .5s,visibility .5s}
 .intro.out{opacity:0;visibility:hidden}
@@ -785,12 +807,18 @@ function rulesBlock(l) {
 function cardHtml(l) {
   const c = CAT[l.cat], svc = l.cat === 'services';
   const tl = svc ? null : trustOf(l);
-  const tags = svc ? `<span class="tag">${esc(l.type)}</span>` :
-    (tl.lv === 'nouveau' ? '' : `<span class="tlev ${tl.lv}" title="Indice de confiance">${tl.lab}</span>`) + (l.src === 'communaute' ? `<span class="tag com">Signalé par la communauté</span>` : `<span class="tag ok">${ic('i-check')}${l.statut === 'sous_conditions' ? 'Sous conditions' : 'Accepté'}</span>`) +
-    l.cond.slice(0, 2).map(k => `<span class="tag">${ic('c-' + k)}${COND[k]}</span>`).join('') +
-    (l.alerte || l.cat === 'plages' ? `<span class="tag alert">${ic('i-alert')}Règle à connaître</span>` : '') +
-    (l.lat == null ? `<span class="tag">Position à préciser</span>` : '');
-  return `<li><button class="card" type="button" data-id="${esc(l.id)}" style="--c:${c.c}" aria-current="${st.sel === l.id}"><span class="ic">${ic('i-' + l.cat)}</span><span><h3>${esc(l.nom)}</h3><span class="meta"><span>${esc(l.com)}</span>${svc ? '' : `<span>${esc(c.l)}</span>`}</span><span class="tags">${tags}</span></span></button></li>`;
+  const bits = [];
+  if (svc) bits.push(esc(l.type));
+  else {
+    if (!st.cat) bits.push(`<span class="k">${esc(c.l)}</span>`);
+    if (l.cond.length) bits.push(l.cond.map(k => esc(COND[k])).join(' · '));
+    else if (l.statut === 'sous_conditions') bits.push('<span class="w">Sous conditions</span>');
+    if (l.src === 'communaute') bits.push('<em>signalé par la communauté</em>');
+    if (l.alerte || l.cat === 'plages') bits.push('<span class="a">règle à connaître</span>');
+    if (l.lat == null) bits.push('<em>position à préciser</em>');
+  }
+  const trust = tl && tl.lv !== 'nouveau' ? `<span class="t ${tl.lv}" title="Indice de confiance">${tl.lab}</span>` : '';
+  return `<li><button class="row" type="button" data-id="${esc(l.id)}" style="--c:${c.c}" aria-current="${st.sel === l.id}"><span class="g">${ic('i-' + l.cat)}</span><span><span class="n">${esc(l.nom)}</span>${bits.length ? `<span class="d">${bits.join('<span class="sep"> · </span>')}</span>` : ''}</span>${trust}</button></li>`;
 }
 function renderList() {
   const L0 = visible(), svc = st.cat === 'services';
@@ -798,14 +826,14 @@ function renderList() {
   const keys = Object.keys(groups).sort((a, b) => (a === 'Commune à préciser') - (b === 'Commune à préciser') || a.localeCompare(b, 'fr'));
   const title = svc ? 'Services utiles' : (st.cat ? CAT[st.cat].l : 'Tous les lieux');
   let h = `<div class="lhead"><h1>${esc(title)}${st.com ? ' · ' + esc(st.com) : st.zone ? ' · ' + esc(st.zone) : ''}</h1><p>${L0.length} ${svc ? 'contact' : 'lieu'}${L0.length > 1 ? (svc ? 's' : 'x') : ''}</p></div>`;
-  h += svc ? `<div class="trustnote">${ic('i-info')}<span>Vétos de garde, fourrières et refuges : les numéros à avoir le jour où un animal se blesse ou se perd. Chaque fourrière dessert plusieurs communes.</span></div>`
-    : `<div class="trustnote">${ic('i-shield')}<span>Ne figurent ici que les lieux dont l'accueil des animaux est confirmé par l'établissement ou l'office de tourisme. Plages et sentiers : signalés par la communauté, avec la règle qui s'applique.</span></div>`;
+  h += svc ? `<p class="lnote">Vétos de garde, fourrières et refuges : les numéros à avoir le jour où un animal se blesse ou se perd. Chaque fourrière dessert plusieurs communes.</p>`
+    : `<p class="lnote">Seuls les lieux dont l'accueil des animaux est confirmé par l'établissement ou l'office de tourisme. Plages et sentiers : signalés par la communauté.</p>`;
   if (st.com && L0.length < 3) h += `<div class="sparse">${ic('paw', 'i')}<span>Peu de lieux confirmés à ${esc(st.com)} pour l'instant. Vous en connaissez un ?</span><button class="btn ghost" type="button" data-propose data-com="${esc(st.com)}">Proposer</button></div>`;
   if (!L0.length) h += `<p class="empty">Aucun lieu ne correspond à ces filtres.</p>`;
-  h += keys.map(k => `<div class="grp"><h2>${esc(k)}</h2><span>${groups[k].length}</span></div><ul class="cards">${groups[k].sort((a, b) => a.nom.localeCompare(b.nom, 'fr')).map(cardHtml).join('')}</ul>`).join('');
+  h += keys.map(k => `<div class="grp"><h2>${esc(k)}</h2><span>${groups[k].length}</span></div><ul class="rows">${groups[k].sort((a, b) => a.nom.localeCompare(b.nom, 'fr')).map(cardHtml).join('')}</ul>`).join('');
   $('#lwrap').innerHTML = h;
 }
-$('#lwrap').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) openFiche(b.dataset.id, true); });
+$('#lwrap').addEventListener('click', e => { const b = e.target.closest('.row'); if (b) openFiche(b.dataset.id, true); });
 
 /* ---------- fiche ---------- */
 const byId = id => LIEUX.find(l => String(l.id) === String(id)) || SERVICES.find(s => s.id === id);
@@ -860,11 +888,11 @@ function openFiche(id, fly) {
   const l = byId(id); if (!l) return;
   lastFocus = document.activeElement;
   st.sel = l.id; $('#fiche-in').innerHTML = ficheHtml(l); $('#fiche').hidden = false;
-  $$('.card').forEach(c => c.setAttribute('aria-current', c.dataset.id === String(l.id)));
+  $$('.row').forEach(c => c.setAttribute('aria-current', c.dataset.id === String(l.id)));
   if (l.lat != null && (fly || st.view === 'map')) { if (fly && st.view === 'map') map.flyTo([l.lat, l.lon], Math.max(map.getZoom(), 14), { duration: .6 }); else renderMap(); }
   setTimeout(() => $('#fiche .x')?.focus(), 30);
 }
-function closeFiche() { $('#fiche').hidden = true; st.sel = null; renderMap(); $$('.card[aria-current=true]').forEach(c => c.setAttribute('aria-current', 'false')); lastFocus?.focus?.(); }
+function closeFiche() { $('#fiche').hidden = true; st.sel = null; renderMap(); $$('.row[aria-current=true]').forEach(c => c.setAttribute('aria-current', 'false')); lastFocus?.focus?.(); }
 $('#fiche').addEventListener('click', e => {
   if (e.target.closest('[data-c12]')) { RG.cat12 = !RG.cat12; rulesChanged(); return; }
   if (e.target.closest('[data-close]')) return closeFiche();
