@@ -854,7 +854,7 @@ function applies(r, d = nowD()) {
 }
 // verdict of a set of rules: strictest binding rule (consignes and infos never colour)
 function verdictOf(rules) {
-  const on = rules.filter(r => r.type === 'texte' && !r.voisin && RANK[r.statut] && applies(r));
+  const on = rules.filter(r => r.type === 'texte' && !r.voisin && !r.proche && RANK[r.statut] && applies(r));
   if (!on.length) return null;
   const k = Math.max(...on.map(r => RANK[r.statut])), top = on.filter(r => RANK[r.statut] === k);
   return { k, sure: top.some(r => r.fiab === 'confirme'), top };
@@ -920,11 +920,22 @@ const BASE = [
   { niv: 'National', statut: 'info', cible: 'tous', fiab: 'confirme', type: 'texte', lab: "Divagation interdite : le chien reste sous votre contrôle, à portée de voix et à moins de 100 m", ref: 'Code rural, art. L.211-23' },
   { niv: 'National', statut: 'conditions', cible: 'cat12', fiab: 'confirme', type: 'texte', lab: 'Chiens de 1re et 2e catégorie : laisse et muselière obligatoires dans les lieux publics, tenus par un majeur', ref: 'Code rural, art. L.211-16' },
   { niv: 'National', statut: 'info', cible: 'tous', fiab: 'probable', type: 'texte', lab: "Chiens guides et d'assistance admis partout, sans supplément", ref: 'Loi du 11/02/2005, art. 88' }];
+const STOPW = new Set(['de','du','des','la','le','les','l','d','et','a','au','aux','plage','parc','site','aire','sentier','jardin','boucle','bassin','front','mer']);
+const toks = s => new Set(s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOPW.has(w)));
+const siteKind = s => /^(Plage|Plages|Anse|Bassin)/.test(s.nom) ? 'plages' : /^Piscine/.test(s.nom) ? 'piscine' : 'balade';
+function sameSite(l, s, dm) { if (dm < 40) return true; const k = siteKind(s);
+  if (k === 'piscine' || (l.cat !== k && l.statut === 'public' && dm > 150)) return false; // une piscine ne couvre qu'elle-même ; au-delà de 150 m il faut le même genre de lieu
+  const a = toks(l.nom), b = toks(s.nom); if (!b.size) return false; let n = 0; for (const w of b) if (a.has(w)) n++;
+  const w1 = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z]+/).filter(Boolean)[0];
+  return (n === b.size && (dm < 300 || w1(l.nom) === w1(s.nom))) || (dm < 300 && n > 0); }
 function rulesOf(l) {
   const out = [...BASE];
   if (l.lat != null) {
     ZONES.forEach(z => { if (z.id !== 'rnmr' && inPoly(l.lat, l.lon, z.poly)) out.push(...z.regles.map(r => ({ ...r, ou: z.nom }))); });
-    SITES.forEach(s => { if (distM(l.lat, l.lon, s.lat, s.lon) < 700) out.push(...s.regles.map(r => ({ ...r, ou: s.nom }))); });
+    // un site transmet ses règles au lieu qui EST ce site (même endroit, nom proche) ; ailleurs, seulement en info « à proximité » pour un établissement
+    SITES.forEach(s => { const dm = distM(l.lat, l.lon, s.lat, s.lon); if (dm >= 700) return;
+      if (sameSite(l, s, dm)) out.push(...s.regles.map(r => ({ ...r, ou: s.nom })));
+      else if (l.statut !== 'public' && !/^Piscine/.test(s.nom)) out.push(...s.regles.map(r => ({ ...r, ou: s.nom, proche: 1 }))); });
   }
   if (l.alerte) out.push(...ZONES.find(z => z.id === 'rnmr').regles.map(r => ({ ...r, ou: 'Lagon voisin', voisin: 1 })));
   if (l.cat === 'plages' && l.surv !== 'non' && !out.some(r => r.ref.startsWith('Arrêté préfectoral n° 2942'))) out.push({ niv: 'Préfecture', statut: 'interdit', cible: 'cat12', fiab: 'probable', type: 'texte', quand: { jours: [3, 6, 0], feries: 1 }, ou: 'Plages surveillées', lab: 'Chiens de 1re et 2e catégorie interdits les mercredis, samedis, dimanches et jours fériés, même en laisse et muselés', ref: 'Arrêté préfectoral n° 2942/2007/SG/DLP1' });
