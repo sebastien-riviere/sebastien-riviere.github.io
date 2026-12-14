@@ -413,6 +413,7 @@ html[data-style=C][data-theme=dark]{--c-dormir:#9db7d8;--c-manger:#eea56a;--c-ba
 /* statut : accepté / refusé */
 .stg{display:inline-flex;margin-right:4px;gap:0;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
 .sbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 8px;border:0;background:none;font-weight:750;font-size:14px;color:var(--ink2);white-space:nowrap}
+.sbtn[aria-busy=true]{opacity:.6;cursor:progress}
 .sbtn+.sbtn{border-left:1.5px solid var(--line)}
 .sbtn[aria-pressed=false] .sb{background:none;color:var(--ink3);box-shadow:inset 0 0 0 1.5px var(--line)}
 .sbtn[aria-pressed=true]{color:var(--ink);background:var(--surface2)}
@@ -630,8 +631,14 @@ const COMNORM = Object.fromEntries(polys.map(p => [norm(p.n).replace(/^(l |les |
 const comOfName = n => COMNORM[norm(n).replace(/^(l |les |la |le )/, '')] || n;
 LIEUX.forEach(l => { l.com = (l.lat != null && comOfXY(...toXY(l.lat, l.lon))) || (l.commune ? comOfName(l.commune) : 'Commune à préciser'); });
 LIEUX.forEach(l => { l.v = l.v || { up: 0, down: 0, last: null }; });
-const REFL = window.REFUSL || [];
-REFL.forEach(l => { l.com = comOfXY(...toXY(l.lat, l.lon)) || comOfName(l.commune); l.v = { up: 0, down: 0, last: null }; });
+const REFL = [];
+// Les refus (≈ 0,5 Mo) ne se chargent qu'au premier clic sur « Refusés ».
+let refusP = null;
+const loadRefus = () => refusP || (refusP = new Promise((ok, ko) => {
+  const s = document.createElement('script'); s.src = 'data/refus.js'; s.onerror = () => { refusP = null; ko(); };
+  s.onload = () => { (window.REFUSL || []).forEach(l => { l.com = comOfXY(...toXY(l.lat, l.lon)) || comOfName(l.commune); l.v = { up: 0, down: 0, last: null }; REFL.push(l); }); ok(); };
+  document.head.appendChild(s);
+}));
 SERVICES.forEach(s => { s.com = comOfName(s.commune); s.id = 's' + norm(s.nom).slice(0, 30); });
 const bboxOf = p => { const pts = p.rings.flat(); const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]); return [toLL(Math.min(...xs), Math.max(...ys)), toLL(Math.max(...xs), Math.min(...ys))]; };
 
@@ -692,7 +699,12 @@ $('#cats').addEventListener('change', e => {
   if (st.zone) { const ps = polys.filter(p => ZONE_OF[st.zone].includes(p.n)); map.flyToBounds(L.latLngBounds(ps.flatMap(bboxOf)), { padding: [30, 30], duration: .6 }); } else resetView();
 });
 $('#cats').addEventListener('click', e => {
-  const sb = e.target.closest('[data-st]'); if (sb) { const k = sb.dataset.st, o = k === 'acc' ? 'refus' : 'acc'; st[k] = !st[k]; if (!st[k] && !st[o]) st[o] = true; refresh(); return; }
+  const sb = e.target.closest('[data-st]'); if (sb) {
+    const k = sb.dataset.st, o = k === 'acc' ? 'refus' : 'acc';
+    const go = () => { st[k] = !st[k]; if (!st[k] && !st[o]) st[o] = true; refresh(); };
+    if (k === 'refus' && !st.refus && !REFL.length) { sb.setAttribute('aria-busy', 'true'); sb.disabled = true;
+      loadRefus().then(go, () => alert('Impossible de charger les lieux qui refusent. Vérifiez votre connexion et réessayez.')).finally(() => { const b2 = $('[data-st=refus]'); if (b2) { b2.disabled = false; b2.removeAttribute('aria-busy'); } }); return; }
+    go(); return; }
   const b = e.target.closest('[data-cat]'); if (b) { st.cat = st.cat === b.dataset.cat ? '' : b.dataset.cat; refresh(); return; }
   if (e.target.closest('#clrcom')) { st.com = ''; refresh(); resetView(); }
 });
