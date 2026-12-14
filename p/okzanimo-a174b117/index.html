@@ -139,6 +139,8 @@ html[data-theme=dark] .leaflet-tile{filter:invert(.92) hue-rotate(180deg) satura
 .island .com{fill:none;stroke:var(--surface);stroke-width:1.1;opacity:.75;stroke-linejoin:round}
 .island .coast{fill:none;stroke:color-mix(in srgb,var(--ink) 35%,transparent);stroke-width:1.2}
 .island .pk circle{fill:var(--surface);stroke:var(--ink2);stroke-width:1.5}
+html[data-theme=dark] .island .pk text{font-size:17px;font-weight:800;fill:var(--ink);stroke:#26241f;stroke-width:4px}
+@media (max-width:620px){html[data-theme=dark] .island .pk text{font-size:15px}}
 .island .pk text{font:600 12px var(--body);fill:var(--ink2);paint-order:stroke;stroke:color-mix(in srgb,var(--l9) 0%,var(--surface));stroke-width:3px;stroke-linejoin:round}
 .island .cname{font:600 10.5px var(--body);fill:color-mix(in srgb,var(--ink) 60%,transparent);text-anchor:middle;pointer-events:none}
 .leaflet-control-attribution{font-size:10.5px;background:color-mix(in srgb,var(--surface) 80%,transparent)!important;color:var(--ink3)}
@@ -617,7 +619,7 @@ window.tiles = L.tileLayer(tileUrl(), { maxZoom: 18, attribution: 'Fond de carte
   svg.innerHTML = `<path class="sea-ring" d="${RELIEF.outline}"/><path class="land" style="fill:var(--l0)" d="${RELIEF.outline}"/>` +
     RELIEF.rings.map((d, i) => `<path class="land" style="fill:var(${lv[Math.min(i + 1, 9)]})" d="${d}"/>`).join('') +
     CARTE.communes.map(c => `<path class="com" d="${c.d}"/>`).join('') + `<path class="coast" d="${RELIEF.outline}"/>` +
-    RELIEF.peaks.map((p, i) => `<g class="pk"><circle cx="${p.xy[0]}" cy="${p.xy[1]}" r="3.5"/><text x="${p.xy[0] + (i ? -8 : 8)}" y="${p.xy[1] + (i ? 18 : 4)}" text-anchor="${i ? 'end' : 'start'}">${p.n} · ${p.alt}</text></g>`).join('');
+    RELIEF.peaks.map((p, i) => `<g class="pk"><circle cx="${p.xy[0]}" cy="${p.xy[1]}" r="3.5"/>${i ? `<text x="${p.xy[0] + 7}" y="${p.xy[1] - 4}" text-anchor="start"><tspan x="${p.xy[0] + 7}">${p.n}</tspan><tspan x="${p.xy[0] + 7}" dy="1.15em">${p.alt}</tspan></text>` : `<text x="${p.xy[0]}" y="${p.xy[1] - 10}" text-anchor="middle">${p.n} · ${p.alt}</text>`}</g>`).join('');
   L.svgOverlay(svg, IB, { interactive: false }).addTo(map);
 })();
 const markers = L.layerGroup().addTo(map);
