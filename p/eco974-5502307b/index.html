@@ -719,6 +719,58 @@ body[data-page=chiffres] #chiffres,body[data-page=publier] #publier{padding-top:
 .v3-more a{font-weight:600}
 @media (max-width:860px){.v3-mapbox{grid-template-columns:minmax(0,1fr)}#annuaire+.band .rh2>div:first-child{flex-basis:100%}#annuaire+.band .rtools{width:100%;flex-wrap:nowrap}#annuaire+.band .rtools select{flex:1 1 0;min-width:0;max-width:none!important}#annuaire+.band .rtools .v3-tog,#annuaire+.band .rtools .v3-filt{padding:0 12px;flex:none}}
 html[data-theme=dark] #map .pin text:not(.n){fill:var(--ink);stroke:var(--bg)}
+/* ===== Barre d'onglets (téléphone) ===== */
+.v3-tabs{display:none}
+@media (max-width:760px){
+  .v3-tabs{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+  .v3-tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;text-decoration:none;color:var(--ink2);font-size:12px;font-weight:600;letter-spacing:.02em;-webkit-tap-highlight-color:transparent}
+  .v3-tabs a[aria-current=page]{color:var(--ink)}
+  .v3-tabs a[aria-current=page] svg{color:var(--red)}
+  .v3-tabs a[aria-current=page]::before{content:"";position:absolute;top:-1px;width:32px;height:3px;background:var(--red)}
+  .v3-tabs a{position:relative}
+  .nav a[data-sec],.nav .cta{display:none!important}
+  body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  dialog.side{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+}
+/* ===== Ordinateur : raccourci de recherche, colonne qui suit ===== */
+.v3-kbd{display:none}
+@media (min-width:861px) and (hover:hover){
+  .search{position:relative}
+  .v3-kbd{display:block;position:absolute;right:6px;top:50%;translate:0 -50%;font:600 12px/1 var(--disp);color:var(--ink2);border:1px solid var(--line);border-radius:4px;padding:4px 7px;pointer-events:none}
+  .search input:focus~.v3-kbd,.search input:not(:placeholder-shown)~.v3-kbd{display:none}
+  #agenda .agrid>aside{position:sticky;top:84px;align-self:start}
+}
+#list .tag{flex-wrap:wrap;row-gap:2px}#list .tag .tg{white-space:nowrap}
+/* ===== Police A : Source Serif 4 Display (titres) + Source Sans 3 (texte) ===== */
+@font-face{font-family:"Source Serif 4 Display";src:url(fonts/source-serif-4-display-600.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Source Serif 4 Display";src:url(fonts/source-serif-4-display-400.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-var.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--serif:"Source Serif 4 Display",Georgia,"Times New Roman",serif;--disp:"Source Sans 3","Inter Tight","Helvetica Neue",Arial,sans-serif}
+body{font-family:var(--disp)!important;font-size:17px}
+h1,h2,h3,.bt,.fbrand,.ev time b,#bigs b,.dlg h2,#fiche h2,#evd h2{font-family:var(--serif)!important;font-weight:600!important;letter-spacing:-.01em!important}
+.herobg h1{letter-spacing:-.015em!important}
+.ev time b{font-variant-numeric:lining-nums tabular-nums}
+.fgroup h3,#agenda aside .side-box h3,.stat h3{font-family:var(--disp)!important;font-weight:700!important;letter-spacing:.08em!important}
+/* ===== Lettre : une ligne d'inscription, aperçu sur demande ===== */
+#lettre .news{display:block!important}
+#lettre .news>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:8px clamp(24px,5vw,80px);align-items:end}
+#lettre .kicker,#lettre h2,#lettre .sub{grid-column:1}
+#lettre .subf,#lettre .ok,#lettre .err,#lettre .sent,#lettre .v3-prev{grid-column:2}
+#lettre .subf{grid-row:1/span 3;align-self:end}
+#lettre h2{margin:0}#lettre .sub{margin:4px 0 0}
+#lettre .ok{font-size:13.5px;margin:0!important}
+.v3-prev{justify-self:start;font:inherit;font-size:14.5px;background:none;border:0;padding:6px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+#letter{display:none!important}
+#lettre.v3-open #letter{display:block!important;margin-top:20px}
+@media (max-width:760px){#lettre .news>div{grid-template-columns:minmax(0,1fr)}#lettre .subf,#lettre .ok,#lettre .err,#lettre .sent,#lettre .v3-prev{grid-column:1}#lettre .subf{grid-row:auto}}
+/* ===== Pied de page : trois lignes ===== */
+footer .v3-foot{display:flex;flex-direction:column;gap:12px;padding-block:28px 32px}
+footer .v3-foot .fbrand{margin:0;font-size:20px}
+footer .v3-fnav{display:flex;flex-wrap:wrap;gap:4px 20px}
+footer .v3-fnav a{font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+footer .v3-fnote{margin:0;font-size:13.5px;color:var(--ink2);max-width:62em}
+footer .v3-fnote a{color:inherit}
+footer .fbot{display:none!important}
 
 </style>
 </head>
@@ -1619,7 +1671,7 @@ function renderLetter() {
   const li = e => { const d = ld(e.date); return `<li><b>${DN[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}</b> · <button class="link" style="padding:0;min-height:0;text-align:left" type="button" data-evd="${e.id}">${esc(e.titre)}</button>${e.orga ? ` — ${esc(e.orga)}` : ''}${e.src === 'exemple' ? ' <span class="tg ex">Exemple</span>' : ''}</li>`; };
   $('#letter').innerHTML = `<div class="lh"><b>La semaine pro 974</b><span class="mm-note" style="margin:0">Lundi ${mon.getDate()} ${MOL[mon.getMonth()]}</span></div>
     <h4>Les 15 prochains jours</h4>${evs.length ? `<ul>${evs.map(li).join('')}</ul>` : '<p class="mm-note">Rien d’annoncé pour l’instant.</p>'}
-    ${REG.length ? `<h4>Chaque mois</h4><ul>${REG.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titre)}</a> · ${esc(r.lieu)}</li>`).join('')}</ul>` : ''}
+    ${REG.length ? `<h4>Rendez-vous réguliers</h4><ul>${REG.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titre)}</a> · ${esc(r.lieu)}</li>`).join('')}</ul>` : ''}
     ${aap.length ? `<h4>À préparer</h4><ul>${aap.map(li).join('')}</ul>` : ''}
     ${news.length ? `<h4>Nouveaux dans l’annuaire</h4><ul>${news.map(a => `<li><button class="link" style="padding:0;min-height:0" type="button" data-fiche="${esc(a.slug)}">${esc(a.nom)}</button> · ${esc(a.commune)}</li>`).join('')}</ul>` : ''}`;
 }
@@ -1756,6 +1808,44 @@ document.getElementById('q')?.setAttribute('placeholder', 'Rendez-vous, structur
     });
   };
   addEventListener('hashchange', () => go(false)); go(true);
+})();
+/* barre d'onglets (téléphone) + raccourci « / » (ordinateur) */
+(() => {
+  const I = {
+    agenda: '<path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/>',
+    annuaire: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+    publier: '<path d="M12 5v14M5 12h14"/>'
+  };
+  const nav = document.createElement('nav'); nav.className = 'v3-tabs'; nav.setAttribute('aria-label', 'Navigation principale');
+  nav.innerHTML = [['agenda', 'Agenda', '#agenda'], ['annuaire', 'Annuaire', '#annuaire'], ['publier', 'Publier', '#publier']].map(([k, l, h]) => `<a href="${h}" data-tab="${k}"${k === 'publier' ? ' data-preset="evenement"' : ''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>${l}</a>`).join('');
+  document.body.appendChild(nav);
+  const sync = () => nav.querySelectorAll('a').forEach(a => a.dataset.tab === document.body.dataset.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['data-page'] }); sync();
+  document.querySelectorAll('#q, #q2').forEach(i => { const k = document.createElement('kbd'); k.className = 'v3-kbd'; k.textContent = '/'; k.setAttribute('aria-hidden', 'true'); i.after(k); });
+  addEventListener('keydown', e => {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target; if (t.closest('input,textarea,select,[contenteditable]') || document.querySelector('dialog[open]')) return;
+    const i = document.body.dataset.page === 'annuaire' ? document.getElementById('q2') : document.getElementById('q');
+    if (i && document.body.dataset.page !== 'publier' && document.body.dataset.page !== 'chiffres') { e.preventDefault(); i.focus(); }
+  });
+})();
+/* lettre : texte court, aperçu replié ; pied de page simplifié */
+(() => {
+  const L = document.getElementById('lettre');
+  if (L) {
+    const sub = L.querySelector('.sub'); if (sub) sub.textContent = 'Chaque lundi, les rendez-vous des quinze prochains jours et les nouvelles structures de l’annuaire.';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'v3-prev'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'letter'); b.textContent = 'Voir la prochaine édition';
+    L.querySelector('.news > div').appendChild(b);
+    b.addEventListener('click', () => { const o = !L.classList.contains('v3-open'); L.classList.toggle('v3-open', o); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Masquer l’aperçu' : 'Voir la prochaine édition'; });
+  }
+  const f = document.querySelector('footer'); if (!f) return;
+  const maj = document.getElementById('maj')?.textContent || '';
+  const old = f.querySelector('.in'); const nu = document.createElement('div'); nu.className = 'in v3-foot';
+  nu.innerHTML = `<p class="fbrand">Écosystème <i>974</i></p>
+<nav class="v3-fnav" aria-label="Pied de page"><a href="#agenda">Agenda</a><a href="#annuaire">Annuaire</a><a href="#chiffres">Chiffres</a><a href="#lettre">La lettre</a><a href="#publier" data-preset="evenement">Publier</a><a href="#agenda" data-feed="ics">Calendrier (.ics)</a><a href="#agenda" data-feed="rss">Flux RSS</a><a href="#agenda" data-alert>Créer une alerte</a></nav>
+<p class="v3-fnote">Outil neutre, avec <a href="https://intelligence-artificielle.re" target="_blank" rel="noopener">Intelligence Artificielle Réunion</a> : fiches gratuites, mises en avant signalées. Sources : sites des structures, registre officiel des entreprises, agendas des organisateurs${maj ? ` ; mise à jour le <span id="maj">${maj}</span>` : ''}. Carte : IGN Admin Express (Licence Ouverte).</p>
+<p class="v3-fnote">Démonstration · <a href="#publier" data-preset="correction">Corriger une fiche</a> · <a href="#publier" data-preset="retrait">Retirer une fiche</a> · Mentions légales : à rédiger avant la mise en ligne</p>`;
+  if (old) { old.remove(); } f.prepend(nu);
 })();
 }
 </script>

@@ -1588,7 +1588,7 @@ function renderLetter() {
   const li = e => { const d = ld(e.date); return `<li><b>${DN[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}</b> · <button class="link" style="padding:0;min-height:0;text-align:left" type="button" data-evd="${e.id}">${esc(e.titre)}</button>${e.orga ? ` — ${esc(e.orga)}` : ''}${e.src === 'exemple' ? ' <span class="tg ex">Exemple</span>' : ''}</li>`; };
   $('#letter').innerHTML = `<div class="lh"><b>La semaine pro 974</b><span class="mm-note" style="margin:0">Lundi ${mon.getDate()} ${MOL[mon.getMonth()]}</span></div>
     <h4>Les 15 prochains jours</h4>${evs.length ? `<ul>${evs.map(li).join('')}</ul>` : '<p class="mm-note">Rien d’annoncé pour l’instant.</p>'}
-    ${REG.length ? `<h4>Chaque mois</h4><ul>${REG.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titre)}</a> · ${esc(r.lieu)}</li>`).join('')}</ul>` : ''}
+    ${REG.length ? `<h4>Rendez-vous réguliers</h4><ul>${REG.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titre)}</a> · ${esc(r.lieu)}</li>`).join('')}</ul>` : ''}
     ${aap.length ? `<h4>À préparer</h4><ul>${aap.map(li).join('')}</ul>` : ''}
     ${news.length ? `<h4>Nouveaux dans l’annuaire</h4><ul>${news.map(a => `<li><button class="link" style="padding:0;min-height:0" type="button" data-fiche="${esc(a.slug)}">${esc(a.nom)}</button> · ${esc(a.commune)}</li>`).join('')}</ul>` : ''}`;
 }

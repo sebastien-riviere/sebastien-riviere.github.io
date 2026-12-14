@@ -1,0 +1,5 @@
+Polices ajoutées pour la v3 (comparaison), toutes sous SIL Open Font License 1.1 (https://openfontlicense.org) :
+- Source Serif 4 Display (400, 600) : © Adobe, OFL 1.1
+- Source Sans 3 (variable) : © Adobe, OFL 1.1
+- Schibsted Grotesk (variable) : © Schibsted Media Group / Bakken & Bæck, OFL 1.1
+Copiées depuis d'autres projets locaux, sans téléchargement.
