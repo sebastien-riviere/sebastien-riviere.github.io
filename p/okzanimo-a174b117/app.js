@@ -11,6 +11,12 @@
     addEventListener('load', () => navigator.serviceWorker?.register('sw.js').catch(() => {}));
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   document.documentElement.classList.toggle('is-app', !!standalone);
+  // Fréquentation : une visite par jour et par onglet, la page vue, l'ouverture depuis l'app installée.
+  addEventListener('load', () => { if (!window.ozHit) return;
+    const day = new Date().toISOString().slice(0, 10);
+    if (sessionStorage.getItem('oz-hit') !== day) { sessionStorage.setItem('oz-hit', day); ozHit('visite'); if (standalone) ozHit('app'); }
+    const pg = (location.pathname.match(/(voyager|regles|a-propos)\.html$/) || [])[1] || (document.body.dataset.view === 'list' ? 'annuaire' : 'carte');
+    ozHit('page', pg); });
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
   let deferred = null;
   const btns = () => document.querySelectorAll('[data-install]');

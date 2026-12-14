@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="OK Zanimo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="config.js"></script>
 <script src="app.js" defer></script>
 <link rel="stylesheet" href="pages.css">
 </head>
@@ -53,7 +54,7 @@
 
   <h2 id="methode">Comment les fiches sont faites</h2>
   <ul class="plain">
-    <li><b>Hébergements et restaurants</b> : affichés seulement si l'accueil des animaux est indiqué par l'établissement (son site) ou par l'office de tourisme (fiche reunion.fr). La date de lecture figure sur chaque fiche.</li>
+    <li><b>Hébergements et restaurants</b> : affichés seulement si l'accueil des animaux est indiqué par l'établissement lui-même (son site ou ses annonces) ou par l'office de tourisme. La date de lecture figure sur chaque fiche.</li>
     <li><b>Plages, sentiers, parcs</b> : signalés par des propriétaires de chiens (témoignages publics), marqués « signalé par la communauté ». Ce n'est pas une autorisation officielle.</li>
     <li><b>Lieux qui refusent les animaux</b> : visibles seulement si vous cochez « Refusés ». Même règle : le refus vient de l'établissement ou de l'office de tourisme.</li>
     <li><b>Règles</b> : « Interdit » n'apparaît que si un texte existe (loi, arrêté, décret). Une simple consigne d'un gestionnaire est marquée « Conseil ». Les règles changent : les panneaux sur place font foi. Rien ici n'est un conseil juridique.</li>
@@ -65,25 +66,27 @@
 
   <h2 id="sources">Sources et licences</h2>
   <ul class="plain">
-    <li><b>Île de la Réunion Tourisme</b> : fiches de <a href="https://www.reunion.fr/" rel="noopener">reunion.fr</a> (mention « Animaux acceptés / non acceptés ») et base touristique ouverte sur <a href="https://data.regionreunion.com/" rel="noopener">data.regionreunion.com</a>.</li>
+    <li><b>Région Réunion</b> : base touristique ouverte sur <a href="https://data.regionreunion.com/" rel="noopener">data.regionreunion.com</a>.</li>
     <li><b>DATAtourisme</b> : téléphones et sites web des lieux touristiques, <a href="https://www.datatourisme.fr/" rel="noopener">datatourisme.fr</a>, Licence Ouverte.</li>
     <li><b>INSEE, base SIRENE</b> : liste des établissements, via <a href="https://recherche-entreprises.api.gouv.fr/" rel="noopener">l'API Recherche d'entreprises</a>, Licence Ouverte 2.0.</li>
     <li><b>IGN, Géoplateforme</b> : fond de carte, contours des communes, réserves, Parc national, forêts publiques et recherche d'adresses, Licence Ouverte.</li>
     <li><b>OpenStreetMap</b> : position de quelques sites réglementés, © les contributeurs d'OpenStreetMap, licence <a href="https://www.openstreetmap.org/copyright" rel="noopener">ODbL</a>.</li>
     <li><b>Textes officiels</b> : Légifrance, recueils des actes de la préfecture de La Réunion, sites des communes, du Parc national, de l'ONF et de la DAAF. Chaque règle renvoie à son texte.</li>
-    <li><b>Sites des établissements</b> : la phrase qui parle des animaux est citée sur la fiche, avec le lien.</li>
+    <li><b>Informations des établissements</b> : chaque fiche indique d'où vient l'information sur les animaux et à quelle date elle a été lue, avec le lien.</li>
     <li><b>Outils</b> : carte <a href="https://leafletjs.com/" rel="noopener">Leaflet</a> (licence BSD), police Nunito (licence SIL Open Font).</li>
   </ul>
 
   <h2 id="confidentialite">Confidentialité</h2>
-  <p><b>Pas de cookie, pas de statistiques de visite, pas de publicité, pas de compte.</b></p>
+  <p><b>Pas de cookie, pas de publicité, pas de compte, pas de suivi d'une visite à l'autre.</b></p>
   <ul class="plain">
     <li><b>Votre position</b> (« Autour de moi ») est calculée par votre navigateur et reste sur votre appareil : elle n'est jamais envoyée.</li>
     <li><b>Votes</b> : votre navigateur reçoit un numéro tiré au hasard, brouillé avant d'être enregistré, pour éviter qu'un même navigateur vote deux fois. Aucune adresse IP n'est enregistrée. Les votes sont conservés tant que la fiche existe ; seuls ceux des 12 derniers mois comptent dans l'indice.</li>
     <li><b>Propositions et corrections</b> : le nom du lieu, la commune, les conditions et votre note. Votre e-mail est facultatif ; il ne sert qu'à vous répondre et il est effacé dès que la proposition est traitée.</li>
-    <li><b>Dans votre navigateur</b> (stockage local, pas de cookie) : votre choix clair/sombre, vos votes, le numéro tiré au hasard et le fait d'avoir vu l'animation d'accueil. Vider les données du site dans votre navigateur les efface.</li>
+    <li><b>Infos du terrain</b> : le pseudo, le mois de visite et le texte que vous écrivez, publiés après relecture. L'e-mail est facultatif, sert seulement à vous répondre et est effacé dès que l'info est traitée.</li>
+    <li><b>Mesure de fréquentation</b> : le site compte, par jour, le nombre de visites, les pages vues, les fiches ouvertes et les recherches restées sans résultat. Seuls ces totaux sont enregistrés : ni adresse IP, ni identifiant, ni cookie, rien qui permette de vous reconnaître ou de suivre votre parcours. Si votre navigateur demande à ne pas être suivi (« Do Not Track »), rien n'est compté.</li>
+    <li><b>Dans votre navigateur</b> (stockage local, pas de cookie) : votre choix clair/sombre, vos votes, le numéro tiré au hasard, le fait d'avoir vu l'animation d'accueil et, le temps de l'onglet ouvert, le fait que votre visite du jour a déjà été comptée. Vider les données du site dans votre navigateur les efface.</li>
     <li><b>Services tiers</b> : les morceaux de carte viennent des serveurs de l'IGN, qui voient donc votre adresse IP comme pour toute image chargée. Le bouton « Itinéraire » ouvre OpenStreetMap.</li>
-    <li><b>Où sont les données</b> : votes et propositions sont stockés chez Cloudflare (base de données en Europe de l'Ouest).</li>
+    <li><b>Où sont les données</b> : votes, propositions, infos du terrain et totaux de fréquentation sont stockés chez Cloudflare (base de données en Europe de l'Ouest).</li>
     <li><b>Vos droits</b> : vous pouvez demander l'accès, la correction ou la suppression de ce qui vous concerne en écrivant à l'adresse ci-dessous. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</li>
   </ul>
 

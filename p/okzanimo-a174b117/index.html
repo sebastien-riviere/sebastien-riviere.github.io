@@ -1118,6 +1118,7 @@ let lastFocus = null;
 function openFiche(id, fly) {
   const l = byId(id); if (!l) return;
   lastFocus = document.activeElement;
+  if (st.sel !== l.id && window.ozHit) ozHit('fiche', String(l.id));
   st.sel = l.id; if (l.cat !== 'services' && TCOM[l.id] === undefined) loadComs(l.id); $('#fiche-in').innerHTML = ficheHtml(l); $('#fiche').hidden = false;
   if (l.cat !== 'services') history.replaceState(null, '', location.pathname + location.search + hashOf(l));
   $$('.row').forEach(c => c.setAttribute('aria-current', c.dataset.id === String(l.id)));
@@ -1158,6 +1159,7 @@ function suggest(v) {
   if (coms.length) h += `<li class="hd" role="presentation">Communes</li>` + coms.map((c, i) => `<li role="option" id="o${i}" data-i="${i}" aria-selected="false">${ic('i-map')}<b>${esc(c)}</b><span>${LIEUX.filter(l => l.com === c).length} lieux</span></li>`).join('');
   if (lieux.length) h += `<li class="hd" role="presentation">Lieux</li>` + lieux.map((l, j) => { const i = coms.length + j; return `<li role="option" id="o${i}" data-i="${i}" aria-selected="false" style="color:${CAT[l.cat].c}">${ic('i-' + l.cat)}<b style="color:var(--ink)">${esc(l.nom)}</b><span>${esc(l.com)}</span></li>`; }).join('');
   if (refus.length) h += refus.map(([n, c]) => `<li class="no" role="presentation">${ic('i-info')}<p><b style="color:var(--ink)">${esc(n)}</b> (${esc(comOfName(c))})<br>Aucune confirmation que ce lieu accepte les animaux. Renseignez-vous avant d'y aller.</p></li>`).join('');
+  clearTimeout(suggest.t); if (!h && window.ozHit) suggest.t = setTimeout(() => ozHit('recherche0', v), 1500); // recherche restée sans résultat
   if (!h) h = `<li class="no" role="presentation">${ic('i-info')}<p>Aucun lieu confirmé pour « ${esc(v)} ». Vous en connaissez un ? <a href="#" data-propose>Proposez-le</a>.</p></li>`;
   box.innerHTML = h; box.hidden = false; $('#q').setAttribute('aria-expanded', 'true'); sIdx = -1;
 }
@@ -1178,6 +1180,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.search')) $('#
 
 /* ---------- views & layout ---------- */
 function setView(v) {
+  if (window.ozHit && document.readyState === 'complete' && (st._hv || 'map') !== v) ozHit('page', v === 'list' ? 'annuaire' : 'carte'); st._hv = v; // la vue d'arrivée est comptée par app.js
   st.view = v; $('#stage').dataset.view = document.body.dataset.view = v; $$('[data-view]').forEach(b => b.matches('button') && b.setAttribute('aria-pressed', b.dataset.view === v));
   setTimeout(() => { map.invalidateSize(); if (document.body.dataset.layout === 'C' && innerWidth >= 900 && map.getZoom() < DETAIL) fitIsland(); }, 60);
 }
