@@ -794,6 +794,37 @@ footer .v3-fnav .v3-subs a{min-height:44px}
 #agenda .ev .meta .m-p{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12.6%202.6A2%202%200%200%200%2011.2%202H4a2%202%200%200%200-2%202v7.2a2%202%200%200%200%20.6%201.4l8.7%208.7a2.4%202.4%200%200%200%203.4%200l6.6-6.6a2.4%202.4%200%200%200%200-3.4Z%22/%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%227.5%22%20r%3D%221%22/%3E%3C/svg%3E")}
 #agenda .ev .meta span[class^=m-]{margin-right:14px}
 #agenda .ev .meta span[class^=m-]:last-child{margin-right:0}
+/* ===== Pied de page minimal ===== */
+footer .v3-foot{gap:6px;padding-block:22px 26px}
+footer .v3-frow{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+footer .v3-fwith{margin:0;font-size:14.5px;color:var(--ink2)}
+footer .v3-fwith a{color:inherit}
+footer .v3-subs{margin-left:auto!important;display:inline-flex;gap:2px}
+footer .v3-subs .v3-ico{width:36px;height:36px;border:0;color:var(--ink2)}
+footer .v3-subs .v3-ico svg{width:17px;height:17px}
+footer .v3-subs .v3-ico:hover{color:var(--ink);background:var(--soft)}
+footer .v3-fnote{font-size:13px}
+footer .v3-fnav{display:none}
+#chiffres .v3-src{margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink2);max-width:62em}
+#chiffres .v3-src a{color:inherit}
+.v3-feeds .v3-ico{width:40px;height:40px}.v3-feeds .v3-ico svg{width:17px;height:17px}
+/* ===== À la une dans la colonne ===== */
+body[data-page] #public>#une{display:none!important}
+.v3-une .feat{display:flex!important;flex-direction:column;gap:0;margin:0;padding:0;grid-template-columns:none!important}
+.v3-une .feat li.fc{border:0!important;padding:0 0 12px!important;margin:0;background:none!important}
+.v3-une .feat li.fc+li.fc{border-top:1px solid var(--line)!important;padding-top:12px!important}
+.v3-une .fc .lab{font-size:11px;margin-bottom:6px}
+.v3-une .fc .row1{gap:10px}
+.v3-une .fc .mono{width:32px;height:32px;font-size:12px}
+.v3-une .fc h3{font-family:var(--disp)!important;font-size:16px!important;font-weight:600!important;letter-spacing:0!important}
+.v3-une .fc p{font-size:14px;margin:4px 0 0}
+.v3-une .fc p:last-child{display:none}
+.v3-une .spons{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;border:0}
+.v3-une .spons .slot{font-size:12px;padding:6px 10px}
+.v3-une .fc h3,.v3-une .fc h3 a{text-transform:none!important;font-size:16px!important;letter-spacing:0!important;color:var(--ink)}
+.v3-une .spons .slot{display:none}
+.v3-une .spons::before{content:"3 emplacements partenaires disponibles";font-size:13px;color:var(--ink2)}
+@media (max-width:760px){footer .v3-subs{margin-left:-8px!important;flex-basis:100%}}
 
 </style>
 </head>
@@ -1864,10 +1895,9 @@ document.getElementById('q')?.setAttribute('placeholder', 'Rendez-vous, structur
   const f = document.querySelector('footer'); if (!f) return;
   const maj = document.getElementById('maj')?.textContent || '';
   const old = f.querySelector('.in'); const nu = document.createElement('div'); nu.className = 'in v3-foot';
-  nu.innerHTML = `<p class="fbrand">Écosystème <i>974</i></p>
-<nav class="v3-fnav" aria-label="Pied de page"><a href="#agenda">Agenda</a><a href="#annuaire">Annuaire</a><a href="#chiffres">Chiffres</a><a href="#lettre">La lettre</a><a href="#publier" data-preset="evenement">Publier</a><a href="#agenda" data-feed="ics">Calendrier (.ics)</a><a href="#agenda" data-feed="rss">Flux RSS</a><a href="#agenda" data-alert>Créer une alerte</a></nav>
-<p class="v3-fnote">Outil neutre, avec <a href="https://intelligence-artificielle.re" target="_blank" rel="noopener">Intelligence Artificielle Réunion</a> : fiches gratuites, mises en avant signalées. Sources : sites des structures, registre officiel des entreprises, agendas des organisateurs${maj ? ` ; mise à jour le <span id="maj">${maj}</span>` : ''}. Carte : IGN Admin Express (Licence Ouverte).</p>
-<p class="v3-fnote">Démonstration · <a href="#publier" data-preset="correction">Corriger une fiche</a> · <a href="#publier" data-preset="retrait">Retirer une fiche</a> · Mentions légales : à rédiger avant la mise en ligne</p>`;
+  nu.innerHTML = `<div class="v3-frow"><p class="fbrand">Écosystème <i>974</i></p><p class="v3-fwith">avec <a href="https://intelligence-artificielle.re" target="_blank" rel="noopener">Intelligence Artificielle Réunion</a></p><span class="v3-subs"></span></div>
+<p class="v3-fnote">Démonstration · <a href="#chiffres">Sources et mise à jour</a> · Mentions légales à venir</p>`;
+  const ch = document.querySelector('#chiffres .in'); if (ch) { const src = document.createElement('p'); src.className = 'v3-src'; src.innerHTML = `Sources : sites des structures, registre officiel des entreprises, agendas des organisateurs${maj ? ` ; mise à jour le <span id="maj">${maj}</span>` : ''}. Carte : IGN Admin Express (Licence Ouverte). Fiches gratuites, mises en avant signalées. <a href="#publier" data-preset="correction">Corriger</a> ou <a href="#publier" data-preset="retrait">retirer</a> une fiche.`; ch.appendChild(src); }
   if (old) { old.remove(); } f.prepend(nu);
 })();
 
@@ -1877,12 +1907,21 @@ document.getElementById('q')?.setAttribute('placeholder', 'Rendez-vous, structur
   const svg = k => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SV[k]}</svg>`;
   const LBL = { ics: 'S’abonner à l’agenda (calendrier)', rss: 'Flux RSS de l’agenda', alert: 'Créer une alerte avec ces filtres' };
   document.querySelectorAll('.v3-feeds > *').forEach(b => { const k = b.hasAttribute('data-alert') ? 'alert' : b.dataset.feed; if (!SV[k]) return; b.className = 'v3-ico'; b.title = LBL[k]; b.setAttribute('aria-label', LBL[k]); b.innerHTML = svg(k); });
-  const fn = document.querySelector('footer .v3-fnav');
-  if (fn) { fn.querySelectorAll('[data-feed],[data-alert]').forEach(a => a.remove()); const g = document.createElement('span'); g.className = 'v3-subs';
-    g.innerHTML = [['ics', 'data-feed="ics"'], ['rss', 'data-feed="rss"'], ['alert', 'data-alert']].map(([k, at]) => `<a href="#agenda" class="v3-ico" ${at} title="${LBL[k].replace(' avec ces filtres', '')}" aria-label="${LBL[k].replace(' avec ces filtres', '')}">${svg(k)}</a>`).join(''); fn.appendChild(g); }
+  const g = document.querySelector('footer .v3-subs');
+  if (g) {
+    g.innerHTML = [['ics', 'data-feed="ics"'], ['rss', 'data-feed="rss"'], ['alert', 'data-alert']].map(([k, at]) => `<a href="#agenda" class="v3-ico" ${at} title="${LBL[k].replace(' avec ces filtres', '')}" aria-label="${LBL[k].replace(' avec ces filtres', '')}">${svg(k)}</a>`).join(''); }
   const feat = document.getElementById('feat');
   const dedupe = () => { const reg = new Set((typeof REG !== 'undefined' ? REG : []).map(r => (r.titre || '').trim().toLowerCase())); feat.querySelectorAll('li.fc').forEach(li => { const t = li.querySelector('h3')?.textContent.trim().toLowerCase(); li.hidden = !!t && reg.has(t); }); };
   if (feat) { new MutationObserver(dedupe).observe(feat, { childList: true }); dedupe(); }
+})();
+
+/* À la une : remonte dans la colonne de l'agenda, sous forme compacte */
+(() => {
+  const aside = document.querySelector('#agenda .agrid > aside'), feat = document.getElementById('feat'), sp = document.querySelector('#une .spons');
+  if (!aside || !feat) return;
+  const box = document.createElement('div'); box.className = 'side-box v3-une'; box.innerHTML = '<h3>À la une</h3>';
+  box.appendChild(feat); if (sp) { sp.querySelector('span:not(.slot)')?.remove(); box.appendChild(sp); }
+  aside.prepend(box); document.getElementById('une')?.setAttribute('hidden', '');
 })();
 }
 </script>
