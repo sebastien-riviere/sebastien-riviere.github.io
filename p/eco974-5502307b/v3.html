@@ -938,7 +938,7 @@ html[data-theme=dark] #list .lg.mono{background:color-mix(in srgb,var(--ic,#c855
 </style>
 </head>
 <body>
-<div class="demo">Démonstration : données réelles au 4 décembre 2026. Les exemples d’élargissement sont signalés. Rien n’est envoyé.</div>
+<div class="demo">Démonstration : données réelles, vérifiées à la source. Rien n’est envoyé.</div>
 <div class="banner" id="banner" hidden><div class="in"><b id="banner-tag">Info</b><span id="banner-txt"></span></div></div>
 <header class="top">
   <div class="in">
@@ -1211,7 +1211,7 @@ html[data-theme=dark] #list .lg.mono{background:color-mix(in srgb,var(--ic,#c855
     <section role="tabpanel" id="p-op" aria-labelledby="tab-op" hidden>
       <div class="panel">
         <h3>Options de la démonstration</h3>
-        <label class="ok"><input type="checkbox" id="op-ex"> Afficher les exemples d’élargissement (événements fictifs signalés « Exemple », hors IA)</label>
+        <label class="ok" hidden><input type="checkbox" id="op-ex"> Afficher les exemples d’élargissement</label>
         <button class="btn ghost" type="button" id="op-reset">Revenir aux réglages d’origine</button>
       </div>
     </section>
@@ -1326,11 +1326,7 @@ const LABCLS = { 'Membre IA Réunion': 'lbl-m', 'Partenaire': 'lbl-p', 'Sponsor'
 
 // ---- Demo examples of the wider scope: generic, no real organiser named, always badged "Exemple"
 const EXAMPLES = [
-  { titre: 'Matinale du financement de l’innovation', orga: 'Organisateur (exemple)', lieu: 'Saint-Denis', date: '2027-01-14', heure: '08:30', theme: 'Entrepreneuriat & financement', type: 'Networking', format: 'presentiel', prix: 'Gratuit' },
-  { titre: 'Atelier cybersécurité pour les TPE', orga: 'Organisateur (exemple)', lieu: 'Saint-Pierre', date: '2027-01-21', heure: '14:00', theme: 'Tech & numérique', type: 'Atelier / formation', format: 'presentiel', prix: 'Payant' },
-  { titre: 'Appel à projets innovation territoriale : clôture', orga: 'Institution (exemple)', lieu: 'En ligne', date: '2027-02-05', heure: '', theme: 'Institutions & territoire', type: 'Appel à projets', format: 'en-ligne', prix: 'Gratuit' },
-  { titre: 'Afterwork des entrepreneurs d’outre-mer', orga: 'Réseau (exemple)', lieu: 'Saint-Paul', date: '2026-12-17', heure: '18:00', theme: 'Entrepreneuriat & financement', type: 'Rencontre conviviale', format: 'presentiel', prix: 'Gratuit' },
-  { titre: 'Journée portes ouvertes d’un laboratoire de recherche', orga: 'Laboratoire (exemple)', lieu: 'Saint-Denis', date: '2027-01-28', heure: '09:00', theme: 'Innovation & recherche', type: 'Salon / forum', format: 'presentiel', prix: 'Gratuit' },
+  // retirés le 15/12/2026 : l’agenda contient assez de vrais rendez-vous
 ].map(e => ({ ...e, url: '', src: 'exemple', id: hash('x' + e.titre + e.date) }));
 
 const fmtOf = e => /en ligne/i.test(e.lieu || '') || /webinaire/i.test(e.format || '') ? 'en-ligne' : 'presentiel';
