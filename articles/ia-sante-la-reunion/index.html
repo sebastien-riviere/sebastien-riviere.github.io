@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IA et santé à La Réunion — Sébastien Rivière</title>
 <link rel="canonical" href="https://sebastien-riviere.github.io/articles/ia-sante-la-reunion/">
-<meta name="description" content="Télé-AVC, pathologie numérique, hébergement HDS : La Réunion a bâti le socle, pas encore l'IA clinique. État des lieux sourcé, risques de biais, cadre juridique et cinq priorités.">
+<meta name="description" content="Radiothérapie, urgences, radiologie libérale, pharmacies : l'IA tourne déjà à La Réunion, par morceaux et sans pilotage régional. État des lieux sourcé, risques de biais, cadre juridique et cinq priorités.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Sébastien Rivière">
-<meta property="og:title" content="IA et santé à La Réunion : les fondations sont là, l'IA pas encore">
-<meta property="og:description" content="Télé-AVC, pathologie numérique, hébergement HDS : La Réunion a bâti le socle, pas encore l'IA clinique. État des lieux sourcé, risques de biais, cadre juridique et cinq priorités.">
+<meta property="og:title" content="IA et santé à La Réunion : l'IA est déjà là, la stratégie pas encore">
+<meta property="og:description" content="Radiothérapie, urgences, radiologie libérale, pharmacies : l'IA tourne déjà à La Réunion, par morceaux et sans pilotage régional. État des lieux sourcé, risques de biais, cadre juridique et cinq priorités.">
 <meta property="og:url" content="https://sebastien-riviere.github.io/articles/ia-sante-la-reunion/">
 <meta property="og:image" content="https://sebastien-riviere.github.io/articles/ia-sante-la-reunion/og-ia-sante.jpg">
 <meta property="og:image:width" content="1200">
@@ -133,6 +133,7 @@ table.data td{border-bottom:1px solid var(--border-soft);padding:11px 14px;verti
 table.data tr:last-child td{border-bottom:0;}
 table.data .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
 table.data a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;}
+@media (max-width:600px){table.data.stack{min-width:0;}table.data.stack thead{display:none;}table.data.stack tr{display:block;border-bottom:1px solid var(--border-soft);padding:8px 0;}table.data.stack tr:last-child{border-bottom:0;}table.data.stack td{display:block;border:0;padding:4px 16px;}table.data.stack td:first-child{font-weight:700;color:var(--title);}}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap;}
 .badge.yes{color:var(--t-prod);background:var(--t-prod-soft);}
 .badge.no{color:var(--muted);background:var(--bg-band);}
@@ -262,7 +263,7 @@ ol.prio li strong{color:var(--title);}
 
   <div class="breadcrumb"><a href="/articles/" class="inline">← Enquêtes</a></div>
   <div class="art-kick">Enquête · Santé &amp; IA</div>
-  <h1>IA et santé à La Réunion : les fondations sont là, l'IA pas encore</h1>
+  <h1>IA et santé à La Réunion : l'IA est déjà là, la stratégie pas encore</h1>
   <div class="art-meta">
     <span>Par Sébastien Rivière</span><span class="dot">·</span>
     <span>Décembre 2026</span><span class="dot">·</span>
@@ -270,22 +271,22 @@ ol.prio li strong{color:var(--title);}
     <span>La Réunion</span><span class="dot">·</span>
     <a class="sr-cue" data-audio="resume-audio" href="#resume-audio"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Écouter · 1:31</a>
     <span class="dot">·</span>
-    <button type="button" class="sr-share inline" data-share data-share-title="IA et santé à La Réunion : les fondations sont là, l'IA pas encore" aria-label="Partager cet article" title="Partager"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button>
+    <button type="button" class="sr-share inline" data-share data-share-title="IA et santé à La Réunion : l'IA est déjà là, la stratégie pas encore" aria-label="Partager cet article" title="Partager"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button>
   </div>
 
-  <p class="lede">Au 9 décembre 2026, <strong>aucune IA d'aide au diagnostic n'est déployée à l'échelle de La Réunion</strong> et documentée comme telle. Ce n'est pas forcément un retard. L'île a passé ces dernières années à construire ce qui rend l'IA possible : un hébergement de données de santé sur place, une télé-AVC qui couvre toute la filière, la numérisation des lames d'anatomopathologie au CHU, une cybersécurité organisée à l'échelle régionale.</p>
+  <p class="lede">Mi-décembre 2026, <strong>aucune IA d'aide au diagnostic n'est déployée à l'échelle de La Réunion</strong>. Pourtant, l'IA est déjà là, par morceaux : en radiothérapie au CHU depuis 2020, sur des radios des urgences relues à distance en 2021, dans au moins deux groupes de radiologie libérale, dans une centaine de pharmacies. Elle arrive par les fournisseurs, établissement par établissement, et personne n'en tient la liste. En parallèle, l'île a construit ce qui permettrait de la piloter : un hébergement de données de santé sur place, une télé-AVC qui couvre toute la filière, la numérisation des lames d'anatomopathologie au CHU, une cybersécurité organisée à l'échelle régionale.</p>
 
   <div class="sr-audio" id="resume-audio" data-src="resume-audio.m4a" data-title="Le résumé en audio — l'essentiel de l'enquête" data-dur="1:31" data-note="Ce résumé audio a été généré par une IA (Google NotebookLM) à partir de l'article. Voix synthétiques.">
     <audio controls preload="none" src="resume-audio.m4a" style="width:100%"></audio>
   </div>
 
-  <p>L'IA arrive maintenant, d'abord par la gouvernance et l'IA générative. Et elle arrive sur un terrain qui ne ressemble à aucun autre en France : plus de deux fois plus de diabète que dans l'Hexagone, une langue du quotidien qui n'est pas celle des modèles, des épidémies qui reviennent, des câbles sous-marins dont dépend tout ce qui est hébergé ailleurs.</p>
+  <p>La stratégie, elle, arrive maintenant, d'abord par la gouvernance et l'IA générative. Et elle arrive sur un terrain qui ne ressemble à aucun autre en France : plus de deux fois plus de diabète que dans l'Hexagone, une langue du quotidien qui n'est pas celle des modèles, des épidémies qui reviennent, des câbles sous-marins dont dépend tout ce qui est hébergé ailleurs.</p>
 
   <p>Cet article fait le point : ce qui existe, qui fait quoi, ce qui rend l'île particulière, et ce que je ferais en priorité.</p>
 
   <div class="box muted">
     <h4>Méthode</h4>
-    <p>Les faits viennent des documents publics de l'ARS (Agence régionale de santé), de Santé publique France, de l'INSEE et des textes officiels, consultés début décembre 2026. Chaque projet est qualifié par un statut. Ce qui relève de mon analyse est signalé comme tel.</p>
+    <p>Les faits viennent des documents publics de l'ARS (Agence régionale de santé), de Santé publique France, de l'INSEE et des textes officiels, consultés début décembre 2026. <b>Mise à jour du 14 décembre 2026</b> : ajout des usages d'IA déclarés par le CHU, la radiologie libérale et les pharmacies (marchés publics, sites des établissements, publications, presse). Chaque projet est qualifié par un statut. Ce qui relève de mon analyse est signalé comme tel.</p>
     <div class="legend-st">
       <span><span class="st dep">Déployé</span> <span class="d">en service</span></span>
       <span><span class="st cours">En cours</span> <span class="d">lancé et financé</span></span>
@@ -358,6 +359,25 @@ ol.prio li strong{color:var(--title);}
   <!-- ===== 2 ===== -->
   <h2 id="existe"><span class="num">2.</span> Ce qui existe vraiment</h2>
 
+  <div class="tbl-wrap">
+    <table class="data stack">
+      <caption>Ce qui tourne déjà : les usages d'IA déclarés publiquement<br><span class="capsub">Recensement de l'auteur au 14 décembre 2026, à partir de ce que les acteurs publient. Liste forcément incomplète : beaucoup d'IA arrivent intégrées aux équipements, sans annonce.</span></caption>
+      <thead><tr><th>Où</th><th>Quoi</th><th>Statut</th></tr></thead>
+      <tbody>
+        <tr><td>CHU Sud, radiothérapie</td><td>Un « logiciel d'Intelligence Artificielle » qui raccourcit le délai entre le scanner et le début du traitement (2020) ; délimitation des organes à protéger assistée par IA ; placement automatique des faisceaux (<a href="https://www.chu-reunion.fr/innovation-au-sein-du-service-de-radiotherapie/">CHU</a>, <a href="https://www.chu-reunion.fr/service/radiotherapie-curietherapie/">fiche du service</a>)</td><td><span class="st dep">Déployé</span></td></tr>
+        <tr><td>Urgences du CHU, Nord et Sud</td><td>Radios relues à distance par la téléradiologie IMADIS avec deux IA de détection des fractures, BoneView (Gleamer) et SmartUrgence (Milvue), sur des patients de 2021 (<a href="https://pubmed.ncbi.nlm.nih.gov/41108952/">étude publiée</a>). Usage actuel non confirmé</td><td><span class="st dep">Déployé en 2021</span></td></tr>
+        <tr><td>Groupe les Alizés, radiologie, Saint-Denis</td><td>« Plusieurs outils d'IA (iCAD, Milvue, Pixyl) », selon une <a href="https://www.hellowork.com/fr-fr/emplois/57449191.html">offre de recrutement</a> publiée au nom du groupe en décembre 2026</td><td><span class="st dep">Déployé</span></td></tr>
+        <tr><td>Groupe d'imagerie du Sud, neuf centres</td><td>« Nouveauté 2025 : intégration de l'IA Gleamer » pour l'interprétation des images, annoncée dans un encart sur l'imagerie EOS de la Clinique Durieux. Ni le module ni les centres équipés ne sont précisés (<a href="https://radiologie-reunion.re/">site du groupe</a>)</td><td><span class="st dep">Déployé</span></td></tr>
+        <tr><td>CHOR et GIMO, Saint-Gilles-les-Hauts</td><td>Scanner « intégrant des outils d'intelligence artificielle » pour réduire la dose, mis en service en juin 2026 (<a href="https://outremers360.com/bassin-indien-appli/la-reunion-a-saint-gilles-les-hauts-un-nouveau-scanner-pour-rapprocher-limagerie-medicale-des-patients">Outremers 360</a>)</td><td><span class="st dep">Déployé</span></td></tr>
+        <tr><td>Pharmacies</td><td>Une centaine des 254 officines utilisent l'IA, surtout pour les commandes et l'administratif, selon le président de l'Ordre des pharmaciens (<a href="https://www.linfo.re/la-reunion/societe/l-ia-utilisee-dans-une-centaine-de-pharmacies-a-la-reunion-elle-nous-permet-d-automatiser-certaines-taches">Linfo.re</a>)</td><td><span class="st dep">Déployé</span></td></tr>
+        <tr><td>CHU, réanimation</td><td>Projet RéALARM : des alarmes qui analysent l'ensemble des paramètres vitaux grâce à l'IA, 2025-2027, financé par le FEDER et la Région (<a href="https://www.chu-reunion.fr/je-suis-professionnel-de-sante/la-recherche-une-mission-fondamentale-du-chu/fonds-europeens-feder/">CHU</a>)</td><td><span class="st cours">Recherche en cours</span></td></tr>
+        <tr><td>CHU, dermatologie</td><td>Équipement d'imagerie de la peau attribué à DAMAE Medical en juillet 2026, avec une option « Assistant IA » dont l'activation n'est pas publiée (<a href="https://www.boamp.fr/pages/avis/?q=idweb:26-73497">BOAMP 26-73497</a>)</td><td><span class="st ann">Option achetée ?</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Rien de tout cela ne relève d'une stratégie régionale. Chaque outil a été choisi par un établissement, souvent livré avec un équipement, et déclaré, quand il l'est, dans une fiche de service, une publication ou une offre d'emploi. C'est exactement ce que la feuille de route régionale annoncée pour 2027 devra rattraper. La suite de cette partie reprend ce qui est organisé, ou prévu, à l'échelle régionale.</p>
+
   <h3><span class="st dep">Déployé</span></h3>
   <p><strong>Télé-AVC.</strong> Depuis 2024, le module SOS AVC de la plateforme ITIS (Deeplink Medical) relie toute la filière AVC de La Réunion et de Mayotte : CHU Nord et Sud, Centre hospitalier Ouest Réunion (CHOR), Groupe hospitalier Est Réunion (GHER), Centre hospitalier de Mayotte. Il permet d'obtenir vite un avis neurologique pour décider d'une thrombolyse, le traitement qui dissout le caillot (<a class="inline" href="https://www.lareunion.ars.sante.fr/system/files/2026-06/Comit%C3%A9%20suivi%20PRS_num%C3%A9rique%20en%20sant%C3%A9_20260219%20VF.pdf">ARS, comité de suivi du 26/02/2026</a>). C'est de la télémédecine : rien d'officiel n'indique qu'un algorithme d'IA y soit activé à La Réunion.</p>
   <p><strong>Un scanner avec IA intégrée.</strong> Le CHOR et son partenaire privé d'imagerie, le GIMO, ont mis en service en juin 2026 un scanner à Saint-Gilles-les-Hauts, présenté comme « intégrant des outils d'intelligence artificielle » pour réduire la dose de rayons et de produit de contraste (<a class="inline" href="https://outremers360.com/bassin-indien-appli/la-reunion-a-saint-gilles-les-hauts-un-nouveau-scanner-pour-rapprocher-limagerie-medicale-des-patients">Outremers 360</a>). Selon toute vraisemblance (c'est mon analyse, le modèle n'est pas précisé), il s'agit d'IA de reconstruction d'image fournie par le constructeur. C'est la forme d'IA la plus répandue, et la moins visible.</p>
@@ -395,7 +415,7 @@ ol.prio li strong{color:var(--title);}
         <tr><td>Données partagées</td><td><span class="st cours">Moyen</span></td><td>Dossier médical partagé alimenté, mais encore peu consulté</td></tr>
         <tr><td>IA générative</td><td><span class="st ann">Émergente</span></td><td>Projets annoncés en 2026</td></tr>
         <tr><td>Gouvernance de l'IA</td><td><span class="st ann">Naissante</span></td><td>Feuille de route régionale à écrire</td></tr>
-        <tr><td>IA clinique d'aide à la décision</td><td><span class="st refl">Faible</span></td><td>Aucun déploiement régional public identifié</td></tr>
+        <tr><td>IA clinique d'aide à la décision</td><td><span class="st ann">Ponctuelle, non pilotée</span></td><td>Usages déclarés en radiothérapie, en radiologie libérale et aux urgences (2021) ; aucun déploiement régional, aucun recensement</td></tr>
       </tbody>
     </table>
   </div>
@@ -424,7 +444,7 @@ ol.prio li strong{color:var(--title);}
   </figure>
 
   <p>Le partage des rôles est écrit noir sur blanc par l'ARS : elle « impulse, oriente, contrôle, finance » ; l'opérateur régional « met en œuvre, construit, rend compte ». Sa doctrine est claire aussi : priorité aux outils nationaux et régionaux, et pas de financement dédié pour un outil qui ne s'interconnecte pas avec l'existant (<a class="inline" href="https://www.lareunion.ars.sante.fr/system/files/2026-06/FR%20NUMERIQUE%20CYBER%202026-2027.pdf">ARS</a>). Toute IA proposée aux établissements devra donc s'insérer dans ce socle.</p>
-  <p>Ce qui manque dans les sources publiques, c'est le privé : cliniques, radiologie libérale, éditeurs locaux. Un usage au moins y est déclaré. Le Groupe d'imagerie du Sud, neuf centres de radiologie dans le sud de l'île, annonce sur son site une « nouveauté 2025 : intégration de l'IA Gleamer » pour l'interprétation des images, dans un encart consacré à l'imagerie EOS de la Clinique Durieux (<a class="inline" href="https://radiologie-reunion.re/">site du groupe</a>). Gleamer est un éditeur français d'IA d'aide à la lecture des radiographies. Le groupe ne précise ni le module utilisé ni les centres équipés. D'autres outils tournent sans doute ailleurs, dans les logiciels d'imagerie ou de dictée, mais personne n'en tient la liste.</p>
+  <p>Ce qui manque, c'est une vue d'ensemble. Le privé déclare ses outils d'IA sur une page d'accueil ou dans une offre d'emploi ; le public dans une fiche de service, un marché ou une publication scientifique (voir le tableau « <a class="inline" href="#existe">Ce qui tourne déjà</a> »). Personne ne tient la liste de ces outils, ni ne vérifie qu'ils fonctionnent aussi bien sur la population de l'île.</p>
   <p>L'IA s'installe aussi dans le débat local : table ronde au salon e-Nov dès 2023, demi-journée « IA &amp; Santé à La Réunion » du CYROI en septembre 2026 (<a class="inline" href="https://cyroi.re/ia-sante-la-reunion/">CYROI</a>), colloque de l'Union régionale des médecins libéraux en octobre 2026 (<a class="inline" href="https://www.ors-reunion.fr/colloque-ia-2026-l-intelligence-artificielle-au-service-des-pratiques-en-sante.html">ORS</a>).</p>
 
   <!-- ===== 4 ===== -->
@@ -572,14 +592,17 @@ ol.prio li strong{color:var(--title);}
   <ul class="lst">
     <li>La télé-AVC utilise-t-elle un algorithme d'IA à La Réunion, et quels résultats depuis 2024 ?</li>
     <li>La pathologie numérique prévoit-elle une phase IA ?</li>
-    <li>Quelles IA sont déjà en service dans les cliniques et en radiologie libérale ?</li>
+    <li>Quel logiciel d'IA utilise la radiothérapie du CHU, et a-t-il été évalué sur des patients réunionnais ?</li>
+    <li>La relecture à distance des radios des urgences s'appuie-t-elle toujours sur l'IA ?</li>
+    <li>L'option « Assistant IA » du marché de dermatologie du CHU a-t-elle été retenue ?</li>
+    <li>Qui recense les IA déjà en service, dans le public comme dans le privé ?</li>
     <li>Existe-t-il des données réunionnaises pour tester les outils avant achat ?</li>
   </ul>
 
   <!-- SOURCES -->
   <section class="sources">
     <h2>Sources</h2>
-    <p class="intro">Sources publiques consultées entre le 8 et le 9 décembre 2026. Les liens renvoient à la source première quand elle est en ligne.</p>
+    <p class="intro">Sources publiques consultées entre le 8 et le 14 décembre 2026. Les liens renvoient à la source première quand elle est en ligne.</p>
 
     <h4>Documents régionaux (ARS, Région, opérateurs)</h4>
     <ul>
@@ -589,6 +612,15 @@ ol.prio li strong{color:var(--title);}
       <li>BOAMP, <a href="https://www.boamp.fr/telechargements/FILES/PDF/2026/05/26-51259.pdf">avis d'attribution n° 26-51259, infogérance du centre de données HDS</a></li>
       <li>Région Réunion, <a href="https://regionreunion.com/IMG/pdf/v2-_fa_1.2.2_de_veloppement_des_usages_du_nume_rique_dans_le_domaine_de_la_sante_.pdf">fiche action FEDER 1.2.2</a></li>
       <li>G_NIUS (ANS), <a href="https://gnius.esante.gouv.fr/en/national-programs/health-innovation-hubs/ocean-care">Tiers-lieu Ocean Care</a></li>
+    </ul>
+
+    <h4>Usages d'IA déclarés (mise à jour du 14/12/2026)</h4>
+    <ul>
+      <li>CHU de La Réunion, <a href="https://www.chu-reunion.fr/innovation-au-sein-du-service-de-radiotherapie/">Innovation au sein du service de radiothérapie</a> (2020) ; <a href="https://www.chu-reunion.fr/service/radiotherapie-curietherapie/">fiche du service de radiothérapie</a> ; <a href="https://www.chu-reunion.fr/je-suis-professionnel-de-sante/la-recherche-une-mission-fondamentale-du-chu/fonds-europeens-feder/">projets financés par le FEDER</a></li>
+      <li>European Journal of Radiology, <a href="https://pubmed.ncbi.nlm.nih.gov/41108952/">étude IMADIS sur deux IA de détection des fractures</a>, urgences du CHU Nord et Sud</li>
+      <li>BOAMP, <a href="https://www.boamp.fr/pages/avis/?q=idweb:26-73497">avis d'attribution n° 26-73497, imagerie de dermatologie</a></li>
+      <li><a href="https://radiologie-reunion.re/">Groupe d'imagerie du Sud</a> ; offre de recrutement du <a href="https://www.hellowork.com/fr-fr/emplois/57449191.html">Groupe les Alizés</a> (décembre 2026)</li>
+      <li>Linfo.re, <a href="https://www.linfo.re/la-reunion/societe/l-ia-utilisee-dans-une-centaine-de-pharmacies-a-la-reunion-elle-nous-permet-d-automatiser-certaines-taches">L'IA utilisée dans une centaine de pharmacies à La Réunion</a></li>
       <li><a href="https://cyroi.re/ia-sante-la-reunion/">CYROI, IA &amp; Santé à La Réunion</a> ; <a href="https://www.ors-reunion.fr/colloque-ia-2026-l-intelligence-artificielle-au-service-des-pratiques-en-sante.html">ORS, colloque URML OI</a></li>
     </ul>
 
