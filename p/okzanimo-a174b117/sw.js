@@ -1,5 +1,5 @@
 // OK Zanimo service worker: app shell available offline, refreshed in the background.
-const V = 'oz-v16';
+const V = 'oz-v17';
 const SHELL = ['./', 'index.html', 'voyager.html', 'regles.html', 'aide.html', 'data/aide.js', 'a-propos.html', 'pages.css', 'app.js',
   'vendor/leaflet.js', 'vendor/leaflet.css', 'data/lieux.js', 'data/regles.js', 'data/carte-reunion.js', 'data/relief-reunion.js',
   'logo/logo-620.png', 'logo/medaillon-144.png', 'icons/icon-192.png', 'manifest.webmanifest',

@@ -37,8 +37,8 @@
   <a class="logo" href="./" aria-label="OK Zanimo, retour à la carte"><img class="lg lgfull" src="logo/logo-620.png" alt="" width="155" height="40" decoding="async"><span class="lg lgcomp"><img src="logo/medaillon-144.png" alt="" width="36" height="36"><svg viewBox="0 0 120 74" aria-hidden="true"><rect x="2.5" y="2.5" width="115" height="69" rx="34.5" fill="#fff" stroke="#000" stroke-width="5"/><text x="60" y="55" text-anchor="middle" font-size="47" textLength="74" lengthAdjust="spacingAndGlyphs" fill="#187f21" font-weight="900">OK</text></svg></span></a>
   <nav aria-label="Pages">
     <a class="pill" href="./"><svg aria-hidden="true"><use href="#i-map"/></svg><span class="txt">Carte</span></a>
-    <a class="pill" href="voyager.html"><svg aria-hidden="true"><use href="#i-plane"/></svg><span class="txt">Voyager</span></a>
     <a class="pill" href="regles.html" aria-current="page"><svg aria-hidden="true"><use href="#i-rules"/></svg><span class="txt">Règles</span></a>
+    <a class="pill" href="voyager.html"><svg aria-hidden="true"><use href="#i-plane"/></svg><span class="txt">Voyager</span></a>
     <a class="pill" href="aide.html"><svg aria-hidden="true"><use href="#i-aide"/></svg><span class="txt">Aide</span></a>
     <a class="pill" href="a-propos.html"><svg aria-hidden="true"><use href="#i-info"/></svg><span class="txt">À propos</span></a>
     <button class="pill icon" type="button" data-install hidden aria-label="Installer l'application" title="Installer l'application"><svg aria-hidden="true"><use href="#i-install"/></svg></button>
@@ -52,7 +52,7 @@
     <p>Où ton chien peut aller à La Réunion, et à quelles conditions. Chaque règle dit qui l'a prise, et si on a lu le texte lui-même.</p>
     <div class="meta"><span>Textes recherchés du 13 au 14/12/2026</span><span>Pas un conseil juridique</span></div>
     <nav class="toc" aria-label="Sommaire">
-      <a href="#retenir">À retenir</a><a href="#espaces">Par type d'espace</a><a href="#bus">Bus</a><a href="#fourrieres">Chien perdu</a><a href="#manques">Ce qu'on ne sait pas</a>
+      <a href="#retenir">À retenir</a><a href="#espaces">Par type d'espace</a><a href="#bus">Bus</a><a href="aide.html#perdu">Chien perdu</a><a href="#manques">Ce qu'on ne sait pas</a>
     </nav>
   </section>
 
@@ -78,10 +78,7 @@
   <h2 id="bus">Dans les bus</h2>
   <div id="bus-list"></div>
 
-  <h2 id="fourrieres">Ton chien s'est perdu</h2>
-  <p class="lead">Un chien trouvé errant est conduit à la fourrière de l'intercommunalité. Appelle-la vite : les frais de garde courent chaque jour, et le délai de garde est court.</p>
-  <p><a href="aide.html#perdu"><b>Les 4 gestes à faire et les groupes où poster ton annonce</b></a></p>
-  <div id="four-list" class="grid two"></div>
+  <a class="card linkcard" id="fourrieres" href="aide.html#perdu"><b>Ton chien s'est perdu ?</b><span>Fourrière de ta commune, délais de garde, groupes où poster ton annonce : tout est sur la page Aide.</span></a>
 
   <h2 id="manques">Ce qu'on ne sait pas encore</h2>
   <div class="card">
@@ -101,7 +98,7 @@
   </footer>
 <footer class="sitefoot"><a class="legal" href="a-propos.html#mentions">Mentions légales</a><span class="soc"><a data-soc="facebook" href="#" aria-label="OK Zanimo sur Facebook" title="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a><a data-soc="instagram" href="#" aria-label="OK Zanimo sur Instagram" title="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a data-soc="mail" href="#" aria-label="Écrire à OK Zanimo" title="E-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></span></footer>
 </main>
-<nav class="tabbar" aria-label="Navigation de l'application"><a href="./"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Carte</span></a><a href="./?vue=annuaire"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>Annuaire</span></a><a href="voyager.html"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg><span>Voyager</span></a><a href="regles.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-rules"/></svg><span>Règles</span></a><a href="aide.html"><svg class="i" aria-hidden="true"><use href="#i-aide"/></svg><span>Aide</span></a></nav>
+<nav class="tabbar" aria-label="Navigation de l'application"><a href="./"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Carte</span></a><a href="./?vue=annuaire"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>Annuaire</span></a><a href="regles.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-rules"/></svg><span>Règles</span></a><a href="voyager.html"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg><span>Voyager</span></a><a href="aide.html"><svg class="i" aria-hidden="true"><use href="#i-aide"/></svg><span>Aide</span></a></nav>
 <dialog class="ihelp" id="installhelp" aria-labelledby="ih-t"><img src="logo/medaillon-144.png" alt="" width="72" height="72"><h2 id="ih-t">Installer OK Zanimo</h2><p>Sur iPhone : touchez <b>Partager</b> <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>, puis <b>Sur l'écran d'accueil</b>.</p><p>Sur Android et ordinateur : menu du navigateur, puis <b>Installer l'application</b>.</p><button type="button" data-ihclose>Compris</button></dialog>
 
 <script src="data/regles.js"></script>
@@ -150,14 +147,7 @@ const BUS = [
   ['Estival', 'Saint-André, Saint-Benoît, Bras-Panon, Sainte-Rose, Salazie, Plaine-des-Palmistes', 'info', 'Aucune règle sur les animaux trouvée en ligne : demande au conducteur.', 'a_verifier', 'https://www.estival.re']];
 document.getElementById('bus-list').innerHTML = '<div class="card">' + BUS.map(([n, z, s, l, f, u]) => rule({ niv: n, statut: s, cible: 'tous', fiab: f, type: 'texte', lab: l, ref: f === 'a_verifier' ? 'Site du réseau' : 'Règlement du réseau', url: u, detail: z })).join('') + '</div>';
 
-const FOUR = [
-  ['Nord (CINOR)', 'Saint-Denis, Sainte-Marie, Sainte-Suzanne', 'Fourrière du Grand Prado. Garde de 4 jours ouvrés si le chien n\'est pas identifié, 8 jours s\'il est pucé ou tatoué.', 'https://www.cinor.re/lutter-contre-lerrance-animaliere/', 'probable'],
-  ['Ouest (TCO)', 'Le Port, La Possession, Saint-Paul, Trois-Bassins, Saint-Leu', 'Fourrière de Cambaie. Capture 30 €, garde 10 € par jour ouvré. Garde de 8 jours ouvrables si le chien est identifié.', 'https://www.tco.re/annuaire-tco/fourriere-animale-intercommunale', 'probable'],
-  ['Sud (CASUD)', 'Le Tampon, Saint-Joseph, Saint-Philippe, Entre-Deux', 'Capture 50 €, garde 20 € par jour, garde légale de 8 jours ouvrés.', 'https://www.casud.re', 'confirme'],
-  ['Est (CIREST)', 'Saint-André, Saint-Benoît, Bras-Panon, Sainte-Rose, Salazie, Plaine-des-Palmistes', 'Fourrière de Grand Canal (Saint-André). Un chien non identifié peut être euthanasié au bout de 4 jours.', 'https://www.sainterose.re/fr/rb/1313535/fourriere-intercommunale', 'probable'],
-  ['Sud-Ouest (CIVIS)', 'Saint-Pierre, Saint-Louis, Petite-Île, L\'Étang-Salé, Les Avirons, Cilaos', 'Pas d\'information publiée trouvée : appelle ta mairie.', '', 'a_verifier']];
-document.getElementById('four-list').innerHTML = FOUR.map(([n, z, t, u, f]) => `<div class="card"><h3>${esc(n)}</h3><p>${esc(z)}</p><p><b>${esc(t)}</b></p><p>${FIAB[f] || ''}${u ? ` <a href="${esc(u)}" rel="noopener">Source</a>` : ''}</p></div>`).join('') +
-  '<div class="card"><h3>Le bon réflexe</h3><p>Un chien <b>pucé</b> est retrouvé bien plus vite, et sa garde est plus longue. Vérifie que tes coordonnées sont à jour sur <a href="https://www.i-cad.fr" rel="noopener">i-cad.fr</a>.</p></div>';
+
 
 const t = document.getElementById('theme');
 const draw = () => { t.innerHTML = '<svg aria-hidden="true"><use href="#' + (document.documentElement.dataset.theme === 'dark' ? 'i-sun' : 'i-moon') + '"/></svg>'; };

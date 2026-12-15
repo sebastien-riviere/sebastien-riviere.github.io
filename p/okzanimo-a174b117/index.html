@@ -406,6 +406,7 @@ button,.chip,.tabbar,.seg,.logo{-webkit-user-select:none;user-select:none;-webki
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
 .tile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:10px 11px;border:0;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font:inherit;cursor:pointer}
 .tile .ic{grid-row:span 2;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--c)}.tile .ic svg{width:20px;height:20px}
+.aidetile{grid-column:1/-1;text-decoration:none}.aidetile i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile b{font:800 14px/1.15 var(--head);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--ink3)}
 .tile:hover{box-shadow:inset 0 0 0 1.5px var(--c)}.tile:disabled{opacity:.45;cursor:default}
 .nearbar.off .btn.near{width:100%;justify-content:center;height:44px;border:0;border-radius:14px;background:var(--brand);color:var(--brandink);font-weight:800}
@@ -621,12 +622,12 @@ html[data-theme=dark] .sb{color:#1c1a17}
         <button type="button" data-view="list" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg>Annuaire</button>
       </div>
       <button class="btn pri pro-l" type="button" data-propose><svg class="i"><use href="#i-plus"/></svg><span class="lbl">Proposer un lieu</span></button>
-      <a class="btn ghost icon pagelink" href="voyager.html" aria-label="Voyager avec son animal" title="Voyager avec son animal"><svg class="i"><use href="#i-plane"/></svg><span class="pl">Voyager</span></a>
       <a class="btn ghost icon pagelink" href="regles.html" aria-label="Les règles à connaître" title="Les règles à connaître"><svg class="i"><use href="#i-scale"/></svg><span class="pl">Règles</span></a>
+      <a class="btn ghost icon pagelink" href="voyager.html" aria-label="Voyager avec son animal" title="Voyager avec son animal"><svg class="i"><use href="#i-plane"/></svg><span class="pl">Voyager</span></a>
       <a class="btn ghost icon pagelink" href="aide.html" aria-label="Besoin d'aide : animal perdu, vétérinaires, refuges" title="Besoin d'aide"><svg class="i"><use href="#i-aide"/></svg><span class="pl">Aide</span></a>
       <a class="btn ghost icon pagelink" href="a-propos.html" aria-label="À propos, sources et confidentialité" title="À propos, sources et confidentialité"><svg class="i"><use href="#i-info"/></svg><span class="pl">Infos</span></a>
       <details class="more"><summary class="btn ghost icon" aria-label="Plus d'options"><svg class="i"><use href="#i-dots"/></svg></summary>
-        <div class="more-in"><a href="voyager.html"><svg class="i"><use href="#i-plane"/></svg>Voyager avec son animal</a><a href="regles.html"><svg class="i"><use href="#i-scale"/></svg>Les règles à connaître</a><a href="aide.html"><svg class="i"><use href="#i-aide"/></svg>Besoin d'aide</a><a href="a-propos.html"><svg class="i"><use href="#i-info"/></svg>À propos et sources</a><button type="button" id="theme2"><svg class="i"><use href="#i-moon"/></svg>Thème clair ou sombre</button></div></details>
+        <div class="more-in"><a href="regles.html"><svg class="i"><use href="#i-scale"/></svg>Les règles à connaître</a><a href="voyager.html"><svg class="i"><use href="#i-plane"/></svg>Voyager avec son animal</a><a href="aide.html"><svg class="i"><use href="#i-aide"/></svg>Besoin d'aide</a><a href="a-propos.html"><svg class="i"><use href="#i-info"/></svg>À propos et sources</a><button type="button" id="theme2"><svg class="i"><use href="#i-moon"/></svg>Thème clair ou sombre</button></div></details>
       <span class="sep" aria-hidden="true"></span>
       <button class="btn ghost icon" type="button" data-install hidden aria-label="Installer l'application" title="Installer l'application"><svg class="i"><use href="#i-install"/></svg></button>
       <button class="btn ghost icon" type="button" id="theme" aria-label="Basculer le thème sombre"><svg class="i"><use href="#i-moon"/></svg></button>
@@ -638,7 +639,7 @@ html[data-theme=dark] .sb{color:#1c1a17}
   <main class="stage" id="stage" data-view="map" data-layout="B">
     <section id="mapv" aria-label="Carte des lieux">
       <div id="map"></div>
-      <div class="maptools"><button class="mapbtn" type="button" id="nearbtn" title="Votre position reste sur votre appareil"><svg class="i"><use href="#i-loc"/></svg>Autour de moi</button><button class="mapbtn" type="button" id="rbtn" aria-pressed="false" aria-controls="rpanel"><svg class="i"><use href="#i-scale"/></svg>Règles</button><div class="rpanel" id="rpanel" hidden></div><button class="mapbtn" type="button" id="zoomout" hidden><svg class="i"><use href="#i-zoomout"/></svg>Toute l'île</button></div>
+      <div class="maptools"><button class="mapbtn" type="button" id="nearbtn" title="Ta position reste sur ton appareil"><svg class="i"><use href="#i-loc"/></svg>Autour de moi</button><button class="mapbtn" type="button" id="rbtn" aria-pressed="false" aria-controls="rpanel" title="Zones où des règles s'appliquent"><svg class="i"><use href="#i-scale"/></svg>Zones</button><div class="rpanel" id="rpanel" hidden></div><button class="mapbtn" type="button" id="zoomout" hidden><svg class="i"><use href="#i-zoomout"/></svg>Toute l'île</button></div>
       <div class="maphint" id="maphint" hidden></div>
       <div class="legend" id="legend"></div>
     </section>
@@ -649,8 +650,8 @@ html[data-theme=dark] .sb{color:#1c1a17}
     <button type="button" data-view="map" aria-pressed="true"><svg class="i"><use href="#i-map"/></svg>Carte</button>
     <button type="button" data-view="list" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg>Annuaire</button>
   </div></div>
-  <nav class="tabbar" aria-label="Navigation de l'application"><button type="button" data-view="map" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Carte</span></button><button type="button" data-view="list" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>Annuaire</span></button><a href="voyager.html"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg><span>Voyager</span></a><a href="regles.html"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg><span>Règles</span></a><a href="aide.html"><svg class="i" aria-hidden="true"><use href="#i-aide"/></svg><span>Aide</span></a></nav>
-  <dialog class="ihelp" id="installhelp" aria-labelledby="ih-t"><img src="logo/medaillon-144.png" alt="" width="72" height="72"><h2 id="ih-t">Installer OK Zanimo</h2><p>Sur iPhone : touchez <b>Partager</b> <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>, puis <b>Sur l'écran d'accueil</b>.</p><p>Sur Android et ordinateur : menu du navigateur, puis <b>Installer l'application</b>.</p><button type="button" data-ihclose>Compris</button></dialog>
+  <nav class="tabbar" aria-label="Navigation de l'application"><button type="button" data-view="map" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Carte</span></button><button type="button" data-view="list" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>Annuaire</span></button><a href="regles.html"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg><span>Règles</span></a><a href="voyager.html"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg><span>Voyager</span></a><a href="aide.html"><svg class="i" aria-hidden="true"><use href="#i-aide"/></svg><span>Aide</span></a></nav>
+  <dialog class="ihelp" id="installhelp" aria-labelledby="ih-t"><img src="logo/medaillon-144.png" alt="" width="72" height="72"><h2 id="ih-t">Installer OK Zanimo</h2><p>Sur iPhone : touche <b>Partager</b> <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>, puis <b>Sur l'écran d'accueil</b>.</p><p>Sur Android et ordinateur : menu du navigateur, puis <b>Installer l'application</b>.</p><button type="button" data-ihclose>Compris</button></dialog>
   <button class="fab" type="button" data-propose aria-label="Proposer un lieu"><svg class="i"><use href="#i-plus"/></svg></button>
 </div>
 
@@ -673,11 +674,13 @@ const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLow
 const MO = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const fmtD = d => { if (!d) return ''; const [y, m, j] = d.split('-').map(Number); return `${j} ${MO[m - 1]} ${y}`; };
 
-const CATS = [
+const CATS_ALL = [
   { k: 'dormir', l: 'Dormir', c: 'var(--c-dormir)' }, { k: 'manger', l: 'Manger', c: 'var(--c-manger)' },
   { k: 'balade', l: 'Se balader', c: 'var(--c-balade)' }, { k: 'plages', l: 'Plages', c: 'var(--c-plages)' },
   { k: 'visiter', l: 'Visiter', c: 'var(--c-visiter)' }, { k: 'services', l: 'Services', c: 'var(--c-services)' }];
-const CAT = Object.fromEntries(CATS.map(c => [c.k, c]));
+const CAT = Object.fromEntries(CATS_ALL.map(c => [c.k, c]));
+// Services (vétos, fourrières, refuges) : sur la page Aide. Visiter : trop peu de lieux, rangés dans Se balader ou Manger.
+const CATS = CATS_ALL.filter(c => c.k !== 'services' && c.k !== 'visiter');
 const COND = { laisse: 'En laisse', terrasse: 'Terrasse seulement', exterieur: "À l'extérieur", petits: 'Petits animaux', supplement: 'Supplément payant', demande: 'Sur demande', horaires: 'Selon les horaires' };
 
 /* ---------- geography: projection of the island drawing (same formula as the IGN commune outlines) ---------- */
@@ -764,7 +767,7 @@ $('#cats').addEventListener('click', e => {
     const k = sb.dataset.st, o = k === 'acc' ? 'refus' : 'acc';
     const go = () => { st[k] = !st[k]; if (!st[k] && !st[o]) st[o] = true; refresh(); };
     if (k === 'refus' && !st.refus && !REFL.length) { sb.setAttribute('aria-busy', 'true'); sb.disabled = true;
-      loadRefus().then(go, () => alert('Impossible de charger les lieux qui refusent. Vérifiez votre connexion et réessayez.')).finally(() => { const b2 = $('[data-st=refus]'); if (b2) { b2.disabled = false; b2.removeAttribute('aria-busy'); } }); return; }
+      loadRefus().then(go, () => alert('Impossible de charger les lieux qui refusent. Vérifie ta connexion et réessaie.')).finally(() => { const b2 = $('[data-st=refus]'); if (b2) { b2.disabled = false; b2.removeAttribute('aria-busy'); } }); return; }
     go(); return; }
   const b = e.target.closest('[data-cat]'); if (b) { st.cat = st.cat === b.dataset.cat ? '' : b.dataset.cat; refresh(); return; }
   if (e.target.closest('#clrcom')) { st.com = ''; refresh(); resetView(); }
@@ -829,7 +832,7 @@ function zoomCom(n) { const p = polys.find(q => q.n === n); map.flyToBounds(bbox
 function resetView() { fitIsland(); }
 $('#zoomout').onclick = () => { st.com = ''; st.zone = ''; refresh(); resetView(); };
 function sparsePopup(n, ll) {
-  L.popup({ closeButton: true, autoPanPadding: [20, 20] }).setLatLng(ll).setContent(`<p><b>${esc(n)}</b> : aucun lieu confirmé pour l'instant.</p><p>Vous connaissez un endroit qui accueille les animaux ici ?</p><button class="btn pri" type="button" data-propose data-com="${esc(n)}">${ic('i-plus')}Proposer un lieu</button>`).openOn(map);
+  L.popup({ closeButton: true, autoPanPadding: [20, 20] }).setLatLng(ll).setContent(`<p><b>${esc(n)}</b> : aucun lieu confirmé pour l'instant.</p><p>Tu connais un endroit qui accueille les animaux ici ?</p><button class="btn pri" type="button" data-propose data-com="${esc(n)}">${ic('i-plus')}Proposer un lieu</button>`).openOn(map);
 }
 
 /* ---------- couche Règles (spec § 1.5) : la règle la plus stricte gagne, selon le chien et le moment ---------- */
@@ -875,7 +878,7 @@ const rLayer = L.layerGroup();
 })();
 function rulePopup(title, rules) {
   const on = rules.filter(r => applies(r)), off = rules.filter(r => !applies(r) && !(r.cible === 'cat12' && !RG.cat12));
-  return `<div class="rpop"><h4>${esc(title)}</h4>${on.map(r => `<p><b>${r.type === 'consigne' ? 'Recommandé' : r.statut === 'interdit' ? 'Interdit' : r.statut === 'conditions' ? 'Sous conditions' : 'Autorisé'}</b> : ${esc(r.lab)}${r.fiab !== 'confirme' ? ' <i>(à vérifier)</i>' : ''}</p>`).join('')}${off.map(r => `<p style="color:var(--ink3)">Ne s'applique pas ${RG.when ? 'à ce moment' : 'en ce moment'} : ${esc(r.lab)}</p>`).join('')}<p style="color:var(--ink3);font-size:12px">Vérifiez les panneaux sur place.</p></div>`;
+  return `<div class="rpop"><h4>${esc(title)}</h4>${on.map(r => `<p><b>${r.type === 'consigne' ? 'Recommandé' : r.statut === 'interdit' ? 'Interdit' : r.statut === 'conditions' ? 'Sous conditions' : 'Autorisé'}</b> : ${esc(r.lab)}${r.fiab !== 'confirme' ? ' <i>(à vérifier)</i>' : ''}</p>`).join('')}${off.map(r => `<p style="color:var(--ink3)">Ne s'applique pas ${RG.when ? 'à ce moment' : 'en ce moment'} : ${esc(r.lab)}</p>`).join('')}<p style="color:var(--ink3);font-size:12px">Vérifie les panneaux sur place.</p></div>`;
 }
 function renderRegles() {
   rLayer.clearLayers();
@@ -904,9 +907,9 @@ function renderRPanel() {
     <div class="row"><label for="rwhen">Quand ?</label><input type="datetime-local" id="rwhen" value="${loc}">${RG.when ? '<button class="now" type="button" id="rnow">Maintenant</button>' : ''}</div>
     <p class="when">${RG.when ? '' : 'Maintenant : '}${quandTxt(d)}</p>
     <div class="rleg"><span><i class="sq" style="--k:var(--r-no)"></i>Interdit</span><span><i class="sq" style="--k:var(--r-cond)"></i>Autorisé sous conditions</span><span><i class="sq" style="--k:var(--r-ok)"></i>Pas d'interdiction connue</span><span><i class="sq h" style="--k:var(--ink3)"></i>Hachuré : texte non confirmé, à vérifier</span></div>
-    <small>Seules les règles écrites colorent la carte ; les consignes (« laisse recommandée ») sont dans les fiches. Ailleurs, la règle générale s'applique : chien sous contrôle, à portée de voix. Vérifiez toujours les panneaux sur place.</small>`;
+    <small>Seules les règles écrites colorent la carte ; les consignes (« laisse recommandée ») sont dans les fiches. Ailleurs, la règle générale s'applique : chien sous contrôle, à portée de voix. Vérifie toujours les panneaux sur place.</small>`;
 }
-$('#rbtn').onclick = async () => { if (!reglesOk()) { $('#rbtn').setAttribute('aria-busy', 'true'); try { await loadRegles(); } catch (e) { $('#rbtn').removeAttribute('aria-busy'); return alert('Impossible de charger les règles. Réessayez.'); } $('#rbtn').removeAttribute('aria-busy'); } RG.on = !RG.on; $('#map').classList.toggle('rules-on', RG.on); $('#rbtn').setAttribute('aria-pressed', RG.on); $('#rpanel').hidden = !RG.on; if (RG.on) renderRPanel(); renderRegles(); };
+$('#rbtn').onclick = async () => { if (!reglesOk()) { $('#rbtn').setAttribute('aria-busy', 'true'); try { await loadRegles(); } catch (e) { $('#rbtn').removeAttribute('aria-busy'); return alert('Impossible de charger les règles. Réessaie.'); } $('#rbtn').removeAttribute('aria-busy'); } RG.on = !RG.on; $('#map').classList.toggle('rules-on', RG.on); $('#rbtn').setAttribute('aria-pressed', RG.on); $('#rpanel').hidden = !RG.on; if (RG.on) renderRPanel(); renderRegles(); };
 $('#rpanel').addEventListener('click', e => {
   if (e.target.closest('#c12')) { RG.cat12 = !RG.cat12; rulesChanged(); }
   if (e.target.closest('#rnow')) { RG.when = null; rulesChanged(); }
@@ -919,7 +922,7 @@ map.on('zoomend', () => RG.on && renderRegles());
 
 // règles empilées d'un lieu : générales → zones → sites proches → catégorie → commune
 const BASE = [
-  { niv: 'National', statut: 'info', cible: 'tous', fiab: 'confirme', type: 'texte', lab: "Divagation interdite : le chien reste sous votre contrôle, à portée de voix et à moins de 100 m", ref: 'Code rural, art. L.211-23' },
+  { niv: 'National', statut: 'info', cible: 'tous', fiab: 'confirme', type: 'texte', lab: "Divagation interdite : le chien reste sous ton contrôle, à portée de voix et à moins de 100 m", ref: 'Code rural, art. L.211-23' },
   { niv: 'National', statut: 'conditions', cible: 'cat12', fiab: 'confirme', type: 'texte', lab: 'Chiens de 1re et 2e catégorie : laisse et muselière obligatoires dans les lieux publics, tenus par un majeur', ref: 'Code rural, art. L.211-16' },
   { niv: 'National', statut: 'info', cible: 'tous', fiab: 'probable', type: 'texte', lab: "Chiens guides et d'assistance admis partout, sans supplément", ref: 'Loi du 11/02/2005, art. 88' }];
 const STOPW = new Set(['de','du','des','la','le','les','l','d','et','a','au','aux','plage','parc','site','aire','sentier','jardin','boucle','bassin','front','mer']);
@@ -1014,10 +1017,10 @@ function renderList() {
   const title = svc ? 'Services utiles' : (st.cat ? CAT[st.cat].l : st.near ? 'Autour de moi' : 'Tous les lieux');
   let h = `<div class="lhead"><h1>${esc(title)}${st.com ? ' · ' + esc(st.com) : st.zone ? ' · ' + esc(st.zone) : ''}</h1><p>${L0.length} ${svc ? 'contact' : 'lieu'}${L0.length > 1 ? (svc ? 's' : 'x') : ''}</p>${st.cat ? `<button class="lnk allcat" type="button" data-cat="${st.cat}">${ic('i-x')}Toutes catégories</button>` : ''}</div>`;
   h += svc ? `<p class="lnote">Vétos de garde, fourrières et refuges : les numéros à avoir le jour où un animal se blesse ou se perd.</p>`
-    : `<p class="lnote">${st.refus && !st.acc ? "Lieux qui refusent les animaux, d'après l'office de tourisme ou l'établissement." : `<span class="sb ok mini">${ic('i-check')}</span>accueil confirmé · plages et balades : couleur selon les règles du moment`} <a class="lnk" href="a-propos.html#methode" aria-label="Comment les fiches sont faites">${ic('i-info')}</a></p>`;
-  if (!st.cat && !st.near && !svc) h += `<div class="tiles" role="group" aria-label="Catégories">${CATS.map(c => { const n = c.k === 'services' ? SERVICES.filter(s => !st.com || s.com === st.com).length : pool().filter(l => l.cat === c.k && (!st.com || l.com === st.com)).length; return `<button type="button" class="tile" data-cat="${c.k}" style="--c:${c.c}"${n ? '' : ' disabled'}><span class="ic">${ic('i-' + c.k)}</span><b>${c.l}</b><i>${n}</i></button>`; }).join('')}</div>`;
-  if (st.com && L0.length < 3) h += `<div class="sparse">${ic('paw', 'i')}<span>Peu de lieux confirmés à ${esc(st.com)} pour l'instant. Vous en connaissez un ?</span><button class="btn ghost" type="button" data-propose data-com="${esc(st.com)}">Proposer</button></div>`;
-  h += st.near ? `<p class="nearbar">${ic('i-loc')}<span>Du plus proche au plus loin. Votre position reste sur votre appareil.</span><button class="lnk" type="button" data-near>Retirer</button></p>`
+    : `<p class="lnote">${st.refus && !st.acc ? "Lieux qui refusent les animaux, d'après l'office de tourisme ou l'établissement." : `<span class="sb ok mini">${ic('i-check')}</span>accueil confirmé par l'établissement · plages et balades : la couleur indique la règle du jour`} <a class="lnk" href="a-propos.html#methode" aria-label="Comment les fiches sont faites">${ic('i-info')}</a></p>`;
+  if (!st.cat && !st.near && !svc) h += `<div class="tiles" role="group" aria-label="Catégories">${CATS.map(c => { const n = c.k === 'services' ? SERVICES.filter(s => !st.com || s.com === st.com).length : pool().filter(l => l.cat === c.k && (!st.com || l.com === st.com)).length; return `<button type="button" class="tile" data-cat="${c.k}" style="--c:${c.c}"${n ? '' : ' disabled'}><span class="ic">${ic('i-' + c.k)}</span><b>${c.l}</b><i>${n}</i></button>`; }).join('')}<a class="tile aidetile" href="aide.html" style="--c:var(--c-services)"><span class="ic">${ic('i-aide')}</span><b>Besoin d'aide ?</b><i>Animal perdu, vétérinaires, refuges</i></a></div>`;
+  if (st.com && L0.length < 3) h += `<div class="sparse">${ic('paw', 'i')}<span>Peu de lieux confirmés à ${esc(st.com)} pour l'instant. Tu en connais un ?</span><button class="btn ghost" type="button" data-propose data-com="${esc(st.com)}">Proposer</button></div>`;
+  h += st.near ? `<p class="nearbar">${ic('i-loc')}<span>Du plus proche au plus loin. Ta position reste sur ton appareil.</span><button class="lnk" type="button" data-near>Retirer</button></p>`
     : svc ? '' : `<p class="nearbar off"><button class="btn near" type="button" data-near>${ic('i-loc')}Autour de moi</button></p>`;
   if (!L0.length) h += `<p class="empty">Aucun lieu ne correspond à ces filtres.</p>`;
   if (st.near) { $('#lwrap').innerHTML = h + `<ul class="rows near">${L0.slice().sort((a, b) => (a.statut === 'refuse') - (b.statut === 'refuse') || a._d - b._d).map(cardHtml).join('')}</ul>`; return; }
@@ -1074,18 +1077,18 @@ function ficheHtml(l) {
       <p class="fv">${ic(pb ? (pk === 3 ? 'i-x' : pk ? 'i-check' : 'i-info') : rf ? 'i-x' : cm ? 'i-info' : 'i-check')}<b>${verdict}</b></p>${sub ? `<p class="fsub">${sub}</p>` : ''}
       ${l.cond.length ? `<p class="fcond">${l.cond.map(k => esc(COND[k])).join(' · ')}</p>` : ''}
       ${l.note && l.statut !== 'public' ? `<p class="fq">« ${esc(l.note)} »</p>` : ''}${l.note && l.statut === 'public' && !l.regNote && !(/libert|sans laisse|détach/i.test(l.note) && reglesOk() && rulesOf(l).some(r => r.cible === 'tous' && r.type === 'texte' && ['interdit', 'conditions'].includes(r.statut))) ? `<p class="fq">Témoignages relevés : « ${esc(l.note)} »</p>` : ''}
-      ${t.lv === 'conteste' ? `<p class="fwarn">${ic('i-alert')}<span>Des visiteurs signalent un changement. Appelez avant de vous déplacer.</span></p>` : ''}
+      ${t.lv === 'conteste' ? `<p class="fwarn">${ic('i-alert')}<span>Des visiteurs signalent un changement. Appelle avant de te déplacer.</span></p>` : ''}
     </section>
     ${acts.length ? `<nav class="fact" aria-label="Contacter">${acts.join('')}</nav>` : ''}
     ${rf ? '' : rulesBlock(l)}
-    <section class="fs trust" aria-live="polite"><h3>Vous y êtes allé avec votre animal ?</h3>
+    <section class="fs trust" aria-live="polite"><h3>Tu y es allé avec ton animal ?</h3>
       <div class="votes"><button class="vote up" type="button" data-vote="up" aria-pressed="${v === 'up'}">${ic('i-check')}Toujours vrai</button><button class="vote down" type="button" data-vote="down" aria-pressed="${v === 'down'}">${ic('i-x')}Plus à jour</button></div>
       ${v === 'down' ? `<form class="chg" id="chg"><label class="sr" for="chg-i">Qu'est-ce qui a changé ?</label><input id="chg-i" maxlength="140" placeholder="Qu'est-ce qui a changé ? (facultatif)"><button class="btn pri" type="submit">Envoyer</button></form>` : ''}
       <p class="ftrust">${t.lv !== 'nouveau' && t.lab ? `<b class="tl ${t.lv}">${t.lab}</b> · ` : ''}${tot ? `${t.up || 0} confirmation${(t.up || 0) > 1 ? 's' : ''} · ${t.down || 0} signalement${(t.down || 0) > 1 ? 's' : ''}${t.last ? ' · dernier avis le ' + fmtD(t.last) : ''}` : 'Personne ne s’est encore prononcé.'}</p>
-      ${v ? `<p class="ftrust">${v === 'up' ? 'Vous avez confirmé cette information.' : 'Vous avez signalé un changement.'}</p>` : ''}
+      ${v ? `<p class="ftrust">${v === 'up' ? 'Tu as confirmé cette information.' : 'Tu as signalé un changement.'}</p>` : ''}
       <div id="vthx"></div></section>
     ${l.cat === 'services' ? '' : `<section class="fs terrain"><h3>Infos du terrain</h3><div id="coms">${comsHtml(l.id)}</div><button class="btn ghost addcom" type="button" data-addcom>${ic('i-plus')}Ajouter une info du terrain</button></section>`}
-    <p class="src">${l.srcUrl ? `Source : <a href="${esc(l.srcUrl)}" target="_blank" rel="noopener">${when}</a>` : `Source : ${when}`}. Une règle peut changer : vérifiez les panneaux sur place.</p>
+    <p class="src">${l.srcUrl ? `Source : <a href="${esc(l.srcUrl)}" target="_blank" rel="noopener">${when}</a>` : `Source : ${when}`}. Une règle peut changer : vérifie les panneaux sur place.</p>
     ${['dormir', 'manger'].includes(l.cat) ? `<p class="corr"><button class="lnk" type="button" data-corr>Vous êtes l'établissement ? Complétez ou corrigez la fiche</button></p>` : ''}
   </div>`;
 }
@@ -1095,7 +1098,7 @@ const moisTxt = m => { const [y, mo] = String(m).split('-').map(Number); return 
 function comsHtml(id) {
   const c = TCOM[id];
   if (c === undefined) return `<p class="rnone">${API ? 'Chargement…' : "Aucune info du terrain pour l'instant."}</p>`;
-  if (!c.length) return `<p class="rnone">Aucune info du terrain pour l'instant. Vous y êtes allé ? Racontez ce que vous avez constaté.</p>`;
+  if (!c.length) return `<p class="rnone">Aucune info du terrain pour l'instant. Tu y es allé ? Raconte ce que tu as constaté.</p>`;
   return `<ul class="coms">${c.map(x => `<li><p>${esc(x.texte)}</p><small><b>${esc(x.pseudo)}</b> · ${x.visite ? 'visite en ' + moisTxt(x.visite) : 'publié le ' + fmtD(String(x.traite_le || '').slice(0, 10))}</small></li>`).join('')}</ul>`;
 }
 function loadComs(id) {
@@ -1105,13 +1108,13 @@ function loadComs(id) {
 function openCom(l) {
   $('#dlg-in').innerHTML = `<header><div><h2>Info du terrain</h2><p>${esc(l.nom)} · ${esc(l.com)}</p></div><button class="btn ghost icon x" type="button" data-dclose aria-label="Fermer">${ic('i-x')}</button></header>
   <form id="cform">
-    <p class="privacy">${ic('i-info')}<span>Racontez ce que vous avez constaté avec votre animal : accueil, conditions, ce qui a changé. Pas de note ni d'étoiles. Votre message est relu avant d'être publié sous votre pseudo.</span></p>
-    <label class="fld"><span>Votre pseudo</span><input type="text" name="pseudo" required minlength="2" maxlength="30" autocomplete="nickname" placeholder="Ex. : Max974"></label>
-    <label class="fld"><span>Quand y êtes-vous allé ?</span><input type="month" name="visite" required value="${new Date().toISOString().slice(0, 7)}"></label>
-    <label class="fld"><span>Ce que vous avez constaté</span><textarea name="texte" required minlength="10" maxlength="280" placeholder="Ex. : chien accepté en terrasse, gamelle d'eau proposée, 5 € la nuit."></textarea></label>
-    <label class="fld"><span>Votre e-mail <small>(facultatif, seulement si vous voulez une réponse)</small></span><input type="email" name="mail" autocomplete="email"></label>
+    <p class="privacy">${ic('i-info')}<span>Raconte ce que tu as constaté avec ton animal : accueil, conditions, ce qui a changé. Pas de note ni d'étoiles. Ton message est relu avant d'être publié sous ton pseudo.</span></p>
+    <label class="fld"><span>Ton pseudo</span><input type="text" name="pseudo" required minlength="2" maxlength="30" autocomplete="nickname" placeholder="Ex. : Max974"></label>
+    <label class="fld"><span>Quand y es-tu allé ?</span><input type="month" name="visite" required value="${new Date().toISOString().slice(0, 7)}"></label>
+    <label class="fld"><span>Ce que tu as constaté</span><textarea name="texte" required minlength="10" maxlength="280" placeholder="Ex. : chien accepté en terrasse, gamelle d'eau proposée, 5 € la nuit."></textarea></label>
+    <label class="fld"><span>Ton e-mail <small>(facultatif, seulement si tu veux une réponse)</small></span><input type="email" name="mail" autocomplete="email"></label>
     <label class="hp" aria-hidden="true">Site web <input type="text" name="site" tabindex="-1" autocomplete="off"></label><input type="hidden" name="t" value="${Date.now()}"><input type="hidden" name="lieu" value="${esc(l.id)}">
-    <p class="privacy">${ic('i-shield')}<span>Aucun compte. Votre pseudo et votre texte seront visibles. L'e-mail n'est jamais publié et il est effacé après relecture. Pas de nom de famille, de téléphone ni d'attaque personnelle : ces messages sont refusés.</span></p>
+    <p class="privacy">${ic('i-shield')}<span>Aucun compte. Ton pseudo et ton texte seront visibles. L'e-mail n'est jamais publié et il est effacé après relecture. Pas de nom de famille, de téléphone ni d'attaque personnelle : ces messages sont refusés.</span></p>
     <button class="btn pri" type="submit">${ic('i-check')}Envoyer</button>
   </form>`;
   $('#dlg').showModal();
@@ -1135,11 +1138,11 @@ $('#fiche').addEventListener('click', e => {
   if (e.target.closest('[data-share]')) return shareLieu(e.target.closest('[data-share]'));
   if (e.target.closest('[data-corr]')) { const l = byId(st.sel); if (l) openPropose(l.com, l); return; }
   const b = e.target.closest('[data-vote]'); if (b) { const id = st.sel, prev = votes[id]; votes[id] = votes[id] === b.dataset.vote ? undefined : b.dataset.vote; saveVotes();
-    const show = () => { $('#fiche-in').innerHTML = ficheHtml(byId(id)); renderList(); if (votes[id] === 'up') $('#vthx').innerHTML = '<p class="thanks">Merci ! Votre confirmation renforce la fiche.</p>'; if (votes[id] === 'down') $('#chg-i')?.focus(); };
+    const show = () => { $('#fiche-in').innerHTML = ficheHtml(byId(id)); renderList(); if (votes[id] === 'up') $('#vthx').innerHTML = '<p class="thanks">Merci ! Ta confirmation renforce la fiche.</p>'; if (votes[id] === 'down') $('#chg-i')?.focus(); };
     if (!API) return show();
     b.disabled = true;
     apiPost('/api/vote', { lieu: String(id), votant: VID, sens: votes[id] || null }).then(a => { byId(id).v = { up: a.up || 0, down: a.down || 0, last: a.last }; show(); })
-      .catch(err => { votes[id] = prev; saveVotes(); show(); $('#vthx').innerHTML = `<p class="thanks err">Vote non enregistré : ${esc(err.message)}. Réessayez plus tard.</p>`; }); }
+      .catch(err => { votes[id] = prev; saveVotes(); show(); $('#vthx').innerHTML = `<p class="thanks err">Vote non enregistré : ${esc(err.message)}. Réessaie plus tard.</p>`; }); }
 });
 $('#fiche').addEventListener('submit', e => { e.preventDefault();
   const done = msg => { $('#vthx').innerHTML = `<p class="thanks">${msg}</p>`; $('#chg')?.remove(); };
@@ -1160,9 +1163,9 @@ function suggest(v) {
   let h = '';
   if (coms.length) h += `<li class="hd" role="presentation">Communes</li>` + coms.map((c, i) => `<li role="option" id="o${i}" data-i="${i}" aria-selected="false">${ic('i-map')}<b>${esc(c)}</b><span>${LIEUX.filter(l => l.com === c).length} lieux</span></li>`).join('');
   if (lieux.length) h += `<li class="hd" role="presentation">Lieux</li>` + lieux.map((l, j) => { const i = coms.length + j; return `<li role="option" id="o${i}" data-i="${i}" aria-selected="false" style="color:${CAT[l.cat].c}">${ic('i-' + l.cat)}<b style="color:var(--ink)">${esc(l.nom)}</b><span>${esc(l.com)}</span></li>`; }).join('');
-  if (refus.length) h += refus.map(([n, c]) => `<li class="no" role="presentation">${ic('i-info')}<p><b style="color:var(--ink)">${esc(n)}</b> (${esc(comOfName(c))})<br>Aucune confirmation que ce lieu accepte les animaux. Renseignez-vous avant d'y aller.</p></li>`).join('');
+  if (refus.length) h += refus.map(([n, c]) => `<li class="no" role="presentation">${ic('i-info')}<p><b style="color:var(--ink)">${esc(n)}</b> (${esc(comOfName(c))})<br>Aucune confirmation que ce lieu accepte les animaux. Renseigne-toi avant d'y aller.</p></li>`).join('');
   clearTimeout(suggest.t); if (!h && window.ozHit) suggest.t = setTimeout(() => ozHit('recherche0', v), 1500); // recherche restée sans résultat
-  if (!h) h = `<li class="no" role="presentation">${ic('i-info')}<p>Aucun lieu confirmé pour « ${esc(v)} ». Vous en connaissez un ? <a href="#" data-propose>Proposez-le</a>.</p></li>`;
+  if (!h) h = `<li class="no" role="presentation">${ic('i-info')}<p>Aucun lieu confirmé pour « ${esc(v)} ». Tu en connais un ? <a href="#" data-propose>Propose-le</a>.</p></li>`;
   box.innerHTML = h; box.hidden = false; $('#q').setAttribute('aria-expanded', 'true'); sIdx = -1;
 }
 function pickS(i) {
@@ -1200,13 +1203,13 @@ function openPropose(com, lc) {
     <label class="fld"><span>Nom du lieu</span><input type="text" name="nom" required maxlength="120" placeholder="Ex. : Snack de la plage, gîte, sentier…"${lc ? ` value="${esc(lc.nom)}" readonly` : ''}>${lc ? `<input type="hidden" name="corrige" value="${esc(lc.id)}">` : ''}</label>
     <label class="fld"><span>Commune</span><select name="com" required><option value="">Choisir…</option>${COMS.slice().sort((a, b) => a.localeCompare(b, 'fr')).map(c => `<option${c === (lc ? lc.com : com) ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
     <fieldset class="fld"><legend>Type de lieu</legend><div class="opts">${CATS.filter(c => c.k !== 'services').map((c, i) => `<label class="opt"><input type="radio" name="cat" value="${c.k}"${i ? '' : ' required'}${lc && lc.cat === c.k ? ' checked' : ''}><span>${ic('i-' + c.k)}${c.l}</span></label>`).join('')}</div></fieldset>
-    <fieldset class="fld"><legend>${lc ? 'La situation aujourd\'hui' : 'Ce que vous avez constaté'}</legend><div class="opts"><label class="opt"><input type="radio" name="st" value="ok" required><span>${ic('i-check')}Animaux acceptés</span></label><label class="opt"><input type="radio" name="st" value="cond"><span>Sous conditions</span></label>${lc ? `<label class="opt"><input type="radio" name="st" value="non"><span>${ic('i-x')}Animaux refusés</span></label>` : ''}</div></fieldset>
+    <fieldset class="fld"><legend>${lc ? 'La situation aujourd\'hui' : 'Ce que tu as constaté'}</legend><div class="opts"><label class="opt"><input type="radio" name="st" value="ok" required><span>${ic('i-check')}Animaux acceptés</span></label><label class="opt"><input type="radio" name="st" value="cond"><span>Sous conditions</span></label>${lc ? `<label class="opt"><input type="radio" name="st" value="non"><span>${ic('i-x')}Animaux refusés</span></label>` : ''}</div></fieldset>
     <fieldset class="fld"><legend>Conditions <small>(facultatif)</small></legend><div class="opts">${Object.entries(COND).map(([k, t]) => `<label class="opt"><input type="checkbox" name="cond" value="${k}"><span>${ic('c-' + k)}${t}</span></label>`).join('')}</div></fieldset>
-    <label class="fld"><span>Quand y êtes-vous allé ?</span><input type="month" name="quand" required value="${new Date().toISOString().slice(0, 7)}"></label>
+    <label class="fld"><span>${lc ? 'Depuis quand ?' : 'Quand y es-tu allé ?'}</span><input type="month" name="quand" required value="${new Date().toISOString().slice(0, 7)}"></label>
     <label class="fld"><span>Précisions <small>(facultatif)</small></span><textarea name="note" maxlength="300" placeholder="${lc ? 'Ex. : 2 animaux max, 10 €/nuit, chats acceptés. Adresse (facultatif) : 12 rue…' : "Ex. : chiens acceptés en terrasse, gamelle d'eau proposée."}"></textarea></label>
-    <label class="fld"><span>Votre e-mail <small>(facultatif, seulement si vous voulez une réponse)</small></span><input type="email" name="mail" autocomplete="email"></label>
+    <label class="fld"><span>${lc ? 'Votre e-mail <small>(facultatif, seulement si vous voulez une réponse)</small>' : 'Ton e-mail <small>(facultatif, seulement si tu veux une réponse)</small>'}</span><input type="email" name="mail" autocomplete="email"></label>
     <label class="hp" aria-hidden="true">Site web <input type="text" name="site" tabindex="-1" autocomplete="off"></label><input type="hidden" name="t" value="${Date.now()}">
-    <p class="privacy">${ic('i-shield')}<span>Aucun compte, aucune donnée obligatoire sur vous. Si vous laissez un e-mail, il sert uniquement à vous répondre et il est effacé après traitement.</span></p>
+    <p class="privacy">${ic('i-shield')}<span>${lc ? "Aucun compte, aucune donnée obligatoire. Si vous laissez un e-mail, il sert uniquement à vous répondre et il est effacé après traitement." : "Aucun compte, aucune donnée obligatoire sur toi. Si tu laisses un e-mail, il sert uniquement à te répondre et il est effacé après traitement."}</span></p>
     <button class="btn pri" type="submit">${ic('i-check')}Envoyer la proposition</button>
   </form>`;
   $('#dlg').showModal();
@@ -1214,18 +1217,18 @@ function openPropose(com, lc) {
 $('#dlg').addEventListener('click', e => { if (e.target.closest('[data-dclose]') || e.target === $('#dlg')) $('#dlg').close(); });
 $('#dlg').addEventListener('submit', e => { e.preventDefault();
   if (e.target.id === 'cform') {
-    const f = new FormData(e.target), done = extra => { $('#dlg-in').innerHTML = `<div class="sent"><h3>Merci !</h3><p>Votre info sera relue avant d'être publiée sur la fiche.${extra}</p><button class="btn pri" type="button" data-dclose>Fermer</button></div>`; };
+    const f = new FormData(e.target), done = extra => { $('#dlg-in').innerHTML = `<div class="sent"><h3>Merci !</h3><p>Ton info sera relue avant d'être publiée sur la fiche.${extra}</p><button class="btn pri" type="button" data-dclose>Fermer</button></div>`; };
     if (!API) return done('<br><small>(Maquette : rien n\'est envoyé.)</small>');
     const btn = e.target.querySelector('[type=submit]'); if (btn) btn.disabled = true;
     apiPost('/api/commentaire', { lieu: f.get('lieu'), pseudo: f.get('pseudo'), visite: f.get('visite'), texte: f.get('texte'), email: f.get('mail'), site: f.get('site'), t: f.get('t'), votant: VID })
-      .then(() => done('')).catch(err => { if (btn) btn.disabled = false; let m = e.target.querySelector('.ferr'); if (!m) { m = document.createElement('p'); m.className = 'ferr'; m.setAttribute('role', 'alert'); btn?.before(m); } m.textContent = 'Non envoyé : ' + err.message + '. Réessayez dans un instant.'; });
+      .then(() => done('')).catch(err => { if (btn) btn.disabled = false; let m = e.target.querySelector('.ferr'); if (!m) { m = document.createElement('p'); m.className = 'ferr'; m.setAttribute('role', 'alert'); btn?.before(m); } m.textContent = 'Non envoyé : ' + err.message + '. Réessaie dans un instant.'; });
     return;
   }
-  const f = new FormData(e.target), sent = extra => { $('#dlg-in').innerHTML = `<div class="sent"><span class="logo"><span class="mk" style="margin:auto"><svg><use href="#paw"/></svg></span></span><h3>Merci !</h3><p>Votre proposition sera vérifiée avant d'apparaître sur la carte.${extra}</p><button class="btn pri" type="button" data-dclose>Fermer</button></div>`; };
+  const f = new FormData(e.target), sent = extra => { $('#dlg-in').innerHTML = `<div class="sent"><span class="logo"><span class="mk" style="margin:auto"><svg><use href="#paw"/></svg></span></span><h3>Merci !</h3><p>Ta proposition sera vérifiée avant d'apparaître sur la carte.${extra}</p><button class="btn pri" type="button" data-dclose>Fermer</button></div>`; };
   if (!API) return sent('<br><small>(Maquette : rien n\'est envoyé.)</small>');
   const btn = e.target.querySelector('[type=submit]'); if (btn) btn.disabled = true;
   apiPost('/api/proposition', { nom: f.get('nom'), commune: f.get('com'), categorie: f.get('cat'), statut: f.get('st'), conditions: f.getAll('cond'), quand: f.get('quand'), note: f.get('note'), email: f.get('mail'), site: f.get('site'), t: f.get('t'), corrige: f.get('corrige') || undefined })
-    .then(() => sent('')).catch(err => { if (btn) btn.disabled = false; let m = e.target.querySelector('.ferr'); if (!m) { m = document.createElement('p'); m.className = 'ferr'; m.setAttribute('role', 'alert'); btn?.before(m); } m.textContent = 'Non envoyé : ' + err.message + '. Réessayez dans un moment.'; }); });
+    .then(() => sent('')).catch(err => { if (btn) btn.disabled = false; let m = e.target.querySelector('.ferr'); if (!m) { m = document.createElement('p'); m.className = 'ferr'; m.setAttribute('role', 'alert'); btn?.before(m); } m.textContent = 'Non envoyé : ' + err.message + '. Réessaie dans un moment.'; }); });
 
 /* ---------- demo of the trust index states (#demo-indice) — fictitious examples ---------- */
 
@@ -1241,14 +1244,14 @@ const distKm = (a, b) => { const R = 6371, r = x => x * Math.PI / 180, dLa = r(b
 const fmtKm = d => d < 1 ? `${Math.max(100, Math.round(d * 10) * 100)} m` : `${d < 10 ? d.toFixed(1).replace('.', ',') : Math.round(d)} km`;
 function nearMe(btn) {
   if (st.near) { st.near = null; refresh(); return; }
-  if (!navigator.geolocation) { alert("Votre navigateur ne permet pas de vous localiser."); return; }
+  if (!navigator.geolocation) { alert("Ton navigateur ne permet pas de te localiser."); return; }
   btn?.setAttribute('aria-busy', 'true');
   navigator.geolocation.getCurrentPosition(pos => {
     btn?.removeAttribute('aria-busy');
     const p = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-    if (p.lat < -21.42 || p.lat > -20.84 || p.lon < 55.19 || p.lon > 55.86) { alert("Vous semblez être hors de La Réunion : la recherche autour de vous ne fonctionne que sur l'île."); return; }
+    if (p.lat < -21.42 || p.lat > -20.84 || p.lon < 55.19 || p.lon > 55.86) { alert("Tu sembles être hors de La Réunion : la recherche autour de toi ne fonctionne que sur l'île."); return; }
     st.near = p; st.com = ''; st.zone = ''; refresh(); map.flyTo([p.lat, p.lon], 13, { duration: .6 });
-  }, err => { btn?.removeAttribute('aria-busy'); alert(err.code === 1 ? "Vous avez refusé la localisation. Vous pouvez l'autoriser dans les réglages de votre navigateur." : "Impossible de vous localiser pour l'instant. Réessayez dans un endroit dégagé."); },
+  }, err => { btn?.removeAttribute('aria-busy'); alert(err.code === 1 ? "Tu as refusé la localisation. Tu peux l'autoriser dans les réglages de ton navigateur." : "Impossible de te localiser pour l'instant. Réessaie dans un endroit dégagé."); },
   { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
 }
 $('#nearbtn').onclick = e => nearMe(e.currentTarget);
@@ -1272,7 +1275,7 @@ async function shareLieu(btn) {
   const url = location.href.split('#')[0] + hashOf(l), title = `${l.nom} · OK Zanimo`;
   if (navigator.share) { try { await navigator.share({ title, text: `${l.nom} (${l.com}) sur OK Zanimo`, url }); } catch (e) {} return; }
   try { await navigator.clipboard.writeText(url); btn.innerHTML = ic('i-check') + 'Lien copié'; setTimeout(() => { if (btn.isConnected) btn.innerHTML = ic('i-share') + 'Partager'; }, 2000); }
-  catch (e) { prompt('Copiez ce lien :', url); }
+  catch (e) { prompt('Copie ce lien :', url); }
 }
 refresh();
 // Téléphone : la barre d'adresse et le clavier changent la hauteur sans arrêt. On garde la carte immobile

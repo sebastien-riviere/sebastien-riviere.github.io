@@ -198,3 +198,5 @@ button,.chip,.tabbar,.seg,.logo{-webkit-user-select:none;user-select:none;-webki
 .plusdlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
 .plusdlg .hp{position:absolute;left:-9999px}
 .ai-tips{margin:2px 0 10px;padding-left:18px;font-size:14px;color:var(--ink2)}.ai-tips li{margin:3px 0}
+.linkcard{display:flex;flex-direction:column;gap:4px;margin-top:28px;text-decoration:none;color:var(--ink);border-left:0}
+.linkcard b{font-size:18px}.linkcard span{color:var(--ink2)}.linkcard:hover{border-color:var(--ink3)}
