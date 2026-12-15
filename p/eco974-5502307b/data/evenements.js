@@ -288,6 +288,19 @@ window.EVENEMENTS = [
 "prix": ""
 },
 {
+"titre": "Trophées des Entrepreneurs du Territoire 2027 (10e édition) : clôture des inscriptions",
+"orga": "Linfo.re (Antenne Réunion)",
+"lieu": "En ligne",
+"url": "https://www.linfo.re/dossiers-partenaires/trophee-entreprise-territoire-39283/inscription",
+"categorie": "Appel à projets",
+"theme": "Entrepreneuriat & financement",
+"date": "2027-02-08",
+"fin": "2027-02-08",
+"heure": "",
+"format": "Appel à projets",
+"prix": ""
+},
+{
 "titre": "Atelier IA pour les TPE du bâtiment : chantiers",
 "orga": "ATRIA Ingénierie Formation Conseil, avec Constructys",
 "lieu": "La Réunion (lieu à préciser)",

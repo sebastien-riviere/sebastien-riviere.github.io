@@ -153,6 +153,16 @@ DESCRIPTION:Région Réunion
 URL:https://www.regionreunion.com/appel-a-projets/appel-a-candidature-vivatech-2027/
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-08trophees-des-entrepreneurs-du-territoire-2027-10e-edition-cloture-des-inscriptions@ecosysteme974
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:Trophées des Entrepreneurs du Territoire 2027 (10e édition) : clôture des inscriptions
+LOCATION:En ligne
+DESCRIPTION:Linfo.re (Antenne Réunion)
+URL:https://www.linfo.re/dossiers-partenaires/trophee-entreprise-territoire-39283/inscription
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-03-10atelier-ia-pour-les-tpe-du-batiment-chantiers@ecosysteme974
 DTSTAMP:20261215T000000Z
 DTSTART;VALUE=DATE:20270310
