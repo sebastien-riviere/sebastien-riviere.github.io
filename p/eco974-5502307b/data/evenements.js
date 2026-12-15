@@ -145,6 +145,32 @@ window.EVENEMENTS = [
 "prix": ""
 },
 {
+"titre": "Afterwork 974 – Saint-Paul",
+"orga": "Réseau Afterwork 974 (organisateur privé)",
+"lieu": "Le Débarcadère, quai Gilbert",
+"url": "https://www.evenements-entrepreneurs.fr/la-reunion",
+"categorie": "Rencontre",
+"theme": "Entrepreneuriat & financement",
+"date": "2026-12-16",
+"fin": "",
+"heure": "19:00",
+"format": "Rencontre",
+"prix": ""
+},
+{
+"titre": "Afterwork 97 – Sainte-Marie",
+"orga": "Réseau Afterwork 974 (organisateur privé)",
+"lieu": "Le Beauséjour, 170 avenue du Beau Pays",
+"url": "https://www.evenements-entrepreneurs.fr/la-reunion",
+"categorie": "Rencontre",
+"theme": "Entrepreneuriat & financement",
+"date": "2026-12-16",
+"fin": "",
+"heure": "19:00",
+"format": "Rencontre",
+"prix": ""
+},
+{
 "titre": "Afterwork 100 % féminin : découvrir des entreprises locales",
 "orga": "Les événements CathyZen",
 "lieu": "La Bretagne",
@@ -262,6 +288,19 @@ window.EVENEMENTS = [
 "prix": ""
 },
 {
+"titre": "Atelier IA pour les TPE du bâtiment : chantiers",
+"orga": "ATRIA Ingénierie Formation Conseil, avec Constructys",
+"lieu": "La Réunion (lieu à préciser)",
+"url": "https://www.atria.run",
+"categorie": "Atelier / formation",
+"theme": "IA",
+"date": "2027-03-10",
+"fin": "",
+"heure": "",
+"format": "Atelier / formation",
+"prix": ""
+},
+{
 "titre": "CEO Summit Indian Ocean 2027 (3e édition)",
 "orga": "MEDEF Réunion",
 "lieu": "MOCA, Domaine de Montgaillard",
@@ -275,6 +314,58 @@ window.EVENEMENTS = [
 "prix": ""
 },
 {
+"titre": "Atelier IA pour les TPE du bâtiment : devis et relances",
+"orga": "ATRIA Ingénierie Formation Conseil, avec Constructys",
+"lieu": "La Réunion (lieu à préciser)",
+"url": "https://www.atria.run",
+"categorie": "Atelier / formation",
+"theme": "IA",
+"date": "2027-03-24",
+"fin": "",
+"heure": "",
+"format": "Atelier / formation",
+"prix": ""
+},
+{
+"titre": "Atelier IA pour les TPE du bâtiment : communication",
+"orga": "ATRIA Ingénierie Formation Conseil, avec Constructys",
+"lieu": "La Réunion (lieu à préciser)",
+"url": "https://www.atria.run",
+"categorie": "Atelier / formation",
+"theme": "IA",
+"date": "2027-04-13",
+"fin": "",
+"heure": "",
+"format": "Atelier / formation",
+"prix": ""
+},
+{
+"titre": "Atelier IA pour les TPE du bâtiment : analyse de documents",
+"orga": "ATRIA Ingénierie Formation Conseil, avec Constructys",
+"lieu": "La Réunion (lieu à préciser)",
+"url": "https://www.atria.run",
+"categorie": "Atelier / formation",
+"theme": "IA",
+"date": "2027-05-18",
+"fin": "",
+"heure": "",
+"format": "Atelier / formation",
+"prix": ""
+},
+{
+"titre": "Atelier IA pour les TPE du bâtiment : l’IA sur le chantier",
+"orga": "ATRIA Ingénierie Formation Conseil, avec Constructys",
+"lieu": "La Réunion (lieu à préciser)",
+"url": "https://www.atria.run",
+"categorie": "Atelier / formation",
+"theme": "IA",
+"date": "2027-06-08",
+"fin": "",
+"heure": "",
+"format": "Atelier / formation",
+"prix": ""
+},
+{
 "titre": "16e Forum économique des îles de l'océan Indien",
 "orga": "Cap Business Océan Indien (Forum économique des îles de l'océan Indien)",
 "lieu": "Madagascar (lieu précis non indiqué)",
@@ -285,6 +376,45 @@ window.EVENEMENTS = [
 "fin": "2027-09-18",
 "heure": "",
 "format": "Salon",
+"prix": ""
+},
+{
+"titre": "Atelier IA pour les TPE du bâtiment : boîte à outils IA",
+"orga": "ATRIA Ingénierie Formation Conseil, avec Constructys",
+"lieu": "La Réunion (lieu à préciser)",
+"url": "https://www.atria.run",
+"categorie": "Atelier / formation",
+"theme": "IA",
+"date": "2027-09-28",
+"fin": "",
+"heure": "",
+"format": "Atelier / formation",
+"prix": ""
+},
+{
+"titre": "Atelier IA pour les TPE du bâtiment : trésorerie",
+"orga": "ATRIA Ingénierie Formation Conseil, avec Constructys",
+"lieu": "La Réunion (lieu à préciser)",
+"url": "https://www.atria.run",
+"categorie": "Atelier / formation",
+"theme": "IA",
+"date": "2027-10-19",
+"fin": "",
+"heure": "",
+"format": "Atelier / formation",
+"prix": ""
+},
+{
+"titre": "Atelier IA pour les TPE du bâtiment : information réglementaire",
+"orga": "ATRIA Ingénierie Formation Conseil, avec Constructys",
+"lieu": "La Réunion (lieu à préciser)",
+"url": "https://www.atria.run",
+"categorie": "Atelier / formation",
+"theme": "IA",
+"date": "2027-11-03",
+"fin": "",
+"heure": "",
+"format": "Atelier / formation",
 "prix": ""
 }
 ];
