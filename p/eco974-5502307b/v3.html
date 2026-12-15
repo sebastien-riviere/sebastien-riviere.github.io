@@ -599,6 +599,7 @@ dialog.side{border-width:0 0 0 1px}
   .dateline .hide-s{display:none}
 }
 .theme-btn .i-sun{display:none}html[data-theme=dark] .theme-btn .i-sun{display:block}html[data-theme=dark] .theme-btn .i-moon{display:none}
+.fhint{margin:6px 0 0;font-size:13px;color:var(--ink2)}#vis-x{margin-top:12px}#f-vis-prev{display:block;max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line);margin-bottom:10px}#vis-rm{padding:0;min-height:0;margin-top:6px}.fvis input[type=file]{font:inherit;max-width:100%}.fvis input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:12px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}.fvis input[type=file]::file-selector-button:hover{border-color:var(--ink2)}
 /* ===== v3 : par soustraction. Premier écran = les prochains rendez-vous. ===== */
 .banner{display:none!important}
 .nav [data-sec=chiffres],.nav .alert-btn{display:none!important}
@@ -890,6 +891,49 @@ html body #annuaire input#q2,html body #public input#q2{border:0!important;borde
 .nav [data-admin-link]{display:inline-flex!important;align-items:center;gap:6px;color:var(--ink2);font-size:14.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);text-decoration:none!important}
 .nav [data-admin-link]:hover,.nav [data-admin-link][aria-current=page]{color:var(--ink);border-color:var(--ink2)}
 @media (max-width:760px){.nav [data-admin-link]{width:40px;height:40px;padding:0;justify-content:center}.nav [data-admin-link] .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+/* TEST visuels embarqués dans la fiche événement */
+.v3-vis{margin:16px 0 4px}
+.v3-vis img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--card2)}
+.v3-vis figcaption{margin-top:6px;font-size:12px;color:var(--ink2)}
+/* ===== Passe esthétique 15/12/2026 ===== */
+/* 1. Accueil */
+.herobg h1 .acc,.herobg h1{color:var(--ink)!important}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand .v3-isle{width:26px;height:24px;flex:none}
+.brand .v3-isle path{fill:var(--red);stroke:none}
+.herobg{position:relative;overflow:hidden}
+.herobg .hero{position:relative;z-index:1}
+.v3-topo{position:absolute;right:-60px;top:50%;transform:translateY(-46%);width:min(46vw,560px);height:auto;pointer-events:none;z-index:0}
+.v3-topo path{fill:none;stroke:var(--red);stroke-width:1.1;opacity:.16;vector-effect:non-scaling-stroke}
+.v3-topo path.o{opacity:.32;stroke-width:1.4}
+.herobg .search{position:relative;z-index:1;background:var(--card2)!important;box-shadow:0 1px 2px rgb(23 21 15/.05),0 8px 24px -14px rgb(23 21 15/.25)}
+@media (max-width:760px){.v3-topo{width:78vw;right:-26vw;top:auto;bottom:-30%;transform:none}.v3-topo path{opacity:.12}.v3-topo path.o{opacity:.22}}
+/* 2. Agenda : cartes allégées */
+html body #agenda #ev-list .ev .tags>.tg:first-child{display:none!important}
+html body #agenda #ev-list .ev.v3-today .tg.soon{display:none!important}  /* déjà dit par le titre « Aujourd’hui » */                       /* thématique : déjà portée par le filtre et la fiche */
+#agenda .ev .tg.part,#agenda .ev .tg.ex{background:none!important;border:0!important;padding:0 4px!important;color:var(--ink2)!important;font-weight:600}
+.mhead.v3-grp::first-letter{text-transform:uppercase}
+.mhead.v3-grp{font-size:15px!important;letter-spacing:0!important;text-transform:none!important;font-weight:700;color:var(--ink)!important;border:0!important;margin:28px 0 10px!important;padding:0!important}
+.mhead.v3-grp:first-child{margin-top:6px!important}
+.mhead.v3-grp.now{color:var(--red)!important}
+.mhead.v3-grp.now::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
+@media (hover:hover) and (pointer:fine){
+  #agenda .ev .side .ibs{opacity:0;transition:opacity .15s ease}
+  #agenda .ev:hover .side .ibs,#agenda .ev:focus-within .side .ibs{opacity:1}
+}
+@media (max-width:760px){#agenda .ev .side .ibs .ib:not([data-evd]){display:none}#agenda #ev-list .ev{position:relative}#agenda #ev-list .ev .side{position:absolute!important;top:8px;right:8px;margin:0!important;padding:0!important;border:0!important;width:auto!important}#agenda #ev-list .ev .tags{padding-right:40px}}
+/* 3. Annuaire */
+#list>li.row .meta .vf{display:none}
+.v3-verif{color:var(--ink2);font-size:14px;margin-left:6px}.v3-verif::before{content:"· "}
+@media (max-width:760px){.v3-verif{display:block;margin:4px 0 0}.v3-verif::before{content:none}.v3-verif::first-letter{text-transform:uppercase}}
+#list .lg.mono{background:color-mix(in srgb,var(--ic,#c8553d) 16%,var(--card2))!important;color:var(--ic,#c8553d)!important;font-weight:700;border:0!important}
+html[data-theme=dark] #list .lg.mono{background:color-mix(in srgb,var(--ic,#c8553d) 28%,var(--card2))!important;color:color-mix(in srgb,var(--ic,#c8553d) 55%,#fff)!important}
+/* 4. Finitions : survol des cartes */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  #agenda .ev,#list>li.row{transition:transform .18s ease,box-shadow .18s ease}
+  #agenda .ev:hover,#list>li.row:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgb(23 21 15/.06),0 14px 30px -16px rgb(23 21 15/.32)!important}
+}
+#feat .mono{background:color-mix(in srgb,var(--ic,#c8553d) 16%,var(--card2))!important;color:var(--ic,#c8553d)!important;font-weight:700;border:0!important;border-radius:10px!important}
 
 </style>
 </head>
@@ -1055,6 +1099,8 @@ html body #annuaire input#q2,html body #public input#q2{border:0!important;borde
         <div class="f" data-show="evenement"><label for="f-date">Date de l’événement</label><input id="f-date" name="date" type="date"></div>
       </div>
       <div class="f" data-show="ajout evenement"><label for="f-theme">Thématique</label><select id="f-theme" name="theme"></select></div>
+      <div class="f fvis" data-show="evenement"><label for="f-vis">Visuel de l’événement (facultatif)</label><input id="f-vis" name="visuel" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="h-vis e-vis"><p class="fhint" id="h-vis">Affiche ou image, en JPEG, PNG ou WebP, 2 Mo maximum. Elle s’affichera dans la fiche de l’événement.</p><p class="err" id="e-vis" hidden>Ce fichier ne convient pas : choisissez une image JPEG, PNG ou WebP de 2 Mo maximum.</p>
+        <div id="vis-x" hidden><img id="f-vis-prev" alt="Aperçu du visuel choisi"><label class="ok"><input type="checkbox" id="f-visok" name="visok" aria-describedby="e-visok"> Je détiens les droits sur ce visuel, ou l’accord de son auteur, et j’autorise Écosystème 974 à l’afficher avec l’événement.</label><p class="err" id="e-visok" hidden>Cochez l’autorisation pour joindre le visuel, ou retirez-le.</p><button class="link" type="button" id="vis-rm">Retirer le visuel</button></div></div>
       <div class="f"><label for="f-msg" id="l-msg">Organisateur, lieu, prix</label><textarea id="f-msg" name="message" rows="3" aria-describedby="e-msg"></textarea><p class="err" id="e-msg" hidden>Dites-nous ce qu’il faut corriger.</p></div>
       <div class="f"><label for="f-mail">Votre e-mail (jamais publié)</label><input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-mail"><p class="err" id="e-mail" hidden>Indiquez une adresse e-mail valide.</p></div>
       <label class="ok"><input type="checkbox" id="f-ok" name="ok" required aria-describedby="e-ok"> J’accepte que ces informations servent uniquement à traiter ma demande.</label>
@@ -1617,13 +1663,22 @@ form.addEventListener('submit', e => {
   if (flag(form.site, 'e-site', (k === 'ajout' || k === 'evenement') && !!site && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(site))) bad.push(form.site);
   if (flag(form.message, 'e-msg', (k === 'correction' || k === 'revendiquer') && !form.message.value.trim())) bad.push(form.message);
   if (flag(form.email, 'e-mail', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim()))) bad.push(form.email);
+  const vf = k === 'evenement' && form.visuel.files[0];
+  if (flag(form.visuel, 'e-vis', !!vf && (!/^image\/(jpeg|png|webp)$/.test(vf.type) || vf.size > 2e6))) bad.push(form.visuel);
+  else if (flag(form.visok, 'e-visok', !!vf && !form.visok.checked)) bad.push(form.visok);
   if (flag(form.ok, 'e-ok', !form.ok.checked)) bad.push(form.ok);
   if (bad.length) { bad[0].focus(); return; }
-  if (FORM_TO) { const lines = ['Demande : ' + KL[k], 'Nom : ' + form.nom.value.trim(), site ? 'Lien : ' + site : '', form.message.value.trim(), 'Réponse à : ' + form.email.value.trim()].filter(Boolean); location.href = 'mailto:' + FORM_TO + '?subject=' + encodeURIComponent('[Écosystème 974] ' + KL[k]) + '&body=' + encodeURIComponent(lines.join('\n')); }
+  if (FORM_TO) { const lines = ['Demande : ' + KL[k], 'Nom : ' + form.nom.value.trim(), site ? 'Lien : ' + site : '', form.message.value.trim(), (k === 'evenement' && form.visuel.files[0]) ? 'Visuel : à joindre à cet e-mail (' + form.visuel.files[0].name + '). Droits et autorisation d’affichage confirmés.' : '', 'Réponse à : ' + form.email.value.trim()].filter(Boolean); location.href = 'mailto:' + FORM_TO + '?subject=' + encodeURIComponent('[Écosystème 974] ' + KL[k]) + '&body=' + encodeURIComponent(lines.join('\n')); }
   $('#sent-msg').textContent = FORM_TO ? 'Votre messagerie s’ouvre avec la demande prête à envoyer.' : k === 'revendiquer' ? 'Version de démonstration : rien n’a été envoyé. En ligne, l’équipe vérifie que l’adresse e-mail appartient bien à la structure, puis vous donne la main sur la fiche.' : 'Version de démonstration : rien n’a été envoyé. En ligne, la demande partira à l’équipe, qui vérifie chaque date avant publication.';
   form.hidden = true; $('#sent').hidden = false; $('#sent').focus();
 });
-$('#again').addEventListener('click', () => { form.reset(); applyKind(); $('#sent').hidden = true; form.hidden = false; form.querySelector('input[name=kind]:checked').focus(); });
+$('#again').addEventListener('click', () => { form.reset(); resetVis(); applyKind(); $('#sent').hidden = true; form.hidden = false; form.querySelector('input[name=kind]:checked').focus(); });
+// visuel : aperçu local (le fichier ne quitte pas le navigateur), autorisation exigée
+const resetVis = () => { const im = $('#f-vis-prev'); if (im.src.startsWith('blob:')) URL.revokeObjectURL(im.src); im.removeAttribute('src'); form.visuel.value = ''; form.visok.checked = false; $('#vis-x').hidden = true; ['e-vis', 'e-visok'].forEach(i => { $('#' + i).hidden = true; }); };
+form.visuel.addEventListener('change', () => { const f = form.visuel.files[0]; const im = $('#f-vis-prev'); if (im.src.startsWith('blob:')) URL.revokeObjectURL(im.src);
+  if (!f) { resetVis(); return; } const bad = !/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > 2e6; flag(form.visuel, 'e-vis', bad);
+  if (bad) { $('#vis-x').hidden = true; return; } im.src = URL.createObjectURL(f); $('#vis-x').hidden = false; });
+$('#vis-rm').addEventListener('click', () => { resetVis(); form.visuel.focus(); });
 document.addEventListener('click', e => { const a = e.target.closest('a[data-preset]'); if (!a) return; const r = form.querySelector(`input[value="${a.dataset.preset}"]`); if (r) { r.checked = true; applyKind(); $('#sent').hidden = true; form.hidden = false; } });
 
 // ---- Admin
@@ -1995,6 +2050,72 @@ document.getElementById('q')?.setAttribute('placeholder', 'Rendez-vous, structur
     if (on) { document.querySelectorAll('.nav a[data-sec]').forEach(a => { a.classList.remove('cur'); a.removeAttribute('aria-current'); }); adm.setAttribute('aria-current', 'page'); }
     else adm.removeAttribute('aria-current'); };
   addEventListener('hashchange', () => setTimeout(sync, 0)); sync();
+})();
+/* TEST visuels embarqués (15/12/2026) : l'image est affichée depuis le site de l'organisateur, jamais copiée chez nous.
+   Clé = lien de l'événement ; valeur = image de partage déclarée par la page (og:image ou couverture Luma).
+   Si l'image ne charge pas (bloquée, supprimée), la fiche s'affiche sans elle. */
+(() => {
+  const VIS = {
+    'https://intelligence-artificielle.re/evenements/ia-apero-sud-15-decembre-2026': 'https://intelligence-artificielle.re/images/events/default-event.webp',
+    'https://intelligence-artificielle.re/evenements/ia-apero-nord-17-decembre-2026': 'https://intelligence-artificielle.re/images/events/default-event.webp',
+    'https://luma.com/6zudx43p': 'https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,quality=75,width=800,height=450/uploads/3m/9550e602-de45-44f8-a5c0-35145d87e209.png'
+  };
+  const body = document.getElementById('evd-body'); if (!body) return;
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (_) { return ''; } };
+  const add = () => {
+    if (body.querySelector('.v3-vis')) return;
+    const link = body.querySelector('.links a[href]'); const src = link && VIS[link.getAttribute('href')]; if (!src) return;
+    const head = body.querySelector('.evhead'); if (!head) return;
+    const f = document.createElement('figure'); f.className = 'v3-vis';
+    const img = new Image(); img.src = src; img.alt = 'Visuel publié par l’organisateur'; img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer'; img.width = 800; img.height = 450;
+    img.onerror = () => f.remove();
+    const cap = document.createElement('figcaption'); cap.textContent = 'Visuel affiché depuis ' + host(src);
+    f.append(img, cap); head.after(f);
+  };
+  new MutationObserver(add).observe(body, { childList: true }); add(); /* fiche déjà ouverte au chargement (lien partagé) */
+})();
+/* ===== Passe esthétique 15/12/2026 ===== */
+/* 1. Accueil : titre sobre, une seule couleur ; signature de l'île (contour + courbes de niveau, données IGN déjà embarquées) */
+(() => {
+  const h1 = document.getElementById('t1'); if (h1) h1.textContent = 'L’agenda et l’annuaire de l’écosystème réunionnais.';
+  const R = window.RELIEF, W = (window.CARTE && CARTE.w) || 620, H = (window.CARTE && CARTE.h) || 558; if (!R) return;
+  const brand = document.querySelector('.brand');
+  if (brand && !brand.querySelector('.v3-isle')) brand.insertAdjacentHTML('afterbegin', `<svg class="v3-isle" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${R.outline}"/></svg>`);
+  const hero = document.querySelector('.herobg');
+  if (hero && !hero.querySelector('.v3-topo')) hero.insertAdjacentHTML('afterbegin', `<svg class="v3-topo" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">${(R.rings || []).map(d => `<path d="${d}"/>`).join('')}<path class="o" d="${R.outline}"/></svg>`);
+})();
+/* 2. Agenda : regroupement par proximité (Aujourd'hui · Les 7 prochains jours · puis par mois) */
+(() => {
+  const list = document.getElementById('ev-list'); if (!list) return;
+  const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const t0 = day(today), diff = s => Math.round((day(s) - t0) / 864e5);
+  const group = () => {
+    if (list.querySelector('.v3-grp')) return;
+    const cards = [...list.querySelectorAll(':scope > article.ev')]; if (!cards.length) return;
+    list.querySelectorAll(':scope > .mhead').forEach(h => h.remove());
+    let last = '';
+    cards.forEach(c => {
+      const dt = c.querySelector('time')?.getAttribute('datetime') || ''; const n = diff(dt);
+      const g = n <= 0 ? 'Aujourd’hui' : n <= 7 ? 'Les 7 prochains jours' : MOL[+dt.slice(5, 7) - 1] + ' ' + dt.slice(0, 4);
+      c.classList.toggle('v3-today', n <= 0);
+      if (g !== last) { const p = document.createElement('p'); p.className = 'mhead v3-grp' + (n <= 0 ? ' now' : ''); p.textContent = g; c.before(p); last = g; }
+    });
+  };
+  new MutationObserver(group).observe(list, { childList: true }); group();
+})();
+/* 3. Annuaire : « Vérifié » dit une fois en tête, pas sur chaque ligne ; initiales en couleurs chaudes */
+(() => {
+  const list = document.getElementById('list'), count = document.getElementById('count'); if (!list) return;
+  const vs = (window.ACTEURS || []).map(a => a.verif).filter(Boolean).sort(); const lv = vs[vs.length - 1];
+  if (lv && count && !document.querySelector('.v3-verif')) {
+    const d = ld(lv); count.parentNode.insertAdjacentHTML('beforeend', `<span class="v3-verif">fiches vérifiées à la source, dernière vérification ${MOL[d.getMonth()].toLowerCase()} ${d.getFullYear()}</span>`);
+  }
+  const PAL = ['#c8553d', '#b7791f', '#3f7d6e', '#5b6bb0', '#9a5b8c', '#2f6f8f'];
+  const hue = s => { let h = 0; for (const ch of s) h = (h * 31 + ch.codePointAt(0)) >>> 0; return PAL[h % PAL.length]; };
+  const paint = () => list.querySelectorAll('.lg.mono:not([style])').forEach(el => { el.style.setProperty('--ic', hue(el.closest('li')?.querySelector('h4')?.textContent || el.textContent)); });
+  new MutationObserver(paint).observe(list, { childList: true, subtree: true }); paint();
+  const feat = document.getElementById('feat'); if (feat) { const pf = () => feat.querySelectorAll('.mono:not([style])').forEach(el => el.style.setProperty('--ic', hue(el.closest('li')?.querySelector('h3')?.textContent || el.textContent))); new MutationObserver(pf).observe(feat, { childList: true, subtree: true }); pf(); }
 })();
 }
 </script>

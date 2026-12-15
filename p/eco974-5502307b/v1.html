@@ -599,6 +599,7 @@ dialog.side{border-width:0 0 0 1px}
   .dateline .hide-s{display:none}
 }
 .theme-btn .i-sun{display:none}html[data-theme=dark] .theme-btn .i-sun{display:block}html[data-theme=dark] .theme-btn .i-moon{display:none}
+.fhint{margin:6px 0 0;font-size:13px;color:var(--ink2)}#vis-x{margin-top:12px}#f-vis-prev{display:block;max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line);margin-bottom:10px}#vis-rm{padding:0;min-height:0;margin-top:6px}.fvis input[type=file]{font:inherit;max-width:100%}.fvis input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:12px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}.fvis input[type=file]::file-selector-button:hover{border-color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -763,6 +764,8 @@ dialog.side{border-width:0 0 0 1px}
         <div class="f" data-show="evenement"><label for="f-date">Date de l’événement</label><input id="f-date" name="date" type="date"></div>
       </div>
       <div class="f" data-show="ajout evenement"><label for="f-theme">Thématique</label><select id="f-theme" name="theme"></select></div>
+      <div class="f fvis" data-show="evenement"><label for="f-vis">Visuel de l’événement (facultatif)</label><input id="f-vis" name="visuel" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="h-vis e-vis"><p class="fhint" id="h-vis">Affiche ou image, en JPEG, PNG ou WebP, 2 Mo maximum. Elle s’affichera dans la fiche de l’événement.</p><p class="err" id="e-vis" hidden>Ce fichier ne convient pas : choisissez une image JPEG, PNG ou WebP de 2 Mo maximum.</p>
+        <div id="vis-x" hidden><img id="f-vis-prev" alt="Aperçu du visuel choisi"><label class="ok"><input type="checkbox" id="f-visok" name="visok" aria-describedby="e-visok"> Je détiens les droits sur ce visuel, ou l’accord de son auteur, et j’autorise Écosystème 974 à l’afficher avec l’événement.</label><p class="err" id="e-visok" hidden>Cochez l’autorisation pour joindre le visuel, ou retirez-le.</p><button class="link" type="button" id="vis-rm">Retirer le visuel</button></div></div>
       <div class="f"><label for="f-msg" id="l-msg">Organisateur, lieu, prix</label><textarea id="f-msg" name="message" rows="3" aria-describedby="e-msg"></textarea><p class="err" id="e-msg" hidden>Dites-nous ce qu’il faut corriger.</p></div>
       <div class="f"><label for="f-mail">Votre e-mail (jamais publié)</label><input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-mail"><p class="err" id="e-mail" hidden>Indiquez une adresse e-mail valide.</p></div>
       <label class="ok"><input type="checkbox" id="f-ok" name="ok" required aria-describedby="e-ok"> J’accepte que ces informations servent uniquement à traiter ma demande.</label>
@@ -1325,13 +1328,22 @@ form.addEventListener('submit', e => {
   if (flag(form.site, 'e-site', (k === 'ajout' || k === 'evenement') && !!site && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(site))) bad.push(form.site);
   if (flag(form.message, 'e-msg', (k === 'correction' || k === 'revendiquer') && !form.message.value.trim())) bad.push(form.message);
   if (flag(form.email, 'e-mail', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim()))) bad.push(form.email);
+  const vf = k === 'evenement' && form.visuel.files[0];
+  if (flag(form.visuel, 'e-vis', !!vf && (!/^image\/(jpeg|png|webp)$/.test(vf.type) || vf.size > 2e6))) bad.push(form.visuel);
+  else if (flag(form.visok, 'e-visok', !!vf && !form.visok.checked)) bad.push(form.visok);
   if (flag(form.ok, 'e-ok', !form.ok.checked)) bad.push(form.ok);
   if (bad.length) { bad[0].focus(); return; }
-  if (FORM_TO) { const lines = ['Demande : ' + KL[k], 'Nom : ' + form.nom.value.trim(), site ? 'Lien : ' + site : '', form.message.value.trim(), 'Réponse à : ' + form.email.value.trim()].filter(Boolean); location.href = 'mailto:' + FORM_TO + '?subject=' + encodeURIComponent('[Écosystème 974] ' + KL[k]) + '&body=' + encodeURIComponent(lines.join('\n')); }
+  if (FORM_TO) { const lines = ['Demande : ' + KL[k], 'Nom : ' + form.nom.value.trim(), site ? 'Lien : ' + site : '', form.message.value.trim(), (k === 'evenement' && form.visuel.files[0]) ? 'Visuel : à joindre à cet e-mail (' + form.visuel.files[0].name + '). Droits et autorisation d’affichage confirmés.' : '', 'Réponse à : ' + form.email.value.trim()].filter(Boolean); location.href = 'mailto:' + FORM_TO + '?subject=' + encodeURIComponent('[Écosystème 974] ' + KL[k]) + '&body=' + encodeURIComponent(lines.join('\n')); }
   $('#sent-msg').textContent = FORM_TO ? 'Votre messagerie s’ouvre avec la demande prête à envoyer.' : k === 'revendiquer' ? 'Version de démonstration : rien n’a été envoyé. En ligne, l’équipe vérifie que l’adresse e-mail appartient bien à la structure, puis vous donne la main sur la fiche.' : 'Version de démonstration : rien n’a été envoyé. En ligne, la demande partira à l’équipe, qui vérifie chaque date avant publication.';
   form.hidden = true; $('#sent').hidden = false; $('#sent').focus();
 });
-$('#again').addEventListener('click', () => { form.reset(); applyKind(); $('#sent').hidden = true; form.hidden = false; form.querySelector('input[name=kind]:checked').focus(); });
+$('#again').addEventListener('click', () => { form.reset(); resetVis(); applyKind(); $('#sent').hidden = true; form.hidden = false; form.querySelector('input[name=kind]:checked').focus(); });
+// visuel : aperçu local (le fichier ne quitte pas le navigateur), autorisation exigée
+const resetVis = () => { const im = $('#f-vis-prev'); if (im.src.startsWith('blob:')) URL.revokeObjectURL(im.src); im.removeAttribute('src'); form.visuel.value = ''; form.visok.checked = false; $('#vis-x').hidden = true; ['e-vis', 'e-visok'].forEach(i => { $('#' + i).hidden = true; }); };
+form.visuel.addEventListener('change', () => { const f = form.visuel.files[0]; const im = $('#f-vis-prev'); if (im.src.startsWith('blob:')) URL.revokeObjectURL(im.src);
+  if (!f) { resetVis(); return; } const bad = !/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > 2e6; flag(form.visuel, 'e-vis', bad);
+  if (bad) { $('#vis-x').hidden = true; return; } im.src = URL.createObjectURL(f); $('#vis-x').hidden = false; });
+$('#vis-rm').addEventListener('click', () => { resetVis(); form.visuel.focus(); });
 document.addEventListener('click', e => { const a = e.target.closest('a[data-preset]'); if (!a) return; const r = form.querySelector(`input[value="${a.dataset.preset}"]`); if (r) { r.checked = true; applyKind(); $('#sent').hidden = true; form.hidden = false; } });
 
 // ---- Admin
