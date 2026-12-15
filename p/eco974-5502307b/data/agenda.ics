@@ -43,6 +43,16 @@ DESCRIPTION:Les Cafés Business La Réunion
 URL:https://www.facebook.com/events/1139056018996980/
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-17afterwork-100-feminin-decouvrir-des-entreprises-locales@ecosysteme974
+DTSTAMP:20261215T000000Z
+DTSTART;TZID=Indian/Reunion:20261217T180000
+DTEND;TZID=Indian/Reunion:20261217T200000
+SUMMARY:Afterwork 100 % féminin : découvrir des entreprises locales
+LOCATION:La Bretagne
+DESCRIPTION:Les événements CathyZen
+URL:https://cathyzen.fr/evenements/
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-17ia-apero-nord@ecosysteme974
 DTSTAMP:20261215T000000Z
 DTSTART;TZID=Indian/Reunion:20261217T180000
@@ -121,5 +131,15 @@ SUMMARY:Appel à candidatures VivaTech 2027 (Pavillon La Réunion) : clôture
 LOCATION:En ligne
 DESCRIPTION:Région Réunion
 URL:https://www.regionreunion.com/appel-a-projets/appel-a-candidature-vivatech-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-1616e-forum-economique-des-iles-de-l-ocean-indien@ecosysteme974
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270919
+SUMMARY:16e Forum économique des îles de l'océan Indien
+LOCATION:Madagascar (lieu précis non indiqué)
+DESCRIPTION:Cap Business Océan Indien (Forum économique des îles de l'océan Indien)
+URL:https://capbusiness.io/evenements/
 END:VEVENT
 END:VCALENDAR

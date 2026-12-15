@@ -145,6 +145,19 @@ window.EVENEMENTS = [
 "prix": ""
 },
 {
+"titre": "Afterwork 100 % féminin : découvrir des entreprises locales",
+"orga": "Les événements CathyZen",
+"lieu": "La Bretagne",
+"url": "https://cathyzen.fr/evenements/",
+"categorie": "Rencontre",
+"theme": "Entrepreneuriat & financement",
+"date": "2026-12-17",
+"fin": "2026-12-17",
+"heure": "18:00",
+"format": "Rencontre",
+"prix": ""
+},
+{
 "titre": "IA Apéro Nord",
 "orga": "Intelligence Artificielle Réunion",
 "lieu": "Vapiano, 10 place Sarda Garriga, Saint-Denis",
@@ -246,6 +259,19 @@ window.EVENEMENTS = [
 "fin": "2027-01-18",
 "heure": "",
 "format": "Appel à projets",
+"prix": ""
+},
+{
+"titre": "16e Forum économique des îles de l'océan Indien",
+"orga": "Cap Business Océan Indien (Forum économique des îles de l'océan Indien)",
+"lieu": "Madagascar (lieu précis non indiqué)",
+"url": "https://capbusiness.io/evenements/",
+"categorie": "Salon",
+"theme": "Entrepreneuriat & financement",
+"date": "2027-09-16",
+"fin": "2027-09-18",
+"heure": "",
+"format": "Salon",
 "prix": ""
 }
 ];
