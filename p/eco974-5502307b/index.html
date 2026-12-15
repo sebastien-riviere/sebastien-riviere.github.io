@@ -2055,11 +2055,13 @@ document.getElementById('q')?.setAttribute('placeholder', 'Rendez-vous, structur
    Clé = lien de l'événement ; valeur = image de partage déclarée par la page (og:image ou couverture Luma).
    Si l'image ne charge pas (bloquée, supprimée), la fiche s'affiche sans elle. */
 (() => {
-  const VIS = {
+  const VIS_ON = false; /* désactivé : pas de visuel propre aux événements pour l'instant (décision 15/12/2026). Passer à true pour réactiver. */
+  const VIS_ALL = {
     'https://intelligence-artificielle.re/evenements/ia-apero-sud-15-decembre-2026': 'https://intelligence-artificielle.re/images/events/default-event.webp',
     'https://intelligence-artificielle.re/evenements/ia-apero-nord-17-decembre-2026': 'https://intelligence-artificielle.re/images/events/default-event.webp',
     'https://luma.com/6zudx43p': 'https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,quality=75,width=800,height=450/uploads/3m/9550e602-de45-44f8-a5c0-35145d87e209.png'
   };
+  const VIS = VIS_ON ? VIS_ALL : {};
   const body = document.getElementById('evd-body'); if (!body) return;
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (_) { return ''; } };
   const add = () => {
