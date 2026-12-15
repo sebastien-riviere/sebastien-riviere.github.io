@@ -1,7 +1,7 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Ecosysteme 974//Agenda//FR
-X-WR-CALNAME:Écosystème 974
+PRODID:-//Projet Agenda Annuaire 974//Agenda//FR
+X-WR-CALNAME:Projet Agenda / Annuaire 974
 X-WR-TIMEZONE:Indian/Reunion
 BEGIN:VTIMEZONE
 TZID:Indian/Reunion

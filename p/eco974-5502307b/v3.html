@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Écosystème 974</title>
+<title>Projet Agenda / Annuaire 974</title>
 <meta name="theme-color" content="#f5f1e8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer">
 <script>try{if(localStorage.getItem("eco974-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
@@ -935,6 +935,10 @@ html[data-theme=dark] #list .lg.mono{background:color-mix(in srgb,var(--ic,#c855
 }
 #feat .mono{background:color-mix(in srgb,var(--ic,#c8553d) 16%,var(--card2))!important;color:var(--ic,#c8553d)!important;font-weight:700;border:0!important;border-radius:10px!important}
 
+/* nom long : on retire « Projet » et on resserre sur petit écran */
+@media (max-width:520px){.brand .bt-p{display:none}.brand .bt{font-size:1rem;white-space:nowrap}}
+@media (max-width:360px){.brand .bt{font-size:.92rem}}
+
 </style>
 </head>
 <body>
@@ -943,7 +947,7 @@ html[data-theme=dark] #list .lg.mono{background:color-mix(in srgb,var(--ic,#c855
 <header class="top">
   <div class="in">
     <a class="brand" href="#">
-      <span class="bt">Écosystème <i>974</i></span>
+      <span class="bt"><span class="bt-p">Projet </span>Agenda / Annuaire <i>974</i></span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#agenda" data-sec="agenda">Agenda</a><a href="#annuaire" data-sec="annuaire">Annuaire</a><a href="#chiffres" data-sec="chiffres" class="hide-s">Chiffres</a>
@@ -1100,7 +1104,7 @@ html[data-theme=dark] #list .lg.mono{background:color-mix(in srgb,var(--ic,#c855
       </div>
       <div class="f" data-show="ajout evenement"><label for="f-theme">Thématique</label><select id="f-theme" name="theme"></select></div>
       <div class="f fvis" data-show="evenement"><label for="f-vis">Visuel de l’événement (facultatif)</label><input id="f-vis" name="visuel" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="h-vis e-vis"><p class="fhint" id="h-vis">Affiche ou image, en JPEG, PNG ou WebP, 2 Mo maximum. Elle s’affichera dans la fiche de l’événement.</p><p class="err" id="e-vis" hidden>Ce fichier ne convient pas : choisissez une image JPEG, PNG ou WebP de 2 Mo maximum.</p>
-        <div id="vis-x" hidden><img id="f-vis-prev" alt="Aperçu du visuel choisi"><label class="ok"><input type="checkbox" id="f-visok" name="visok" aria-describedby="e-visok"> Je détiens les droits sur ce visuel, ou l’accord de son auteur, et j’autorise Écosystème 974 à l’afficher avec l’événement.</label><p class="err" id="e-visok" hidden>Cochez l’autorisation pour joindre le visuel, ou retirez-le.</p><button class="link" type="button" id="vis-rm">Retirer le visuel</button></div></div>
+        <div id="vis-x" hidden><img id="f-vis-prev" alt="Aperçu du visuel choisi"><label class="ok"><input type="checkbox" id="f-visok" name="visok" aria-describedby="e-visok"> Je détiens les droits sur ce visuel, ou l’accord de son auteur, et j’autorise Projet Agenda / Annuaire 974 à l’afficher avec l’événement.</label><p class="err" id="e-visok" hidden>Cochez l’autorisation pour joindre le visuel, ou retirez-le.</p><button class="link" type="button" id="vis-rm">Retirer le visuel</button></div></div>
       <div class="f"><label for="f-msg" id="l-msg">Organisateur, lieu, prix</label><textarea id="f-msg" name="message" rows="3" aria-describedby="e-msg"></textarea><p class="err" id="e-msg" hidden>Dites-nous ce qu’il faut corriger.</p></div>
       <div class="f"><label for="f-mail">Votre e-mail (jamais publié)</label><input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-mail"><p class="err" id="e-mail" hidden>Indiquez une adresse e-mail valide.</p></div>
       <label class="ok"><input type="checkbox" id="f-ok" name="ok" required aria-describedby="e-ok"> J’accepte que ces informations servent uniquement à traiter ma demande.</label>
@@ -1220,7 +1224,7 @@ html[data-theme=dark] #list .lg.mono{background:color-mix(in srgb,var(--ic,#c855
 
 <footer>
   <div class="in">
-    <div><p class="fbrand">Écosystème <i>974</i></p><p>Un outil neutre : les fiches sont gratuites, les mises en avant sont signalées comme telles, les critères d’inscription sont publics.</p>
+    <div><p class="fbrand">Projet Agenda / Annuaire <i>974</i></p><p>Un outil neutre : les fiches sont gratuites, les mises en avant sont signalées comme telles, les critères d’inscription sont publics.</p>
       <div class="fpart" aria-label="Partenaires"><a href="https://intelligence-artificielle.re" target="_blank" rel="noopener">Intelligence Artificielle Réunion</a><span>Emplacement partenaire</span><span>Emplacement sponsor</span></div></div>
     <div><h3>Explorer</h3><ul><li><a href="#agenda">Agenda</a></li><li><a href="#annuaire">Annuaire</a></li><li><a href="#chiffres">L’écosystème en chiffres</a></li><li><a href="#lettre">La lettre hebdo</a></li><li><a href="#publier" data-preset="evenement">Publier un événement</a></li></ul></div>
     <div><h3>S’abonner</h3><ul><li><a href="#agenda" data-feed="ics">Agenda (calendrier .ics)</a></li><li><a href="#agenda" data-feed="rss">Flux RSS</a></li><li><a href="#agenda" data-alert>Créer une alerte</a></li></ul></div>
@@ -1367,7 +1371,7 @@ const span = e => e.heure ? [utc(e.date, e.heure), utc(e.fin || e.date, e.fin ? 
 const gcal = e => { const [a, b] = span(e); return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.titre)}&dates=${a}/${b}&location=${encodeURIComponent(e.lieu || '')}&details=${encodeURIComponent((e.orga || '') + (e.url ? '\n' + e.url : ''))}`; };
 const ocal = e => { const st = e.heure ? `${e.date}T${e.heure}:00+04:00` : e.date; return `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(e.titre)}&startdt=${encodeURIComponent(st)}&location=${encodeURIComponent(e.lieu || '')}${e.heure ? '' : '&allday=true'}`; };
 const icsEsc = s => String(s || '').replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
-const ics = evs => { const stamp = utc(today, '04:00'); return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ecosysteme 974//Agenda//FR', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Écosystème 974',
+const ics = evs => { const stamp = utc(today, '04:00'); return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Projet Agenda Annuaire 974//Agenda//FR', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Projet Agenda / Annuaire 974',
   ...evs.flatMap(e => { const [a, b] = span(e); const v = e.heure ? '' : ';VALUE=DATE'; return ['BEGIN:VEVENT', `UID:${e.id}@ecosysteme974`, `DTSTAMP:${stamp}`, `DTSTART${v}:${a}`, `DTEND${v}:${b}`, `SUMMARY:${icsEsc(e.titre)}`, `LOCATION:${icsEsc(e.lieu)}`, `DESCRIPTION:${icsEsc((e.orga || '') + (e.url ? ' — ' + e.url : ''))}`, e.url ? `URL:${e.url}` : '', 'END:VEVENT'].filter(Boolean); }),
   'END:VCALENDAR'].join('\r\n'); };
 let DL = null; try { window.claude && window.claude.use && window.claude.use('downloads').then(d => { DL = d; }).catch(() => {}); } catch (e) {}
@@ -1620,7 +1624,7 @@ $('#alf').addEventListener('submit', e => {
   $('#al-sum').textContent = `Alerte « ${a.name} » créée : ${n ? n + ' rendez-vous ' + (n > 1 ? 'correspondent' : 'correspond') : 'aucun rendez-vous ne correspond encore'} aujourd’hui.`;
   $('#alf').hidden = true; $('#al-done').hidden = false; $('#al-done').focus(); renderMine();
 });
-$('#al-ics').addEventListener('click', () => { if (!lastAlert) return; const evs = allEvents().filter(x => x.date >= today && alertMatch(x, lastAlert)); download('alerte-ecosysteme-974.ics', ics(evs)); toast(`${evs.length} rendez-vous prêts à ajouter à votre agenda.`); });
+$('#al-ics').addEventListener('click', () => { if (!lastAlert) return; const evs = allEvents().filter(x => x.date >= today && alertMatch(x, lastAlert)); download('alerte-agenda-annuaire-974.ics', ics(evs)); toast(`${evs.length} rendez-vous prêts à ajouter à votre agenda.`); });
 $('#al-again').addEventListener('click', () => { $('#alf').reset(); $('#alf').hidden = false; $('#al-done').hidden = true; $('#al-th input').focus(); });
 
 // ---- Figures and footer
@@ -1664,7 +1668,7 @@ form.addEventListener('submit', e => {
   else if (flag(form.visok, 'e-visok', !!vf && !form.visok.checked)) bad.push(form.visok);
   if (flag(form.ok, 'e-ok', !form.ok.checked)) bad.push(form.ok);
   if (bad.length) { bad[0].focus(); return; }
-  if (FORM_TO) { const lines = ['Demande : ' + KL[k], 'Nom : ' + form.nom.value.trim(), site ? 'Lien : ' + site : '', form.message.value.trim(), (k === 'evenement' && form.visuel.files[0]) ? 'Visuel : à joindre à cet e-mail (' + form.visuel.files[0].name + '). Droits et autorisation d’affichage confirmés.' : '', 'Réponse à : ' + form.email.value.trim()].filter(Boolean); location.href = 'mailto:' + FORM_TO + '?subject=' + encodeURIComponent('[Écosystème 974] ' + KL[k]) + '&body=' + encodeURIComponent(lines.join('\n')); }
+  if (FORM_TO) { const lines = ['Demande : ' + KL[k], 'Nom : ' + form.nom.value.trim(), site ? 'Lien : ' + site : '', form.message.value.trim(), (k === 'evenement' && form.visuel.files[0]) ? 'Visuel : à joindre à cet e-mail (' + form.visuel.files[0].name + '). Droits et autorisation d’affichage confirmés.' : '', 'Réponse à : ' + form.email.value.trim()].filter(Boolean); location.href = 'mailto:' + FORM_TO + '?subject=' + encodeURIComponent('[Projet Agenda / Annuaire 974] ' + KL[k]) + '&body=' + encodeURIComponent(lines.join('\n')); }
   $('#sent-msg').textContent = FORM_TO ? 'Votre messagerie s’ouvre avec la demande prête à envoyer.' : k === 'revendiquer' ? 'Version de démonstration : rien n’a été envoyé. En ligne, l’équipe vérifie que l’adresse e-mail appartient bien à la structure, puis vous donne la main sur la fiche.' : 'Version de démonstration : rien n’a été envoyé. En ligne, la demande partira à l’équipe, qui vérifie chaque date avant publication.';
   form.hidden = true; $('#sent').hidden = false; $('#sent').focus();
 });
@@ -1795,7 +1799,7 @@ function openFiche(slug) {
     <div class="links">${a.site ? `<a href="${esc(a.site)}" target="_blank" rel="noopener">Site web ↗</a>` : ''}${a.pappers ? `<a href="${esc(a.pappers)}" target="_blank" rel="noopener" title="Registre officiel des entreprises, via Pappers">${REGI}Registre (Pappers) ↗</a>` : ''}${a.reseaux.map(r => `<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(SOCI[r.t] || r.t)} ↗</a>`).join('')}</div>
     ${up.length || regs.length ? `<div class="dsec"><h3>Ses prochains rendez-vous</h3>${up.map(mini).join('')}${regs.map(r => `<div class="mini-ev"><b>${esc(repOf(r))}</b><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titre)}</a></div>`).join('')}</div>` : ''}
     ${past.length ? `<div class="dsec"><h3>Rendez-vous passés</h3>${past.slice(0, 5).map(mini).join('')}</div>` : ''}
-    <div class="dsec"><h3>Partager cette fiche</h3>${shareBox(pageUrl('#acteur/' + a.slug), a.nom + ' — Écosystème 974')}</div>
+    <div class="dsec"><h3>Partager cette fiche</h3>${shareBox(pageUrl('#acteur/' + a.slug), a.nom + ' — Projet Agenda / Annuaire 974')}</div>
     <div class="dsec"><h3>C’est votre structure ?</h3><p class="sub" style="font-size:15px;margin:0 0 10px">Revendiquez la fiche pour la compléter et la tenir à jour vous-même. Une erreur ? Signalez-la.</p><div class="shr"><a href="#publier" data-claim="${esc(a.nom)}" data-k="revendiquer">Revendiquer la fiche</a><a href="#publier" data-claim="${esc(a.nom)}" data-k="correction">Signaler une erreur</a></div></div>`;
   if (!fiche.open) fiche.showModal();
   fiche.querySelector('.dlg').scrollTop = 0;
@@ -1825,12 +1829,12 @@ document.addEventListener('click', e => {
 });
 // G5: subscription files generated from the current filters (online: static URLs data/agenda.ics, data/agenda.xml)
 const xe = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const rss = evs => `<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0"><channel><title>Écosystème 974 — agenda</title><link>${xe(pageUrl('#agenda'))}</link><description>Les rendez-vous pro de La Réunion</description><language>fr</language>${evs.map(e => `<item><title>${xe(e.date.split('-').reverse().slice(0, 2).join('/') + ' · ' + e.titre)}</title><link>${xe(e.url || pageUrl('#evenement/' + e.id))}</link><guid isPermaLink="false">${e.id}</guid><description>${xe([e.orga, e.lieu, e.prix].filter(Boolean).join(' · '))}</description><category>${xe(e.theme)}</category></item>`).join('')}</channel></rss>\n`;
+const rss = evs => `<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0"><channel><title>Projet Agenda / Annuaire 974 — agenda</title><link>${xe(pageUrl('#agenda'))}</link><description>Les rendez-vous pro de La Réunion</description><language>fr</language>${evs.map(e => `<item><title>${xe(e.date.split('-').reverse().slice(0, 2).join('/') + ' · ' + e.titre)}</title><link>${xe(e.url || pageUrl('#evenement/' + e.id))}</link><guid isPermaLink="false">${e.id}</guid><description>${xe([e.orga, e.lieu, e.prix].filter(Boolean).join(' · '))}</description><category>${xe(e.theme)}</category></item>`).join('')}</channel></rss>\n`;
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-feed]'); if (!f) return; e.preventDefault();
   const evs = allEvents().filter(x => (x.fin || x.date) >= today && evMatch(x) && x.src !== 'exemple');
-  if (f.dataset.feed === 'ics') { download('agenda-ecosysteme-974.ics', ics(evs)); toast(`${evs.length} rendez-vous dans le fichier calendrier.`); }
-  else { download('agenda-ecosysteme-974.xml', rss(evs)); toast(`Flux RSS prêt (${evs.length} rendez-vous).`); }
+  if (f.dataset.feed === 'ics') { download('agenda-annuaire-974.ics', ics(evs)); toast(`${evs.length} rendez-vous dans le fichier calendrier.`); }
+  else { download('agenda-annuaire-974.xml', rss(evs)); toast(`Flux RSS prêt (${evs.length} rendez-vous).`); }
 });
 // G8: weekly letter, generated from the agenda
 function renderLetter() {
@@ -1867,7 +1871,7 @@ const growBars = () => $$('#stats i[data-w]').forEach(i => { if (still || i.clos
 // T1: structured data for search engines (events + site)
 function renderLD() {
   const evs = allEvents().filter(e => (e.fin || e.date) >= today && e.src !== 'exemple');
-  const g = [{ '@type': 'WebSite', name: 'Écosystème 974', description: document.querySelector('meta[name=description]').content, inLanguage: 'fr' },
+  const g = [{ '@type': 'WebSite', name: 'Projet Agenda / Annuaire 974', description: document.querySelector('meta[name=description]').content, inLanguage: 'fr' },
     ...evs.map(e => ({ '@type': 'Event', name: e.titre, startDate: e.heure ? `${e.date}T${e.heure}:00+04:00` : e.date, ...(e.fin ? { endDate: e.fin } : {}), eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: e.format === 'en-ligne' ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
       location: e.format === 'en-ligne' ? { '@type': 'VirtualLocation', url: e.url || pageUrl('#agenda') } : { '@type': 'Place', name: e.lieu || 'La Réunion', address: { '@type': 'PostalAddress', addressLocality: placeOf(e) || '', addressRegion: 'La Réunion', addressCountry: 'FR' } },
@@ -1886,7 +1890,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-lbrm
 $('#sort').addEventListener('change', e => { st.sort = e.target.value; render(); });
 const selHash = () => '#annuaire?' + new URLSearchParams(Object.entries({ q: st.q, theme: st.theme, fam: st.fam, ia: st.ia, commune: st.commune, lab: st.lab, tri: st.sort }).filter(([, v]) => v)).toString();
 $('#share-sel').addEventListener('click', () => copyText(pageUrl(selHash())));
-$('#csv').addEventListener('click', () => { const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`; const rows = [['Nom', 'Famille', 'Rapport à l’IA', 'Commune', 'Activité', 'Site', 'Registre (Pappers)', 'Étiquettes', 'Vérifiée le'], ...lastRes.list.map(a => [a.nom, a.fam, a.ia, a.commune, a.activite, a.site, a.pappers, labsOf(a).join(' | '), a.verif])]; download('annuaire-ecosysteme-974.csv', '﻿' + rows.map(r => r.map(q).join(';')).join('\r\n')); toast(`${lastRes.list.length} fiches exportées.`); });
+$('#csv').addEventListener('click', () => { const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`; const rows = [['Nom', 'Famille', 'Rapport à l’IA', 'Commune', 'Activité', 'Site', 'Registre (Pappers)', 'Étiquettes', 'Vérifiée le'], ...lastRes.list.map(a => [a.nom, a.fam, a.ia, a.commune, a.activite, a.site, a.pappers, labsOf(a).join(' | '), a.verif])]; download('annuaire-agenda-974.csv', '﻿' + rows.map(r => r.map(q).join(';')).join('\r\n')); toast(`${lastRes.list.length} fiches exportées.`); });
 $('#q2-list').innerHTML = A.map(a => `<option value="${esc(a.nom)}">`).join('');
 document.addEventListener('click', e => { const d = e.target.closest('[data-dy]'); if (d) { st.q = d.dataset.dy; $('#q2').value = st.q; render(); } const s = e.target.closest('[data-qs]'); if (s) { $('#q').value = s.dataset.qs; $('#q').dispatchEvent(new Event('input')); $('#q').focus(); } });
 const applySel = h => { const p = new URLSearchParams(h.split('?')[1] || ''); Object.assign(st, { q: p.get('q') || '', theme: p.get('theme') || '', fam: p.get('fam') || '', ia: p.get('ia') || '', commune: p.get('commune') || '', lab: p.get('lab') || '', sort: p.get('tri') || '', shown: 20 }); $('#q2').value = st.q; render(); setTimeout(goList, 50); };
@@ -1964,7 +1968,7 @@ document.getElementById('q')?.setAttribute('placeholder', 'Rendez-vous, structur
     const prev = document.body.dataset.page; document.body.dataset.page = p;
     document.querySelectorAll('.nav a[data-sec]').forEach(a => { const on = a.dataset.sec === p; a.classList.toggle('cur', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
     const cta = document.querySelector('.nav .cta'); if (cta) p === 'publier' ? cta.setAttribute('aria-current', 'page') : cta.removeAttribute('aria-current');
-    document.title = { agenda: 'Écosystème 974', annuaire: 'Annuaire · Écosystème 974', chiffres: 'Chiffres · Écosystème 974', publier: 'Publier · Écosystème 974' }[p];
+    document.title = { agenda: 'Projet Agenda / Annuaire 974', annuaire: 'Annuaire · Projet Agenda / Annuaire 974', chiffres: 'Chiffres · Projet Agenda / Annuaire 974', publier: 'Publier · Projet Agenda / Annuaire 974' }[p];
     return prev !== p || first;
   };
   const go = first => {
@@ -2011,7 +2015,7 @@ document.getElementById('q')?.setAttribute('placeholder', 'Rendez-vous, structur
   const f = document.querySelector('footer'); if (!f) return;
   const maj = document.getElementById('maj')?.textContent || '';
   const old = f.querySelector('.in'); const nu = document.createElement('div'); nu.className = 'in v3-foot';
-  nu.innerHTML = `<div class="v3-frow"><p class="fbrand">Écosystème <i>974</i></p><p class="v3-fwith">avec <a href="https://intelligence-artificielle.re" target="_blank" rel="noopener">Intelligence Artificielle Réunion</a></p><span class="v3-subs"></span></div>
+  nu.innerHTML = `<div class="v3-frow"><p class="fbrand">Projet Agenda / Annuaire <i>974</i></p><p class="v3-fwith">avec <a href="https://intelligence-artificielle.re" target="_blank" rel="noopener">Intelligence Artificielle Réunion</a></p><span class="v3-subs"></span></div>
 <p class="v3-fnote">Démonstration · <a href="#chiffres">Sources et mise à jour</a> · Mentions légales à venir</p>`;
   const ch = document.querySelector('#chiffres .in'); if (ch) { const src = document.createElement('p'); src.className = 'v3-src'; src.innerHTML = `Sources : sites des structures, registre officiel des entreprises, agendas des organisateurs${maj ? ` ; mise à jour le <span id="maj">${maj}</span>` : ''}. Carte : IGN Admin Express (Licence Ouverte). Fiches gratuites, mises en avant signalées. <a href="#publier" data-preset="correction">Corriger</a> ou <a href="#publier" data-preset="retrait">retirer</a> une fiche.`; ch.appendChild(src); }
   if (old) { old.remove(); } f.prepend(nu);
