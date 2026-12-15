@@ -1267,6 +1267,7 @@ html[data-theme=dark] #list .lg.mono{background:color-mix(in srgb,var(--ic,#c855
 
 <script src="data/acteurs.js"></script>
 <script src="data/evenements.js"></script>
+<script src="data/archive-2026.js"></script>
 <script src="data/carte-reunion.js"></script>
 <script src="data/relief-reunion.js"></script>
 <script>
@@ -1334,7 +1335,7 @@ const EXAMPLES = [
 ].map(e => ({ ...e, url: '', src: 'exemple', id: hash('x' + e.titre + e.date) }));
 
 const fmtOf = e => /en ligne/i.test(e.lieu || '') || /webinaire/i.test(e.format || '') ? 'en-ligne' : 'presentiel';
-const BASE = EV0.map(e => ({ id: hash(e.date + e.titre), titre: e.titre, orga: e.orga, lieu: e.lieu, url: e.url, date: e.date, fin: e.fin || '', heure: e.heure || '', theme: e.theme || 'IA', type: typeOf(e), format: fmtOf(e), prix: e.prix && e.prix !== 'Inconnu' ? e.prix : '', src: 'base', partenaire: /Intelligence Artificielle Réunion/.test(e.orga) }));
+const BASE = EV0.map(e => ({ id: hash(e.date + e.titre), titre: e.titre, orga: e.orga, lieu: e.lieu, url: e.url, date: e.date, fin: e.fin || '', heure: e.heure || '', theme: e.theme || 'IA', type: e.type || typeOf(e), archive: !!e.archive, format: fmtOf(e), prix: e.prix && e.prix !== 'Inconnu' ? e.prix : '', src: 'base', partenaire: /Intelligence Artificielle Réunion/.test(e.orga) }));
 
 // ---- Admin settings (demo: this browser only)
 const KEY = 'eco974-admin-v1';
@@ -1435,9 +1436,10 @@ function renderAgenda() {
     $('#ev-list').innerHTML = res.length ? res.map(e => { const m = e.date.slice(0, 7), h = m !== lastM ? `<p class="mhead">${MOL[+m.slice(5) - 1]} ${m.slice(0, 4)}</p>` : ''; lastM = m; return h + evCard(e, false); }).join('') : '<p class="empty">Aucun rendez-vous ne correspond à ces filtres. <button class="link" type="button" data-ev-reset>Effacer les filtres</button></p>';
   } else if (es.view === 'month') renderMonth(res); else renderWeek(res);
   $('#ev-list').hidden = es.view !== 'list'; $('#ev-month').hidden = es.view !== 'month'; $('#ev-week').hidden = es.view !== 'week';
-  const pastAll = all.filter(e => (e.fin || e.date) < today && e.src !== 'exemple').sort((a, b) => b.date.localeCompare(a.date));
-  $('#ev-past').innerHTML = pastAll.slice(0, es.pastAll ? 99 : 3).map(e => evCard(e, true)).join('');
-  $('#past-h').textContent = es.pastAll ? `Archives · ${pastAll.length} rendez-vous passés` : 'Récemment';
+  const pastAll = all.filter(e => (e.fin || e.date) < today && e.src !== 'exemple' && evMatch(e, { ...es, period: '' })).sort((a, b) => b.date.localeCompare(a.date));
+  let lastP = '';
+  $('#ev-past').innerHTML = es.pastAll ? pastAll.map(e => { const m = e.date.slice(0, 7), h = m !== lastP ? `<p class="mhead">${MOL[+m.slice(5) - 1]} ${m.slice(0, 4)}</p>` : ''; lastP = m; return h + evCard(e, true); }).join('') : pastAll.slice(0, 3).map(e => evCard(e, true)).join('');
+  $('#past-h').textContent = es.pastAll ? `Archives · ${pastAll.length} rendez-vous passés en 2026` : 'Récemment';
   $('#past-all').hidden = pastAll.length <= 3; $('#past-all').textContent = es.pastAll ? 'Réduire les archives' : `Voir toutes les archives (${pastAll.length})`;
   renderEvMap(up.filter(e => evMatch(e, { ...es, place: '' })));
   $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === es.view));
