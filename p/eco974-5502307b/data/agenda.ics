@@ -133,6 +133,16 @@ DESCRIPTION:Région Réunion
 URL:https://www.regionreunion.com/appel-a-projets/appel-a-candidature-vivatech-2027/
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-03-11ceo-summit-indian-ocean-2027-3e-edition@ecosysteme974
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270313
+SUMMARY:CEO Summit Indian Ocean 2027 (3e édition)
+LOCATION:MOCA\, Domaine de Montgaillard
+DESCRIPTION:MEDEF Réunion
+URL:https://www.facebook.com/MedefReunion
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-09-1616e-forum-economique-des-iles-de-l-ocean-indien@ecosysteme974
 DTSTAMP:20261215T000000Z
 DTSTART;VALUE=DATE:20270916

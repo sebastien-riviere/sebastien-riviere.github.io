@@ -262,6 +262,19 @@ window.EVENEMENTS = [
 "prix": ""
 },
 {
+"titre": "CEO Summit Indian Ocean 2027 (3e édition)",
+"orga": "MEDEF Réunion",
+"lieu": "MOCA, Domaine de Montgaillard",
+"url": "https://www.facebook.com/MedefReunion",
+"categorie": "Salon",
+"theme": "Entrepreneuriat & financement",
+"date": "2027-03-11",
+"fin": "2027-03-12",
+"heure": "",
+"format": "Salon",
+"prix": ""
+},
+{
 "titre": "16e Forum économique des îles de l'océan Indien",
 "orga": "Cap Business Océan Indien (Forum économique des îles de l'océan Indien)",
 "lieu": "Madagascar (lieu précis non indiqué)",
