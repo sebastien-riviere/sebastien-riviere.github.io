@@ -999,7 +999,7 @@ function cardHtml(l) {
     else if (l.statut === 'refuse') bits.push(`Refus indiqué par ${l.src === 'irt' ? "l'office de tourisme" : "l'établissement"}`);
     else if (l.cond.length) bits.push(l.cond.map(k => esc(COND[k])).join(' · '));
     else if (l.statut === 'sous_conditions') bits.push('<span class="w">Sous conditions</span>');
-    if (l.src === 'communaute') bits.push('<em>signalé par la communauté</em>');
+    if (l.src === 'communaute') bits.push(`<em>${l.cat === 'manger' ? 'signalé par des clients' : 'signalé par la communauté'}</em>`);
     if (l.src === 'plateforme') bits.push(`<em>${esc(l.srcLab)}</em>`);
     if ((l.alerte || l.cat === 'plages') && l.statut !== 'public') bits.push('<span class="a">règle à connaître</span>');
     if (l.lat == null) bits.push('<em>position à préciser</em>');
@@ -1063,9 +1063,9 @@ function ficheHtml(l) {
   const rf = l.statut === 'refuse';
   const pb = l.statut === 'public', pk = pb ? pubK(l) : 0;
   const pv = pb && pk > 1 ? verdictOf(rulesOf(l)) : null;
-  const verdict = pb ? PUBL[pk] + (pv && !pv.sure ? ' (à vérifier)' : '') : rf ? 'Animaux refusés' : cm ? 'Fréquenté avec des chiens' : sc ? 'Animaux acceptés, sous conditions' : 'Animaux acceptés';
-  const sub = pb ? "Lieu public : personne n'y « accepte » les chiens, c'est la réglementation qui décide. Le verdict vaut pour le moment choisi, détail ci-dessous." : cm ? 'Témoignages de propriétaires, pas une confirmation du lieu.' : '';
-  const when = cm ? 'Signalé par la communauté' : l.src === 'irt' ? `fiche reunion.fr${l.date ? ', lue le ' + fmtD(l.date) : ''}` : l.src === 'site' ? `site de l'établissement${l.date ? ', lu le ' + fmtD(l.date) : ''}` : `${esc(l.srcLab)}${l.date ? ', le ' + fmtD(l.date) : ''}`;
+  const verdict = pb ? PUBL[pk] + (pv && !pv.sure ? ' (à vérifier)' : '') : rf ? 'Animaux refusés' : cm ? (l.cat === 'manger' ? 'Chiens acceptés, selon des clients' : 'Fréquenté avec des chiens') : sc ? 'Animaux acceptés, sous conditions' : 'Animaux acceptés';
+  const sub = pb ? "Lieu public : personne n'y « accepte » les chiens, c'est la réglementation qui décide. Le verdict vaut pour le moment choisi, détail ci-dessous." : cm ? (l.cat === 'manger' ? 'Signalé par des clients, pas encore confirmé par le restaurant. Appelle avant de venir.' : 'Témoignages de propriétaires, pas une confirmation du lieu.') : '';
+  const when = cm ? (l.cat === 'manger' ? esc(l.srcLab) + (l.date ? ', relevé le ' + fmtD(l.date) : '') : 'Signalé par la communauté') : l.src === 'irt' ? `fiche reunion.fr${l.date ? ', lue le ' + fmtD(l.date) : ''}` : l.src === 'site' ? `site de l'établissement${l.date ? ', lu le ' + fmtD(l.date) : ''}` : `${esc(l.srcLab)}${l.date ? ', le ' + fmtD(l.date) : ''}`;
   const site = l.site ? (/^http/.test(l.site) ? l.site : 'https://' + l.site) : '';
   const acts = [l.tel ? `<a href="tel:${esc(l.tel.replace(/[^\d+]/g, ''))}">${ic('i-phone')}Appeler</a>` : '', site ? `<a href="${esc(site)}" target="_blank" rel="noopener">${ic('i-globe')}Site web</a>` : '',
     l.lat != null ? `<a href="https://www.openstreetmap.org/directions?to=${l.lat}%2C${l.lon}" target="_blank" rel="noopener">${ic('i-route')}Itinéraire</a>` : '',
