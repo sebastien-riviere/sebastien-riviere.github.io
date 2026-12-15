@@ -13,18 +13,8 @@ TZNAME:+04
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:2026-12-14ia-et-artisans-les-outils-utiles-en-2026-les-pieges-a-eviter-et-les-tendances-2027@ecosysteme974
-DTSTAMP:20261214T000000Z
-DTSTART;TZID=Indian/Reunion:20261214T151500
-DTEND;TZID=Indian/Reunion:20261214T171500
-SUMMARY:IA et artisans : les outils utiles en 2026\, les pièges à éviter et les tendances 2027
-LOCATION:En ligne
-DESCRIPTION:Chambre de Métiers et de l'Artisanat
-URL:https://www.artisanat974.re/agendas/categorie/numerique/ia/
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-15ia-apero-sud@ecosysteme974
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261215T000000Z
 DTSTART;TZID=Indian/Reunion:20261215T180000
 DTEND;TZID=Indian/Reunion:20261215T200000
 SUMMARY:IA Apéro Sud
@@ -34,7 +24,7 @@ URL:https://intelligence-artificielle.re/evenements/ia-apero-sud-15-decembre-202
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-15webinaire-d-introduction-a-l-ia-et-aux-formations-ia-d-isodom@ecosysteme974
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261215T000000Z
 DTSTART;TZID=Indian/Reunion:20261215T110000
 DTEND;TZID=Indian/Reunion:20261215T130000
 SUMMARY:Webinaire d'introduction à l'IA et aux formations IA d'Isodom
@@ -43,8 +33,18 @@ DESCRIPTION:Isodom Réunion\, avec FRCI
 URL:https://bit.ly/4Bizgjc
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-16les-cafes-business-fetent-leur-1-an-sunset@ecosysteme974
+DTSTAMP:20261215T000000Z
+DTSTART;TZID=Indian/Reunion:20261216T170000
+DTEND;TZID=Indian/Reunion:20261216T190000
+SUMMARY:Les Cafés Business fêtent leur 1 an (sunset)
+LOCATION:Le Choka Bleu\, 2 route de Saint-Pierre\, Trou d'Eau
+DESCRIPTION:Les Cafés Business La Réunion
+URL:https://www.facebook.com/events/1139056018996980/
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-17ia-apero-nord@ecosysteme974
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261215T000000Z
 DTSTART;TZID=Indian/Reunion:20261217T180000
 DTEND;TZID=Indian/Reunion:20261217T200000
 SUMMARY:IA Apéro Nord
@@ -54,7 +54,7 @@ URL:https://intelligence-artificielle.re/evenements/ia-apero-nord-17-decembre-20
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-17cafe-ia-pour-dirigeants-de-tpe-et-pme@ecosysteme974
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261215T000000Z
 DTSTART;TZID=Indian/Reunion:20261217T080000
 DTEND;TZID=Indian/Reunion:20261217T100000
 SUMMARY:Café IA pour dirigeants de TPE et PME
@@ -63,8 +63,58 @@ DESCRIPTION:La Case Coworking et Ergonomia
 URL:https://luma.com/6zudx43p
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-18les-10-ans-de-10positif-conference-cocktail-au-village-by-ca@ecosysteme974
+DTSTAMP:20261215T000000Z
+DTSTART;TZID=Indian/Reunion:20261218T090000
+DTEND;TZID=Indian/Reunion:20261218T110000
+SUMMARY:Les 10 ans de 10positif : conférence-cocktail au Village by CA
+LOCATION:Village by CA\, 20 rue Maxime Rivière
+DESCRIPTION:10positif
+URL:https://www.facebook.com/events/1161997320098944/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-18apero-sunset-entrepreneur-e-s-connecte-e-s@ecosysteme974
+DTSTAMP:20261215T000000Z
+DTSTART;TZID=Indian/Reunion:20261218T180000
+DTEND;TZID=Indian/Reunion:20261218T200000
+SUMMARY:Apéro Sunset Entrepreneur(e)s Connecté(e)s
+LOCATION:Saint-Chill\, 29 route du Boucan Canot
+DESCRIPTION:Collectif Entrepreneur(e)s Connecté(e)s
+URL:https://www.facebook.com/events/2094107161236938/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-04appel-a-candidatures-cap-business-programme-daccompagnement-face-aux-risques-climatiques-cloture@ecosysteme974
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Appel à candidatures Cap Business : programme d’accompagnement face aux risques climatiques : clôture
+LOCATION:En ligne
+DESCRIPTION:Cap Business Océan Indien
+URL:https://capbusiness.io/actualite/appel-a-candidatures-programme-daccompagnement-face-aux-risques-climatiques/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-04appel-a-candidatures-cap-business-programme-daccompagnement-strategies-bas-carbone-cloture@ecosysteme974
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Appel à candidatures Cap Business : programme d’accompagnement Stratégies bas-carbone : clôture
+LOCATION:En ligne
+DESCRIPTION:Cap Business Océan Indien
+URL:https://capbusiness.io/actualite/appel-a-candidatures-programme-daccompagnement-strategies-bas-carbone/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-12koze-city-le-bien-etre-au-travail@ecosysteme974
+DTSTAMP:20261215T000000Z
+DTSTART;TZID=Indian/Reunion:20270112T180000
+DTEND;TZID=Indian/Reunion:20270112T200000
+SUMMARY:Kozé City : le bien-être au travail
+LOCATION:La Kanopée\, 2 chemin des Lataniers
+DESCRIPTION:UniVert City
+URL:https://www.facebook.com/events/1448241277464297/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-18appel-a-candidatures-vivatech-2027-pavillon-la-reunion-cloture@ecosysteme974
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261215T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Appel à candidatures VivaTech 2027 (Pavillon La Réunion) : clôture

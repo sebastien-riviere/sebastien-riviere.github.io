@@ -1,5 +1,5 @@
 // Généré par tools/build_data.py depuis evenements-ia-reunion.csv — ne pas éditer à la main.
-window.EVENEMENTS_MAJ = '2026-12-14';
+window.EVENEMENTS_MAJ = '2026-12-15';
 window.EVENEMENTS = [
 {
 "titre": "Webinaire AI Act",
@@ -132,6 +132,19 @@ window.EVENEMENTS = [
 "prix": ""
 },
 {
+"titre": "Les Cafés Business fêtent leur 1 an (sunset)",
+"orga": "Les Cafés Business La Réunion",
+"lieu": "Le Choka Bleu, 2 route de Saint-Pierre, Trou d'Eau",
+"url": "https://www.facebook.com/events/1139056018996980/",
+"categorie": "Rencontre",
+"theme": "Entrepreneuriat & financement",
+"date": "2026-12-16",
+"fin": "2026-12-16",
+"heure": "17:00",
+"format": "Rencontre",
+"prix": ""
+},
+{
 "titre": "IA Apéro Nord",
 "orga": "Intelligence Artificielle Réunion",
 "lieu": "Vapiano, 10 place Sarda Garriga, Saint-Denis",
@@ -158,16 +171,81 @@ window.EVENEMENTS = [
 "prix": "Gratuit"
 },
 {
+"titre": "Les 10 ans de 10positif : conférence-cocktail au Village by CA",
+"orga": "10positif",
+"lieu": "Village by CA, 20 rue Maxime Rivière",
+"url": "https://www.facebook.com/events/1161997320098944/",
+"categorie": "Conférence",
+"theme": "Innovation & recherche",
+"date": "2026-12-18",
+"fin": "2026-12-18",
+"heure": "09:00",
+"format": "Conférence",
+"prix": ""
+},
+{
+"titre": "Apéro Sunset Entrepreneur(e)s Connecté(e)s",
+"orga": "Collectif Entrepreneur(e)s Connecté(e)s",
+"lieu": "Saint-Chill, 29 route du Boucan Canot",
+"url": "https://www.facebook.com/events/2094107161236938/",
+"categorie": "Rencontre",
+"theme": "Entrepreneuriat & financement",
+"date": "2026-12-18",
+"fin": "2026-12-18",
+"heure": "18:00",
+"format": "Rencontre",
+"prix": ""
+},
+{
+"titre": "Appel à candidatures Cap Business : programme d’accompagnement face aux risques climatiques : clôture",
+"orga": "Cap Business Océan Indien",
+"lieu": "En ligne",
+"url": "https://capbusiness.io/actualite/appel-a-candidatures-programme-daccompagnement-face-aux-risques-climatiques/",
+"categorie": "Appel à projets",
+"theme": "Entrepreneuriat & financement",
+"date": "2027-01-04",
+"fin": "2027-01-04",
+"heure": "",
+"format": "Appel à projets",
+"prix": ""
+},
+{
+"titre": "Appel à candidatures Cap Business : programme d’accompagnement Stratégies bas-carbone : clôture",
+"orga": "Cap Business Océan Indien",
+"lieu": "En ligne",
+"url": "https://capbusiness.io/actualite/appel-a-candidatures-programme-daccompagnement-strategies-bas-carbone/",
+"categorie": "Appel à projets",
+"theme": "Entrepreneuriat & financement",
+"date": "2027-01-04",
+"fin": "2027-01-04",
+"heure": "",
+"format": "Appel à projets",
+"prix": ""
+},
+{
+"titre": "Kozé City : le bien-être au travail",
+"orga": "UniVert City",
+"lieu": "La Kanopée, 2 chemin des Lataniers",
+"url": "https://www.facebook.com/events/1448241277464297/",
+"categorie": "Rencontre",
+"theme": "Entrepreneuriat & financement",
+"date": "2027-01-12",
+"fin": "2027-01-12",
+"heure": "18:00",
+"format": "Rencontre",
+"prix": ""
+},
+{
 "titre": "Appel à candidatures VivaTech 2027 (Pavillon La Réunion) : clôture",
 "orga": "Région Réunion",
 "lieu": "En ligne",
 "url": "https://www.regionreunion.com/appel-a-projets/appel-a-candidature-vivatech-2027/",
-"categorie": "Événement",
+"categorie": "Appel à projets",
 "theme": "Innovation & recherche",
 "date": "2027-01-18",
 "fin": "2027-01-18",
 "heure": "",
-"format": "Événement",
+"format": "Appel à projets",
 "prix": ""
 }
 ];
