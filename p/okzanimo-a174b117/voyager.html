@@ -18,7 +18,7 @@
 <script src="app.js" defer></script>
 <link rel="stylesheet" href="pages.css">
 </head>
-<body>
+<body data-plus>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-install" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 7.5v6.5m-3-3 3 3 3-3M10.5 18h3"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></symbol>
@@ -29,6 +29,7 @@
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-aide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="m5.6 5.6 3.9 3.9m5 5 3.9 3.9m0-12.8-3.9 3.9m-5 5-3.9 3.9"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
 </svg>
@@ -39,6 +40,7 @@
     <a class="pill" href="./"><svg aria-hidden="true"><use href="#i-map"/></svg><span class="txt">Carte</span></a>
     <a class="pill" href="voyager.html" aria-current="page"><svg aria-hidden="true"><use href="#i-plane"/></svg><span class="txt">Voyager</span></a>
     <a class="pill" href="regles.html"><svg aria-hidden="true"><use href="#i-rules"/></svg><span class="txt">Règles</span></a>
+    <a class="pill" href="aide.html"><svg aria-hidden="true"><use href="#i-aide"/></svg><span class="txt">Aide</span></a>
     <a class="pill" href="a-propos.html"><svg aria-hidden="true"><use href="#i-info"/></svg><span class="txt">À propos</span></a>
     <button class="pill icon" type="button" data-install hidden aria-label="Installer l'application" title="Installer l'application"><svg aria-hidden="true"><use href="#i-install"/></svg></button>
     <button class="pill icon" id="theme" type="button" aria-label="Basculer le thème sombre"></button>
@@ -156,11 +158,11 @@
 
   <footer class="foot">
     <p>Infos relevées sur les pages officielles de la DAAF et des compagnies le 14/12/2026. Les règles et les prix changent : vérifie toujours auprès de la DAAF et de ta compagnie avant de réserver.</p>
-    <p>Une info a changé ? <a href="./">Retour à la carte</a>, puis « + » pour nous le signaler.</p>
+    <p>Une info a changé ? Touche « + » pour nous la signaler.</p>
   </footer>
 <footer class="sitefoot"><a class="legal" href="a-propos.html#mentions">Mentions légales</a><span class="soc"><a data-soc="facebook" href="#" aria-label="OK Zanimo sur Facebook" title="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a><a data-soc="instagram" href="#" aria-label="OK Zanimo sur Instagram" title="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a data-soc="mail" href="#" aria-label="Écrire à OK Zanimo" title="E-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></span></footer>
 </main>
-<nav class="tabbar" aria-label="Navigation de l'application"><a href="./"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Carte</span></a><a href="./?vue=annuaire"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>Annuaire</span></a><a href="voyager.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg><span>Voyager</span></a><a href="regles.html"><svg class="i" aria-hidden="true"><use href="#i-rules"/></svg><span>Règles</span></a><a href="a-propos.html"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Infos</span></a></nav>
+<nav class="tabbar" aria-label="Navigation de l'application"><a href="./"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Carte</span></a><a href="./?vue=annuaire"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>Annuaire</span></a><a href="voyager.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg><span>Voyager</span></a><a href="regles.html"><svg class="i" aria-hidden="true"><use href="#i-rules"/></svg><span>Règles</span></a><a href="aide.html"><svg class="i" aria-hidden="true"><use href="#i-aide"/></svg><span>Aide</span></a></nav>
 <dialog class="ihelp" id="installhelp" aria-labelledby="ih-t"><img src="logo/medaillon-144.png" alt="" width="72" height="72"><h2 id="ih-t">Installer OK Zanimo</h2><p>Sur iPhone : touchez <b>Partager</b> <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>, puis <b>Sur l'écran d'accueil</b>.</p><p>Sur Android et ordinateur : menu du navigateur, puis <b>Installer l'application</b>.</p><button type="button" data-ihclose>Compris</button></dialog>
 <script>
 const t=document.getElementById('theme');
