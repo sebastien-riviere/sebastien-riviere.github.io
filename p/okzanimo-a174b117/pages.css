@@ -200,3 +200,21 @@ button,.chip,.tabbar,.seg,.logo{-webkit-user-select:none;user-select:none;-webki
 .ai-tips{margin:2px 0 10px;padding-left:18px;font-size:14px;color:var(--ink2)}.ai-tips li{margin:3px 0}
 .linkcard{display:flex;flex-direction:column;gap:4px;margin-top:28px;text-decoration:none;color:var(--ink);border-left:0}
 .linkcard b{font-size:18px}.linkcard span{color:var(--ink2)}.linkcard:hover{border-color:var(--ink3)}
+/* ---------- pages commune ---------- */
+.crumb{font-size:13.5px;color:var(--ink3);margin:2px 0 0}.crumb a{color:var(--ink2);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.cta{margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:var(--brandink);font-weight:800;font-size:15.5px;text-decoration:none;border-radius:999px;padding:11px 20px}
+.btn:hover{background:var(--brand2,var(--brand))}
+.places{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:760px}
+.places li{padding:11px 2px;border-bottom:1px solid var(--line);line-height:1.45}
+.places li > a{font-weight:800;color:var(--ink);text-decoration:none;margin-right:6px}.places li > a:hover{text-decoration:underline}
+.places small{display:block;color:var(--ink2);font-size:14px;margin-top:2px}
+.places .tag{background:var(--surface2);color:var(--ink2)}.places .tag.mid{background:var(--warnsoft);color:var(--warn)}
+details.more{max-width:760px}details.more summary{cursor:pointer;font-weight:800;padding:12px 2px;color:var(--brand)}
+.rules{list-style:none;margin:0 0 12px;padding:0;max-width:760px}
+.rules li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.5}.rules .dot{margin-top:6px}
+.rules small{color:var(--ink3)}.rules small a{color:var(--ink2)}
+.comlist{display:flex;flex-wrap:wrap;gap:8px}
+.comlist a{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px}.comlist a:hover{border-color:var(--ink3)}
+.comgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.comgrid .card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);padding:14px 16px}.comgrid .card b{font-size:17px}.comgrid .card span{color:var(--ink2);font-size:14px}.comgrid .card:hover{border-color:var(--ink3)}

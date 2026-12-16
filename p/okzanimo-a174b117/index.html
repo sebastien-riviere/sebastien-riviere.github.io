@@ -191,6 +191,7 @@ html[data-theme=dark] .pin svg{color:#0e1916}
 .lhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .lhead h1{font:800 22px/1.2 var(--head);margin:0;letter-spacing:-.01em}
 .lhead p{margin:0;color:var(--ink2);font-size:14px}
+.lhead .compage{font-weight:750;font-size:13.5px;color:var(--brand);text-decoration:none}.lhead .compage:hover{text-decoration:underline}
 .grp{margin:22px 0 8px;display:flex;align-items:center;gap:10px}
 .grp h2{font:750 15px/1 var(--head);margin:0}
 .grp span{font-size:12.5px;color:var(--ink3)}
@@ -1015,7 +1016,7 @@ function renderList() {
   const groups = {}; if (!st.near) L0.forEach(l => (groups[l.com] = groups[l.com] || []).push(l));
   const keys = Object.keys(groups).sort((a, b) => (a === 'Commune à préciser') - (b === 'Commune à préciser') || a.localeCompare(b, 'fr'));
   const title = svc ? 'Services utiles' : (st.cat ? CAT[st.cat].l : st.near ? 'Autour de moi' : 'Tous les lieux');
-  let h = `<div class="lhead"><h1>${esc(title)}${st.com ? ' · ' + esc(st.com) : st.zone ? ' · ' + esc(st.zone) : ''}</h1><p>${L0.length} ${svc ? 'contact' : 'lieu'}${L0.length > 1 ? (svc ? 's' : 'x') : ''}</p>${st.cat ? `<button class="lnk allcat" type="button" data-cat="${st.cat}">${ic('i-x')}Toutes catégories</button>` : ''}</div>`;
+  let h = `<div class="lhead"><h1>${esc(title)}${st.com ? ' · ' + esc(st.com) : st.zone ? ' · ' + esc(st.zone) : ''}</h1><p>${L0.length} ${svc ? 'contact' : 'lieu'}${L0.length > 1 ? (svc ? 's' : 'x') : ''}</p>${!svc ? (st.com && polys.some(p => p.n === st.com) ? `<a class="lnk compage" href="communes/${slug(st.com)}.html">Règles et contacts ${/^Le /.test(st.com) ? 'au ' + esc(st.com.slice(3)) : /^Les /.test(st.com) ? 'aux ' + esc(st.com.slice(4)) : 'à ' + esc(st.com)} →</a>` : `<a class="lnk compage" href="communes/">Commune par commune →</a>`) : ''}${st.cat ? `<button class="lnk allcat" type="button" data-cat="${st.cat}">${ic('i-x')}Toutes catégories</button>` : ''}</div>`;
   h += svc ? `<p class="lnote">Vétos de garde, fourrières et refuges : les numéros à avoir le jour où un animal se blesse ou se perd.</p>`
     : `<p class="lnote">${st.refus && !st.acc ? "Lieux qui refusent les animaux, d'après l'office de tourisme ou l'établissement." : `<span class="sb ok mini">${ic('i-check')}</span>accueil confirmé par l'établissement · plages et balades : la couleur indique la règle du jour`} <a class="lnk" href="a-propos.html#methode" aria-label="Comment les fiches sont faites">${ic('i-info')}</a></p>`;
   if (!st.cat && !st.near && !svc) h += `<div class="tiles" role="group" aria-label="Catégories">${CATS.map(c => { const n = c.k === 'services' ? SERVICES.filter(s => !st.com || s.com === st.com).length : pool().filter(l => l.cat === c.k && (!st.com || l.com === st.com)).length; return `<button type="button" class="tile" data-cat="${c.k}" style="--c:${c.c}"${n ? '' : ' disabled'}><span class="ic">${ic('i-' + c.k)}</span><b>${c.l}</b><i>${n}</i></button>`; }).join('')}<a class="tile aidetile" href="aide.html" style="--c:var(--c-services)"><span class="ic">${ic('i-aide')}</span><b>Besoin d'aide ?</b><i>Animal perdu, vétérinaires, refuges</i></a></div>`;
@@ -1235,6 +1236,8 @@ $('#dlg').addEventListener('submit', e => { e.preventDefault();
 
 
 /* ---------- boot ---------- */
+{ const qc = new URLSearchParams(location.search).get('commune'); // lien depuis une page commune
+  if (qc && polys.some(p => p.n === qc)) setTimeout(() => { st.com = qc; refresh(); zoomCom(qc); try { localStorage.setItem('oz-intro', '1'); } catch (e) {} document.getElementById('intro')?.classList.add('out'); }, 0); }
 if (new URLSearchParams(location.search).get('vue') === 'annuaire') setTimeout(() => { if (typeof setView === 'function') setView('list'); }, 0);
 function refresh() { renderCats(); renderMap(); renderList(); const nb = $('#nearbtn'); if (nb) nb.setAttribute('aria-pressed', !!st.near); }
 
