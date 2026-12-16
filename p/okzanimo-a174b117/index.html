@@ -417,7 +417,7 @@ button,.chip,.tabbar,.seg,.logo{-webkit-user-select:none;user-select:none;-webki
 .gsec.op .grp{border-bottom:2px solid var(--ink)}
 .gsec .grp svg.i{margin-left:auto;width:20px;height:20px;color:var(--ink3);transition:transform .2s}.gsec.op .grp svg.i{transform:rotate(180deg)}
 @media (max-width:899px){
-  body[data-view=list] .cats .chip:not(.fchip){display:none}
+  body[data-view=list] .cats .chip:not(.fchip):not(.c12){display:none}
   #lwrap .row{padding:8px 6px 8px 2px;gap:10px}#lwrap .row .n{font-size:15px;line-height:1.25}
   #lwrap .row .d{margin-top:1px;font-size:12.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lwrap .row .g{padding-top:1px}
   .gsec .grp{margin:0;padding:12px 0 9px}.gsec .grp h2{font-size:17px}
@@ -711,7 +711,10 @@ const ZONE_OF = { Nord: ['Saint-Denis', 'Sainte-Marie', 'Sainte-Suzanne'], Est: 
   Ouest: ['Le Port', 'La Possession', 'Saint-Paul', 'Les Trois-Bassins', 'Saint-Leu', 'Les Avirons'], Sud: ["L'Étang-Salé", 'Saint-Louis', 'Entre-Deux', 'Saint-Pierre', 'Le Tampon', 'Petite-Île', 'Saint-Joseph', 'Saint-Philippe'], Cirques: ['Cilaos', 'Salazie'] };
 const ZONES_L = Object.keys(ZONE_OF), zoneOfCom = c => ZONES_L.find(z => ZONE_OF[z].includes(c)) || '';
 const st = { cat: '', com: '', zone: '', view: 'map', sel: null, acc: true, refus: false, near: null, open: new Set(), allOpen: false };
-const ALL = () => (st.acc ? LIEUX : []).concat(st.refus ? REFL : []);
+let C12 = (() => { try { return localStorage.getItem('oz-cat12') === '1'; } catch (e) { return false; } })();
+const NOC12 = /hormis les cat[ée]gories?|cat[ée]gories? 1 et 2 (ne sont pas|non|refus|interdit)|sauf cat[ée]gories?|races? dangereu|chiens? dangereu|pas de chiens? (de )?cat[ée]gorie/i;
+const noC12 = l => C12 && l.statut !== 'public' && NOC12.test(l.note || '');
+const ALL = () => (st.acc ? LIEUX : []).concat(st.refus ? REFL : []).filter(l => !noC12(l));
 const votes = JSON.parse(localStorage.getItem('pf974-votes') || '{}');
 const saveVotes = () => localStorage.setItem('pf974-votes', JSON.stringify(votes));
 /* ---------- API (votes, propositions) : vide = maquette hors ligne ---------- */
@@ -755,6 +758,7 @@ function renderCats() {
   const base = ALL().filter(l => (!st.com || l.com === st.com) && inZone(l)), n = k => k === 'services' ? SERVICES.filter(s => (!st.com || s.com === st.com) && inZone(s)).length : base.filter(l => l.cat === k).length;
   const zc = z => ALL().filter(l => zoneOfCom(l.com) === z).length;
   $('#cats').innerHTML = `<label class="zsel${st.zone ? ' on' : ''}"><span class="sr">Zone</span>${ic('i-map')}<select id="zone" aria-label="Zone"><option value="">Toute l'île</option>${ZONES_L.map(z => `<option value="${z}"${st.zone === z ? ' selected' : ''}>${z === 'Cirques' ? 'Cirques (Cilaos, Salazie)' : z} · ${zc(z)}</option>`).join('')}</select></label><span class="stg" role="group" aria-label="Statut des lieux"><button class="sbtn ok" type="button" data-st="acc" aria-pressed="${st.acc}" title="Lieux qui acceptent les animaux" aria-label="Lieux qui acceptent les animaux"><span class="sb ok" aria-hidden="true">${ic('i-check')}</span><span class="sl">Acceptés</span></button><button class="sbtn no" type="button" data-st="refus" aria-pressed="${st.refus}" title="Lieux qui refusent les animaux" aria-label="Lieux qui refusent les animaux"><span class="sb no" aria-hidden="true">${ic('i-x')}</span><span class="sl">Refusés</span></button></span><button class="chip all" type="button" data-cat="" aria-pressed="${!st.cat}">Tout <i>${base.length}</i></button>` +
+    `<button class="chip c12" type="button" data-c12chip aria-pressed="${C12}" title="Mon chien est de 1re ou 2e catégorie : règles adaptées sur la carte, et lieux qui refusent ces chiens masqués" style="--c:var(--ink)"><span class="ic">${ic('i-shield')}</span>Chien catégorisé</button>` +
     CATS.map(c => `<button class="chip${c.k === 'services' ? ' svc' : ''}" type="button" data-cat="${c.k}" aria-pressed="${st.cat === c.k}" style="--c:${c.c}"><span class="ic">${ic('i-' + c.k)}</span>${c.l} <i>${n(c.k)}</i></button>`).join('') +
     (st.com ? `<button class="fchip" type="button" id="clrcom" aria-label="Retirer le filtre ${esc(st.com)}">${esc(st.com)} ${ic('i-x')}</button>` : '');
 }
@@ -771,6 +775,7 @@ $('#cats').addEventListener('click', e => {
       loadRefus().then(go, () => alert('Impossible de charger les lieux qui refusent. Vérifie ta connexion et réessaie.')).finally(() => { const b2 = $('[data-st=refus]'); if (b2) { b2.disabled = false; b2.removeAttribute('aria-busy'); } }); return; }
     go(); return; }
   const b = e.target.closest('[data-cat]'); if (b) { st.cat = st.cat === b.dataset.cat ? '' : b.dataset.cat; refresh(); return; }
+  if (e.target.closest('[data-c12chip]')) { setC12(!C12); return; }
   if (e.target.closest('#clrcom')) { st.com = ''; refresh(); resetView(); }
 });
 
@@ -841,7 +846,7 @@ const RANK = { interdit: 3, conditions: 2, libre: 1 };
 const KCOL = { 3: 'var(--r-no)', 2: 'var(--r-cond)', 1: 'var(--r-ok)' };
 const KCLS = { 3: 'no', 2: 'cond', 1: 'ok' };
 const NIV_ORDER = ['National', 'Préfecture', 'Parc national', 'Réserve naturelle', 'Département', 'Commune', 'Gestionnaire'];
-const RG = { on: false, cat12: false, when: null, min: innerWidth < 620 };
+const RG = { on: false, cat12: C12, when: null, min: innerWidth < 620 };
 const nowD = () => RG.when || new Date();
 function easter(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mo - 1, da); }
 function isFerie(d) {
@@ -912,12 +917,13 @@ function renderRPanel() {
 }
 $('#rbtn').onclick = async () => { if (!reglesOk()) { $('#rbtn').setAttribute('aria-busy', 'true'); try { await loadRegles(); } catch (e) { $('#rbtn').removeAttribute('aria-busy'); return alert('Impossible de charger les règles. Réessaie.'); } $('#rbtn').removeAttribute('aria-busy'); } RG.on = !RG.on; $('#map').classList.toggle('rules-on', RG.on); $('#rbtn').setAttribute('aria-pressed', RG.on); $('#rpanel').hidden = !RG.on; if (RG.on) renderRPanel(); renderRegles(); };
 $('#rpanel').addEventListener('click', e => {
-  if (e.target.closest('#c12')) { RG.cat12 = !RG.cat12; rulesChanged(); }
+  if (e.target.closest('#c12')) { setC12(!RG.cat12); }
   if (e.target.closest('#rnow')) { RG.when = null; rulesChanged(); }
   if (e.target.closest('#rmin')) { RG.min = !RG.min; renderRPanel(); }
   if (e.target.closest('#rclose')) $('#rbtn').click();
 });
 $('#rpanel').addEventListener('change', e => { if (e.target.id === 'rwhen' && e.target.value) { RG.when = new Date(e.target.value); rulesChanged(); } });
+function setC12(v) { C12 = RG.cat12 = v; try { localStorage.setItem('oz-cat12', v ? '1' : '0'); } catch (e) {} refresh(); rulesChanged(); }
 function rulesChanged() { renderRPanel(); renderRegles(); if (LIEUX.some(l => l.statut === 'public')) { renderMap(); renderList(); } if (st.sel && !$('#fiche').hidden) { const l = byId(st.sel); if (l) $('#fiche-in').innerHTML = ficheHtml(l); } }
 map.on('zoomend', () => RG.on && renderRegles());
 
@@ -1133,7 +1139,7 @@ function openFiche(id, fly) {
 }
 function closeFiche() { $('#fiche').hidden = true; st.sel = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); renderMap(); $$('.row[aria-current=true]').forEach(c => c.setAttribute('aria-current', 'false')); lastFocus?.focus?.(); }
 $('#fiche').addEventListener('click', e => {
-  if (e.target.closest('[data-c12]')) { RG.cat12 = !RG.cat12; rulesChanged(); return; }
+  if (e.target.closest('[data-c12]')) { setC12(!RG.cat12); return; }
   if (e.target.closest('[data-addcom]')) { const l = byId(st.sel); if (l) openCom(l); return; }
   if (e.target.closest('[data-close]')) return closeFiche();
   if (e.target.closest('[data-share]')) return shareLieu(e.target.closest('[data-share]'));

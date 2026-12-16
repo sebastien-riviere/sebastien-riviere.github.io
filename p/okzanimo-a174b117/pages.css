@@ -218,3 +218,20 @@ details.more{max-width:760px}details.more summary{cursor:pointer;font-weight:800
 .comlist a{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px}.comlist a:hover{border-color:var(--ink3)}
 .comgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .comgrid .card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);padding:14px 16px}.comgrid .card b{font-size:17px}.comgrid .card span{color:var(--ink2);font-size:14px}.comgrid .card:hover{border-color:var(--ink3)}
+/* ---------- avis de recherche ---------- */
+.avis{border:0;border-radius:24px;padding:0;width:min(980px,96vw);max-height:94vh;background:var(--surface);color:var(--ink);box-shadow:0 30px 60px -20px rgb(0 0 0/.45)}
+.avis::backdrop{background:rgb(20 18 15/.5)}
+.av-f{padding:18px 20px 20px}
+.av-h{display:flex;align-items:center;justify-content:space-between}.av-h h2{font:900 22px/1.2 var(--font);margin:0}
+.av-x{border:0;background:var(--surface2);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer}
+.av-grid{display:grid;gap:18px;margin-top:10px}
+@media (min-width:760px){.av-grid{grid-template-columns:1fr 1fr}}
+.av-in{display:grid;gap:10px;align-content:start}
+.av-in label{display:grid;gap:4px;font-weight:800;font-size:14px}
+.av-in input:not([type=radio]):not([type=checkbox]),.av-in select,.av-in textarea{font:600 16px var(--font);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;box-sizing:border-box}
+.av-in textarea{resize:vertical}
+.av-ck{display:flex!important;align-items:center;gap:8px;grid-template-columns:none}
+.av-seg{display:flex;gap:6px}.av-seg label{display:flex!important;align-items:center;gap:6px;background:var(--surface2);border-radius:999px;padding:8px 14px;cursor:pointer}
+.av-seg label:has(input:checked){background:var(--brand);color:var(--brandink)}.av-seg input{accent-color:var(--brand)}
+.av-out canvas{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}
+.av-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}

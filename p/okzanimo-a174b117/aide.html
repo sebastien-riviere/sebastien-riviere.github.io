@@ -72,7 +72,7 @@
     <li><b>Appelle la fourrière</b><div id="perdu-four" class="ai-slot"></div></li>
     <li><b>Déclare-le perdu sur I-CAD</b><p>S'il est pucé ou tatoué : le vétérinaire qui lira sa puce verra qu'on le cherche.</p>
       <a class="ai-btn ghost" href="https://www.i-cad.fr" target="_blank" rel="noopener">i-cad.fr<svg aria-hidden="true"><use href="#i-ext"/></svg></a></li>
-    <li><b>Poste ton annonce partout</b><p>Une photo nette, le lieu, la date, ton numéro. Puis publie-la dans chacun de ces groupes :</p><div id="groupes"></div></li>
+    <li><b>Poste ton annonce partout</b><p>Une photo nette, le lieu, la date, ton numéro. Puis publie-la dans chacun de ces groupes :</p><button class="ai-btn" type="button" data-avis="perdu"><svg aria-hidden="true"><use href="#i-copy"/></svg>Créer mon avis de recherche</button><div id="groupes"></div></li>
     <li><b>Préviens les vétos et refuges proches</b><p>Un animal blessé ou recueilli y est souvent déposé.</p>
       <a class="ai-btn ghost" href="#vetos">Vétérinaires</a> <a class="ai-btn ghost" href="#refuges">Refuges</a></li>
   </ol>
@@ -81,7 +81,7 @@
   <ol class="ai-steps">
     <li><b>Fais lire sa puce</b><p>N'importe quel vétérinaire peut lire la puce ou le tatouage et retrouver le propriétaire.</p><a class="ai-btn ghost" href="#vetos">Vétérinaires</a></li>
     <li><b>Préviens la fourrière ou la mairie</b><p>Ce sont elles qui sont chargées des animaux errants.</p><div id="trouve-four" class="ai-slot"></div></li>
-    <li><b>Publie une photo</b><p>Dans les mêmes groupes que pour un animal perdu : c'est là que son maître le cherche.</p><a class="ai-btn ghost" href="#groupes">Voir les groupes</a></li>
+    <li><b>Publie une photo</b><p>Dans les mêmes groupes que pour un animal perdu : c'est là que son maître le cherche.</p><button class="ai-btn" type="button" data-avis="trouve"><svg aria-hidden="true"><use href="#i-copy"/></svg>Créer une affiche « Trouvé »</button><a class="ai-btn ghost" href="#groupes">Voir les groupes</a></li>
   </ol>
 
   <h2 id="urgence">Urgence vétérinaire</h2>
@@ -103,6 +103,29 @@
 <nav class="tabbar" aria-label="Navigation de l'application"><a href="./"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Carte</span></a><a href="./?vue=annuaire"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>Annuaire</span></a><a href="regles.html"><svg class="i" aria-hidden="true"><use href="#i-rules"/></svg><span>Règles</span></a><a href="voyager.html"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg><span>Voyager</span></a><a href="aide.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-aide"/></svg><span>Aide</span></a></nav>
 <dialog class="ihelp" id="installhelp" aria-labelledby="ih-t"><img src="logo/medaillon-144.png" alt="" width="72" height="72"><h2 id="ih-t">Installer OK Zanimo</h2><p>Sur iPhone : touchez <b>Partager</b> <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>, puis <b>Sur l'écran d'accueil</b>.</p><p>Sur Android et ordinateur : menu du navigateur, puis <b>Installer l'application</b>.</p><button type="button" data-ihclose>Compris</button></dialog>
 
+<dialog class="avis" id="avis" aria-labelledby="av-t">
+  <form method="dialog" class="av-f" id="avf">
+    <div class="av-h"><h2 id="av-t">Ton avis de recherche</h2><button class="av-x" value="x" aria-label="Fermer">×</button></div>
+    <p class="ai-small">Rien n'est envoyé ni gardé : l'image est fabriquée sur ton appareil.</p>
+    <div class="av-grid">
+      <div class="av-in">
+        <div class="av-seg" role="radiogroup" aria-label="Type d'avis"><label><input type="radio" name="mode" value="perdu" checked> Perdu</label><label><input type="radio" name="mode" value="trouve"> Trouvé</label></div>
+        <label>Photo<input type="file" name="photo" accept="image/*"></label>
+        <label class="av-nom">Son nom<input name="nom" maxlength="24" placeholder="Ex. Pistache" autocomplete="off"></label>
+        <label>Espèce<select name="esp"><option>Chien</option><option>Chat</option><option>Autre animal</option></select></label>
+        <label>Description<textarea name="desc" maxlength="140" rows="3" placeholder="Race, couleur, collier, signe particulier"></textarea></label>
+        <label><span class="av-where">Perdu à</span><select name="com"></select></label>
+        <label>Lieu précis<input name="lieu" maxlength="40" placeholder="Ex. près du marché forain" autocomplete="off"></label>
+        <label>Le<input type="date" name="date"></label>
+        <label>Ton numéro<input type="tel" name="tel" maxlength="20" placeholder="0692 12 34 56" autocomplete="tel"></label>
+        <label class="av-ck"><input type="checkbox" name="puce"> Pucé ou tatoué</label>
+      </div>
+      <div class="av-out"><canvas id="avc" width="1080" height="1350" aria-label="Aperçu de l'avis de recherche"></canvas>
+        <div class="av-act"><button class="ai-btn" type="button" id="avdl">Télécharger l'image</button><button class="ai-btn ghost" type="button" id="avsh" hidden>Partager</button><button class="ai-btn ghost" type="button" id="avtx">Copier le texte</button></div>
+        <p class="ai-small" id="avmsg" role="status"></p></div>
+    </div>
+  </form>
+</dialog>
 <script src="data/aide.js"></script>
 <script>
 (() => {
@@ -176,6 +199,86 @@ sel.onchange = render; render();
 const t = document.getElementById('theme');
 const draw = () => { t.innerHTML = '<svg aria-hidden="true"><use href="#' + (document.documentElement.dataset.theme === 'dark' ? 'i-sun' : 'i-moon') + '"/></svg>'; };
 draw(); t.onclick = () => { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('pf974-theme', n); } catch (e) {} draw(); };
+</script>
+<script>
+/* Générateur d'avis de recherche : tout se passe dans le navigateur (canvas), rien n'est envoyé. */
+(() => {
+const d = document.getElementById('avis'), f = document.getElementById('avf'), cv = document.getElementById('avc'), x = cv.getContext('2d');
+const A = window.AIDE || { communes: [] };
+f.com.innerHTML = '<option value="">Commune</option>' + A.communes.map(c => `<option>${c.replace(/[&<]/g, '')}</option>`).join('');
+let img = null;
+const today = () => new Date().toISOString().slice(0, 10);
+const frD = s => s ? new Date(s + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : '';
+const a = c => /^Le /.test(c) ? 'au ' + c.slice(3) : /^Les /.test(c) ? 'aux ' + c.slice(4) : 'à ' + c;
+const v = () => { const o = Object.fromEntries(new FormData(f)); o.puce = f.puce.checked; return o; };
+function wrap(t, maxW, maxL) {
+  const w = String(t).split(/\s+/).filter(Boolean), out = []; let l = '';
+  for (const m of w) { const tr = l ? l + ' ' + m : m; if (x.measureText(tr).width > maxW && l) { out.push(l); l = m; } else l = tr; }
+  if (l) out.push(l);
+  if (out.length > maxL) { out.length = maxL; out[maxL - 1] = out[maxL - 1].replace(/\s*\S*$/, '') + '…'; }
+  return out;
+}
+function rr(X, Y, W, H, R) { x.beginPath(); x.roundRect ? x.roundRect(X, Y, W, H, R) : x.rect(X, Y, W, H); }
+function draw() {
+  const o = v(), lost = o.mode !== 'trouve', W = 1080, H = 1350, red = lost ? '#b8322a' : '#3f7a49';
+  x.fillStyle = '#f7f3ec'; x.fillRect(0, 0, W, H);
+  x.fillStyle = red; x.fillRect(0, 0, W, 190);
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '900 112px Nunito, system-ui, sans-serif';
+  x.fillText(lost ? (o.esp === 'Chat' ? 'CHAT PERDU' : o.esp === 'Chien' ? 'CHIEN PERDU' : 'PERDU') : (o.esp === 'Chat' ? 'CHAT TROUVÉ' : o.esp === 'Chien' ? 'CHIEN TROUVÉ' : 'TROUVÉ'), W / 2, 100);
+  // photo
+  const PX = 60, PY = 230, PW = 960, PH = 600;
+  x.save(); rr(PX, PY, PW, PH, 36); x.clip();
+  if (img) { const s = Math.max(PW / img.width, PH / img.height), iw = img.width * s, ih = img.height * s; x.drawImage(img, PX + (PW - iw) / 2, PY + (PH - ih) / 2, iw, ih); }
+  else { x.fillStyle = '#e6e0d6'; x.fillRect(PX, PY, PW, PH); x.fillStyle = '#8a8378'; x.font = '800 40px Nunito, system-ui, sans-serif'; x.fillText('Ajoute une photo nette', W / 2, PY + PH / 2); }
+  x.restore();
+  let y = PY + PH + 70;
+  x.fillStyle = '#1f1d1a';
+  if (o.nom) { x.font = '900 84px Nunito, system-ui, sans-serif'; x.fillText(o.nom, W / 2, y); y += 78; }
+  x.font = '700 38px Nunito, system-ui, sans-serif'; x.fillStyle = '#3d3a35';
+  const desc = [o.desc, o.puce ? 'Pucé ou tatoué' : ''].filter(Boolean).join(' · ');
+  wrap(desc, 940, 2).forEach(l => { x.fillText(l, W / 2, y); y += 48; });
+  const where = [o.lieu, o.com ? (o.lieu ? '' : '') + a(o.com) : ''].filter(Boolean).join(', ');
+  const when = frD(o.date);
+  if (where || when) { x.font = '800 38px Nunito, system-ui, sans-serif'; x.fillStyle = red;
+    wrap((lost ? 'Vu pour la dernière fois ' : 'Trouvé ') + [where, when ? 'le ' + when : ''].filter(Boolean).join(', '), 960, 2).forEach(l => { x.fillText(l, W / 2, y + 6); y += 48; }); }
+  // bandeau téléphone
+  x.fillStyle = red; rr(60, H - 210, W - 120, 130, 65); x.fill();
+  x.fillStyle = '#fff'; x.font = '900 64px Nunito, system-ui, sans-serif';
+  x.fillText(o.tel ? '☎ ' + o.tel : 'Ton numéro ici', W / 2, H - 145);
+  x.fillStyle = '#8a8378'; x.font = '700 26px Nunito, system-ui, sans-serif';
+  x.fillText('Partage, même si tu ne l’as pas vu · OK Zanimo', W / 2, H - 40);
+}
+function texte() {
+  const o = v(), lost = o.mode !== 'trouve';
+  return [(lost ? '🔴 ' + (o.esp || 'Animal').toUpperCase() + ' PERDU' : '🟢 ' + (o.esp || 'Animal').toUpperCase() + ' TROUVÉ') + (o.nom ? ' : ' + o.nom : ''),
+    o.desc, o.puce ? 'Pucé ou tatoué.' : '',
+    (lost ? 'Vu pour la dernière fois ' : 'Trouvé ') + [o.lieu, o.com ? a(o.com) : '', o.date ? 'le ' + frD(o.date) : ''].filter(Boolean).join(', ') + '.',
+    o.tel ? 'Contact : ' + o.tel : '', 'Merci de partager 🙏'].filter(Boolean).join('\n');
+}
+const fname = () => 'avis-' + (v().mode === 'trouve' ? 'trouve' : 'perdu') + (v().nom ? '-' + v().nom.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-') : '') + '.png';
+const blob = () => new Promise(r => cv.toBlob(r, 'image/png'));
+const msg = t => { document.getElementById('avmsg').textContent = t; };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-avis]'); if (!b) return;
+  f.mode.value = b.dataset.avis; f.date.value = f.date.value || today();
+  try { f.com.value = f.com.value || localStorage.getItem('oz-commune') || ''; } catch (er) {}
+  syncMode(); d.showModal(); (document.fonts?.load('900 60px Nunito') || Promise.resolve()).then(draw, draw);
+});
+function syncMode() { const lost = f.mode.value !== 'trouve'; f.querySelector('.av-where').textContent = lost ? 'Perdu à' : 'Trouvé à'; f.querySelector('.av-nom').hidden = !lost; if (!lost) f.nom.value = ''; }
+f.addEventListener('input', e => { if (e.target.name === 'mode') syncMode(); if (e.target.name !== 'photo') draw(); });
+f.photo.addEventListener('change', async () => {
+  const file = f.photo.files[0]; if (!file) return;
+  try { img = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch (er) { img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = URL.createObjectURL(file); }); }
+  draw();
+});
+document.getElementById('avdl').onclick = async () => { const u = URL.createObjectURL(await blob()); const l = document.createElement('a'); l.href = u; l.download = fname(); l.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); msg('Image enregistrée. Publie-la dans les groupes ci-dessous.'); };
+const sh = document.getElementById('avsh');
+if (navigator.canShare && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] })) sh.hidden = false;
+sh.onclick = async () => { try { await navigator.share({ files: [new File([await blob()], fname(), { type: 'image/png' })], text: texte() }); } catch (er) {} };
+document.getElementById('avtx').onclick = async () => { try { await navigator.clipboard.writeText(texte()); msg('Texte copié : colle-le sous la photo.'); } catch (er) { msg(texte()); } };
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fb255cf80fb0482b92349068e9998b27"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
