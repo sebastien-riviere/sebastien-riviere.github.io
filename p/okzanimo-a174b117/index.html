@@ -720,6 +720,13 @@ const saveVotes = () => localStorage.setItem('pf974-votes', JSON.stringify(votes
 /* ---------- API (votes, propositions) : vide = maquette hors ligne ---------- */
 const API = window.OZ_API || '';
 const VID = localStorage.getItem('oz-vid') || (() => { const v = crypto.randomUUID(); localStorage.setItem('oz-vid', v); return v; })();
+// Vérification anti-robot Cloudflare Turnstile, seulement si une clé de site est configurée (config.js : window.OZ_TURNSTILE).
+let tsP = null;
+const tsToken = () => !window.OZ_TURNSTILE ? Promise.resolve('') : (tsP = tsP || new Promise((ok, ko) => {
+  const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true; s.onerror = ko;
+  s.onload = () => ok(); document.head.appendChild(s); })).then(() => new Promise(ok => {
+  const d = document.createElement('div'); d.style.cssText = 'position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:2000'; document.body.appendChild(d);
+  window.turnstile.render(d, { sitekey: window.OZ_TURNSTILE, callback: t => { ok(t); setTimeout(() => d.remove(), 300); }, 'error-callback': () => { ok(''); d.remove(); } }); })).catch(() => '');
 const apiPost = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
   .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erreur || 'erreur'); return j; });
 // Lieux proposés par les visiteurs et validés dans l'admin : ajoutés à la carte et à l'annuaire.
@@ -736,8 +743,17 @@ if (API) fetch(API + '/api/lieux').then(r => r.json()).then(rows => {
   refresh(); if (st.sel) $('#fiche-in').innerHTML = ficheHtml(byId(st.sel));
   if (pendingId && byId(pendingId)) { openFiche(pendingId, true); pendingId = null; }
 }).catch(() => {});
+// Corrections de fiches appliquées depuis l'admin : elles remplacent l'info d'origine (« refuse désormais » retire le lieu).
+if (API) fetch(API + '/api/corrections').then(r => r.json()).then(rows => {
+  if (!Array.isArray(rows) || !rows.length) return;
+  rows.forEach(c => { const i = LIEUX.findIndex(x => String(x.id) === String(c.lieu_id)); if (i < 0) return;
+    if (c.statut === 'refuse') { LIEUX.splice(i, 1); return; }
+    Object.assign(LIEUX[i], { statut: c.statut, cond: (c.conditions || []).filter(k => COND[k]), note: c.note || LIEUX[i].note, src: 'site',
+      srcLab: "Corrigé par l'établissement, vérifié par OK Zanimo", srcUrl: '', date: (c.applique_le || '').slice(0, 10) }); });
+  refresh(); if (st.sel && byId(st.sel)) $('#fiche-in').innerHTML = ficheHtml(byId(st.sel));
+}).catch(() => {});
 if (API) fetch(API + '/api/votes').then(r => r.json()).then(rows => {
-  rows.forEach(a => { const l = LIEUX.find(x => String(x.id) === String(a.lieu_id)); if (l) l.v = { up: a.up || 0, down: a.down || 0, last: a.last }; });
+  rows.forEach(a => { const l = LIEUX.find(x => String(x.id) === String(a.lieu_id)); if (l) l.v = { up: a.up || 0, down: a.down || 0, dj: a.dj || 0, last: a.last }; });
   renderList(); if (st.sel) $('#fiche-in').innerHTML = ficheHtml(byId(st.sel));
 }).catch(() => {});
 const inZone = l => !st.zone || zoneOfCom(l.com) === st.zone;
@@ -1050,10 +1066,11 @@ const byId = id => LIEUX.find(l => String(l.id) === String(id)) || REFL.find(l =
 function trustOf(l) {
   const v = API ? null : votes[l.id], up = l.v.up + (v === 'up' ? 1 : 0), down = l.v.down + (v === 'down' ? 1 : 0);
   const last = v ? new Date().toISOString().slice(0, 10) : l.v.last;
-  return { up, down, last, ...trustLevel(up, down) };
+  return { up, down, last, ...trustLevel(up, down, API ? (l.v.dj || 0) : (down ? 2 : 0)) };
 }
-function trustLevel(up, down) {
-  if (down >= 2 && down >= up) return { lv: 'conteste', lab: 'Contesté' };
+function trustLevel(up, down, dj) {
+  // « Info à revérifier » : au moins 3 signalements, donnés sur 2 jours différents, et autant que de confirmations.
+  if (down >= 3 && dj >= 2 && down >= up) return { lv: 'conteste', lab: 'Info à revérifier' };
   if (up >= 3 && down * 5 <= up + down) return { lv: 'fiable', lab: 'Fiable' };
   if (!up && !down) return { lv: 'nouveau', lab: 'Nouveau' };
   return { lv: 'aconf', lab: 'À confirmer' };
@@ -1148,13 +1165,13 @@ $('#fiche').addEventListener('click', e => {
     const show = () => { $('#fiche-in').innerHTML = ficheHtml(byId(id)); renderList(); if (votes[id] === 'up') $('#vthx').innerHTML = '<p class="thanks">Merci ! Ta confirmation renforce la fiche.</p>'; if (votes[id] === 'down') $('#chg-i')?.focus(); };
     if (!API) return show();
     b.disabled = true;
-    apiPost('/api/vote', { lieu: String(id), votant: VID, sens: votes[id] || null }).then(a => { byId(id).v = { up: a.up || 0, down: a.down || 0, last: a.last }; show(); })
+    (votes[id] === 'down' ? tsToken() : Promise.resolve('')).then(ts => apiPost('/api/vote', { lieu: String(id), votant: VID, sens: votes[id] || null, ts })).then(a => { byId(id).v = { up: a.up || 0, down: a.down || 0, dj: a.dj || 0, last: a.last }; show(); })
       .catch(err => { votes[id] = prev; saveVotes(); show(); $('#vthx').innerHTML = `<p class="thanks err">Vote non enregistré : ${esc(err.message)}. Réessaie plus tard.</p>`; }); }
 });
 $('#fiche').addEventListener('submit', e => { e.preventDefault();
   const done = msg => { $('#vthx').innerHTML = `<p class="thanks">${msg}</p>`; $('#chg')?.remove(); };
   if (!API) return done('Merci, c\'est noté : la fiche sera vérifiée. (Maquette : rien n\'est envoyé.)');
-  apiPost('/api/vote', { lieu: String(st.sel), votant: VID, sens: 'down', changement: $('#chg-i').value }).then(() => done('Merci, c\'est noté : la fiche sera vérifiée.'))
+  tsToken().then(ts => apiPost('/api/vote', { lieu: String(st.sel), votant: VID, sens: 'down', changement: $('#chg-i').value, ts })).then(() => done('Merci, c\'est noté : la fiche sera vérifiée.'))
     .catch(err => { $('#vthx').innerHTML = `<p class="thanks err">Non envoyé : ${esc(err.message)}.</p>`; }); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#fiche').hidden && !$('#dlg').open) closeFiche(); });
 
