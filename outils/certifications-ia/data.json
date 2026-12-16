@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-08",
+ "maj": "2026-12-16",
  "cats": [
   [
    "fondamentaux",
@@ -647,7 +647,7 @@
    "elig": "Aucun prérequis",
    "lang": "FR",
    "niv": "débutant",
-   "u": "https://openclassrooms.com/fr/courses/8204091-utilisez-chatgpt-pour-ameliorer-votre-productivite",
+   "u": "https://openclassrooms.edu/fr/courses/8204091-utilisez-chatgpt-pour-ameliorer-votre-productivite",
    "note": "Auteur Mathieu Nebra (co-fondateur OpenClassrooms). Licence CC BY-SA 4.0. MAJ 29/07/2025. Membre du CYCLE IA GRATUIT (3 cours, 14h). ⚠️ Niveau très en deçà de SR : valeur = support PRÊT À RECOMMANDER en formation/mission à des débutants, pas à suivre soi-même. Ancré sur GPT-4o / DALL-E 3 (écosystème 2025) : socle de méthode, pas état de l'art. Dossier local : Documents/01_PROJETS/Formation OpenClassrooms IA (PDF + liens vidéo, constitué le 29/07/2026).",
    "verif": "2026-12-08"
   },
