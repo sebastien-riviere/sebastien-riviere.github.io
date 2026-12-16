@@ -13,28 +13,8 @@ TZNAME:+04
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:2026-12-15ia-apero-sud@ecosysteme974
-DTSTAMP:20261215T000000Z
-DTSTART;TZID=Indian/Reunion:20261215T180000
-DTEND;TZID=Indian/Reunion:20261215T200000
-SUMMARY:IA Apéro Sud
-LOCATION:3 Brasseurs\, 4 Cité Canabady\, Saint-Pierre
-DESCRIPTION:Intelligence Artificielle Réunion
-URL:https://intelligence-artificielle.re/evenements/ia-apero-sud-15-decembre-2026
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-15webinaire-d-introduction-a-l-ia-et-aux-formations-ia-d-isodom@ecosysteme974
-DTSTAMP:20261215T000000Z
-DTSTART;TZID=Indian/Reunion:20261215T110000
-DTEND;TZID=Indian/Reunion:20261215T130000
-SUMMARY:Webinaire d'introduction à l'IA et aux formations IA d'Isodom
-LOCATION:En ligne
-DESCRIPTION:Isodom Réunion\, avec FRCI
-URL:https://bit.ly/4Bizgjc
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-16les-cafes-business-fetent-leur-1-an-sunset@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;TZID=Indian/Reunion:20261216T170000
 DTEND;TZID=Indian/Reunion:20261216T190000
 SUMMARY:Les Cafés Business fêtent leur 1 an (sunset)
@@ -44,7 +24,7 @@ URL:https://www.facebook.com/events/1139056018996980/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-16afterwork-974-saint-paul@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;TZID=Indian/Reunion:20261216T190000
 DTEND;TZID=Indian/Reunion:20261216T210000
 SUMMARY:Afterwork 974 – Saint-Paul
@@ -54,7 +34,7 @@ URL:https://www.evenements-entrepreneurs.fr/la-reunion
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-16afterwork-97-sainte-marie@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;TZID=Indian/Reunion:20261216T190000
 DTEND;TZID=Indian/Reunion:20261216T210000
 SUMMARY:Afterwork 97 – Sainte-Marie
@@ -64,7 +44,7 @@ URL:https://www.evenements-entrepreneurs.fr/la-reunion
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-17afterwork-100-feminin-decouvrir-des-entreprises-locales@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;TZID=Indian/Reunion:20261217T180000
 DTEND;TZID=Indian/Reunion:20261217T200000
 SUMMARY:Afterwork 100 % féminin : découvrir des entreprises locales
@@ -74,7 +54,7 @@ URL:https://cathyzen.fr/evenements/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-17ia-apero-nord@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;TZID=Indian/Reunion:20261217T180000
 DTEND;TZID=Indian/Reunion:20261217T200000
 SUMMARY:IA Apéro Nord
@@ -84,7 +64,7 @@ URL:https://intelligence-artificielle.re/evenements/ia-apero-nord-17-decembre-20
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-17cafe-ia-pour-dirigeants-de-tpe-et-pme@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;TZID=Indian/Reunion:20261217T080000
 DTEND;TZID=Indian/Reunion:20261217T100000
 SUMMARY:Café IA pour dirigeants de TPE et PME
@@ -94,7 +74,7 @@ URL:https://luma.com/6zudx43p
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-18les-10-ans-de-10positif-conference-cocktail-au-village-by-ca@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;TZID=Indian/Reunion:20261218T090000
 DTEND;TZID=Indian/Reunion:20261218T110000
 SUMMARY:Les 10 ans de 10positif : conférence-cocktail au Village by CA
@@ -104,7 +84,7 @@ URL:https://www.facebook.com/events/1161997320098944/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-18apero-sunset-entrepreneur-e-s-connecte-e-s@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;TZID=Indian/Reunion:20261218T180000
 DTEND;TZID=Indian/Reunion:20261218T200000
 SUMMARY:Apéro Sunset Entrepreneur(e)s Connecté(e)s
@@ -114,7 +94,7 @@ URL:https://www.facebook.com/events/2094107161236938/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04appel-a-candidatures-cap-business-programme-daccompagnement-face-aux-risques-climatiques-cloture@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Appel à candidatures Cap Business : programme d’accompagnement face aux risques climatiques : clôture
@@ -124,7 +104,7 @@ URL:https://capbusiness.io/actualite/appel-a-candidatures-programme-daccompagnem
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04appel-a-candidatures-cap-business-programme-daccompagnement-strategies-bas-carbone-cloture@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Appel à candidatures Cap Business : programme d’accompagnement Stratégies bas-carbone : clôture
@@ -134,7 +114,7 @@ URL:https://capbusiness.io/actualite/appel-a-candidatures-programme-daccompagnem
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-12koze-city-le-bien-etre-au-travail@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;TZID=Indian/Reunion:20270112T180000
 DTEND;TZID=Indian/Reunion:20270112T200000
 SUMMARY:Kozé City : le bien-être au travail
@@ -143,8 +123,18 @@ DESCRIPTION:UniVert City
 URL:https://www.facebook.com/events/1448241277464297/
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-15appel-a-candidatures-ambassadeurs-ia-osez-lia-2027-2028-cloture@ecosysteme974
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Indian/Reunion:20270115T235900
+DTEND;TZID=Indian/Reunion:20270115T235900
+SUMMARY:Appel à candidatures Ambassadeurs IA « Osez l’IA » 2027-2028 : clôture
+LOCATION:En ligne
+DESCRIPTION:Direction générale des Entreprises (plan Osez l’IA)
+URL:https://www.entreprises.gouv.fr/espace-entreprises/appels-a-projets-et-appels-a-manifestation-d-interet/plan-osez-lia-ambassadeurs
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-18appel-a-candidatures-vivatech-2027-pavillon-la-reunion-cloture@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Appel à candidatures VivaTech 2027 (Pavillon La Réunion) : clôture
@@ -154,7 +144,7 @@ URL:https://www.regionreunion.com/appel-a-projets/appel-a-candidature-vivatech-2
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-08trophees-des-entrepreneurs-du-territoire-2027-10e-edition-cloture-des-inscriptions@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270209
 SUMMARY:Trophées des Entrepreneurs du Territoire 2027 (10e édition) : clôture des inscriptions
@@ -164,7 +154,7 @@ URL:https://www.linfo.re/dossiers-partenaires/trophee-entreprise-territoire-3928
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-10atelier-ia-pour-les-tpe-du-batiment-chantiers@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270310
 DTEND;VALUE=DATE:20270311
 SUMMARY:Atelier IA pour les TPE du bâtiment : chantiers
@@ -174,7 +164,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-11ceo-summit-indian-ocean-2027-3e-edition@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270311
 DTEND;VALUE=DATE:20270313
 SUMMARY:CEO Summit Indian Ocean 2027 (3e édition)
@@ -184,7 +174,7 @@ URL:https://www.facebook.com/MedefReunion
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-24atelier-ia-pour-les-tpe-du-batiment-devis-et-relances@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270324
 DTEND;VALUE=DATE:20270325
 SUMMARY:Atelier IA pour les TPE du bâtiment : devis et relances
@@ -194,7 +184,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-13atelier-ia-pour-les-tpe-du-batiment-communication@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270413
 DTEND;VALUE=DATE:20270414
 SUMMARY:Atelier IA pour les TPE du bâtiment : communication
@@ -204,7 +194,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-18atelier-ia-pour-les-tpe-du-batiment-analyse-de-documents@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270518
 DTEND;VALUE=DATE:20270519
 SUMMARY:Atelier IA pour les TPE du bâtiment : analyse de documents
@@ -214,7 +204,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-08atelier-ia-pour-les-tpe-du-batiment-lia-sur-le-chantier@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270608
 DTEND;VALUE=DATE:20270609
 SUMMARY:Atelier IA pour les TPE du bâtiment : l’IA sur le chantier
@@ -224,7 +214,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-09-1616e-forum-economique-des-iles-de-l-ocean-indien@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270916
 DTEND;VALUE=DATE:20270919
 SUMMARY:16e Forum économique des îles de l'océan Indien
@@ -234,7 +224,7 @@ URL:https://capbusiness.io/evenements/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-09-28atelier-ia-pour-les-tpe-du-batiment-boite-a-outils-ia@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270928
 DTEND;VALUE=DATE:20270929
 SUMMARY:Atelier IA pour les TPE du bâtiment : boîte à outils IA
@@ -244,7 +234,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-10-19atelier-ia-pour-les-tpe-du-batiment-tresorerie@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20271019
 DTEND;VALUE=DATE:20271020
 SUMMARY:Atelier IA pour les TPE du bâtiment : trésorerie
@@ -254,7 +244,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-03atelier-ia-pour-les-tpe-du-batiment-information-reglementaire@ecosysteme974
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20271103
 DTEND;VALUE=DATE:20271104
 SUMMARY:Atelier IA pour les TPE du bâtiment : information réglementaire

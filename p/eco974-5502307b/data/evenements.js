@@ -1,5 +1,5 @@
 // Généré par tools/build_data.py depuis evenements-ia-reunion.csv — ne pas éditer à la main.
-window.EVENEMENTS_MAJ = '2026-12-15';
+window.EVENEMENTS_MAJ = '2026-12-16';
 window.EVENEMENTS = [
 {
 "titre": "Webinaire AI Act",
@@ -272,6 +272,19 @@ window.EVENEMENTS = [
 "fin": "2027-01-12",
 "heure": "18:00",
 "format": "Rencontre",
+"prix": ""
+},
+{
+"titre": "Appel à candidatures Ambassadeurs IA « Osez l’IA » 2027-2028 : clôture",
+"orga": "Direction générale des Entreprises (plan Osez l’IA)",
+"lieu": "En ligne",
+"url": "https://www.entreprises.gouv.fr/espace-entreprises/appels-a-projets-et-appels-a-manifestation-d-interet/plan-osez-lia-ambassadeurs",
+"categorie": "Appel à projets",
+"theme": "IA",
+"date": "2027-01-15",
+"fin": "2027-01-15",
+"heure": "23:59",
+"format": "Appel à projets",
 "prix": ""
 },
 {
