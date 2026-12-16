@@ -428,6 +428,7 @@ button,.chip,.tabbar,.seg,.logo{-webkit-user-select:none;user-select:none;-webki
 .terrain .coms{list-style:none;margin:6px 0 10px;padding:0}
 .terrain .coms li{padding:10px 0;border-bottom:1px solid var(--line)}.terrain .coms li:last-child{border-bottom:0}
 .terrain .coms p{margin:0 0 3px;color:var(--ink);line-height:1.45}.terrain .coms small{color:var(--ink3);font-size:12.5px}.terrain .coms b{color:var(--ink2)}
+.terrain .moder{display:flex;gap:7px;align-items:flex-start;margin:2px 0 10px;font-size:12.5px;line-height:1.45;color:var(--ink3)}.terrain .moder svg{flex:none;width:15px;height:15px;margin-top:1px}.terrain .moder a{color:inherit;text-decoration:underline}
 .terrain .addcom{height:42px;gap:7px;margin-top:4px}
 #cform{display:grid;gap:14px;padding:4px 2px 2px}
 /* logo vectoriel (planche validée 14/12/2026) */
@@ -1119,11 +1120,14 @@ function ficheHtml(l) {
 /* Commentaires de terrain : publiés après modération (spec 14/12/2026). Pas de note, pas d'étoiles : un constat daté. */
 const TCOM = {};
 const moisTxt = m => { const [y, mo] = String(m).split('-').map(Number); return mo ? `${MO[mo - 1]} ${y}` : ''; };
+// Information obligatoire sur le contrôle des avis (Code de la consommation, art. L111-7-2 et D111-17).
+const MODER = `<p class="moder">${ic('i-shield')}<span>Chaque info est lue et validée à la main avant publication, sans contrepartie : aucun établissement ne paie pour en ajouter ou en retirer. Elles sont classées de la visite la plus récente à la plus ancienne. Refusées : insultes, données personnelles, publicité, hors sujet, accusations visant une personne. <a href="a-propos.html#moderation">En savoir plus</a></span></p>`;
 function comsHtml(id) {
   const c = TCOM[id];
   if (c === undefined) return `<p class="rnone">${API ? 'Chargement…' : "Aucune info du terrain pour l'instant."}</p>`;
   if (!c.length) return `<p class="rnone">Aucune info du terrain pour l'instant. Tu y es allé ? Raconte ce que tu as constaté.</p>`;
-  return `<ul class="coms">${c.map(x => `<li><p>${esc(x.texte)}</p><small><b>${esc(x.pseudo)}</b> · ${x.visite ? 'visite en ' + moisTxt(x.visite) : 'publié le ' + fmtD(String(x.traite_le || '').slice(0, 10))}</small></li>`).join('')}</ul>`;
+  const pub = x => x.traite_le ? 'publié le ' + fmtD(String(x.traite_le).slice(0, 10)) : '';
+  return `<ul class="coms">${c.map(x => `<li><p>${esc(x.texte)}</p><small><b>${esc(x.pseudo)}</b>${x.visite ? ' · visite en ' + moisTxt(x.visite) : ''}${pub(x) ? ' · ' + pub(x) : ''}</small></li>`).join('')}</ul>${MODER}`;
 }
 function loadComs(id) {
   if (!API) { TCOM[id] = TCOM[id] || []; return; }
@@ -1138,7 +1142,7 @@ function openCom(l) {
     <label class="fld"><span>Ce que tu as constaté</span><textarea name="texte" required minlength="10" maxlength="280" placeholder="Ex. : chien accepté en terrasse, gamelle d'eau proposée, 5 € la nuit."></textarea></label>
     <label class="fld"><span>Ton e-mail <small>(facultatif, seulement si tu veux une réponse)</small></span><input type="email" name="mail" autocomplete="email"></label>
     <label class="hp" aria-hidden="true">Site web <input type="text" name="site" tabindex="-1" autocomplete="off"></label><input type="hidden" name="t" value="${Date.now()}"><input type="hidden" name="lieu" value="${esc(l.id)}">
-    <p class="privacy">${ic('i-shield')}<span>Aucun compte. Ton pseudo et ton texte seront visibles. L'e-mail n'est jamais publié et il est effacé après relecture. Pas de nom de famille, de téléphone ni d'attaque personnelle : ces messages sont refusés.</span></p>
+    <p class="privacy">${ic('i-shield')}<span>Aucun compte. Ton pseudo et ton texte seront visibles. L'e-mail n'est jamais publié et il est effacé après relecture. Refusés : nom de famille, téléphone, insultes, publicité, hors sujet, accusations visant une personne. La date de publication est affichée à côté de ta date de visite.</span></p>
     <button class="btn pri" type="submit">${ic('i-check')}Envoyer</button>
   </form>`;
   $('#dlg').showModal();
