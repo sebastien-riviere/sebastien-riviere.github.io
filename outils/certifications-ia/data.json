@@ -780,6 +780,22 @@
    "verif": "2026-12-08"
   },
   {
+   "n": "Generative AI for Everyone",
+   "org": "DeepLearning.AI (Andrew Ng, Coursera)",
+   "cat": "genai",
+   "grat": "conditionnel",
+   "cout": "Certificat payant Coursera (essai gratuit, aide financière possible)",
+   "duree": "~6h",
+   "format": "vidéos + Coursera",
+   "reco": "Certificat Coursera (payant)",
+   "elig": "Inscription gratuite, mais supports et exercices réservés au certificat payant (audit gratuit non proposé sur ce cours au 16/12/2026)",
+   "lang": "EN (sous-titres FR)",
+   "niv": "débutant",
+   "u": "https://www.coursera.org/learn/generative-ai-for-everyone",
+   "note": "Distinct de « AI For Everyone » (2019, déjà en base) — titre « Generative AI for Everyone » cité spécifiquement par la source Predo, à vérifier s'il s'agit bien d'un cours distinct sur Coursera. Annoncée gratuite dans le lot des « 10 formations gratuites » (post LinkedIn Clément Predo, relayé par SR via Discord, 01/09/2026) — modalité exacte (plateforme, durée, certificat payant/gratuit) non vérifiée à la source primaire. | Vérifié 2026-12-16 sur la page officielle (maj-site-hebdo).",
+   "verif": "2026-12-16"
+  },
+  {
    "n": "What Is Generative AI?",
    "org": "LinkedIn Learning",
    "cat": "genai",
@@ -794,6 +810,22 @@
    "u": "https://www.linkedin.com/learning/what-is-generative-ai",
    "note": "Lien réel résolu le 02/09/2026 (post Loïc Youmba, item 5 « Bases de l'IA Microsoft » / lnkd.in/eYNWzXUX) : titre réel = « What Is Generative AI? » par Pinar Seyhan Demirdag, fait partie d'un Professional Certificate Microsoft sur LinkedIn Learning. Accès gaté : connexion + abonnement LinkedIn Learning (ou essai gratuit) requis pour voir le cours et le certificat.",
    "verif": "2026-12-08"
+  },
+  {
+   "n": "Prompt Engineering for ChatGPT",
+   "org": "Vanderbilt University (Coursera)",
+   "cat": "genai",
+   "grat": "conditionnel",
+   "cout": "Certificat payant Coursera (ou Coursera Plus ; aide financière possible)",
+   "duree": "~18h",
+   "format": "vidéos + Coursera",
+   "reco": "Certificat Coursera (payant)",
+   "elig": "Inscription gratuite, mais audit gratuit non affiché au 16/12/2026",
+   "lang": "EN (sous-titres FR)",
+   "niv": "débutant",
+   "u": "https://www.coursera.org/learn/prompt-engineering",
+   "note": "Cours phare largement suivi pour l'ingénierie de prompt — modalités (durée, gratuité exacte) à vérifier. Annoncée gratuite dans le lot des « 10 formations gratuites » (post LinkedIn Clément Predo, relayé par SR via Discord, 01/09/2026) — modalité exacte (plateforme, durée, certificat payant/gratuit) non vérifiée à la source primaire. | Vérifié 2026-12-16 sur la page officielle (maj-site-hebdo).",
+   "verif": "2026-12-16"
   },
   {
    "n": "ChatGPT Prompt Engineering for Developers",
@@ -826,6 +858,22 @@
    "u": "https://skillbuilder.aws/learn/VF6H4SZ1BU/foundations-of-prompt-engineering-franais/1QSP87MPHN",
    "note": "Lien réel résolu le 02/09/2026 (post Loïc Youmba, item 2 « Principes fondamentaux de l'ingénierie de l'incitation » / lnkd.in/dyEt4DGt).",
    "verif": "2026-12-08"
+  },
+  {
+   "n": "Big Data, AI, and Ethics",
+   "org": "UC Davis (Coursera)",
+   "cat": "ethique",
+   "grat": "conditionnel",
+   "cout": "Certificat payant Coursera (ou Coursera Plus ; aide financière possible)",
+   "duree": "~9h",
+   "format": "vidéos + Coursera",
+   "reco": "Certificat Coursera (payant)",
+   "elig": "Inscription gratuite, mais audit gratuit non affiché au 16/12/2026",
+   "lang": "EN (sous-titres FR)",
+   "niv": "débutant",
+   "u": "https://www.coursera.org/learn/big-data-ai-ethics",
+   "note": "Cité dans le lot « Éthique et impact réel » du post Predo — modalités exactes à vérifier. Annoncée gratuite dans le lot des « 10 formations gratuites » (post LinkedIn Clément Predo, relayé par SR via Discord, 01/09/2026) — modalité exacte (plateforme, durée, certificat payant/gratuit) non vérifiée à la source primaire. | Vérifié 2026-12-16 sur la page officielle (maj-site-hebdo).",
+   "verif": "2026-12-16"
   },
   {
    "n": "Introduction to Responsible AI",
@@ -906,6 +954,22 @@
    "u": "https://www.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant",
    "note": "Provenance : capture SR du 08/10/2026 (newsletter DeepLearning.AI, « Learn to work effectively with coding agents in five short courses »). ⚠️ La page qui regroupe les CINQ cours n'a pas été retrouvée le 09/10 — les cours sont donc saisis individuellement, pas comme un parcours. Verifie sur la page le 09/10/2026 : inscription gratuite « for a limited time during the platform beta » — donc gratuit CONDITIONNEL, a revoir quand la beta se termine. Pertinence directe pour SR : il pilote Claude Code au quotidien (BRAIN-OS), et la methode enseignee (donner le bon contexte, diriger, relire ce que l'agent produit) est exactement le savoir-faire qu'il vend en conseil IA.",
    "verif": "2026-10-09"
+  },
+  {
+   "n": "Building Coding Agents with Tool Execution",
+   "org": "DeepLearning.AI x E2B",
+   "cat": "genai",
+   "grat": "conditionnel",
+   "cout": "0 (cours) ; attestation et exercice noté réservés à l'offre Pro",
+   "duree": "~1h20",
+   "format": "vidéos + notebooks",
+   "reco": "Accomplishment réservé à l'offre payante Pro (cours gratuit)",
+   "elig": "Ouvert à tous (compte gratuit)",
+   "lang": "EN",
+   "niv": "intermédiaire",
+   "u": "https://www.deeplearning.ai/courses/building-coding-agents-with-tool-execution",
+   "note": "Provenance : capture SR du 08/10/2026 (newsletter DeepLearning.AI, « Learn to work effectively with coding agents in five short courses »). ⚠️ La page qui regroupe les CINQ cours n'a pas été retrouvée le 09/10 — les cours sont donc saisis individuellement, pas comme un parcours. ⚠️ Faits NON verifies sur la page le 09/10 (repris d'une recherche web) : ~81 min, 9 lecons, partenariat E2B, sortie annoncee decembre 2025. Sujet : agents qui ECRIVENT puis EXECUTENT du code (vs choisir parmi des fonctions predefinies), et comment faire tourner ce code sans danger (local vs conteneur vs microVM vs sandbox cloud isolee). A completer avant toute recommandation. | Vérifié 2026-12-16 sur la page officielle (maj-site-hebdo).",
+   "verif": "2026-12-16"
   }
  ]
 }
