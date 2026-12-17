@@ -817,6 +817,22 @@ window.ACTEURS = [
 "logo": ""
 },
 {
+"nom": "Collectif Bouftang",
+"type": "Réseau d'entreprises",
+"ia": "Écosystème",
+"commune": "Le Port",
+"activite": "Association fédérant les professionnels réunionnais du jeu vidéo (antenne régionale du Syndicat national du jeu vidéo depuis 2021), organisatrice de la Volcano Game Jam et d'un espace de coworking.",
+"site": "",
+"pappers": "",
+"reseaux": [],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
+},
+{
 "nom": "Comité régional Data et IA (Région)",
 "type": "Institution",
 "ia": "Écosystème",
@@ -950,6 +966,22 @@ window.ACTEURS = [
 "avenir": false,
 "vsrc": "",
 "logo": "crealise-digital-college"
+},
+{
+"nom": "Cyber Réunion",
+"type": "Institution",
+"ia": "Écosystème",
+"commune": "Saint-Denis",
+"activite": "Marque régionale de cybersécurité : réponse aux incidents (CSIRT, n° 0262 974 999), diagnostics gratuits et financements pour entreprises et collectivités via l'EDIH.",
+"site": "https://www.cyber-reunion.fr",
+"pappers": "",
+"reseaux": [],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
 },
 {
 "nom": "DATA-PRISME",
@@ -1380,6 +1412,31 @@ window.ACTEURS = [
 "logo": "esiroi"
 },
 {
+"nom": "Espace-Dev",
+"type": "Laboratoire / recherche",
+"ia": "Offre IA",
+"commune": "Saint-Pierre",
+"activite": "Unité mixte de recherche multisite spécialisée dans l'observation spatiale (télédétection), la modélisation et l'analyse des données environnementales au service des territoires.",
+"site": "https://www.espace-dev.fr/",
+"pappers": "",
+"reseaux": [
+{
+"t": "LinkedIn",
+"u": "https://www.linkedin.com/company/umr-espace-dev/"
+},
+{
+"t": "Facebook",
+"u": "https://www.facebook.com/umrespacedev"
+}
+],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
+},
+{
 "nom": "EssenceIA",
 "type": "Entreprise / startup",
 "ia": "À vérifier",
@@ -1476,6 +1533,22 @@ window.ACTEURS = [
 "reseaux": [],
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
+},
+{
+"nom": "Émergence OI",
+"type": "École / formation",
+"ia": "Écosystème",
+"commune": "Saint-Pierre",
+"activite": "Organisme de formation aux métiers du numérique à La Réunion (dont ateliers 3D/fabrication).",
+"site": "https://emergence-oi.re",
+"pappers": "",
+"reseaux": [],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
 "etiq": [],
 "avenir": false,
 "vsrc": "",
@@ -1867,6 +1940,27 @@ window.ACTEURS = [
 "avenir": false,
 "vsrc": "",
 "logo": "ifr-institut-de-formation-de-la-reunion"
+},
+{
+"nom": "ILOI",
+"type": "École / formation",
+"ia": "Écosystème",
+"commune": "Le Port",
+"activite": "Établissement de formation professionnelle et supérieure aux métiers de l'image, de l'animation et du numérique.",
+"site": "https://www.iloi.fr",
+"pappers": "",
+"reseaux": [
+{
+"t": "Facebook",
+"u": "https://www.facebook.com/iloirunisland/"
+}
+],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
 },
 {
 "nom": "Inoa Informatique",
@@ -2366,6 +2460,22 @@ window.ACTEURS = [
 "reseaux": [],
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
+},
+{
+"nom": "Le KUB",
+"type": "Fablab / tiers-lieu",
+"ia": "Écosystème",
+"commune": "Saint-Denis",
+"activite": "Bâtiment-pépinière d'entreprises du parc technologique Technor (Sainte-Clotilde) où est domiciliée la Technopole de La Réunion.",
+"site": "https://www.technopole-reunion.com/nos-parcs-technologiques/",
+"pappers": "",
+"reseaux": [],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
 "etiq": [],
 "avenir": false,
 "vsrc": "",
@@ -3137,6 +3247,22 @@ window.ACTEURS = [
 "logo": ""
 },
 {
+"nom": "PEPITE Réunion",
+"type": "École / formation",
+"ia": "Écosystème",
+"commune": "Saint-Denis",
+"activite": "Pôle étudiant de l'Université qui délivre le statut national d'étudiant-entrepreneur, le DU entrepreneuriat et organise Kap Entrepreneuriat et le prix Pépite.",
+"site": "https://www.univ-reunion.fr/choisir-sa-formation/personnaliser-sa-formation/entrepreneuriat/",
+"pappers": "",
+"reseaux": [],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
+},
+{
 "nom": "Pirrha",
 "type": "Agence / ESN",
 "ia": "Offre IA",
@@ -3325,6 +3451,31 @@ window.ACTEURS = [
 "reseaux": [],
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
+},
+{
+"nom": "Rubika Réunion",
+"type": "École / formation",
+"ia": "Écosystème",
+"commune": "Saint-Paul",
+"activite": "Campus réunionnais (ouvert en janv. 2025) de l'école Rubika, formant aux métiers du jeu vidéo et du cinéma d'animation 2D/3D.",
+"site": "https://rubika-edu.com",
+"pappers": "",
+"reseaux": [
+{
+"t": "LinkedIn",
+"u": "https://www.linkedin.com/company/rubika-r%C3%A9union/"
+},
+{
+"t": "Facebook",
+"u": "https://www.facebook.com/rubikareunion/"
+}
+],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
 "etiq": [],
 "avenir": false,
 "vsrc": "",
