@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-16",
+ "maj": "2026-12-17",
  "version": 1,
  "providers": [
   {
@@ -75,6 +75,11 @@
   {
    "id": "xiaomi",
    "nom": "Xiaomi",
+   "pays": "CN"
+  },
+  {
+   "id": "baidu",
+   "nom": "Baidu",
    "pays": "CN"
   }
  ],
@@ -5800,6 +5805,957 @@
     "attribution": "LMArena"
    },
    "cout_1000_mots": null
+  },
+  {
+   "id": "gpt-6-3-astra",
+   "nom": "GPT-6.3 Astra",
+   "prov": "openai",
+   "famille": "gpt",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1050,
+   "modal": [
+    "texte",
+    "image",
+    "audio"
+   ],
+   "tags": [
+    "frontiere",
+    "raisonnement",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 8,
+    "out": 40,
+    "cache": 0.4,
+    "src": "https://developers.openai.com/api/docs/pricing",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Au-delà de 272 k jetons en entrée : 16 $ en entrée, 60 $ en sortie (cache 0,80). Date de sortie non publiée sur les pages officielles."
+   },
+   "ctx_src": {
+    "src": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« 1,050,000 context window » (922 000 en entrée max)"
+   },
+   "sortie_src": {
+    "src": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« rolling out starting today » (date absente de la page officielle)"
+   },
+   "statut_src": {
+    "src": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Aucune dépréciation mentionnée ; tarif publié"
+   },
+   "acces_src": {
+    "src": "https://help.openai.com/en/articles/11909943-gpt-5-in-chatgpt",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« Eligible Plus, Pro, Business, Enterprise and Edu accounts can use GPT-6.3 Astra »"
+   },
+   "note": "Même prix que GPT-6.2 Astra.",
+   "scores": {
+    "arena-elo": {
+     "v": 1546,
+     "rang_arena": 1,
+     "ic": 14.6,
+     "votes": 2096,
+     "variante": "gpt-6.3-astra-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "heberg_note": "repris des autres modèles du même fournisseur dans la base ; non revérifié sur une page officielle le 17/12/2026"
+  },
+  {
+   "id": "gpt-5-4",
+   "nom": "GPT-5.4",
+   "prov": "openai",
+   "famille": "gpt",
+   "sortie": "2026-03-05",
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1050,
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "raisonnement",
+    "code"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 2.5,
+    "out": 15,
+    "cache": 0.25,
+    "src": "https://developers.openai.com/api/docs/pricing",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Au-delà de 272 k jetons en entrée : 5 $ en entrée, 22,50 $ en sortie (cache 0,50)."
+   },
+   "ctx_src": {
+    "src": "https://developers.openai.com/api/docs/models/gpt-5.4",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« 1,050,000 context window »"
+   },
+   "sortie_src": {
+    "src": "https://developers.openai.com/api/docs/models/gpt-5.4",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "snapshot « gpt-5.4-2026-03-05 » (date déduite du nom du snapshot)"
+   },
+   "statut_src": {
+    "src": "https://developers.openai.com/api/docs/models/gpt-5.4",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Aucune dépréciation mentionnée ; tarif toujours publié"
+   },
+   "acces_src": {
+    "src": "https://help.openai.com/en/articles/11909943-gpt-5-in-chatgpt",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "non mentionné dans ChatGPT : accès chat non retenu"
+   },
+   "note": "Ancien modèle phare d'OpenAI, toujours vendu par API.",
+   "scores": {
+    "arena-elo": {
+     "v": 1469,
+     "rang_arena": 38,
+     "ic": 3.8,
+     "votes": 63694,
+     "variante": "gpt-5.4-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1493,
+     "rang_arena": 23,
+     "ic": 13.8,
+     "votes": 2345,
+     "variante": "gpt-5.4-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "heberg_note": "repris des autres modèles du même fournisseur dans la base ; non revérifié sur une page officielle le 17/12/2026"
+  },
+  {
+   "id": "claude-opus-4-6",
+   "nom": "Claude Opus 4.6",
+   "prov": "anthropic",
+   "famille": "claude",
+   "sortie": "2026-02-05",
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1000,
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "raisonnement",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 5,
+    "out": 25,
+    "cache": 0.5,
+    "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Contexte de 1M au tarif standard, sans palier long."
+   },
+   "ctx_src": {
+    "src": "https://platform.claude.com/docs/en/models/opus-4-6/overview",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« Context window: 1M tokens »"
+   },
+   "sortie_src": {
+    "src": "https://platform.claude.com/docs/en/models/opus-4-6/overview",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« Legacy. Released February 5, 2026. »"
+   },
+   "statut_src": {
+    "src": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Active (legacy), retrait « Not sooner than February 5, 2027 »"
+   },
+   "acces_src": {
+    "src": "https://platform.claude.com/docs/en/models/opus-4-6/overview",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Claude API, Bedrock, Google Cloud, Foundry"
+   },
+   "note": "Modèle « legacy » : Anthropic recommande Claude Opus 5.5 (moins cher : 4 / 20 $).",
+   "scores": {
+    "arena-elo": {
+     "v": 1502,
+     "rang_arena": 11,
+     "ic": 3.2,
+     "votes": 83797,
+     "variante": "claude-opus-4.6-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1512,
+     "rang_arena": 10,
+     "ic": 12.9,
+     "votes": 2748,
+     "variante": "claude-opus-4.6-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "heberg_note": "repris des autres modèles du même fournisseur dans la base ; non revérifié sur une page officielle le 17/12/2026"
+  },
+  {
+   "id": "claude-opus-4-7",
+   "nom": "Claude Opus 4.7",
+   "prov": "anthropic",
+   "famille": "claude",
+   "sortie": "2026-04-16",
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1000,
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "raisonnement",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 5,
+    "out": 25,
+    "cache": 0.5,
+    "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Contexte de 1M au tarif standard. Nouveau découpage en jetons : environ 30 % de jetons en plus pour un même texte."
+   },
+   "ctx_src": {
+    "src": "https://platform.claude.com/docs/en/models/opus-4-7/overview",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« Context window: 1M tokens »"
+   },
+   "sortie_src": {
+    "src": "https://platform.claude.com/docs/en/models/opus-4-7/overview",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« Legacy. Released April 16, 2026. »"
+   },
+   "statut_src": {
+    "src": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Active (legacy), retrait « Not sooner than April 16, 2027 »"
+   },
+   "acces_src": {
+    "src": "https://platform.claude.com/docs/en/models/opus-4-7/overview",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Claude API, Bedrock, Google Cloud, Foundry"
+   },
+   "note": "Modèle « legacy » : même prix affiché que la 4.6, mais un texte coûte plus de jetons.",
+   "scores": {
+    "arena-elo": {
+     "v": 1490,
+     "rang_arena": 17,
+     "ic": 3.8,
+     "votes": 63776,
+     "variante": "claude-opus-4.7-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1503,
+     "rang_arena": 14,
+     "ic": 14.2,
+     "votes": 2236,
+     "variante": "claude-opus-4.7-high",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "heberg_note": "repris des autres modèles du même fournisseur dans la base ; non revérifié sur une page officielle le 17/12/2026"
+  },
+  {
+   "id": "gemini-3-1-pro-preview",
+   "nom": "Gemini 3.1 Pro Preview",
+   "prov": "google",
+   "famille": "gemini",
+   "sortie": "2026-02-19",
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1049,
+   "modal": [
+    "texte",
+    "image",
+    "audio",
+    "video"
+   ],
+   "tags": [
+    "raisonnement",
+    "code"
+   ],
+   "heberg": [
+    "us",
+    "ue"
+   ],
+   "prix": {
+    "in": 2,
+    "out": 12,
+    "cache": 0.2,
+    "src": "https://aistudio.google.com/docs/pricing",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Au-delà de 200 k jetons : 4 $ en entrée, 18 $ en sortie (cache 0,40)."
+   },
+   "ctx_src": {
+    "src": "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Input token limit « 1,048,576 »"
+   },
+   "sortie_src": {
+    "src": "https://aistudio.google.com/docs/deprecations",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« gemini-3.1-pro-preview | February 19, 2026 | No shutdown date announced »"
+   },
+   "statut_src": {
+    "src": "https://aistudio.google.com/docs/deprecations",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Preview, sans date d'arrêt annoncée"
+   },
+   "acces_src": {
+    "src": "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« Preview: gemini-3.1-pro-preview » (Gemini API)"
+   },
+   "note": "Modèle en preview : peut changer ou être arrêté avec un préavis court.",
+   "scores": {
+    "arena-elo": {
+     "v": 1480,
+     "rang_arena": 24,
+     "ic": 2.9,
+     "votes": 131266,
+     "variante": "gemini-3.1-pro-preview",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1487,
+     "rang_arena": 34,
+     "ic": 10.8,
+     "votes": 4361,
+     "variante": "gemini-3.1-pro-preview",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "heberg_note": "repris des autres modèles du même fournisseur dans la base ; non revérifié sur une page officielle le 17/12/2026"
+  },
+  {
+   "id": "gemini-3-pro",
+   "nom": "Gemini 3 Pro",
+   "prov": "google",
+   "famille": "gemini",
+   "sortie": "2025-11-18",
+   "statut": "retire",
+   "acces": [],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1049,
+   "modal": [
+    "texte",
+    "image",
+    "audio",
+    "video"
+   ],
+   "tags": [
+    "raisonnement"
+   ],
+   "heberg": [
+    "us",
+    "ue"
+   ],
+   "prix": null,
+   "prix_absent": "retiré le 9 mars 2026 : plus de ligne sur la page tarifs de Google",
+   "ctx_src": {
+    "src": "https://aistudio.google.com/docs/models/gemini-3-pro-preview",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Input token limit « 1,048,576 »"
+   },
+   "sortie_src": {
+    "src": "https://aistudio.google.com/docs/deprecations",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« gemini-3-pro-preview | November 18, 2025 | March 9, 2026 »"
+   },
+   "statut_src": {
+    "src": "https://aistudio.google.com/docs/models/gemini-3-pro-preview",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« was shut down on March 9, 2026 » ; remplaçant : gemini-3.1-pro-preview"
+   },
+   "acces_src": {
+    "src": "https://aistudio.google.com/docs/models/gemini-3-pro-preview",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« Shut down: gemini-3-pro-preview »"
+   },
+   "note": "Retiré le 9 mars 2026, encore présent au classement Arena.",
+   "scores": {
+    "arena-elo": {
+     "v": 1480,
+     "rang_arena": 25,
+     "ic": 3.8,
+     "votes": 41745,
+     "variante": "gemini-3-pro",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1493,
+     "rang_arena": 25,
+     "ic": 19.5,
+     "votes": 958,
+     "variante": "gemini-3-pro",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "heberg_note": "repris des autres modèles du même fournisseur dans la base ; non revérifié sur une page officielle le 17/12/2026"
+  },
+  {
+   "id": "muse-spark-1-2",
+   "nom": "Muse Spark 1.2",
+   "prov": "meta",
+   "famille": "muse",
+   "sortie": "2026-08-05",
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1049,
+   "modal": [
+    "texte",
+    "image",
+    "audio",
+    "video"
+   ],
+   "tags": [
+    "code"
+   ],
+   "heberg": [],
+   "prix": {
+    "in": 1.25,
+    "out": 4.25,
+    "cache": 0.15,
+    "src": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "mode Standard"
+   },
+   "ctx_src": {
+    "src": "https://dev.meta.ai/docs/muse-spark",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "1 048 576 tokens"
+   },
+   "sortie_src": {
+    "src": "https://dev.meta.ai/resources/blog/build-with-muse-code/",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "blog Meta du 5 août 2026 : « releasing Muse Spark 1.2 »"
+   },
+   "statut_src": {
+    "src": "https://dev.meta.ai/docs/muse-spark",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« the previous version » (1.3 recommandée) ; seule la variante -contributor a été retirée le 16/12/2026"
+   },
+   "acces_src": {
+    "src": "https://dev.meta.ai/docs/muse-spark",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Model API et Muse Code"
+   },
+   "note": "Version précédente de Muse Spark 1.3, au même prix.",
+   "scores": {
+    "arena-elo": {
+     "v": 1485,
+     "rang_arena": 20,
+     "ic": 5.1,
+     "votes": 24280,
+     "variante": "muse-spark-1.2-xhigh",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1508,
+     "rang_arena": 12,
+     "ic": 21.9,
+     "votes": 838,
+     "variante": "muse-spark-1.2-xhigh",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   }
+  },
+  {
+   "id": "muse-spark-1-1",
+   "nom": "Muse Spark 1.1",
+   "prov": "meta",
+   "famille": "muse",
+   "sortie": "2026-07-09",
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1049,
+   "modal": [
+    "texte",
+    "image",
+    "audio",
+    "video"
+   ],
+   "tags": [],
+   "heberg": [],
+   "prix": {
+    "in": 1.25,
+    "out": 4.25,
+    "cache": 0.15,
+    "src": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "mode Standard"
+   },
+   "ctx_src": {
+    "src": "https://dev.meta.ai/docs/muse-spark",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "1 048 576 tokens"
+   },
+   "sortie_src": {
+    "src": "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "9 juillet 2026 : « Today, we're excited to introduce Muse Spark 1.1 »"
+   },
+   "statut_src": {
+    "src": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "toujours tarifé"
+   },
+   "acces_src": {
+    "src": "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "mode Thinking sur meta.ai + Model API"
+   },
+   "note": "Premier modèle Muse ouvert au public par l'API.",
+   "scores": {
+    "arena-elo": {
+     "v": 1479,
+     "rang_arena": 26,
+     "ic": 4.1,
+     "votes": 45065,
+     "variante": "muse-spark-1.1",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1493,
+     "rang_arena": 24,
+     "ic": 16.3,
+     "votes": 1559,
+     "variante": "muse-spark-1.1",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   }
+  },
+  {
+   "id": "muse-spark",
+   "nom": "Muse Spark",
+   "prov": "meta",
+   "famille": "muse",
+   "sortie": "2026-04-08",
+   "statut": "actif",
+   "acces": [
+    "chat"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": null,
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [],
+   "heberg": [],
+   "prix": null,
+   "prix_absent": "pas de prix public : API en préversion privée seulement",
+   "sortie_src": {
+    "src": "https://ai.meta.com/blog/introducing-muse-spark-msl/",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "8 avril 2026 : « available today at meta.ai and the Meta AI app »"
+   },
+   "acces_src": {
+    "src": "https://ai.meta.com/blog/introducing-muse-spark-msl/",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "meta.ai et l'application Meta AI ; API en préversion privée seulement, sans prix public"
+   },
+   "note": "Version de lancement, réservée au chat ; les versions 1.1 à 1.3 portent l'offre API.",
+   "scores": {
+    "arena-elo": {
+     "v": 1475,
+     "rang_arena": 32,
+     "ic": 5.7,
+     "votes": 13918,
+     "variante": "muse-spark",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1495,
+     "rang_arena": 22,
+     "ic": 28.2,
+     "votes": 469,
+     "variante": "muse-spark",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   }
+  },
+  {
+   "id": "muse-ember",
+   "nom": "Muse Ember",
+   "prov": "meta",
+   "famille": "muse",
+   "sortie": "2026-11-09",
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1049,
+   "modal": [
+    "texte",
+    "image",
+    "audio",
+    "video"
+   ],
+   "tags": [
+    "economique",
+    "volume"
+   ],
+   "heberg": [],
+   "prix": {
+    "in": 0.1,
+    "out": 0.5,
+    "cache": 0.004,
+    "src": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "muse-ember-1.0 jusqu'à 200 k jetons en entrée ; au-delà : 0,30 / 1,50 $. La version 1.1 coûte 0,07 / 0,35 $."
+   },
+   "ctx_src": {
+    "src": "https://dev.meta.ai/docs/muse-ember",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "1 048 576 tokens, 524 288 en sortie"
+   },
+   "sortie_src": {
+    "src": "https://research.meta.ai/blog/muse-ember",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "9 novembre 2026, identifiant muse-ember-1.0"
+   },
+   "statut_src": {
+    "src": "https://dev.meta.ai/docs/muse-ember",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "la 1.0 reste tarifée ; une 1.1 est « recommended for new work »"
+   },
+   "acces_src": {
+    "src": "https://research.meta.ai/blog/muse-ember",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Model API et Muse Code"
+   },
+   "note": "Le plus petit modèle Muse, fait pour le volume.",
+   "scores": {
+    "arena-elo": {
+     "v": 1466,
+     "rang_arena": 40,
+     "ic": 6.5,
+     "votes": 12765,
+     "variante": "muse-ember-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1491,
+     "rang_arena": 29,
+     "ic": 29.4,
+     "votes": 432,
+     "variante": "muse-ember-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   }
+  },
+  {
+   "id": "qwen3-7-max-preview",
+   "nom": "Qwen3.7-Max-Preview",
+   "prov": "alibaba",
+   "famille": "qwen",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1000,
+   "modal": [
+    "texte"
+   ],
+   "tags": [
+    "raisonnement"
+   ],
+   "heberg": [],
+   "prix": {
+    "in": 2.5,
+    "out": 7.5,
+    "cache": null,
+    "src": "https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "Région Singapour (internationale). Pas de cache sur la préversion (la version stable : 0,25 $). Date de sortie non publiée sur les pages officielles."
+   },
+   "heberg_note": "hébergé à Singapour (région internationale d'Alibaba Cloud)",
+   "ctx_src": {
+    "src": "https://www.qwencloud.com/models/qwen3.7-max-preview",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "1M ; 991K max en entrée"
+   },
+   "statut_src": {
+    "src": "https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "toujours documenté ; une version stable qwen3.7-max existe au même prix"
+   },
+   "acces_src": {
+    "src": "https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "« Singapore, Scope: International » ; mode thinking uniquement"
+   },
+   "note": "Préversion doublée d'une version stable au même tarif.",
+   "scores": {
+    "arena-elo": {
+     "v": 1475,
+     "rang_arena": 31,
+     "ic": 9.7,
+     "votes": 3879,
+     "variante": "qwen3.7-max-preview",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   }
+  },
+  {
+   "id": "ernie-5-1",
+   "nom": "ERNIE 5.1",
+   "prov": "baidu",
+   "famille": "ernie",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 128,
+   "modal": [
+    "texte"
+   ],
+   "tags": [],
+   "heberg": [
+    "cn"
+   ],
+   "prix": null,
+   "prix_absent": "prix publié en yuans uniquement : 4 CNY en entrée, 18 CNY en sortie par million de jetons (entrée jusqu'à 32 k ; de 32 à 128 k : 6 / 22 CNY), source https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya, relevé le 2026-12-17",
+   "ctx_src": {
+    "src": "https://cloud.baidu.com/doc/qianfan/s/rmh4stp0j",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "128k ; 119k max en entrée"
+   },
+   "statut_src": {
+    "src": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "tarifé sur la page de facturation Qianfan (MAJ 16/12/2026)"
+   },
+   "acces_src": {
+    "src": "https://cloud.baidu.com/doc/qianfan/s/rmh4stp0j",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "note": "identifiant ernie-5.1 sur Qianfan"
+   },
+   "note": "Poids fermés, prix publié en yuans.",
+   "scores": {
+    "arena-elo": {
+     "v": 1468,
+     "rang_arena": 39,
+     "ic": 4.5,
+     "votes": 38803,
+     "variante": "ernie-5.1",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1489,
+     "rang_arena": 31,
+     "ic": 16.9,
+     "votes": 1471,
+     "variante": "ernie-5.1",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   }
   }
  ],
  "tokenizers_mesures": {
