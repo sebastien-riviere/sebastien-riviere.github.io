@@ -198,6 +198,42 @@ footer a{color:var(--faint);}footer a:hover{color:var(--accent);}
   .chips::-webkit-scrollbar{display:none;}
 }
 
+/* ── Attributions DECP : chiffres clés + bascule de vue (v1, 17/12/2026) ── */
+.keyfigs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 8px;}
+.keyfig{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:15px 16px;box-shadow:var(--shadow);}
+.keyfig .v{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:28px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;}
+.keyfig .l{font-family:'Inter Tight',sans-serif;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:7px;line-height:1.35;}
+.keynote{font-family:'Inter Tight',sans-serif;font-size:12px;color:var(--faint);margin-bottom:20px;}
+.viewswitch{display:inline-flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--border);border-radius:24px;margin-bottom:16px;}
+.viewswitch button{font-family:'Inter Tight',sans-serif;font-size:13.5px;font-weight:800;color:var(--muted);background:none;border:none;border-radius:20px;padding:10px 16px;min-height:44px;cursor:pointer;}
+.viewswitch button:hover{color:var(--accent);}
+.viewswitch button[aria-pressed="true"]{background:var(--accent);color:#fff;}
+.viewswitch button:focus-visible,.attr .chip:focus-visible,.attr a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.attr[hidden],.feedview[hidden]{display:none;}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.attr .attr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px;}
+.attr .chip{min-height:36px;}
+.attr-card .card-obj{margin-bottom:4px;}
+.attr-card .attr-objet{font-family:'Lora',serif;font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.attr-tits{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 11px;}
+.attr-tit{display:inline-flex;align-items:center;gap:5px;font-family:'Inter Tight',sans-serif;font-size:12.5px;font-weight:700;color:var(--title);background:var(--bg-band);border:1px solid var(--border);border-radius:8px;padding:5px 9px;text-decoration:none;}
+a.attr-tit:hover{border-color:var(--accent);color:var(--accent);}
+.attr-tit svg{width:12px;height:12px;flex:none;}
+.attr-m{font-weight:800;color:var(--text);}
+.attr-m small{font-weight:700;color:var(--soon);margin-left:4px;}
+.b-type{font-family:'Inter Tight',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.2px;color:var(--ia);background:var(--ia-soft);border-radius:6px;padding:3px 8px;}
+.b-part{font-family:'Inter Tight',sans-serif;font-size:11.5px;font-weight:700;color:var(--muted);border:1px dashed var(--faint);border-radius:6px;padding:2px 7px;}
+.attr-method{font-family:'Inter Tight',sans-serif;font-size:12.5px;color:var(--muted);line-height:1.6;background:var(--card);border:1px dashed var(--border);border-radius:11px;padding:13px 15px;margin-top:20px;}
+.attr-method a{color:var(--accent);}
+@media(max-width:600px){
+  .keyfigs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:20px;}
+  .keyfig{padding:12px 13px;}
+  .keyfig .v{font-size:24px;}
+  .viewswitch{display:flex;width:100%;}
+  .viewswitch button{flex:1;padding:10px 8px;font-size:13px;}
+  .attr .chip{min-height:44px;padding:6px 16px;}
+}
+
 /* ── Gate pleine page (même style que glossaire) ── */
 #page-gate{
   position:fixed;inset:0;z-index:999;background:var(--bg);
@@ -250,6 +286,18 @@ footer a{color:var(--faint);}footer a:hover{color:var(--accent);}
 </div>
 
 <main>
+  <section class="keyfigs" id="keyfigs" aria-label="Chiffres clés sur 12 mois glissants">
+    <div class="keyfig"><div class="v" id="kf-avis">—</div><div class="l">consultations IA publiées</div></div>
+    <div class="keyfig"><div class="v" id="kf-marches">—</div><div class="l">marchés IA attribués</div></div>
+    <div class="keyfig"><div class="v" id="kf-acheteurs">—</div><div class="l">acheteurs publics</div></div>
+    <div class="keyfig"><div class="v" id="kf-titulaires">—</div><div class="l">entreprises titulaires</div></div>
+  </section>
+  <p class="keynote" id="kf-note">Sur les 12 derniers mois.</p>
+  <div class="viewswitch" role="group" aria-label="Choisir la vue">
+    <button type="button" id="vw-feed" aria-pressed="true">Consultations ouvertes</button>
+    <button type="button" id="vw-attr" aria-pressed="false">Marchés attribués</button>
+  </div>
+  <div class="feedview" id="feedview">
   <section class="monthly" id="monthly"></section>
   <div class="toolbar">
     <div class="searchwrap">
@@ -282,6 +330,24 @@ footer a{color:var(--faint);}footer a:hover{color:var(--accent);}
   </div>
   <div class="statline" id="stat">Chargement…</div>
   <div class="grid" id="grid"></div>
+  </div>
+  <section class="attr" id="attributions" hidden aria-labelledby="attr-title">
+    <h2 id="attr-title" class="visually-hidden">Marchés IA attribués</h2>
+    <div class="attr-bar">
+      <div class="chips" id="attr-win" role="group" aria-label="Période">
+        <button type="button" class="chip" data-m="3" aria-pressed="false">3 mois</button>
+        <button type="button" class="chip" data-m="6" aria-pressed="false">6 mois</button>
+        <button type="button" class="chip on" data-m="12" aria-pressed="true">12 mois</button>
+      </div>
+    </div>
+    <div class="statline" id="attr-stat" aria-live="polite">Chargement…</div>
+    <div class="grid" id="attr-grid"></div>
+    <div class="attr-method">
+      <b>Méthode.</b> Source : <a href="https://www.data.gouv.fr/fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/" target="_blank" rel="noopener">données essentielles de la commande publique (DECP)</a>, data.gouv.fr, Licence Ouverte. Repérage par mots-clés, puis qualification « IA » marché par marché, assistée et vérifiée. Les acheteurs publient leurs attributions avec retard : les derniers mois se complètent au fil des semaines.
+      <b>Montants :</b> pour un accord-cadre, c'est un <b>plafond</b>, pas une dépense — ils ne s'additionnent pas.
+      Une erreur, une correction ? <a href="/a-propos/">Contactez-moi</a>.
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -461,7 +527,7 @@ function renderMonthly(){
       + '<div class="mblock"><h4>Top acheteurs</h4>'+bars(d.topAcheteurs)+'</div>'
       + '<div class="mblock"><h4>Top titulaires (qui gagne)</h4>'+bars(a.topTitulaires)+'</div>'
     + '</div>'
-    + '<div class="mnote">Segment : <b>'+MCAT_LABEL[mCat]+'</b> (sur 12 mois). Volumes et titulaires = avis BOAMP (frais) ; un marché peut relever de plusieurs catégories. Les montants exacts par marché relèvent des données d\'attribution (DECP) — couche à venir.</div>'
+    + '<div class="mnote">Segment : <b>'+MCAT_LABEL[mCat]+'</b> (sur 12 mois). Volumes et titulaires = avis BOAMP (frais) ; un marché peut relever de plusieurs catégories. Les montants par marché : vue « Marchés attribués » (DECP).</div>'
   + '</div></details>';
 }
 async function tryCode(code){
@@ -485,6 +551,91 @@ fetch('./data.json?v='+Date.now()).then(r => r.json()).then(d => {
   const saved = urlCode || localStorage.getItem('obs_code');
   if(saved) tryCode(saved);
 }).catch(() => { document.getElementById('stat').textContent = 'Données momentanément indisponibles.'; });
+</script>
+<script>
+// ── Attributions DECP (v1, 17/12/2026) — données : attributions.json, produit par brain-os/tools/build-obs-attributions.py ──
+(function(){
+  const TYPE_L = {solution:'Solution',conseil:'Conseil',formation:'Formation',developpement:'Développement',donnees:'Données',rd:'R&D',infra:'Infrastructure',audit:'Audit / conformité',evenementiel:'Événementiel',autre:'Autre'};
+  const nf = new Intl.NumberFormat('fr-FR');
+  const IC = {
+    building:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2M8 11h2M8 15h2M14 7h2M14 11h2M14 15h2"/></svg>',
+    clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    euro:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6a7 7 0 1 0 0 12M4 10h8M4 14h7"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    ext:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>'
+  };
+  const e = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const cs = s => (typeof fixCase === 'function' ? fixCase(s) : s);
+  const fd = d => { const p = (d||'').split('-'); return p.length === 3 ? p[2]+'/'+p[1]+'/'+p[0] : d; };
+  let A = null, win = 12;
+
+  function setView(v, push){
+    const attr = v === 'attr';
+    document.getElementById('feedview').hidden = attr;
+    document.getElementById('attributions').hidden = !attr;
+    document.getElementById('vw-feed').setAttribute('aria-pressed', String(!attr));
+    document.getElementById('vw-attr').setAttribute('aria-pressed', String(attr));
+    if(push) history.replaceState(null, '', attr ? '#attributions' : location.pathname + location.search);
+  }
+  function since(m){
+    const d = new Date(); d.setMonth(d.getMonth() - m);
+    return d.toISOString().slice(0,10);
+  }
+  // L'objet officiel n'apporte rien quand il redit le titre (objets courts) : on ne l'affiche alors pas.
+  function showObj(it){ const o = (it.o||'').trim(), s = (it.s||'').trim(); return !!o && !!s && o.length > Math.max(90, s.length * 1.6); }
+  function card(it){
+    const tits = (it.tit||[]).map(t => t.siren
+      ? '<a class="attr-tit" href="https://annuaire-entreprises.data.gouv.fr/entreprise/'+e(t.siren)+'" target="_blank" rel="noopener" title="Fiche officielle de l\'entreprise">'+e(t.n)+IC.ext+'</a>'
+      : '<span class="attr-tit">'+e(t.n)+'</span>').join('');
+    const m = it.m == null ? '' : '<span><span class="attr-m">'+(it.plafond ? 'jusqu\'à ' : '')+nf.format(it.m)+' €'+(it.plafond ? '<small>plafond</small>' : '')+'</span></span>';
+    return '<article class="card attr-card">'
+      + '<div class="card-top"><span class="b-type">'+e(TYPE_L[it.t] || it.t || 'IA')+'</span>'+(it.ia === 'partiel' ? '<span class="b-part" title="L\'IA est un volet parmi d\'autres du marché">IA en partie</span>' : '')+'</div>'
+      + '<h3 class="card-obj">'+e(it.s || cs(it.o))+'</h3>'
+      + (showObj(it) ? '<p class="attr-objet" title="'+e(it.o)+'">'+e(cs(it.o))+'</p>' : '')
+      + '<div class="card-buyer">'+IC.building+e(cs(it.a))+'</div>'
+      + (tits ? '<div class="attr-tits" aria-label="Titulaire(s)">'+tits+'</div>' : '<div class="attr-tits"><span class="attr-tit">Titulaire non publié</span></div>')
+      + '<div class="card-meta"><span>'+IC.clock+'Attribué le '+fd(it.d)+'</span>'+(it.dep ? '<span>'+IC.pin+'Dép. '+e(it.dep)+'</span>' : '')+m+'</div>'
+      + '</article>';
+  }
+  function render(){
+    if(!A) return;
+    const s = since(win), items = A.items.filter(it => it.d >= s);
+    document.getElementById('attr-stat').innerHTML = '<b>'+items.length+'</b> marché'+(items.length>1?'s':'')+' IA attribué'+(items.length>1?'s':'')+' sur les '+win+' derniers mois · données du '+fd(A.maj);
+    document.getElementById('attr-grid').innerHTML = items.length ? items.map(card).join('') : '<p class="statline">Aucun marché attribué publié sur cette période pour l\'instant.</p>';
+  }
+  document.getElementById('vw-feed').addEventListener('click', () => setView('feed', true));
+  document.getElementById('vw-attr').addEventListener('click', () => setView('attr', true));
+  document.querySelectorAll('#attr-win .chip').forEach(b => b.addEventListener('click', () => {
+    win = +b.dataset.m;
+    document.querySelectorAll('#attr-win .chip').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+    render();
+  }));
+  if(location.hash === '#attributions') setView('attr', false);
+  fetch('./attributions.json?v='+Date.now()).then(r => { if(!r.ok) throw 0; return r.json(); }).then(d => {
+    A = d; const k = d.kpi || {};
+    // Couche immersive (choix SR 17/12/2026) : les chiffres défilent de 0 à leur valeur. Sans mouvement si l'utilisateur l'a demandé.
+    const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const put = (id, v) => {
+      const el = document.getElementById(id);
+      if(v == null){ el.textContent = '—'; return; }
+      el.setAttribute('aria-label', nf.format(v));
+      if(still || !window.requestAnimationFrame){ el.textContent = nf.format(v); return; }
+      const t0 = performance.now(), dur = 1100;
+      const step = now => {
+        const p = Math.min(1, Math.max(0, (now - t0) / dur)), ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = nf.format(Math.round(v * ease));
+        if(p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    put('kf-avis', k.avis_ia); put('kf-marches', k.marches_attribues); put('kf-acheteurs', k.acheteurs); put('kf-titulaires', k.titulaires);
+    document.getElementById('kf-note').textContent = 'Sur 12 mois glissants, du '+fd(d.fenetre.depuis)+' au '+fd(d.fenetre.jusqua)+'. Acheteurs et titulaires : ceux des marchés attribués.';
+    render();
+  }).catch(() => {
+    document.getElementById('attr-stat').textContent = 'Données d\'attribution momentanément indisponibles.';
+    document.getElementById('kf-note').textContent = 'Chiffres clés momentanément indisponibles.';
+  });
+})();
 </script>
 <script src="/assets/site.js?v=2026120904" defer></script>
 <script data-goatcounter="https://sebastienriviere.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
