@@ -627,6 +627,8 @@ fetch('./data.json?v='+Date.now()).then(r => r.json()).then(d => {
         if(p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
+      // Filet : si le navigateur suspend l'animation (onglet en arrière-plan), la valeur finale s'affiche quand même.
+      setTimeout(() => { el.textContent = nf.format(v); }, dur + 400);
     };
     put('kf-avis', k.avis_ia); put('kf-marches', k.marches_attribues); put('kf-acheteurs', k.acheteurs); put('kf-titulaires', k.titulaires);
     document.getElementById('kf-note').textContent = 'Sur 12 mois glissants, du '+fd(d.fenetre.depuis)+' au '+fd(d.fenetre.jusqua)+'. Acheteurs et titulaires : ceux des marchés attribués.';
