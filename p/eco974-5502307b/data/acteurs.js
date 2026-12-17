@@ -1,5 +1,5 @@
 // Généré par tools/build_data.py depuis acteurs-ia-reunion.csv — ne pas éditer à la main.
-window.ACTEURS_MAJ = '2026-12-14';
+window.ACTEURS_MAJ = '2026-12-17';
 window.ACTEURS = [
 {
 "nom": "Académie des Savoirs",
@@ -683,7 +683,7 @@ window.ACTEURS = [
 "reseaux": [
 {
 "t": "LinkedIn",
-"u": "https://fr.linkedin.com/company/cci-réunion-formations-top-management"
+"u": "https://www.linkedin.com/company/cci-reunion/"
 },
 {
 "t": "Facebook",
@@ -1053,10 +1053,6 @@ window.ACTEURS = [
 {
 "t": "LinkedIn",
 "u": "https://www.linkedin.com/company/artic-association-r-unionnaise-des-professionnels-des-tic"
-},
-{
-"t": "Facebook",
-"u": "https://www.facebook.com/digitalreunion"
 },
 {
 "t": "Instagram",
@@ -1572,7 +1568,7 @@ window.ACTEURS = [
 "reseaux": [
 {
 "t": "LinkedIn",
-"u": "https://www.linkedin.com/company/92713128"
+"u": "https://www.linkedin.com/company/flaxib/"
 }
 ],
 "verif": "2026-12-04",
@@ -1896,7 +1892,12 @@ window.ACTEURS = [
 "activite": "Association loi 1901 (2023) : IA Apero, ateliers, annuaire, Discord (~100 membres)",
 "site": "https://intelligence-artificielle.re",
 "pappers": "https://www.pappers.fr/entreprise/923935191",
-"reseaux": [],
+"reseaux": [
+{
+"t": "LinkedIn",
+"u": "https://www.linkedin.com/company/intelligence-artificielle-r%C3%A9union/"
+}
+],
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
 "etiq": [
@@ -2613,7 +2614,7 @@ window.ACTEURS = [
 "reseaux": [
 {
 "t": "LinkedIn",
-"u": "https://www.linkedin.com/company/10299624"
+"u": "https://www.linkedin.com/company/marketing-management-io/"
 },
 {
 "t": "Facebook",
@@ -2662,7 +2663,7 @@ window.ACTEURS = [
 },
 {
 "t": "Facebook",
-"u": "https://facebook.com/550321538311244"
+"u": "https://www.facebook.com/MedefReunion"
 }
 ],
 "verif": "2026-12-04",
@@ -2696,6 +2697,22 @@ window.ACTEURS = [
 "avenir": false,
 "vsrc": "",
 "logo": "mediaby"
+},
+{
+"nom": "Medusa",
+"type": "Agence / ESN",
+"ia": "Offre IA",
+"commune": "Saint-Leu",
+"activite": "Assistants IA, automatisation, applications métier et tableaux de bord",
+"site": "",
+"pappers": "",
+"reseaux": [],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
 },
 {
 "nom": "MLS Web net",
@@ -2792,10 +2809,6 @@ window.ACTEURS = [
 "site": "https://numerique-en-communs.fr",
 "pappers": "https://www.pappers.fr/entreprise/797904018",
 "reseaux": [
-{
-"t": "LinkedIn",
-"u": "https://fr.linkedin.com/company/num%C3%A9rique-en-commun-s"
-},
 {
 "t": "YouTube",
 "u": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMOzpNU-suL27cce62S76zw"
@@ -2986,10 +2999,6 @@ window.ACTEURS = [
 "pappers": "",
 "reseaux": [
 {
-"t": "LinkedIn",
-"u": "https://www.linkedin.com/company/numeum"
-},
-{
 "t": "YouTube",
 "u": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVSwQC7dO9yBsNalRC6RqWA"
 }
@@ -3142,7 +3151,7 @@ window.ACTEURS = [
 },
 {
 "t": "LinkedIn",
-"u": "https://www.linkedin.com/company/18590714"
+"u": "https://www.linkedin.com/company/pirrha-re/"
 }
 ],
 "verif": "2026-12-04",
@@ -3290,6 +3299,22 @@ window.ACTEURS = [
 "logo": "reuniwatt"
 },
 {
+"nom": "Revolup",
+"type": "Agence / ESN",
+"ia": "Offre IA",
+"commune": "Saint-Denis",
+"activite": "Éditeur de logiciels ; conseil, développement et formation IA et automatisation",
+"site": "",
+"pappers": "",
+"reseaux": [],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
+},
+{
 "nom": "RT Consulting",
 "type": "Indépendant·e / consultant·e",
 "ia": "IA en complément",
@@ -3360,6 +3385,22 @@ window.ACTEURS = [
 "logo": ""
 },
 {
+"nom": "Senzu",
+"type": "Entreprise / startup",
+"ia": "IA au cœur",
+"commune": "La Possession",
+"activite": "Déploiement d’assistants IA sur serveurs dédiés pour dirigeants et PME, support en production",
+"site": "",
+"pappers": "",
+"reseaux": [],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
+},
+{
 "nom": "SEYES",
 "type": "Agence / ESN",
 "ia": "Offre IA",
@@ -3384,10 +3425,6 @@ window.ACTEURS = [
 "site": "https://simplon.co",
 "pappers": "",
 "reseaux": [
-{
-"t": "LinkedIn",
-"u": "https://www.linkedin.com/company/simplon-co"
-},
 {
 "t": "Facebook",
 "u": "https://www.facebook.com/Simplon.co"
@@ -3438,6 +3475,54 @@ window.ACTEURS = [
 "logo": "smartisia"
 },
 {
+"nom": "Squirrel Corp",
+"type": "Agence / ESN",
+"ia": "Offre IA",
+"commune": "La Possession",
+"activite": "Agence web, mobile et IA (groupe Wennov) : outils sur mesure",
+"site": "https://squirrel.fr",
+"pappers": "",
+"reseaux": [],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
+},
+{
+"nom": "Startwave",
+"type": "École / formation",
+"ia": "Conseil & formation",
+"commune": "Le Tampon",
+"activite": "Formation et accompagnement à l’IA générative et à l’automatisation (TPE, PME, organismes de formation)",
+"site": "",
+"pappers": "",
+"reseaux": [],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
+},
+{
+"nom": "Stéphane Narayanin",
+"type": "Indépendant·e / consultant·e",
+"ia": "Conseil & formation",
+"commune": "Bras-Panon",
+"activite": "Conseil, formation et mise en place de solutions IA et automatisation",
+"site": "",
+"pappers": "",
+"reseaux": [],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
+},
+{
 "nom": "STOR Systèmes",
 "type": "Agence / ESN",
 "ia": "À vérifier",
@@ -3482,6 +3567,22 @@ window.ACTEURS = [
 ],
 "verif": "2026-12-04",
 "ajout": "2026-07-24",
+"etiq": [],
+"avenir": false,
+"vsrc": "",
+"logo": ""
+},
+{
+"nom": "Stracia",
+"type": "Indépendant·e / consultant·e",
+"ia": "Conseil & formation",
+"commune": "La Possession",
+"activite": "Conseil en stratégie et intégration de l’IA (stratégie, transformation, adoption)",
+"site": "",
+"pappers": "",
+"reseaux": [],
+"verif": "2026-12-17",
+"ajout": "2026-12-17",
 "etiq": [],
 "avenir": false,
 "vsrc": "",
