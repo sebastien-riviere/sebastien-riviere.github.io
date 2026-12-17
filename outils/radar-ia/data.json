@@ -6709,8 +6709,20 @@
    "heberg": [
     "cn"
    ],
-   "prix": null,
-   "prix_absent": "prix publié en yuans uniquement : 4 CNY en entrée, 18 CNY en sortie par million de jetons (entrée jusqu'à 32 k ; de 32 à 128 k : 6 / 22 CNY), source https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya, relevé le 2026-12-17",
+   "prix": {
+    "in": 0.6,
+    "out": 2.68,
+    "cache": null,
+    "src": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+    "le": "2026-12-17",
+    "conf": "officiel",
+    "devise_origine": "CNY",
+    "prix_origine": {
+     "in": 4,
+     "out": 18
+    },
+    "note": "Prix officiel publié en yuans : 4 CNY en entrée, 18 CNY en sortie par million de jetons (entrée jusqu'à 32 k ; de 32 à 128 k : 6 / 22 CNY, soit 0.89 / 3.28 $). Converti en dollars au taux de référence BCE du 16/12/2026 (1 $ = 6.7118 CNY) : le montant en dollars bouge avec le change. Pas de prix de cache publié."
+   },
    "ctx_src": {
     "src": "https://cloud.baidu.com/doc/qianfan/s/rmh4stp0j",
     "le": "2026-12-17",
