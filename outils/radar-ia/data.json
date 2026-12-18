@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-17",
+ "maj": "2026-12-18",
  "version": 1,
  "providers": [
   {
@@ -6681,6 +6681,61 @@
      "ic": 9.7,
      "votes": 3879,
      "variante": "qwen3.7-max-preview",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   }
+  },
+  {
+   "id": "qwen3-5-max-preview",
+   "nom": "Qwen3.5-Max-Preview",
+   "prov": "alibaba",
+   "famille": "qwen",
+   "sortie": null,
+   "statut": "acces_restreint",
+   "acces": [],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": null,
+   "modal": [
+    "texte"
+   ],
+   "tags": [
+    "raisonnement"
+   ],
+   "heberg": [],
+   "prix": null,
+   "prix_absent": "aucune offre achetable (absent du catalogue Alibaba Cloud Model Studio et de Qwen Cloud, vérifié le 18/12/2026)",
+   "statut_src": {
+    "src": "https://www.alibabacloud.com/help/en/model-studio/models",
+    "le": "2026-12-18",
+    "conf": "officiel",
+    "note": "absent du catalogue « Select Model » (mis à jour le 17/12/2026) ; qwencloud.com/models/qwen3.5-max-preview renvoie 404"
+   },
+   "statut_note": "Visible seulement au classement LMArena (licence « Proprietary ») : on ne peut pas l'acheter ni le télécharger. La gamme Qwen achetable aujourd'hui, c'est Qwen3.7-Max et Qwen3.8 Max.",
+   "note": "Ajouté le 18/12/2026 à la demande de SR, pour situer ce modèle au classement. Score seul, aucune offre commerciale.",
+   "scores": {
+    "arena-elo": {
+     "v": 1471,
+     "rang_arena": 33,
+     "ic": 4.9,
+     "votes": 22304,
+     "variante": "Qwen3.5-Max-Preview",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-15",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1484,
+     "rang_arena": 35,
+     "ic": 22.3,
+     "votes": 732,
+     "variante": "Qwen3.5-Max-Preview",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
      "le": "2026-12-15",
      "conf": "officiel",

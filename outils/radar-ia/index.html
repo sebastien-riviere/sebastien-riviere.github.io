@@ -1389,7 +1389,9 @@ function blocSource(bloc,quoi,classe){
 
 function sheetHTML(m){
   const p=m.prix;
-  let prixTbl='<div class="s-none">Le tarif de ce modèle n\'a pas encore été relevé sur une page officielle du fournisseur. Il n\'apparaît donc dans aucun classement de prix.</div>';
+  let prixTbl=m.prix_absent
+    ? '<div class="s-none">Pas de tarif : '+esc(m.prix_absent)+'. Il n\'apparaît donc dans aucun classement de prix.</div>'
+    : '<div class="s-none">Le tarif de ce modèle n\'a pas encore été relevé sur une page officielle du fournisseur. Il n\'apparaît donc dans aucun classement de prix.</div>';
   if(p&&p.in!=null){
     let rows=ligne('Entrée','<b>'+num(p.in,2)+' $</b> / million de jetons')
       +ligne('Sortie', p.out!=null?'<b>'+num(p.out,2)+' $</b> / million de jetons':'')
