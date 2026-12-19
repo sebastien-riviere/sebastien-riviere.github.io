@@ -1,12 +1,29 @@
 {
-  "maj": "2026-12-18",
-  "total": 77,
+  "maj": "2026-12-19",
+  "total": 78,
   "byTheme": {
+    "data": 43,
     "numerique": 20,
-    "data": 42,
     "ia": 15
   },
   "items": [
+    {
+      "s": "boamp",
+      "src": "BOAMP",
+      "o": "Prestations de soumissions réglementaires et contrôle qualité des données (monitoring) d’une recherche impliquant la personne humaine de catégorie 2 (RIPH2) conduite en Espagne et en Italie",
+      "a": "63 CHU",
+      "dep": "63",
+      "fam": "Marchés européens",
+      "tm": "Services",
+      "proc": "Procédure Négociée",
+      "dp": "2026-12-18",
+      "dl": "",
+      "m": "estime",
+      "th": "data",
+      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-122059",
+      "k": "63 chu|prestations de soumissions reglementaires et controle qualite des donnees monitoring d une",
+      "ia": 0
+    },
     {
       "s": "boamp",
       "src": "BOAMP",
@@ -431,6 +448,23 @@
       "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-111310",
       "k": "metropole aix marseille provence|integration de donnees geographiques developpement de solutions applicatives et maintien e",
       "ia": 0
+    },
+    {
+      "s": "boamp",
+      "src": "BOAMP",
+      "o": "Définition, mise en oeuvre et déploiement opérationnel de la stratégie d'intelligence artificielle du groupe ALTEMED",
+      "a": "ALTEMED",
+      "dep": "34",
+      "fam": "Marchés européens",
+      "tm": "Services",
+      "proc": "Procédure Ouverte",
+      "dp": "2026-11-17",
+      "dl": "2026-11-18T11:00:00+00:00",
+      "m": "",
+      "th": "ia",
+      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-111009",
+      "k": "altemed|definition mise en oeuvre et deploiement operationnel de la strategie d intelligence artif",
+      "ia": 1
     },
     {
       "s": "boamp",
@@ -877,6 +911,23 @@
     {
       "s": "boamp",
       "src": "BOAMP",
+      "o": "Mise en place d'un chatbot à destination client pour le site actionlogement.fr",
+      "a": "ACTION LOGEMENT SERVICES",
+      "dep": "75",
+      "fam": "Marchés européens",
+      "tm": "Services",
+      "proc": "Procédure Négociée",
+      "dp": "2026-10-24",
+      "dl": "",
+      "m": "estime",
+      "th": "ia",
+      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-103042",
+      "k": "action logement services|mise en place d un chatbot a destination client pour le site actionlogement fr",
+      "ia": 1
+    },
+    {
+      "s": "boamp",
+      "src": "BOAMP",
       "o": "Prestations d’ingénierie et de formations aux outils décisionnels du Système d’Information Décisionnel de la Région Nouvelle-Aquitaine",
       "a": "Région Nouvelle-Aquitaine",
       "dep": "33",
@@ -992,40 +1043,6 @@
       "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-100723",
       "k": "commune de petite ile|securisation du systeme d information",
       "ia": 0
-    },
-    {
-      "s": "boamp",
-      "src": "BOAMP",
-      "o": "Mise en place d'un chatbot à destination client pour le site actionlogement.fr",
-      "a": "ACTION LOGEMENT SERVICES",
-      "dep": "75",
-      "fam": "Marchés européens",
-      "tm": "Services",
-      "proc": "Procédure Négociée",
-      "dp": "2026-10-18",
-      "dl": "",
-      "m": "estime",
-      "th": "ia",
-      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-101132",
-      "k": "action logement services|mise en place d un chatbot a destination client pour le site actionlogement fr",
-      "ia": 1
-    },
-    {
-      "s": "boamp",
-      "src": "BOAMP",
-      "o": "Définition, mise en oeuvre et déploiement opérationnel de la stratégie d'intelligence artificielle du groupe ALTEMED",
-      "a": "ALTEMED",
-      "dep": "34",
-      "fam": "Marchés européens",
-      "tm": "Services",
-      "proc": "Procédure Ouverte",
-      "dp": "2026-10-18",
-      "dl": "2026-11-16T11:00:00+00:00",
-      "m": "",
-      "th": "ia",
-      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-100942",
-      "k": "altemed|definition mise en oeuvre et deploiement operationnel de la strategie d intelligence artif",
-      "ia": 1
     },
     {
       "s": "boamp",
