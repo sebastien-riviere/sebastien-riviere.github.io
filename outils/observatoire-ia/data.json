@@ -1,12 +1,29 @@
 {
-  "maj": "2026-12-19",
-  "total": 78,
+  "maj": "2026-12-20",
+  "total": 79,
   "byTheme": {
-    "data": 43,
+    "data": 44,
     "numerique": 20,
     "ia": 15
   },
   "items": [
+    {
+      "s": "boamp",
+      "src": "BOAMP",
+      "o": "L'acquisition, mise en œuvre (intégration, paramétrage, reprise des données, déploiement), formation, conduite du changement ainsi que la maintenance (corrective, évolutive et réglementaire)",
+      "a": "CHD VENDEE",
+      "dep": "85",
+      "fam": "Marchés européens",
+      "tm": "Fournitures",
+      "proc": "Procédure NC",
+      "dp": "2026-12-19",
+      "dl": "",
+      "m": "",
+      "th": "data",
+      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-122415",
+      "k": "chd vendee|l acquisition mise en uvre integration parametrage reprise des donnees deploiement formati",
+      "ia": 0
+    },
     {
       "s": "boamp",
       "src": "BOAMP",
