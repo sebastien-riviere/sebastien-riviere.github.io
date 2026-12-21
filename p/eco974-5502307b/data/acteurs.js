@@ -975,7 +975,12 @@ window.ACTEURS = [
 "activite": "Marque régionale de cybersécurité : réponse aux incidents (CSIRT, n° 0262 974 999), diagnostics gratuits et financements pour entreprises et collectivités via l'EDIH.",
 "site": "https://www.cyber-reunion.fr",
 "pappers": "",
-"reseaux": [],
+"reseaux": [
+{
+"t": "LinkedIn",
+"u": "https://www.linkedin.com/company/cyber-reunion/"
+}
+],
 "verif": "2026-12-17",
 "ajout": "2026-12-17",
 "etiq": [],
@@ -3633,7 +3638,12 @@ window.ACTEURS = [
 "activite": "Agence web, mobile et IA (groupe Wennov) : outils sur mesure",
 "site": "https://squirrel.fr",
 "pappers": "",
-"reseaux": [],
+"reseaux": [
+{
+"t": "LinkedIn",
+"u": "https://www.linkedin.com/company/squirrel-agence/"
+}
+],
 "verif": "2026-12-17",
 "ajout": "2026-12-17",
 "etiq": [],
@@ -3649,7 +3659,12 @@ window.ACTEURS = [
 "activite": "Formation et accompagnement à l’IA générative et à l’automatisation (TPE, PME, organismes de formation)",
 "site": "",
 "pappers": "",
-"reseaux": [],
+"reseaux": [
+{
+"t": "LinkedIn",
+"u": "https://www.linkedin.com/company/startwave/"
+}
+],
 "verif": "2026-12-17",
 "ajout": "2026-12-17",
 "etiq": [],
@@ -3819,6 +3834,10 @@ window.ACTEURS = [
 {
 "t": "Facebook",
 "u": "https://www.facebook.com/technopole.reunion/"
+},
+{
+"t": "Instagram",
+"u": "https://www.instagram.com/technopole_reunion"
 }
 ],
 "verif": "2026-12-04",
