@@ -1,12 +1,29 @@
 {
-  "maj": "2026-12-20",
+  "maj": "2026-12-21",
   "total": 79,
   "byTheme": {
-    "data": 44,
+    "data": 45,
     "numerique": 20,
-    "ia": 15
+    "ia": 14
   },
   "items": [
+    {
+      "s": "boamp",
+      "src": "BOAMP",
+      "o": "Hébergement et maintien en conditions opérationnelles de la Base de données anonymes et de la Base de données de suivi des services du Dossier Pharmaceutique",
+      "a": "Conseil National Ordre Des Pharmaciens",
+      "dep": "75",
+      "fam": "Marchés européens",
+      "tm": "Services",
+      "proc": "Procédure Négociée",
+      "dp": "2026-12-20",
+      "dl": "",
+      "m": "estime",
+      "th": "data",
+      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-123041",
+      "k": "conseil national ordre des pharmaciens|hebergement et maintien en conditions operationnelles de la base de donnees anonymes et de",
+      "ia": null
+    },
     {
       "s": "boamp",
       "src": "BOAMP",
@@ -1332,23 +1349,6 @@
       "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-97660",
       "k": "ile de france mobilites|mise en place d une solution saas permettant la collecte l agregation la visualisation et ",
       "ia": 0
-    },
-    {
-      "s": "mail",
-      "src": "PLACE",
-      "o": "Prestation d'accompagnement dans le domaine du numérique et de l'intelligence artificielle",
-      "a": "Ministères sociaux (santé, travail, jeunesse et sports)",
-      "dep": "",
-      "fam": "",
-      "tm": "",
-      "proc": "",
-      "dp": "2026-10-09",
-      "dl": "2026-11-10T12:00:00",
-      "m": "",
-      "th": "ia",
-      "u": "",
-      "k": "ministeres sociaux sante travail jeuness|prestation d accompagnement dans le domaine du numerique et de l intelligence artificielle",
-      "ia": 1
     }
   ]
 }
