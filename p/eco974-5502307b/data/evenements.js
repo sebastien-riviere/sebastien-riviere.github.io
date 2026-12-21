@@ -1,5 +1,5 @@
 // Généré par tools/build_data.py depuis evenements-ia-reunion.csv — ne pas éditer à la main.
-window.EVENEMENTS_MAJ = '2026-12-16';
+window.EVENEMENTS_MAJ = '2026-12-21';
 window.EVENEMENTS = [
 {
 "titre": "Webinaire AI Act",
@@ -288,6 +288,19 @@ window.EVENEMENTS = [
 "prix": ""
 },
 {
+"titre": "Revue mensuelle cybersécurité (24e édition)",
+"orga": "Cyber Réunion (CSIRT La Réunion)",
+"lieu": "En ligne",
+"url": "https://app.livestorm.co/cyber-reunion-1/csirt-la-reunion-or-24-revue-mensuelle-cybersecurite",
+"categorie": "Webinaire",
+"theme": "Tech & numérique",
+"date": "2027-01-15",
+"fin": "2027-01-15",
+"heure": "11:00",
+"format": "Webinaire",
+"prix": ""
+},
+{
 "titre": "Appel à candidatures VivaTech 2027 (Pavillon La Réunion) : clôture",
 "orga": "Région Réunion",
 "lieu": "En ligne",
@@ -298,6 +311,19 @@ window.EVENEMENTS = [
 "fin": "2027-01-18",
 "heure": "",
 "format": "Appel à projets",
+"prix": ""
+},
+{
+"titre": "Meetup SpaceXSI Community : tester Grok Bot sur des cas concrets",
+"orga": "SpaceXSI Community",
+"lieu": "Sainte-Marie",
+"url": "https://www.linkedin.com/in/julien-talbot-ergonome/recent-activity/all/",
+"categorie": "Rencontre",
+"theme": "IA",
+"date": "2027-02-04",
+"fin": "2027-02-04",
+"heure": "",
+"format": "Rencontre",
 "prix": ""
 },
 {
