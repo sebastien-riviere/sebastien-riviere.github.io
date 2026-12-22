@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-21",
+  "maj": "2026-12-22",
   "total": 79,
   "byTheme": {
     "data": 45,
@@ -481,6 +481,23 @@
       "th": "data",
       "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-111310",
       "k": "metropole aix marseille provence|integration de donnees geographiques developpement de solutions applicatives et maintien e",
+      "ia": 0
+    },
+    {
+      "s": "boamp",
+      "src": "BOAMP",
+      "o": "Prestation d’ingénierie en matière de traitements et d'analyse de données, d'études statistiques et de restitutions de données",
+      "a": "ATIH.",
+      "dep": "69",
+      "fam": "Marchés européens",
+      "tm": "Services",
+      "proc": "Procédure Ouverte",
+      "dp": "2026-11-18",
+      "dl": "2026-12-04T12:00:00+00:00",
+      "m": "",
+      "th": "data",
+      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-111197",
+      "k": "atih|prestation d ingenierie en matiere de traitements et d analyse de donnees d etudes statist",
       "ia": 0
     },
     {
@@ -991,23 +1008,6 @@
       "th": "numerique",
       "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-101713",
       "k": "chu de la reunion|maintenance evolutions fourniture de licences et prestations associees du logiciel viewpoi",
-      "ia": 0
-    },
-    {
-      "s": "boamp",
-      "src": "BOAMP",
-      "o": "Prestation d’ingénierie en matière de traitements et d'analyse de données, d'études statistiques et de restitutions de données",
-      "a": "ATIH.",
-      "dep": "69",
-      "fam": "Marchés européens",
-      "tm": "Services",
-      "proc": "Procédure Ouverte",
-      "dp": "2026-10-20",
-      "dl": "2026-11-20T12:00:00+00:00",
-      "m": "",
-      "th": "data",
-      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-101315",
-      "k": "atih|prestation d ingenierie en matiere de traitements et d analyse de donnees d etudes statist",
       "ia": 0
     },
     {
