@@ -1,7 +1,7 @@
 window.ANNUAIRE_DATA = {
  "meta": {
   "titre": "Annuaire de l'écosystème de l'achat public",
-  "verifie_le": "2026-12-08",
+  "verifie_le": "2026-12-23",
   "note": "Base d'information neutre — aucun classement. Sélection notable, non exhaustive (notamment AMO). Signaler une erreur / proposer un ajout via le lien de la page.",
   "familles": {
    "reglementaire": "Réglementation & doctrine",
@@ -824,7 +824,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "Localtis (Banque des Territoires)",
-   "url": "https://www.banquedesterritoires.fr/localtis",
+   "url": "https://localtis.banquedesterritoires.fr/",
    "url_confiance": "ok",
    "famille": "presse",
    "type_acteur": "institution",
@@ -1248,7 +1248,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "Alsace Marchés Publics (DEMAT-AMPA)",
-   "url": "https://www.alsacemarchespublics.eu/",
+   "url": "https://plateforme.alsacemarchespublics.eu/entreprise",
    "url_confiance": "ok",
    "famille": "plateforme",
    "type_acteur": "plateforme",
@@ -1431,7 +1431,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "Centrale d'achat régionale Auvergne-Rhône-Alpes",
-   "url": "https://lacentraledachat.auvergnerhonealpes.fr",
+   "url": "https://www.auvergnerhonealpes.fr/contenus/centrale-dachat-regionale",
    "url_confiance": "ok",
    "famille": "centrale",
    "type_acteur": "centrale",
@@ -1473,15 +1473,15 @@ window.ANNUAIRE_DATA = {
    "desc": "Centrale régionale (Région + 4 départements) : approvisionnement mutualisé des lycées et collèges."
   },
   {
-   "nom": "Cap'Oise Hauts-de-France",
-   "url": "https://www.capoise.fr",
+   "nom": "CAP Territoires (ex-Cap'Oise)",
+   "url": "https://www.cap-territoires.fr/",
    "url_confiance": "ok",
    "famille": "centrale",
    "type_acteur": "centrale",
    "secteur": "généraliste",
    "type": "officiel",
-   "portee": "regional",
-   "region": "Hauts-de-France",
+   "portee": "national",
+   "region": "",
    "acces": "mixte",
    "personas": [
     "acheteur",
@@ -1491,7 +1491,7 @@ window.ANNUAIRE_DATA = {
     "acheter-mutualiser"
    ],
    "format": "site",
-   "desc": "Centrale d'achat de proximité ouverte à tout organisme public/privé des Hauts-de-France : IT, mobilier, travaux simples."
+   "desc": "Centrale d'achat public née dans l'Oise en 2009, renommée CAP Territoires en 2023. Présente dans les Hauts-de-France, en Normandie, Île-de-France, Grand Est, puis Bourgogne-Franche-Comté et Auvergne-Rhône-Alpes ; premiers marchés nationaux en 2026 (télécoms, cybersécurité)."
   },
   {
    "nom": "CAP Territoires",
@@ -1740,7 +1740,7 @@ window.ANNUAIRE_DATA = {
   },
   {
    "nom": "CCI Réunion — Conseils en marchés publics",
-   "url": "https://reunion.cci.fr/produit/12229/diag-marches-publics",
+   "url": "https://www.reunion.cci.fr/",
    "url_confiance": "ok",
    "famille": "institution",
    "type_acteur": "asso-reseau",
@@ -3062,8 +3062,8 @@ window.ANNUAIRE_DATA = {
    "desc": "Cabinet parisien d'AMO et de conseil sur les marchés publics complexes (SI, transport, infrastructure), depuis 2014."
   },
   {
-   "nom": "SolvH.A.",
-   "url": "https://solvha.com/",
+   "nom": "MEO, achats publics (ex-SolvH.A.)",
+   "url": "https://meo-partners.com/expertises/renfort-de-consultants-talents/",
    "url_confiance": "ok",
    "famille": "amo",
    "type_acteur": "conseil",
@@ -3086,7 +3086,7 @@ window.ANNUAIRE_DATA = {
     "transformation de la fonction achat"
    ],
    "format": "site",
-   "desc": "Cabinet de conseil en achats publics (Boulogne-Billancourt) : AMO opérationnelle, performance achat, transformation de la fonction achat."
+   "desc": "Conseil en achats publics : AMO, rédaction des pièces, analyse des offres, renfort d'acheteurs publics. Le cabinet SolvH.A., repris par Meogroup en 2023, renvoie désormais vers MEO."
   },
   {
    "nom": "Les Courtiers des Achats Publics",
@@ -3620,8 +3620,8 @@ window.ANNUAIRE_DATA = {
    "desc": "Association fédérant l'écosystème tech et startups de l'île (Capitale French Tech) : animation, programmes d'accompagnement, mise en relation investisseurs."
   },
   {
-   "nom": "Nexa — Agence régionale de développement et d'innovation",
-   "url": "https://nexa.re/",
+   "nom": "La Réunion Développement (ex-Nexa)",
+   "url": "https://www.lareuniondeveloppement.re/",
    "url_confiance": "ok",
    "famille": "institution",
    "type_acteur": "institution",
@@ -3637,7 +3637,7 @@ window.ANNUAIRE_DATA = {
     "s-accompagner"
    ],
    "format": "site",
-   "desc": "Agence régionale de développement économique, d'investissement et d'innovation de La Réunion (Région) : appui aux entreprises et porteurs de projets."
+   "desc": "Agence régionale de développement, d'investissement et d'innovation de La Réunion, appelée Nexa jusqu'en octobre 2024 : intelligence économique, veille d'appels d'offres sur demande, conseil en financement, appui à l'international."
   },
   {
    "nom": "Initiative Réunion",
