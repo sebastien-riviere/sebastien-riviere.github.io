@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-16",
+ "maj": "2026-12-23",
  "cats": [
   [
    "fondamentaux",
@@ -41,7 +41,7 @@
    "niv": "débutant",
    "u": "https://www.coursera.org/specializations/ai-essentials-google",
    "note": "Nuance importante : ce cours n'est PAS auditable gratuitement (contrairement à beaucoup de cours Coursera). Le seul chemin à 0€ est l'aide financière, à demander et faire approuver.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-23"
   },
   {
    "n": "Claude Certified Architect — Foundations (CCA-F)",
@@ -121,7 +121,7 @@
    "niv": "intermédiaire",
    "u": "https://huggingface.co/learn/llm-course",
    "note": "100 % gratuit et sans pub, MAIS pas de certificat pour l'instant (indiqué sur la page). Cours traduit en français.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-23"
   },
   {
    "n": "Hugging Face — Deep RL Course",
@@ -136,8 +136,8 @@
    "lang": "EN",
    "niv": "intermédiaire",
    "u": "https://huggingface.co/learn/deep-rl-course",
-   "note": "Rare cas où le certificat est réellement gratuit ET conditionné à des devoirs évalués (plus signifiant qu'une attestation de présence).",
-   "verif": "2026-07-09"
+   "note": "Rare cas où le certificat est réellement gratuit ET conditionné à des devoirs évalués (plus signifiant qu'une attestation de présence). Cours en maintenance réduite : l'unité 7 et le classement ne fonctionnent plus.",
+   "verif": "2026-12-23"
   },
   {
    "n": "Hugging Face — AI Agents Course",
@@ -169,7 +169,7 @@
    "niv": "intermédiaire",
    "u": "https://course.fast.ai/",
    "note": "Totalement gratuit et réputé, mais AUCUN certificat : la valeur est la compétence, pas le diplôme.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-23"
   },
   {
    "n": "freeCodeCamp — Machine Learning with Python",
@@ -184,8 +184,8 @@
    "lang": "EN",
    "niv": "intermédiaire",
    "u": "https://www.freecodecamp.org/learn/machine-learning-with-python",
-   "note": "Réellement gratuit de bout en bout (« no certificate fee »). Couvre TensorFlow, réseaux de neurones, NLP, RL. Co-produit avec Google Brain.",
-   "verif": "2026-07-09"
+   "note": "Réellement gratuit de bout en bout (« no certificate fee »). Couvre TensorFlow, réseaux de neurones, NLP, RL. Co-produit avec Google Brain. Le contenu reste accessible mais n'est plus mis à jour.",
+   "verif": "2026-12-23"
   },
   {
    "n": "freeCodeCamp — Data Analysis with Python",
@@ -200,8 +200,8 @@
    "lang": "EN",
    "niv": "débutant",
    "u": "https://www.freecodecamp.org/learn/data-analysis-with-python",
-   "note": "Gratuit, certificat inclus. Numpy, Pandas, Matplotlib, Seaborn, CSV/SQL. Bon complément data au parcours ML.",
-   "verif": "2026-07-09"
+   "note": "Gratuit, certificat inclus. Numpy, Pandas, Matplotlib, Seaborn, CSV/SQL. Bon complément data au parcours ML. Le contenu reste accessible mais n'est plus mis à jour.",
+   "verif": "2026-12-23"
   },
   {
    "n": "IBM SkillsBuild — AI Fundamentals",
@@ -249,7 +249,7 @@
    "niv": "débutant",
    "u": "https://www.datacamp.com/donates",
    "note": "Pas d'accès gratuit individuel direct : il faut passer par une structure éligible (asso, club, RSE). Sinon DataCamp reste payant.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-23"
   },
   {
    "n": "Atelier RGPD (MOOC de la CNIL)",
@@ -265,7 +265,7 @@
    "niv": "débutant",
    "u": "https://atelier-rgpd.cnil.fr",
    "note": "Gratuit, source officielle française. Attestation de suivi (pas un diplôme). Le RGPD = socle de la conformité IA, croise l'AI Act.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-23"
   },
   {
    "n": "L'Intelligence Artificielle… avec intelligence !",
@@ -332,20 +332,20 @@
    "verif": "2026-12-08"
   },
   {
-   "n": "Google Cloud Skills Boost",
+   "n": "Google Skills (ex-Google Cloud Skills Boost)",
    "org": "Google Cloud",
    "cat": "dataeng",
    "grat": "conditionnel",
-   "cout": "0 pour cours + badges de complétion ; labs « skill badges » payants",
+   "cout": "0 avec l'offre Starter (35 crédits par mois, labs limités) ; abonnement au-delà",
    "duree": "variable",
    "format": "vidéos + labs sur GCP réel + quiz",
-   "reco": "Completion badges gratuits ; skill badges (labs) payants",
-   "elig": "Ouvert à tous ; étudiants : 200 crédits gratuits",
+   "reco": "Badges de complétion et skill badges, dans la limite des crédits gratuits",
+   "elig": "Ouvert à tous (compte Google)",
    "lang": "EN",
    "niv": "intermédiaire",
    "u": "https://www.skills.google/",
-   "note": "300+ cours à badge gratuit, MAIS les labs pratiques (« skill badges ») exigent abonnement ou crédits. Le vrai contenu technique GenAI/ML est souvent derrière les labs payants.",
-   "verif": "2026-07-09"
+   "note": "Offre Starter gratuite : 35 crédits par mois pour les labs pratiques, qui ouvrent aussi les skill badges. Il faut un abonnement pour aller plus vite.",
+   "verif": "2026-12-23"
   },
   {
    "n": "AWS Skill Builder",
@@ -425,7 +425,7 @@
    "niv": "avancé",
    "u": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/about",
    "note": "Matériel universitaire 100 % gratuit sans inscription, MAIS aucun certificat ni crédit. Pour approfondir la théorie, pas pour afficher un diplôme.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-23"
   },
   {
    "n": "CS229 Machine Learning",
@@ -457,7 +457,7 @@
    "niv": "débutant",
    "u": "https://fidle.cnrs.fr/w3/",
    "note": "Entièrement gratuit et sans inscription (diffusion YouTube + notebooks), par le CNRS. Aucun certificat délivré au grand public : formation ouverte, pas un MOOC certifiant. Rare combo technique + éthique + droit, en français.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-23"
   },
   {
    "n": "Objectif IA — Initiez-vous à l'IA",
@@ -474,22 +474,6 @@
    "u": "https://openclassrooms.edu/fr/courses/6417031-objectif-ia-initiez-vous-a-l-intelligence-artificielle",
    "note": "Cours confirmé gratuit et en libre accès (FR, 6h). ⚠️ L'attestation LinkedIn est annoncée gratuite par des sources tierces mais non confirmée sur la page officielle (OpenClassrooms réserve certaines certifs au Premium) — à vérifier après connexion.",
    "verif": "2026-12-08"
-  },
-  {
-   "n": "Pratiquer l'IA utile",
-   "org": "Cnam (FUN-MOOC)",
-   "cat": "fondamentaux",
-   "grat": "sans-certif",
-   "cout": "0",
-   "duree": "Mini-MOOC 3 semaines (vidéos ≤10 min)",
-   "format": "MOOC vidéo (25+ témoignages d'entreprises) + quiz d'auto-évaluation",
-   "reco": "Aucun (ni badge ni attestation)",
-   "elig": "Tous, inscription gratuite FUN-MOOC",
-   "lang": "FR",
-   "niv": "débutant",
-   "u": "https://www.fun-mooc.fr/fr/cours/pratiquer-lia-utile/",
-   "note": "Gratuit et ouvert à tous (session jusqu'au 14/09/2026), par Cécile Dejoux (Cnam). Ne délivre aucun badge ni certificat : les quiz servent seulement à s'auto-évaluer.",
-   "verif": "2026-07-09"
   },
   {
    "n": "Claude Academy (Anthropic)",
@@ -521,7 +505,7 @@
    "niv": "débutant",
    "u": "https://github.com/microsoft/generative-ai-for-beginners",
    "note": "Curriculum open source gratuit (MIT), 21 leçons centrées IA générative/LLM. Aucun certificat. Traduction française auto disponible (qualité variable) ; original en anglais.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-23"
   },
   {
    "n": "AI for Beginners",
@@ -537,23 +521,23 @@
    "niv": "intermédiaire",
    "u": "https://github.com/microsoft/AI-For-Beginners",
    "note": "Distinct du « Generative AI for Beginners » : couvre l'IA au sens large (IA symbolique, réseaux de neurones, vision, NLP, RL), plus technique. Open source MIT, gratuit, sans certificat. Traduction FR auto.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-23"
   },
   {
    "n": "AI For Everyone",
    "org": "DeepLearning.AI / Coursera (Andrew Ng)",
    "cat": "fondamentaux",
-   "grat": "audit",
+   "grat": "conditionnel",
    "cout": "Certificat payant (~49$/mois Coursera, ou aide financière)",
    "duree": "~7h (4 modules)",
    "format": "Vidéos + lectures + quiz notés (payants)",
-   "reco": "Certificat payant ; en audit, aucune reconnaissance",
-   "elig": "Audit gratuit du contenu pour tous ; certificat payant ou aide financière",
+   "reco": "Certificat payant",
+   "elig": "Page d'inscription : essai gratuit possible ; l'accès gratuit sans certificat n'est plus affiché que pour « certains cours »",
    "lang": "FR+EN",
    "niv": "débutant",
    "u": "https://www.coursera.org/learn/ai-for-everyone",
-   "note": "Cours auditable gratuitement (vidéos + lectures, sans les quiz notés ni le certificat). Le certificat exige l'abonnement Coursera ou une aide financière. Sous-titres FR. Cours de culture IA non technique, réputé.",
-   "verif": "2026-07-09"
+   "note": "Cours de culture IA non technique d'Andrew Ng, réputé. Le certificat et les quiz notés exigent l'achat ou une aide financière ; la page n'annonce plus d'accès gratuit garanti au contenu. Sous-titres FR.",
+   "verif": "2026-12-23"
   },
   {
    "n": "OpenAI Academy",
@@ -585,7 +569,7 @@
    "niv": "débutant",
    "u": "https://www.coursera.org/specializations/prompting-essentials-google",
    "note": "C'est une spécialisation (4 cours) : pas d'audit gratuit complet — essai 7 jours puis abonnement. Certificat payant (aide financière possible). Surtout en anglais.",
-   "verif": "2026-07-09"
+   "verif": "2026-12-23"
   },
   {
    "n": "Generative AI for Educators with Gemini",
@@ -647,7 +631,7 @@
    "elig": "Aucun prérequis",
    "lang": "FR",
    "niv": "débutant",
-   "u": "https://openclassrooms.edu/fr/courses/8204091-utilisez-chatgpt-pour-ameliorer-votre-productivite",
+   "u": "https://openclassrooms.edu/fr/courses/8204091-integrez-l-ia-generative-dans-votre-quotidien",
    "note": "Auteur Mathieu Nebra (co-fondateur OpenClassrooms). Licence CC BY-SA 4.0. MAJ 29/07/2025. Membre du CYCLE IA GRATUIT (3 cours, 14h). ⚠️ Niveau très en deçà de SR : valeur = support PRÊT À RECOMMANDER en formation/mission à des débutants, pas à suivre soi-même. Ancré sur GPT-4o / DALL-E 3 (écosystème 2025) : socle de méthode, pas état de l'art. Dossier local : Documents/01_PROJETS/Formation OpenClassrooms IA (PDF + liens vidéo, constitué le 29/07/2026).",
    "verif": "2026-12-08"
   },
@@ -729,7 +713,7 @@
    "niv": "intermédiaire",
    "u": "https://github.com/microsoft/ai-agents-for-beginners",
    "note": "Distinct des « Generative AI » et « AI for Beginners » Microsoft (mêmes auteurs, même format) : centré sur la conception d'agents IA (frameworks, function calling, RAG multi-agents, MCP). Open source MIT, gratuit, sans certificat. Traduction FR auto. Ajouté à l'audit-site du 01/09/2026.",
-   "verif": "2026-09-01"
+   "verif": "2026-12-23"
   },
   {
    "n": "Generative AI Explained",
@@ -751,17 +735,17 @@
    "n": "AI Infrastructure and Operations Fundamentals",
    "org": "NVIDIA (Deep Learning Institute)",
    "cat": "dataeng",
-   "grat": "audit",
-   "cout": "Audit gratuit ; certificat payant (achat de l'expérience certifiante Coursera, essai gratuit/aide financière possibles)",
+   "grat": "conditionnel",
+   "cout": "Certificat payant (essai gratuit ou aide financière possibles)",
    "duree": "environ 1 semaine à 10h/semaine",
    "format": "Coursera (hébergé hors plateforme DLI)",
    "reco": "Certificat partageable LinkedIn — PAYANT (accès aux devoirs et au certificat conditionné à l'achat)",
-   "elig": "Grand public",
+   "elig": "Page d'inscription : essai gratuit possible ; l'accès gratuit sans certificat n'est plus affiché que pour « certains cours »",
    "lang": "EN",
    "niv": "débutant",
    "u": "https://www.coursera.org/learn/ai-infrastructure-operations-fundamentals",
-   "note": "CORRECTION IMPORTANTE 01/09/2026 : ce cours n'est PAS vrai-gratuit contrairement au cadrage de l'email NVIDIA. Résolution du lien lnkd.in/gKTS6uMS -> héberge sur Coursera (coursera.org/learn/introduction-ai-data-center), modèle audit gratuit / certificat payant confirmé par citation exacte de la page : « To access course materials, assignments, and earn a Certificate, you'll need to purchase the Certificate experience ». Reclassé gratuit=oui -> audit-seulement.",
-   "verif": "2026-09-01"
+   "note": "Cours NVIDIA hébergé sur Coursera. Supports, devoirs et certificat passent par l'achat du certificat ; la page n'annonce plus d'accès gratuit garanti.",
+   "verif": "2026-12-23"
   },
   {
    "n": "Introduction to Generative AI",
@@ -953,7 +937,7 @@
    "niv": "intermédiaire",
    "u": "https://www.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant",
    "note": "Provenance : capture SR du 08/10/2026 (newsletter DeepLearning.AI, « Learn to work effectively with coding agents in five short courses »). ⚠️ La page qui regroupe les CINQ cours n'a pas été retrouvée le 09/10 — les cours sont donc saisis individuellement, pas comme un parcours. Verifie sur la page le 09/10/2026 : inscription gratuite « for a limited time during the platform beta » — donc gratuit CONDITIONNEL, a revoir quand la beta se termine. Pertinence directe pour SR : il pilote Claude Code au quotidien (BRAIN-OS), et la methode enseignee (donner le bon contexte, diriger, relire ce que l'agent produit) est exactement le savoir-faire qu'il vend en conseil IA.",
-   "verif": "2026-10-09"
+   "verif": "2026-12-23"
   },
   {
    "n": "Building Coding Agents with Tool Execution",
@@ -970,6 +954,38 @@
    "u": "https://www.deeplearning.ai/courses/building-coding-agents-with-tool-execution",
    "note": "Provenance : capture SR du 08/10/2026 (newsletter DeepLearning.AI, « Learn to work effectively with coding agents in five short courses »). ⚠️ La page qui regroupe les CINQ cours n'a pas été retrouvée le 09/10 — les cours sont donc saisis individuellement, pas comme un parcours. ⚠️ Faits NON verifies sur la page le 09/10 (repris d'une recherche web) : ~81 min, 9 lecons, partenariat E2B, sortie annoncee decembre 2025. Sujet : agents qui ECRIVENT puis EXECUTENT du code (vs choisir parmi des fonctions predefinies), et comment faire tourner ce code sans danger (local vs conteneur vs microVM vs sandbox cloud isolee). A completer avant toute recommandation. | Vérifié 2026-12-16 sur la page officielle (maj-site-hebdo).",
    "verif": "2026-12-16"
+  },
+  {
+   "n": "IBM Generative AI Engineering Professional Certificate",
+   "org": "IBM (via Coursera)",
+   "cat": "genai",
+   "grat": "conditionnel",
+   "cout": "Abonnement Coursera, essai gratuit ou aide financière",
+   "duree": "6 mois à 6h/semaine (16 cours)",
+   "format": "vidéos + labs",
+   "reco": "Certificat professionnel IBM (payant)",
+   "elig": "Ouvert à tous, sans expérience exigée",
+   "lang": "EN (sous-titres FR automatiques)",
+   "niv": "débutant",
+   "u": "https://www.coursera.org/professional-certificates/ibm-generative-ai-engineering",
+   "note": "Parcours long et technique (Python, LLM, RAG, agents) pour viser un métier. Pas de voie entièrement gratuite.",
+   "verif": "2026-12-23"
+  },
+  {
+   "n": "AI Agents with MongoDB (skill badge)",
+   "org": "MongoDB University",
+   "cat": "genai",
+   "grat": "vrai-gratuit",
+   "cout": "0",
+   "duree": "~1h15",
+   "format": "vidéos + quiz",
+   "reco": "Badge MongoDB gratuit (Credly), après évaluation",
+   "elig": "Ouvert à tous",
+   "lang": "EN",
+   "niv": "intermédiaire",
+   "u": "https://learn.mongodb.com/courses/ai-agents-with-mongodb",
+   "note": "Construire un agent IA à plusieurs outils, avec une mémoire. Pour développeurs : il faut savoir lire du code. En anglais.",
+   "verif": "2026-12-23"
   }
  ]
 }
