@@ -1,5 +1,5 @@
 // Généré par tools/build_data.py depuis evenements-ia-reunion.csv — ne pas éditer à la main.
-window.EVENEMENTS_MAJ = '2026-12-21';
+window.EVENEMENTS_MAJ = '2026-12-27';
 window.EVENEMENTS = [
 {
 "titre": "Webinaire AI Act",
@@ -233,6 +233,19 @@ window.EVENEMENTS = [
 "fin": "2026-12-18",
 "heure": "18:00",
 "format": "Rencontre",
+"prix": ""
+},
+{
+"titre": "Appel à manifestation d’intérêt pour occuper l’ancienne crèche Rita Garsani (650 m²) : clôture",
+"orga": "Commune de La Plaine-des-Palmistes",
+"lieu": "18 bis rue Aimé Payet, La Plaine-des-Palmistes",
+"url": "https://www.ville-plainedespalmistes.fr/pdp/wp-content/uploads/AMI-ANCIENNE-CRECHE-RITA-GARSANI.pdf",
+"categorie": "Appel à projets",
+"theme": "Entrepreneuriat & financement",
+"date": "2026-12-30",
+"fin": "2026-12-30",
+"heure": "12:00",
+"format": "Appel à projets",
 "prix": ""
 },
 {

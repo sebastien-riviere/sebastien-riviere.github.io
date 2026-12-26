@@ -13,8 +13,18 @@ TZNAME:+04
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:2026-12-30appel-a-manifestation-dinteret-pour-occuper-lancienne-creche-rita-garsani-650-m-cloture@ecosysteme974
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Indian/Reunion:20261230T120000
+DTEND;TZID=Indian/Reunion:20261230T140000
+SUMMARY:Appel à manifestation d’intérêt pour occuper l’ancienne crèche Rita Garsani (650 m²) : clôture
+LOCATION:18 bis rue Aimé Payet\, La Plaine-des-Palmistes
+DESCRIPTION:Commune de La Plaine-des-Palmistes
+URL:https://www.ville-plainedespalmistes.fr/pdp/wp-content/uploads/AMI-ANCIENNE-CRECHE-RITA-GARSANI.pdf
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-04appel-a-candidatures-cap-business-programme-daccompagnement-face-aux-risques-climatiques-cloture@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Appel à candidatures Cap Business : programme d’accompagnement face aux risques climatiques : clôture
@@ -24,7 +34,7 @@ URL:https://capbusiness.io/actualite/appel-a-candidatures-programme-daccompagnem
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04appel-a-candidatures-cap-business-programme-daccompagnement-strategies-bas-carbone-cloture@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Appel à candidatures Cap Business : programme d’accompagnement Stratégies bas-carbone : clôture
@@ -34,7 +44,7 @@ URL:https://capbusiness.io/actualite/appel-a-candidatures-programme-daccompagnem
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-12koze-city-le-bien-etre-au-travail@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Indian/Reunion:20270112T180000
 DTEND;TZID=Indian/Reunion:20270112T200000
 SUMMARY:Kozé City : le bien-être au travail
@@ -44,7 +54,7 @@ URL:https://www.facebook.com/events/1448241277464297/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-15appel-a-candidatures-ambassadeurs-ia-osez-lia-2027-2028-cloture@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Indian/Reunion:20270115T235900
 DTEND;TZID=Indian/Reunion:20270115T235900
 SUMMARY:Appel à candidatures Ambassadeurs IA « Osez l’IA » 2027-2028 : clôture
@@ -54,7 +64,7 @@ URL:https://www.entreprises.gouv.fr/espace-entreprises/appels-a-projets-et-appel
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-15revue-mensuelle-cybersecurite-24e-edition@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Indian/Reunion:20270115T110000
 DTEND;TZID=Indian/Reunion:20270115T130000
 SUMMARY:Revue mensuelle cybersécurité (24e édition)
@@ -64,7 +74,7 @@ URL:https://app.livestorm.co/cyber-reunion-1/csirt-la-reunion-or-24-revue-mensue
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-18appel-a-candidatures-vivatech-2027-pavillon-la-reunion-cloture@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Appel à candidatures VivaTech 2027 (Pavillon La Réunion) : clôture
@@ -74,7 +84,7 @@ URL:https://www.regionreunion.com/appel-a-projets/appel-a-candidature-vivatech-2
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-04meetup-spacexsi-community-tester-grok-bot-sur-des-cas-concrets@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 SUMMARY:Meetup SpaceXSI Community : tester Grok Bot sur des cas concrets
@@ -84,7 +94,7 @@ URL:https://www.linkedin.com/in/julien-talbot-ergonome/recent-activity/all/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-08trophees-des-entrepreneurs-du-territoire-2027-10e-edition-cloture-des-inscriptions@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270209
 SUMMARY:Trophées des Entrepreneurs du Territoire 2027 (10e édition) : clôture des inscriptions
@@ -94,7 +104,7 @@ URL:https://www.linfo.re/dossiers-partenaires/trophee-entreprise-territoire-3928
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-10atelier-ia-pour-les-tpe-du-batiment-chantiers@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270310
 DTEND;VALUE=DATE:20270311
 SUMMARY:Atelier IA pour les TPE du bâtiment : chantiers
@@ -104,7 +114,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-11ceo-summit-indian-ocean-2027-3e-edition@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270311
 DTEND;VALUE=DATE:20270313
 SUMMARY:CEO Summit Indian Ocean 2027 (3e édition)
@@ -114,7 +124,7 @@ URL:https://www.facebook.com/MedefReunion
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-24atelier-ia-pour-les-tpe-du-batiment-devis-et-relances@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270324
 DTEND;VALUE=DATE:20270325
 SUMMARY:Atelier IA pour les TPE du bâtiment : devis et relances
@@ -124,7 +134,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-13atelier-ia-pour-les-tpe-du-batiment-communication@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270413
 DTEND;VALUE=DATE:20270414
 SUMMARY:Atelier IA pour les TPE du bâtiment : communication
@@ -134,7 +144,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-18atelier-ia-pour-les-tpe-du-batiment-analyse-de-documents@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270518
 DTEND;VALUE=DATE:20270519
 SUMMARY:Atelier IA pour les TPE du bâtiment : analyse de documents
@@ -144,7 +154,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-08atelier-ia-pour-les-tpe-du-batiment-lia-sur-le-chantier@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270608
 DTEND;VALUE=DATE:20270609
 SUMMARY:Atelier IA pour les TPE du bâtiment : l’IA sur le chantier
@@ -154,7 +164,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-09-1616e-forum-economique-des-iles-de-l-ocean-indien@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270916
 DTEND;VALUE=DATE:20270919
 SUMMARY:16e Forum économique des îles de l'océan Indien
@@ -164,7 +174,7 @@ URL:https://capbusiness.io/evenements/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-09-28atelier-ia-pour-les-tpe-du-batiment-boite-a-outils-ia@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270928
 DTEND;VALUE=DATE:20270929
 SUMMARY:Atelier IA pour les TPE du bâtiment : boîte à outils IA
@@ -174,7 +184,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-10-19atelier-ia-pour-les-tpe-du-batiment-tresorerie@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271019
 DTEND;VALUE=DATE:20271020
 SUMMARY:Atelier IA pour les TPE du bâtiment : trésorerie
@@ -184,7 +194,7 @@ URL:https://www.atria.run
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-03atelier-ia-pour-les-tpe-du-batiment-information-reglementaire@ecosysteme974
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271103
 DTEND;VALUE=DATE:20271104
 SUMMARY:Atelier IA pour les TPE du bâtiment : information réglementaire
