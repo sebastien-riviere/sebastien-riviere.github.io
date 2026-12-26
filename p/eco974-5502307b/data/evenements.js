@@ -236,7 +236,7 @@ window.EVENEMENTS = [
 "prix": ""
 },
 {
-"titre": "Appel à manifestation d’intérêt pour occuper l’ancienne crèche Rita Garsani (650 m²) : clôture",
+"titre": "Appel à projets pour occuper l’ancienne crèche Rita Garsani (650 m²) : clôture",
 "orga": "Commune de La Plaine-des-Palmistes",
 "lieu": "18 bis rue Aimé Payet, La Plaine-des-Palmistes",
 "url": "https://www.ville-plainedespalmistes.fr/pdp/wp-content/uploads/AMI-ANCIENNE-CRECHE-RITA-GARSANI.pdf",

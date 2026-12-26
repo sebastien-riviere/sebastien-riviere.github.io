@@ -13,11 +13,11 @@ TZNAME:+04
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:2026-12-30appel-a-manifestation-dinteret-pour-occuper-lancienne-creche-rita-garsani-650-m-cloture@ecosysteme974
+UID:2026-12-30appel-a-projets-pour-occuper-lancienne-creche-rita-garsani-650-m-cloture@ecosysteme974
 DTSTAMP:20261226T000000Z
 DTSTART;TZID=Indian/Reunion:20261230T120000
 DTEND;TZID=Indian/Reunion:20261230T140000
-SUMMARY:Appel à manifestation d’intérêt pour occuper l’ancienne crèche Rita Garsani (650 m²) : clôture
+SUMMARY:Appel à projets pour occuper l’ancienne crèche Rita Garsani (650 m²) : clôture
 LOCATION:18 bis rue Aimé Payet\, La Plaine-des-Palmistes
 DESCRIPTION:Commune de La Plaine-des-Palmistes
 URL:https://www.ville-plainedespalmistes.fr/pdp/wp-content/uploads/AMI-ANCIENNE-CRECHE-RITA-GARSANI.pdf
