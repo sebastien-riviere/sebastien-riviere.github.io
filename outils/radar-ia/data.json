@@ -426,7 +426,7 @@
     }
    },
    "licence": "qwen3.8-max",
-   "note": "NOMMAGE : la fiche HF officielle Qwen/Qwen3.8-2.4T-A95B dit textuellement que « Qwen3.8-Max is the official version based on Qwen3.8-2.4T-A95B with more features, such as vision input & non-thinking support, 1M context length by default ». C'est donc le MÊME modèle : le nom public (Arena, API, chat.qwen.ai?models=qwen3.8-max) est « Qwen3.8 Max » ; « Qwen3.8-2.4T-A95B » est le nom du dépôt de poids. Proposition : renommer en « Qwen3.8 Max », garder l'id. Prix désormais publié (était null). Modal : l'API accepte texte, image et vidéo ; les poids publiés sont décrits texte. Licence propriétaire qwen3.8-max (PAS Apache 2.0) confirmée.",
+   "note": "« Qwen3.8 Max » est la version officielle fondée sur les poids Qwen3.8-2.4T-A95B. L'API accepte texte, image et vidéo ; les poids publiés sont décrits comme texte. Licence propriétaire qwen3.8-max, et non Apache 2.0.",
    "src": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
    "le": "2026-08-20",
    "params_src": {

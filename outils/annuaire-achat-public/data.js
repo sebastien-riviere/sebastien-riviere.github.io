@@ -422,7 +422,7 @@ window.ANNUAIRE_DATA = {
     "trouver-ao"
    ],
    "format": "site",
-   "desc": "Profil acheteur / dématérialisation très présent en Outre-mer ; service d'alerte entreprise à confirmer."
+   "desc": "Profil acheteur / dématérialisation très présent en Outre-mer."
   },
   {
    "nom": "France Marchés",
@@ -2470,7 +2470,7 @@ window.ANNUAIRE_DATA = {
     "trouver-ao"
    ],
    "format": "site",
-   "desc": "Principal aéroport de l'île ; entité adjudicatrice à gros chantiers (terminaux, sûreté) — URL à confirmer."
+   "desc": "Principal aéroport de l'île ; entité adjudicatrice à gros chantiers (terminaux, sûreté)."
   },
   {
    "nom": "Landot & Associés (Le blog du droit public)",
@@ -2924,7 +2924,7 @@ window.ANNUAIRE_DATA = {
     "se-former"
    ],
    "format": "linkedin",
-   "desc": "Avocat et médiateur (Charrel & Associés), auteur du « Code pratique des marchés publics » ; URL LinkedIn à confirmer."
+   "desc": "Avocat et médiateur (Charrel & Associés), auteur du « Code pratique des marchés publics »."
   },
   {
    "nom": "Bercy — Ministère de l'Économie (X)",
