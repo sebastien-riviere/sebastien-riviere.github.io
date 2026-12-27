@@ -780,7 +780,7 @@ if (API) fetch(API + '/api/corrections').then(r => r.json()).then(rows => {
   rows.forEach(c => { const i = LIEUX.findIndex(x => String(x.id) === String(c.lieu_id)); if (i < 0) return;
     if (c.statut === 'refuse') { LIEUX.splice(i, 1); return; }
     Object.assign(LIEUX[i], { statut: c.statut, cond: (c.conditions || []).filter(k => COND[k]), note: c.note || LIEUX[i].note, src: 'site',
-      srcLab: "Corrigé par l'établissement, vérifié par OK Zanimo", srcUrl: '', date: (c.applique_le || '').slice(0, 10) }); });
+      srcLab: c.statut === 'inconnu' ? 'Information sur les chiens à compléter' : c.par_etablissement ? "Corrigé par l'établissement, vérifié par OK Zanimo" : 'Signalé par un visiteur, vérifié par OK Zanimo', srcUrl: '', date: (c.applique_le || '').slice(0, 10) }); });
   refresh(); if (st.sel && byId(st.sel)) $('#fiche-in').innerHTML = ficheHtml(byId(st.sel));
 }).catch(() => {});
 if (API) fetch(API + '/api/votes').then(r => r.json()).then(rows => {
@@ -1173,7 +1173,7 @@ function ficheHtml(l) {
   const rf = l.statut === 'refuse';
   const pb = l.statut === 'public', pk = pb ? pubK(l) : 0;
   const pv = pb && pk > 1 ? verdictOf(rulesOf(l)) : null;
-  const verdict = pb ? PUBL[pk] + (pv && !pv.sure ? ' (à vérifier)' : '') : rf ? 'Animaux refusés' : cm ? (l.cat === 'manger' ? 'Chiens acceptés, selon des clients' : 'Fréquenté avec des chiens') : sc ? 'Animaux acceptés, sous conditions' : 'Animaux acceptés';
+  const verdict = pb ? PUBL[pk] + (pv && !pv.sure ? ' (à vérifier)' : '') : rf ? 'Animaux refusés' : cm ? (l.cat === 'manger' ? 'Chiens acceptés, selon des clients' : 'Fréquenté avec des chiens') : sc ? 'Animaux acceptés, sous conditions' : l.statut === 'inconnu' ? 'Chiens : information non renseignée' : 'Animaux acceptés';
   const sub = pb ? "Lieu public : personne n'y « accepte » les chiens, c'est la réglementation qui décide. Le verdict vaut pour le moment choisi, détail ci-dessous." : cm ? (l.cat === 'manger' ? 'Signalé par des clients, pas encore confirmé par le restaurant. Appelle avant de venir.' : 'Témoignages de propriétaires, pas une confirmation du lieu.') : '';
   const when = [cm && l.cat !== 'manger' ? 'Signalé par la communauté' : /vérifié par OK Zanimo/.test(l.srcLab || '') ? esc(l.srcLab) : '', l.date ? 'Info relevée le ' + fmtD(l.date) : ''].filter(Boolean).join(', ');
   const site = l.site ? (/^http/.test(l.site) ? l.site : 'https://' + l.site) : '';
