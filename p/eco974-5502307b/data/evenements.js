@@ -327,6 +327,32 @@ window.EVENEMENTS = [
 "prix": ""
 },
 {
+"titre": "Appel à candidatures La France s’engage 2027 (innovation sociale) : clôture",
+"orga": "Fondation La France s'engage",
+"lieu": "En ligne",
+"url": "https://fondationlafrancesengage.org/le-concours/reglement-du-concours-2027/",
+"categorie": "Appel à projets",
+"theme": "Entrepreneuriat & financement",
+"date": "2027-01-28",
+"fin": "2027-01-28",
+"heure": "21:00",
+"format": "Appel à projets",
+"prix": ""
+},
+{
+"titre": "Appel à candidatures Prix de l’Inspiration en ESS 2027 (Fondation Crédit Coopératif) : clôture",
+"orga": "Fondation Crédit Coopératif",
+"lieu": "En ligne",
+"url": "https://fondation.credit-cooperatif.coop/les-prix-de-l-inspiration-en-ess",
+"categorie": "Appel à projets",
+"theme": "Entrepreneuriat & financement",
+"date": "2027-02-02",
+"fin": "2027-02-02",
+"heure": "",
+"format": "Appel à projets",
+"prix": ""
+},
+{
 "titre": "Meetup SpaceXSI Community : tester Grok Bot sur des cas concrets",
 "orga": "SpaceXSI Community",
 "lieu": "Sainte-Marie",
@@ -349,6 +375,19 @@ window.EVENEMENTS = [
 "date": "2027-02-08",
 "fin": "2027-02-08",
 "heure": "",
+"format": "Appel à projets",
+"prix": ""
+},
+{
+"titre": "Appel à projets de la Région « ESS, accompagnement de la création d’activité » (FEDER-FSE+) : clôture",
+"orga": "Région Réunion, autorité de gestion du programme FEDER-FSE+ 2021-2027 (Union européenne)",
+"lieu": "La Réunion",
+"url": "https://www.regionreunion.com/appel-a-projets/appel-a-manifestation-dinteret-economie-sociale-et-solidaire-pour-laccompagnement-de-la-creation-dactivite/",
+"categorie": "Appel à projets",
+"theme": "Entrepreneuriat & financement",
+"date": "2027-02-26",
+"fin": "2027-02-26",
+"heure": "12:00",
 "format": "Appel à projets",
 "prix": ""
 },
