@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-23",
+ "maj": "2026-12-27",
  "cats": [
   [
    "fondamentaux",
@@ -954,6 +954,22 @@
    "u": "https://www.deeplearning.ai/courses/building-coding-agents-with-tool-execution",
    "note": "Provenance : capture SR du 08/10/2026 (newsletter DeepLearning.AI, « Learn to work effectively with coding agents in five short courses »). ⚠️ La page qui regroupe les CINQ cours n'a pas été retrouvée le 09/10 — les cours sont donc saisis individuellement, pas comme un parcours. ⚠️ Faits NON verifies sur la page le 09/10 (repris d'une recherche web) : ~81 min, 9 lecons, partenariat E2B, sortie annoncee decembre 2025. Sujet : agents qui ECRIVENT puis EXECUTENT du code (vs choisir parmi des fonctions predefinies), et comment faire tourner ce code sans danger (local vs conteneur vs microVM vs sandbox cloud isolee). A completer avant toute recommandation. | Vérifié 2026-12-16 sur la page officielle (maj-site-hebdo).",
    "verif": "2026-12-16"
+  },
+  {
+   "n": "AWS Certified AI Practitioner (AIF-C01)",
+   "org": "Amazon Web Services",
+   "cat": "genai",
+   "grat": "audit",
+   "cout": "Préparation gratuite ; examen 100 $",
+   "duree": "23 h de préparation + examen 90 min",
+   "format": "Cours en ligne AWS Skill Builder + examen surveillé (centre ou en ligne)",
+   "reco": "Certification officielle AWS, après examen payant",
+   "elig": "Ouvert à tous",
+   "lang": "FR+EN",
+   "niv": "débutant",
+   "u": "https://skillbuilder.aws/category/exam-prep/ai-practitioner-AIF-C01",
+   "note": "Les cours de préparation sont gratuits avec un compte AWS Skill Builder (en anglais). L'examen, lui, coûte 100 $ et peut se passer en français. L'examen blanc et le pré-test officiels demandent un abonnement.",
+   "verif": "2026-12-27"
   },
   {
    "n": "IBM Generative AI Engineering Professional Certificate",

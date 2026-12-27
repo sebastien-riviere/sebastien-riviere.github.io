@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-23",
+ "maj": "2026-12-27",
  "version": 1,
  "providers": [
   {
@@ -4519,28 +4519,28 @@
     "note": "date de sortie au tableau des dépréciations de Google"
    },
    "heberg_note": "repris des autres modèles Gemini de la base ; non revérifié sur une page officielle le 09/12/2026",
-   "note": "Niveau frontière avec exécution rapide (code, travail de connaissance, science). Pas de palier gratuit. Niveaux de réflexion low à xhigh. Présence dans l'app Gemini non trouvée sur une page officielle : accès « chat » non retenu.",
+   "note": "Niveau frontière avec exécution rapide (code, travail de connaissance, science). Pas de palier gratuit. Niveaux de réflexion low à xhigh. Présence dans l'app Gemini non trouvée sur une page officielle : accès « chat » non retenu. Scores Arena : réglage « xhigh » depuis décembre 2026 (« high » auparavant).",
    "scores": {
     "arena-elo": {
-     "v": 1523,
-     "rang_arena": 3,
-     "ic": 8.4,
-     "votes": 5611,
-     "variante": "gemini-4-neon-high",
+     "v": 1528,
+     "rang_arena": 4,
+     "ic": 6.3,
+     "votes": 16030,
+     "variante": "gemini-4-neon-xhigh",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-11-22",
+     "le": "2026-12-24",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1563,
-     "rang_arena": 1,
-     "ic": 45.2,
-     "votes": 184,
-     "variante": "gemini-4-neon-high",
+     "v": 1537,
+     "rang_arena": 4,
+     "ic": 28.3,
+     "votes": 486,
+     "variante": "gemini-4-neon-xhigh",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-11-22",
+     "le": "2026-12-24",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -4607,7 +4607,7 @@
     "note": "date de sortie au tableau des dépréciations de Google"
    },
    "heberg_note": "repris des autres modèles Gemini de la base ; non revérifié sur une page officielle le 09/12/2026",
-   "note": "Modèle rapide et économique de la génération 4 (code courant, flux agentiques). Palier gratuit disponible. Niveaux de réflexion low à xhigh. Accès chat : les notes de version de l'app Gemini (17/11/2026) indiquent que Tasks in Gemini tourne sur « Hydrogen 4 ».",
+   "note": "Modèle rapide et économique de la génération 4 (code courant, flux agentiques). Palier gratuit disponible. Niveaux de réflexion low à xhigh. Accès chat : les notes de version de l'app Gemini (17/11/2026) indiquent que Tasks in Gemini tourne sur « Hydrogen 4 ». Scores Arena : réglage « xhigh » depuis décembre 2026 (« high » auparavant).",
    "acces_src": {
     "src": "https://gemini.google/release-notes/",
     "le": "2026-12-09",
@@ -4616,25 +4616,25 @@
    },
    "scores": {
     "arena-elo": {
-     "v": 1502,
-     "rang_arena": 9,
-     "ic": 8.9,
-     "votes": 4737,
-     "variante": "gemini-4-hydrogen-high",
+     "v": 1506,
+     "rang_arena": 8,
+     "ic": 6.2,
+     "votes": 15203,
+     "variante": "gemini-4-hydrogen-xhigh",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-11-22",
+     "le": "2026-12-24",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     },
     "arena-elo-fr": {
-     "v": 1503,
-     "rang_arena": 12,
-     "ic": 43.2,
-     "votes": 203,
-     "variante": "gemini-4-hydrogen-high",
+     "v": 1504,
+     "rang_arena": 15,
+     "ic": 27.3,
+     "votes": 517,
+     "variante": "gemini-4-hydrogen-xhigh",
      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-11-22",
+     "le": "2026-12-24",
      "conf": "officiel",
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
@@ -6823,6 +6823,556 @@
      "licence": "CC-BY-4.0",
      "attribution": "LMArena"
     }
+   }
+  },
+  {
+   "id": "claude-opus-5-6",
+   "nom": "Claude Opus 5.6",
+   "prov": "anthropic",
+   "famille": "claude",
+   "sortie": "2026-12-21",
+   "sortie_src": {
+    "src": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "« Released December 21, 2026 »"
+   },
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1000,
+   "ctx_src": {
+    "src": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "« 1M tokens »"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "raisonnement",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 4,
+    "out": 20,
+    "cache": 0.2,
+    "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "Même tarif que la version 5.5. Lecture du cache à 0,05× le prix d'entrée."
+   },
+   "acces_src": {
+    "src": "https://www.anthropic.com/news/claude-opus-5-6",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "API ; l'annonce mentionne les applications Claude (« in our apps »)"
+   },
+   "note": "L'Arena ne mesure pour l'instant que l'effort « medium », le réglage par défaut, sur peu de votes. La version 5.5 y est mesurée en « high » : les deux scores ne se comparent pas directement.",
+   "scores": {
+    "arena-elo": {
+     "v": 1468,
+     "rang_arena": 40,
+     "ic": 11.6,
+     "votes": 3081,
+     "variante": "claude-opus-5.6-medium",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-24",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena",
+     "note": "Mesuré seulement en effort « medium », sur peu de votes. La version 5.5 est mesurée en « high » : ces deux scores ne se comparent pas directement."
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-12-24",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "claude-opus-5.6-medium",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   },
+   "cout_1000_mots": null
+  },
+  {
+   "id": "claude-sonnet-5-6",
+   "nom": "Claude Sonnet 5.6",
+   "prov": "anthropic",
+   "famille": "claude",
+   "sortie": "2026-12-21",
+   "sortie_src": {
+    "src": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "« Released December 21, 2026 »"
+   },
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1000,
+   "ctx_src": {
+    "src": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "« 1M tokens »"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "code",
+    "agentique"
+   ],
+   "heberg": [
+    "us"
+   ],
+   "prix": {
+    "in": 2,
+    "out": 10,
+    "cache": 0.1,
+    "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "Même tarif que la version 5.5. Lecture du cache à 0,05× le prix d'entrée."
+   },
+   "acces_src": {
+    "src": "https://www.anthropic.com/news/claude-sonnet-5-6",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "API ; l'annonce mentionne les applications Claude (« in our apps »)"
+   },
+   "note": "L'Arena ne mesure pour l'instant que l'effort « medium », le réglage par défaut, sur peu de votes. La version 5.5 y est mesurée en « high » : les deux scores ne se comparent pas directement.",
+   "scores": {
+    "arena-elo": {
+     "v": 1458,
+     "rang_arena": 49,
+     "ic": 11.7,
+     "votes": 3078,
+     "variante": "claude-sonnet-5.6-medium",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-24",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena",
+     "note": "Mesuré seulement en effort « medium », sur peu de votes. La version 5.5 est mesurée en « high » : ces deux scores ne se comparent pas directement."
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-12-24",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "claude-sonnet-5.6-medium",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   },
+   "cout_1000_mots": null
+  },
+  {
+   "id": "gemini-helium",
+   "nom": "Gemini Helium",
+   "prov": "google",
+   "famille": "gemini",
+   "sortie": "2026-12-18",
+   "sortie_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "date de sortie au tableau des dépréciations de Google"
+   },
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1024,
+   "ctx_src": {
+    "src": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "« unified 1M-token context window » ; sortie 65 536 par défaut, jusqu'à 1 048 576"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "economique",
+    "volume",
+    "agentique"
+   ],
+   "heberg": [
+    "us",
+    "ue"
+   ],
+   "heberg_note": "repris des autres modèles Gemini de la base ; non revérifié sur une page officielle",
+   "prix": {
+    "in": 1.5,
+    "out": 7.5,
+    "cache": 0.075,
+    "src": "https://ai.google.dev/gemini-api/docs/pricing#gemini-helium",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "palier Standard payant ; palier gratuit disponible ; cache implicite uniquement"
+   },
+   "note": "Pensé pour les gros volumes et les sous-agents en parallèle. Niveaux de réflexion minimal à xhigh. Présence dans l'app Gemini non trouvée sur une page officielle : accès « chat » non retenu.",
+   "scores": {
+    "arena-elo": {
+     "v": 1504,
+     "rang_arena": 10,
+     "ic": 9.5,
+     "votes": 5512,
+     "variante": "gemini-helium-xhigh",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-24",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    },
+    "arena-elo-fr": {
+     "v": 1509,
+     "rang_arena": 12,
+     "ic": 43.8,
+     "votes": 196,
+     "variante": "gemini-helium-xhigh",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-24",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-12-18",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "gemini-helium-xhigh",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   },
+   "cout_1000_mots": null
+  },
+  {
+   "id": "mistral-5-flash",
+   "nom": "Mistral 5 Flash",
+   "prov": "mistral",
+   "famille": "mistral",
+   "sortie": "2026-12-17",
+   "sortie_src": {
+    "src": "https://docs.mistral.ai/models/mistral-5-flash",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "« Released: 2026-12-17 », en préversion publique"
+   },
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api",
+    "telechargement"
+   ],
+   "acces_src": {
+    "src": "https://mistral.ai/news/mistral-5",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "« to all paid users in Mistral Vibe » : dans l'application, réservé aux abonnés payants"
+   },
+   "ouvert": true,
+   "licence": "mistral-ecosystem-open-weight",
+   "params_b": 422.1,
+   "params_src": {
+    "src": "https://docs.mistral.ai/models/mistral-5-flash",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "422,1 milliards au total, 24,1 actifs"
+   },
+   "ctx_k": 1000,
+   "ctx_src": {
+    "src": "https://docs.mistral.ai/models/mistral-5-flash",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "« 1M tokens » ; sortie max 256K"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "ouvert",
+    "souverain",
+    "code",
+    "agentique",
+    "multimodal",
+    "economique"
+   ],
+   "heberg": [
+    "ue"
+   ],
+   "heberg_note": "repris de Mistral Large 4 ; non revérifié pour ce modèle",
+   "prix": {
+    "in": 0.21,
+    "out": 0.6,
+    "cache": 0.025,
+    "src": "https://docs.mistral.ai/models/mistral-5-flash",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "Préversion publique. Dans l'application Mistral, réservé aux abonnés payants."
+   },
+   "note": "Préversion publique. Modèle français, mais pré-entraîné avec NVIDIA (coalition Nemotron). Licence ouverte de Mistral : usage libre, sauf pour les hébergeurs de modèles et les très grandes entreprises. Dans l'application Mistral, réservé aux abonnés payants.",
+   "scores": {
+    "arena-elo": {
+     "v": 1404,
+     "rang_arena": 164,
+     "ic": 10.1,
+     "votes": 4893,
+     "variante": "mistral-5-flash-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-24",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-12-20",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "mistral-5-flash-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   },
+   "cout_1000_mots": null
+  },
+  {
+   "id": "mistral-5-nano",
+   "nom": "Mistral 5 Nano",
+   "prov": "mistral",
+   "famille": "mistral",
+   "sortie": "2026-12-17",
+   "sortie_src": {
+    "src": "https://docs.mistral.ai/models/mistral-5-nano",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "« Released: 2026-12-17 », en préversion publique"
+   },
+   "statut": "actif",
+   "acces": [
+    "chat",
+    "api",
+    "telechargement"
+   ],
+   "acces_src": {
+    "src": "https://mistral.ai/news/mistral-5",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "« to all paid users in Mistral Vibe » : dans l'application, réservé aux abonnés payants"
+   },
+   "ouvert": true,
+   "licence": "mistral-ecosystem-open-weight",
+   "params_b": 95.2,
+   "params_src": {
+    "src": "https://docs.mistral.ai/models/mistral-5-nano",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "95,2 milliards au total, 6,7 actifs"
+   },
+   "ctx_k": 1000,
+   "ctx_src": {
+    "src": "https://docs.mistral.ai/models/mistral-5-nano",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "« 1M tokens » ; sortie max 256K"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "ouvert",
+    "souverain",
+    "agentique",
+    "multimodal",
+    "economique",
+    "volume"
+   ],
+   "heberg": [
+    "ue"
+   ],
+   "heberg_note": "repris de Mistral Large 4 ; non revérifié pour ce modèle",
+   "prix": {
+    "in": 0.105,
+    "out": 0.3,
+    "cache": 0.0125,
+    "src": "https://docs.mistral.ai/models/mistral-5-nano",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "Préversion publique. Dans l'application Mistral, réservé aux abonnés payants."
+   },
+   "note": "Préversion publique. Modèle français, mais pré-entraîné avec NVIDIA (coalition Nemotron). Licence ouverte de Mistral : usage libre, sauf pour les hébergeurs de modèles et les très grandes entreprises. Dans l'application Mistral, réservé aux abonnés payants.",
+   "scores": {
+    "arena-elo": {
+     "v": 1358,
+     "rang_arena": 217,
+     "ic": 10.3,
+     "votes": 4871,
+     "variante": "mistral-5-nano-max",
+     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+     "le": "2026-12-24",
+     "conf": "officiel",
+     "licence": "CC-BY-4.0",
+     "attribution": "LMArena"
+    }
+   },
+   "sortie_arena": {
+    "v": "2026-12-20",
+    "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "première apparition au classement public, et non date d'annonce du fournisseur",
+    "variante": "mistral-5-nano-max",
+    "licence": "CC-BY-4.0",
+    "attribution": "LMArena"
+   },
+   "cout_1000_mots": null
+  },
+  {
+   "id": "qwen4-max",
+   "nom": "Qwen4-Max",
+   "prov": "alibaba",
+   "famille": "qwen",
+   "sortie": "2026-11-16",
+   "sortie_src": {
+    "src": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "région internationale : 2026-11-16"
+   },
+   "statut": "actif",
+   "acces": [
+    "api"
+   ],
+   "ouvert": false,
+   "params_b": null,
+   "ctx_k": 1000,
+   "ctx_src": {
+    "src": "https://www.qwencloud.com/models/qwen4-max",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "« Context 1M »"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "frontiere",
+    "raisonnement",
+    "code",
+    "agentique",
+    "multimodal"
+   ],
+   "heberg": [
+    "cn",
+    "us"
+   ],
+   "heberg_src": {
+    "src": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "Pékin, Singapour, Francfort, Virginie"
+   },
+   "prix": {
+    "in": 1.5,
+    "out": 4.5,
+    "cache": 0.075,
+    "src": "https://www.qwencloud.com/models/qwen4-max",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "Prix de la région internationale (Singapour). Francfort et Virginie : 1,413 $ / 4,24 $. À Francfort, le calcul peut être réparti hors d'Europe : non compté comme hébergé en UE."
+   },
+   "note": "Pas encore mesuré par l'Arena : aucun score de préférence humaine.",
+   "scores": {},
+   "cout_1000_mots": null
+  },
+  {
+   "id": "glm-5-4",
+   "nom": "GLM-5.4",
+   "prov": "zhipu",
+   "famille": "glm",
+   "sortie": null,
+   "statut": "actif",
+   "acces": [
+    "api",
+    "telechargement"
+   ],
+   "ouvert": true,
+   "licence": "glm-5.4",
+   "params_b": 754.0,
+   "params_src": {
+    "src": "https://huggingface.co/api/models/zai-org/GLM-5.4",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "safetensors.total = 753 985 860 610"
+   },
+   "ctx_k": 1024,
+   "ctx_src": {
+    "src": "https://docs.z.ai/guides/llm/glm-5.4",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "« Context Length 1M » ; config.json max_position_embeddings = 1048576"
+   },
+   "modal": [
+    "texte",
+    "image"
+   ],
+   "tags": [
+    "ouvert",
+    "code",
+    "agentique",
+    "multimodal"
+   ],
+   "heberg": [],
+   "prix": {
+    "in": 1.4,
+    "out": 4.4,
+    "cache": 0.26,
+    "src": "https://docs.z.ai/guides/overview/pricing",
+    "le": "2026-12-27",
+    "conf": "officiel",
+    "note": "Même tarif que GLM-5.3."
+   },
+   "note": "Poids déposés sur Hugging Face le 01/12/2026. Licence propre à Z.ai : usage libre, avec un contrôle de sécurité pour les très gros hébergeurs. Pas encore mesuré par l'Arena : aucun score de préférence humaine.",
+   "scores": {},
+   "cout_1000_mots": {
+    "eur_usd": 0.00422,
+    "ratio_tokens_par_mot": 1.551,
+    "melange": "1 000 mots en entrée et 300 mots en sortie",
+    "methode": "HF zai-org/GLM-5.2",
+    "conf": "mesure"
    }
   }
  ],

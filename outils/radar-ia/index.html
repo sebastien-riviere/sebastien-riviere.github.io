@@ -1433,6 +1433,7 @@ function sheetHTML(m){
       }).join('')+'</table>'
       // La variante testee EST l'information : sans elle, le score ne veut rien dire.
       +(s0&&s0.variante?'<div class="s-src"><span class="conf conf-tiers">Variante testée : '+esc(s0.variante)+'</span></div>':'')
+      +(s0&&s0.note?'<p class="s-cite">'+esc(s0.note)+'</p>':'')
       +'<div class="s-src">'+ageBadge(s0&&s0.le)
       +(s0&&s0.src?'<span>Relevé sur <a href="'+esc(s0.src)+'" target="_blank" rel="noopener">LMArena ↗</a>, licence '+esc(s0.licence||'CC-BY-4.0')+'</span>':'')
       +'</div>'
