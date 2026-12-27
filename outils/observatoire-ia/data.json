@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-26",
+  "maj": "2026-12-27",
   "total": 79,
   "byTheme": {
     "data": 45,
@@ -431,6 +431,23 @@
       "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-112182",
       "k": "regie comm d eau et d ass la creole|marche relatif a la mise en place au deploiement et a la maintenance d un progiciel de ges",
       "ia": 0
+    },
+    {
+      "s": "boamp",
+      "src": "BOAMP",
+      "o": "Mise en place d'un chatbot à destination client pour le site actionlogement.fr",
+      "a": "ACTION LOGEMENT SERVICES",
+      "dep": "75",
+      "fam": "Marchés européens",
+      "tm": "Services",
+      "proc": "Procédure Négociée",
+      "dp": "2026-11-21",
+      "dl": "",
+      "m": "estime",
+      "th": "ia",
+      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-112611",
+      "k": "action logement services|mise en place d un chatbot a destination client pour le site actionlogement fr",
+      "ia": 1
     },
     {
       "s": "boamp",
@@ -1009,23 +1026,6 @@
       "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-103796",
       "k": "communaute urbaine de dunkerque|prestation d analyse des donnees sur la consommation des poles commerciaux strategiques",
       "ia": 0
-    },
-    {
-      "s": "boamp",
-      "src": "BOAMP",
-      "o": "Mise en place d'un chatbot à destination client pour le site actionlogement.fr",
-      "a": "ACTION LOGEMENT SERVICES",
-      "dep": "75",
-      "fam": "Marchés européens",
-      "tm": "Services",
-      "proc": "Procédure Négociée",
-      "dp": "2026-10-24",
-      "dl": "",
-      "m": "estime",
-      "th": "ia",
-      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-103042",
-      "k": "action logement services|mise en place d un chatbot a destination client pour le site actionlogement fr",
-      "ia": 1
     },
     {
       "s": "boamp",
