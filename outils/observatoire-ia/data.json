@@ -1,12 +1,29 @@
 {
-  "maj": "2026-12-28",
-  "total": 79,
+  "maj": "2026-12-29",
+  "total": 80,
   "byTheme": {
+    "numerique": 21,
     "data": 45,
-    "numerique": 20,
     "ia": 14
   },
   "items": [
+    {
+      "s": "boamp",
+      "src": "BOAMP",
+      "o": "Développement du logiciel métier SIRS Digues V3.",
+      "a": "SYMADREM : Syndicat Mixte Interrégional d'Aménagement des Digues du Delta du Rhône et de la Mer (13)",
+      "dep": "13",
+      "fam": "Marchés entre 90 k€ et seuils européens",
+      "tm": "Services",
+      "proc": "Procédure Ouverte",
+      "dp": "2026-12-28",
+      "dl": "2027-02-01T09:00:00+00:00",
+      "m": "",
+      "th": "numerique",
+      "u": "https://www.boamp.fr/pages/avis/?q=idweb:26-125108",
+      "k": "symadrem syndicat mixte interregional d |developpement du logiciel metier sirs digues v3",
+      "ia": 0
+    },
     {
       "s": "boamp",
       "src": "BOAMP",
