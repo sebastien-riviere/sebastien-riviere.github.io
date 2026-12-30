@@ -1,7 +1,7 @@
 window.ANNUAIRE_DATA = {
  "meta": {
   "titre": "Annuaire de l'écosystème de l'achat public",
-  "verifie_le": "2026-12-23",
+  "verifie_le": "2026-12-30",
   "note": "Base d'information neutre — aucun classement. Sélection notable, non exhaustive (notamment AMO). Signaler une erreur / proposer un ajout via le lien de la page.",
   "familles": {
    "reglementaire": "Réglementation & doctrine",
@@ -3418,7 +3418,7 @@ window.ANNUAIRE_DATA = {
     "formation"
    ],
    "format": "site",
-   "desc": "Cabinet d'audit, conseil et formation en achats publics (Aix/Venelles) : diagnostic, sourcing, DCE, analyse des offres."
+   "desc": "Cabinet d'audit, conseil et formation en achats publics (Aix/Venelles) : diagnostic, sourcing, DCE, analyse des offres. Site en panne au 30/12/2026."
   },
   {
    "nom": "Cantineo",
@@ -3527,7 +3527,7 @@ window.ANNUAIRE_DATA = {
     "trouver-ao"
    ],
    "format": "site",
-   "desc": "Portail d'annonces légales et de consultation des appels d'offres de La Réunion édité par Le Quotidien : recherche d'AO côté entreprise."
+   "desc": "Portail d'annonces légales et de consultation des appels d'offres de La Réunion édité par Le Quotidien : recherche d'AO côté entreprise. Site en panne au 30/12/2026."
   },
   {
    "nom": "Mademoiselle Marchés Publics",
@@ -3698,12 +3698,10 @@ window.ANNUAIRE_DATA = {
    ],
    "format": "site",
    "desc": "Réseau des maires ruraux : entraide et mutualisation utiles à l'achat public des petites collectivités."
-  }
- ],
- "retires": [
+  },
   {
-   "nom": "UNADERE",
-   "url": "https://www.unadere.fr/",
+   "nom": "ADERE (ex-UNADERE)",
+   "url": "https://www.adere.fr/",
    "url_confiance": "ok",
    "famille": "centrale",
    "type_acteur": "centrale",
@@ -3719,9 +3717,8 @@ window.ANNUAIRE_DATA = {
     "acheter-mutualiser"
    ],
    "format": "site",
-   "desc": "Centrale de référencement associative (réseau ADERE) pour l'ESS et le médico-social : conditions négociées auprès de ~170 fournisseurs pour ses adhérents (ESMS, associations).",
-   "retire_le": "2026-12-08",
-   "motif": "Site injoignable et aucune trace web en 2026 ; réintégrable en remettant la fiche dans sources."
+   "desc": "Centrale de référencement associative au service de l'économie sociale et solidaire : conditions négociées auprès de plus de 170 fournisseurs, sans obligation d'achat, pour plus de 7 700 structures adhérentes (cotisation annuelle)."
   }
- ]
+ ],
+ "retires": []
 };
