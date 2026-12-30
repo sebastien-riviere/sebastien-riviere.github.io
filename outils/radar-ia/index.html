@@ -1562,6 +1562,11 @@ document.querySelectorAll('.besoin').forEach(b=>{
     if(!r.ok) throw new Error('http '+r.status);
     DATA=await r.json();
     MODELS=DATA.models||[];
+    // Tarif promotionnel : passe seul au prix suivant une fois l'échéance franchie.
+    const auj=new Date().toLocaleDateString('sv-SE');
+    MODELS.forEach(m=>{const p=m.prix;
+      if(p&&p.jusqu_au&&p.apres&&auj>p.jusqu_au)
+        m.prix={...p,...p.apres,jusqu_au:null,apres:null,note:'Fin du tarif promotionnel le '+p.jusqu_au+'.'};});
     BENCH=DATA.benchmarks||[];
     TOK=DATA.tokenizers_mesures||null;
     PROVIDERS=Object.fromEntries((DATA.providers||[]).map(p=>[p.id,p]));
