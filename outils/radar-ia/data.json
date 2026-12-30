@@ -5421,32 +5421,7 @@
     "conf": "officiel"
    },
    "note": "L'Arena note la révision du 10/09/2026 (dépôt HF DeepSeek-V4.1-Flash) ; l'API sert désormais la révision 1214, après la 1017. Une seule fiche. Vision : « Yes » sur la page tarifs. 'chat' non ajouté faute de page officielle le confirmant.",
-   "scores": {
-    "arena-elo": {
-     "v": 1463,
-     "rang_arena": 42,
-     "ic": 6.1,
-     "votes": 13471,
-     "variante": "deepseek-v4.1-flash-20260910-max",
-     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-11-22",
-     "conf": "officiel",
-     "licence": "CC-BY-4.0",
-     "attribution": "LMArena"
-    },
-    "arena-elo-fr": {
-     "v": 1469,
-     "rang_arena": 55,
-     "ic": 26.8,
-     "votes": 523,
-     "variante": "deepseek-v4.1-flash-20260910-max",
-     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-     "le": "2026-11-22",
-     "conf": "officiel",
-     "licence": "CC-BY-4.0",
-     "attribution": "LMArena"
-    }
-   },
+   "scores": {},
    "sortie_arena": {
     "v": "2026-10-20",
     "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -5463,7 +5438,38 @@
     "melange": "1 000 mots en entrée et 300 mots en sortie",
     "methode": "HF deepseek-ai/DeepSeek-V4-Pro",
     "conf": "mesure"
-   }
+   },
+   "scores_retires": {
+    "le": "2026-12-30",
+    "motif": "variante sortie du classement Arena ; décision SR",
+    "scores": {
+     "arena-elo": {
+      "v": 1463,
+      "rang_arena": 42,
+      "ic": 6.1,
+      "votes": 13471,
+      "variante": "deepseek-v4.1-flash-20260910-max",
+      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "le": "2026-11-22",
+      "conf": "officiel",
+      "licence": "CC-BY-4.0",
+      "attribution": "LMArena"
+     },
+     "arena-elo-fr": {
+      "v": 1469,
+      "rang_arena": 55,
+      "ic": 26.8,
+      "votes": 523,
+      "variante": "deepseek-v4.1-flash-20260910-max",
+      "src": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "le": "2026-11-22",
+      "conf": "officiel",
+      "licence": "CC-BY-4.0",
+      "attribution": "LMArena"
+     }
+    }
+   },
+   "arena_absent": "le classement Arena ne liste plus ce modèle"
   },
   {
    "id": "kimi-k3-1-pro",
