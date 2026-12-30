@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-16",
+ "maj": "2026-12-30",
  "persons": [
   {
    "n": "Yann LeCun",
@@ -74,9 +74,9 @@
   {
    "n": "Andrew Ng",
    "role": "recherche",
-   "org": "Stanford / DeepLearning.AI",
+   "org": "LearnVector / DeepLearning.AI / Stanford",
    "pays": "US",
-   "bio": "Cofondateur de Coursera et Google Brain, grand pédagogue du machine learning",
+   "bio": "Cofondateur de Coursera et Google Brain, grand pédagogue du machine learning ; dirige depuis 2026 LearnVector, sa start-up d'apprentissage par l'IA",
    "u": "https://fr.wikipedia.org/wiki/Andrew_Ng",
    "x": "AndrewYNg",
    "notoriete": 3,
@@ -230,7 +230,7 @@
    "role": "entreprise",
    "org": "NVIDIA",
    "pays": "US",
-   "bio": "Cofondateur et PDG de NVIDIA, dont les puces GPU font tourner l'IA mondiale ; brièvement écarté en novembre 2026 puis rétabli par le conseil d'administration",
+   "bio": "Cofondateur et PDG de NVIDIA, dont les puces GPU font tourner l'IA mondiale ; démissionnaire en novembre 2026, puis rétabli onze jours plus tard par le conseil d'administration",
    "u": "https://fr.wikipedia.org/wiki/Jensen_Huang",
    "x": "",
    "notoriete": 3,
@@ -242,9 +242,9 @@
   {
    "n": "Elon Musk",
    "role": "entreprise",
-   "org": "xAI",
+   "org": "SpaceX (ex-xAI)",
    "pays": "US",
-   "bio": "Fondateur de xAI (Grok), cofondateur historique d'OpenAI",
+   "bio": "Fondateur de xAI (Grok), absorbée par SpaceX en 2026 ; cofondateur historique d'OpenAI",
    "u": "https://fr.wikipedia.org/wiki/Elon_Musk",
    "x": "elonmusk",
    "notoriete": 3,
@@ -258,7 +258,7 @@
    "role": "entreprise",
    "org": "Meta",
    "pays": "US",
-   "bio": "PDG de Meta, moteur de l'IA open source (modèles Llama)",
+   "bio": "PDG de Meta ; après les modèles ouverts Llama, mise sur la famille Muse, en partie à poids ouverts",
    "u": "https://fr.wikipedia.org/wiki/Mark_Zuckerberg",
    "x": "",
    "notoriete": 3,
@@ -338,7 +338,7 @@
    "role": "entreprise",
    "org": "Hugging Face",
    "pays": "FR",
-   "bio": "Cofondateur et CEO de Hugging Face, plateforme de référence de l'IA open source",
+   "bio": "Cofondateur et CEO de Hugging Face, plateforme de référence de l'IA open source, dont le rachat par NVIDIA a été annoncé en septembre 2026",
    "u": "https://huggingface.co/clem",
    "x": "clementdelangue",
    "notoriete": 2
@@ -414,7 +414,7 @@
    "role": "regulation",
    "org": "Future of Life Institute / MIT",
    "pays": "US",
-   "bio": "Physicien du MIT, dirige le Future of Life Institute (lettre appelant à une pause IA)",
+   "bio": "Physicien du MIT, cofondateur et président du Future of Life Institute (lettre appelant à une pause IA)",
    "u": "https://fr.wikipedia.org/wiki/Max_Tegmark",
    "x": "",
    "notoriete": 2,
@@ -952,10 +952,10 @@
    "u": "https://en.wikipedia.org/wiki/Meredith_Whittaker",
    "x": "",
    "notoriete": 2,
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/MKr30771_Meredith_Whittaker_%28Republica_23%29.jpg/330px-MKr30771_Meredith_Whittaker_%28Republica_23%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "photo_credit": "Martin Kraft",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Meredith_Whittaker.jpg/330px-Meredith_Whittaker.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "Kushal Das",
    "photo_license": "CC BY-SA 4.0",
-   "photo_src": "https://commons.wikimedia.org/wiki/File:MKr30771_Meredith_Whittaker_(Republica_23).jpg"
+   "photo_src": "https://commons.wikimedia.org/wiki/File:Meredith_Whittaker.jpg"
   },
   {
    "n": "Emily M. Bender",
@@ -1816,10 +1816,10 @@
    "u": "https://fr.wikipedia.org/wiki/Daron_Acemo%C4%9Flu",
    "x": "DAcemogluMIT",
    "notoriete": 3,
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Acemoglu_2016.png/330px-Acemoglu_2016.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "photo_credit": "MeJudice",
-   "photo_license": "CC BY 3.0",
-   "photo_src": "https://commons.wikimedia.org/wiki/File:Acemoglu_2016.png"
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Daron_Acemoglu_at_2024_Nobel_Prize_Conference_3.jpg/330px-Daron_Acemoglu_at_2024_Nobel_Prize_Conference_3.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "photo_credit": "Jennifer 8. Lee",
+   "photo_license": "CC BY-SA 4.0",
+   "photo_src": "https://commons.wikimedia.org/wiki/File:Daron_Acemoglu_at_2024_Nobel_Prize_Conference_3.jpg"
   },
   {
    "n": "David Sacks",
