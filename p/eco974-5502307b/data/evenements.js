@@ -1,5 +1,5 @@
 // Généré par tools/build_data.py depuis evenements-ia-reunion.csv — ne pas éditer à la main.
-window.EVENEMENTS_MAJ = '2026-12-27';
+window.EVENEMENTS_MAJ = '2026-12-31';
 window.EVENEMENTS = [
 {
 "titre": "Webinaire AI Act",
@@ -273,6 +273,19 @@ window.EVENEMENTS = [
 "heure": "",
 "format": "Appel à projets",
 "prix": ""
+},
+{
+"titre": "Kozé City : rebondir après l'échec, avec Christophe Grange",
+"orga": "UniVert City",
+"lieu": "L'Univert City, La Possession",
+"url": "https://www.facebook.com/profile.php?id=61588710399714",
+"categorie": "Rencontre",
+"theme": "Entrepreneuriat & financement",
+"date": "2027-01-05",
+"fin": "2027-01-05",
+"heure": "18:15",
+"format": "Rencontre",
+"prix": "Gratuit"
 },
 {
 "titre": "Kozé City : le bien-être au travail",
